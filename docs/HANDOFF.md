@@ -2596,3 +2596,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Checks: node tests pass; ripple 0 gaps; check-view-cuts, check-phone-panels, check-fullsize, check-menu-fit 0 on the 10, main and branch; check-print-text PASS on the 10 (main fails on Kingsman).
 - Open: kiosk.js also fits by measuring and sets no .ready (30 kiosk films); not looked at.
 - Next: deploy on Josh's go.
+- 29 Nov, 5am: deployed on Josh's go. main fast-forwarded 18b599ec to 744a2baf; Publish site run 46178565837 failed twice on GitHub's side (deploy step found no artifact, a re-run reuses the run), a fresh run 46178837078 passed; live check done: sw mns-3ccca2fc on reeldinner.com.
+- Still open: kiosk fresh-load font gap (unchecked).
