@@ -106,11 +106,15 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout
    Bodies Libre Franklin, Karla, Josefin Sans, Cabin, Barlow, Archivo, Work Sans; signature Nothing You Could Do. */
 (function(){
 const W=1344,H=960,ID="kiosk";
+/* 28 Nov: the board fits its type by measuring the text, so the app waits on .ready (set at the foot) until this sheet and its faces have landed.
+   Before, a first visit measured the fallback face: 13 of 30 kiosk cards drew at other sizes than a repeat visit (as pub did, Eurovision) */
+let KIOSK_READY=Promise.resolve();
 if(!document.getElementById("fmt-kiosk-fonts")){
   const l=document.createElement("link");l.id="fmt-kiosk-fonts";l.rel="stylesheet";
   l.href=rdFontHref("family=Rokkitt:wght@800&family=Paytone+One&family=Fugaz+One&family=Modak&family=Goldman:wght@700&family=Dela+Gothic+One&family=Changa+One&family=Space+Grotesk:wght@700&family=Libre+Franklin:ital,wght@0,500;0,800;1,500&family=Karla:ital,wght@0,500;0,800;1,500&family=Josefin+Sans:ital,wght@0,500;0,700;1,500&family=Cabin:ital,wght@0,500;0,700;1,500&family=Barlow:ital,wght@0,500;0,800;1,500&family=Archivo:ital,wght@0,500;0,800;1,500&family=Work+Sans:ital,wght@0,500;0,800;1,500&family=Nothing+You+Could+Do","swap");
   /* warm every face as soon as the sheet lands, so menu fitting measures with real metrics */
-  l.onload=()=>{try{["Rokkitt", "Paytone One", "Fugaz One", "Modak", "Goldman", "Dela Gothic One", "Changa One", "Space Grotesk", "Libre Franklin", "Karla", "Josefin Sans", "Cabin", "Barlow", "Archivo", "Work Sans", "Nothing You Could Do"].forEach(f=>{document.fonts.load(`800 20px "${f}"`);document.fonts.load(`500 20px "${f}"`);document.fonts.load(`italic 500 20px "${f}"`)})}catch(e){}};
+  KIOSK_READY=new Promise(done=>{setTimeout(done,4000);l.onerror=done;
+  l.onload=()=>{const w=[];try{["Rokkitt", "Paytone One", "Fugaz One", "Modak", "Goldman", "Dela Gothic One", "Changa One", "Space Grotesk", "Libre Franklin", "Karla", "Josefin Sans", "Cabin", "Barlow", "Archivo", "Work Sans", "Nothing You Could Do"].forEach(f=>{w.push(...["900","800","700","500","400","italic 500","italic 800"].map(v=>document.fonts.load(`${v} 20px "${f}"`)))})}catch(e){}Promise.all(w.map(x=>x.catch(()=>0))).then(done)}});
   document.head.appendChild(l);
 }
 /* ---------- text safety ---------- */
@@ -444,4 +448,5 @@ const numPrice=(!String(fl.number||"").replace(/\D/g,"")||/^(18|19|20)\d\d$/.tes
   const face=`<div style="position:absolute;inset:0;background:#111">${boardHtml}${photoHtml}${stripHtml}</div>`;
   return {w:W,h:H,faces:[face]};
 };
+window.MENU_FORMATS[ID].ready=KIOSK_READY;
 })();

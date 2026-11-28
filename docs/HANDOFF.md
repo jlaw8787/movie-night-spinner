@@ -2598,3 +2598,13 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Next: deploy on Josh's go.
 - 29 Nov, 5am: deployed on Josh's go. main fast-forwarded 18b599ec to 744a2baf; Publish site run 46178565837 failed twice on GitHub's side (deploy step found no artifact, a re-run reuses the run), a fresh run 46178837078 passed; live check done: sw mns-3ccca2fc on reeldinner.com.
 - Still open: kiosk fresh-load font gap (unchecked).
+
+## 29 Nov, 5:10am onwards: kiosk first-visit fonts (branch fix/kiosk-fonts off main 0dc9f618, NOT deployed, held for Josh's go)
+
+- Josh: check kiosk for the pub font gap. Scan (fresh context, first draw vs a re-draw once fonts settle, 30 kiosk films): 13 differed on main (type sizes; The Lost Boys printed different notes). Same cause as pub: kiosk.js adds its font sheet with no .ready.
+- Fix (kiosk.js only): KIOSK_READY, the sheet plus every face (900 to 400, italic 500 and 800), 4 second cap, set as MENU_FORMATS.kiosk.ready. Scan after: 30 of 30 identical.
+- Look change (flag for Josh): the real-font draw, which repeat visitors already get, sets smaller type on several boards than the first-visit (fallback) draw and the old previews did; The Lost Boys and The Karate Kid most, The Lost Boys leaves board space empty. 12 kiosk previews re-rendered, all changed in the board only.
+- Also: Kingsman's film page now carries its preview's real height (764; the last deploy left 791).
+- Build stamps: sw mns-65964f98, "kiosk":"07ad2c26". app.js unchanged.
+- Checks: node tests pass; ripple 0 gaps; check-view-cuts, check-phone-panels, check-fullsize, check-menu-fit 0 and check-print-text PASS on the 30, main and branch.
+- Next: Josh's call on the smaller kiosk type, then deploy on his go.
