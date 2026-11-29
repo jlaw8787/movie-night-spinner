@@ -2607,4 +2607,6 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Also: Kingsman's film page now carries its preview's real height (764; the last deploy left 791).
 - Build stamps: sw mns-65964f98, "kiosk":"07ad2c26". app.js unchanged.
 - Checks: node tests pass; ripple 0 gaps; check-view-cuts, check-phone-panels, check-fullsize, check-menu-fit 0 and check-print-text PASS on the 30, main and branch.
-- Next: Josh's call on the smaller kiosk type, then deploy on his go.
+- Josh's call: keep review 32 (whole notes before bigger type) and review 16 (24px PDF spare); the smaller type is those rules with real fonts.
+- 29 Nov: deployed on Josh's go. main fast-forwarded 0dc9f618 to 9eabc4ea; Publish site run 46224372297 passed first try; live check done: sw mns-65964f98 on reeldinner.com.
+- Still open: nothing from today.
