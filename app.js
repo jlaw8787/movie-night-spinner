@@ -1363,10 +1363,13 @@ function scalePreview(){if(card.parentNode!==preview)return;const pw=preview.cli
        centred in the column, so a narrow panel is not blown up to a page one and a half screens tall (Lebowski) */
     let k=pw/f.w,dx=0;if(pvDesk&&!swipeW()){const sp=cardSmallPx();k=Math.min(k,Math.max(14/sp,innerHeight*1.05/f.h,(pw*.7)/f.w));dx=Math.max(0,(pw-f.w*k)/2)}preview.classList.add("pv-swipe");
     card.style.transform=`translate(${-f.x*k+pvDrag+dx}px,${-f.y*k}px) scale(${k})`;prep.style.transform="none";preview.style.height=f.h*k+"px";/* review 42: a page centred in a wider column shows only itself, not a strip of the page beside it (Collateral) */{const cw1=+card.dataset.w||card.offsetWidth,ch1=+card.dataset.h||card.offsetHeight;card.style.clipPath=dx>0&&!pvDrag?`inset(${f.y}px ${Math.max(0,cw1-f.x-f.w)}px ${Math.max(0,ch1-f.y-f.h)}px ${f.x}px)`:""}pvMask(f,k);preview.dataset.part=f.part||"";
-    preview.setAttribute("aria-label",`Printed menu, ${f.panel?"part":"page"} ${pvFace+1} of ${fs.length}. Open it full size`);return}
-  pvMask(null);card.style.clipPath="";delete preview.dataset.part;if(preview.classList.contains("pv-swipe")){preview.classList.remove("pv-swipe");preview.setAttribute("aria-label","Open the printed menu full size")}
+    pvLabel(`Printed menu, ${f.panel?"part":"page"} ${pvFace+1} of ${fs.length}. Open it full size`);return}
+  pvMask(null);card.style.clipPath="";delete preview.dataset.part;if(preview.classList.contains("pv-swipe")){preview.classList.remove("pv-swipe");pvLabel("Open the printed menu full size")}
   const land=card.classList.contains("fmt"),cw=+card.dataset.w||(land?1123:794),ch=+card.dataset.h||(land?794:1123),kc=pw/cw,kp=pw/794;card.style.transform=`scale(${kc})`;prep.style.transform="none";preview.style.height=tab==="prep"?"auto":ch*kc+"px"}
 let tab="menu";
+/* the preview is a button (open full size) only on the Menu tab; on the Prep tab it holds the tickable shopping list, so it is a plain labelled region (a button may not hold other controls) */
+function pvLabel(s){preview.dataset.mlbl=s;if(tab==="menu")preview.setAttribute("aria-label",s)}
+function pvRole(){if(tab==="menu"){preview.setAttribute("role","button");preview.setAttribute("aria-label",preview.dataset.mlbl||"Open the printed menu full size")}else{preview.setAttribute("role","region");preview.setAttribute("aria-label","Prep sheet and shopping list")}}
 function setTab(t){tab=t;{const pb=$("planner");if(pb)pb.hidden=!(pb.dataset.has&&t==="prep")}if(t==="menu")phoneOn=true;card.hidden=t!=="menu";prep.hidden=t!=="prep";$("tabMenu").classList.toggle("on",t==="menu");$("tabPrep").classList.toggle("on",t==="prep");$("tabMenu").setAttribute("aria-selected",t==="menu");$("tabPrep").setAttribute("aria-selected",t==="prep");if(window.__spinbarUpd)setTimeout(window.__spinbarUpd,0);if(t==="prep"&&current){if(!prep.querySelector(".pp-cols")&&current.menu){try{styleCard(prep,current);prep.classList.add("pp-sheet");prep.innerHTML=prepHTML(current,current.menu)}catch(e){}}fitPrep(prep)}scalePreview();applyPhone()}
 $("tabMenu").addEventListener("click",()=>setTab("menu"));
 $("tabPrep").addEventListener("click",()=>setTab("prep"));
@@ -1379,7 +1382,7 @@ function applyPhone(){
   const has=!!fmtPhone.innerHTML,on=has&&narrow()&&tab==="menu";
   fmtPhone.hidden=!on;$("easel").hidden=false;$("fmtBack").hidden=true;
   scalePreview();if(on)fitPhoneTitle();
-  {const has=tab==="menu"&&!!card.innerHTML.trim()&&!document.body.classList.contains("staged");preview.tabIndex=has?0:-1;if(has)preview.removeAttribute("aria-hidden")}const zh=$("zoomHint");if(zh){const ok=tab==="menu"&&!!card.innerHTML.trim();zh.hidden=!ok;preview.style.cursor=ok?"":"auto";const tap=isTouch()?"tap":"click";zh.textContent=ok&&cardFaces().length>1&&swipeW()?`Swipe to turn, ${tap} to zoom`:`${tap[0].toUpperCase()+tap.slice(1)} the menu to read it full size`}
+  {const has=tab==="menu"&&!!card.innerHTML.trim()&&!document.body.classList.contains("staged");preview.tabIndex=has?0:-1;pvRole();if(has)preview.removeAttribute("aria-hidden")}const zh=$("zoomHint");if(zh){const ok=tab==="menu"&&!!card.innerHTML.trim();zh.hidden=!ok;preview.style.cursor=ok?"":"auto";const tap=isTouch()?"tap":"click";zh.textContent=ok&&cardFaces().length>1&&swipeW()?`Swipe to turn, ${tap} to zoom`:`${tap[0].toUpperCase()+tap.slice(1)} the menu to read it full size`}
 }
 /* the phone text menu uses the Prep sheet's own recipe for a dish: same amounts for tonight's guests, same method */
 /* review 42: a phone or page step that heats, cooks, chills or rests says how long, the same time the prep sheet shows ("Roast at 220°C with the potatoes in the tray, 45 min.") */
@@ -1481,7 +1484,7 @@ function openMenuZoom(trigger){
   const onRz=()=>{if(!o.isConnected){removeEventListener("resize",onRz);return}const t=o.querySelector(".mz-turn");if(t)t.hidden=innerWidth>innerHeight;if(Math.abs(k-fitWas)<.01){toFit();fitWas=k}};let fitWas=k;
   addEventListener("resize",onRz);o.querySelector(".mz-fit").addEventListener("click",()=>{fitWas=k});
 }
-preview.setAttribute("role","button");preview.tabIndex=-1;preview.setAttribute("aria-label","Open the printed menu full size");
+preview.setAttribute("role","button");preview.tabIndex=-1;pvLabel("Open the printed menu full size");
 preview.addEventListener("click",e=>{if(tab==="menu"&&!e.target.closest("a,button,input,select,textarea"))openMenuZoom(preview)});
 preview.addEventListener("keydown",e=>{if(tab!=="menu"||e.target!==preview)return;
   if(e.key==="Enter"||e.key===" "){e.preventDefault();openMenuZoom(preview)}
@@ -2248,7 +2251,7 @@ function prepHTML2(f,menu){
   /* a dry list folds lines that dry to the same drink into one, amounts added, as the shopping dialog and Copy text do (dryJoin).
      Only folded lines print already dried; the rest stay raw for kidsDryDom. The folded line's tick carries the others (data-of) */
   const dryP=typeof dryNow==="function"&&dryNow(f);
-  const shop=prepShopGroups(f).map(([a,l])=>`<div class="pp-aisle"><h4>${a}</h4><ul>${(dryP?dryJoin(l.map(x=>[x,dryText(x,true)])):l.map(x=>({x,of:[x],text:x}))).map(e=>{const x=e.x,k=tickKey(x),on=!!tk[k],more=e.of.slice(1).map(tickKey);return `<li role="checkbox" tabindex="0" aria-checked="${on}" data-k="${ESC(k)}"${more.length?` data-of="${ESC(more.join("\n"))}"`:""}${on?' class="pp-done"':""}><span class="pp-box"></span>${ESC(more.length?e.text:x)}</li>`}).join("")}</ul></div>`).join("");
+  const shop=prepShopGroups(f).map(([a,l])=>`<div class="pp-aisle"><h4>${a}</h4><ul role="group" aria-label="${ESC(a)}">${(dryP?dryJoin(l.map(x=>[x,dryText(x,true)])):l.map(x=>({x,of:[x],text:x}))).map(e=>{const x=e.x,k=tickKey(x),on=!!tk[k],more=e.of.slice(1).map(tickKey);return `<li role="checkbox" tabindex="0" aria-checked="${on}" data-k="${ESC(k)}"${more.length?` data-of="${ESC(more.join("\n"))}"`:""}${on?' class="pp-done"':""}><span class="pp-box"></span>${ESC(more.length?e.text:x)}</li>`}).join("")}</ul></div>`).join("");
   const TT=ds.map(x=>dishTimes(x,x.snack?PLAN.guests/4:PLAN.guests/((f._r2&&f._r2.serves)||4))),hands=TT.reduce((s,x)=>s+(x.hands!=null?x.hands:x.prep),0),aheadAt=ds.map((x,i)=>!x.extra&&aheadWhole(x)&&TT[i].wait>=CAL_LONG),waitMax=TT.reduce((m,x,i)=>aheadAt[i]?m:Math.max(m,x.wait),0),overN=ds.some((x,i)=>!aheadAt[i]&&!x.extra&&prepSaysOver(x)),aheadN=(LB0=>ds.filter((x,i)=>aheadAt[i]).map(x=>LB0[x.orig||x.n]&&!x.tag?LB0[x.orig||x.n]:x.n))(planLabels(f)),PWN=prepWhen(f,ds,TT);
   const L2={s:"Snack",m:"Main",w:"Sweet",d:"Drink",c:"Candy bar"},K=PLAN.guests/((f._r2&&f._r2.serves)||4);const LBp=planLabels(f);
   const steps=ds.filter(x=>(x.steps||[]).length).map((x,i)=>{const kk=x.snack?PLAN.guests/4:K,T=dishTimes(x,kk),hot=(x.steps||[]).some(s=>HEAT_RE.test(s.text));
@@ -5491,9 +5494,9 @@ function openFilm(f){if(!f)return;addHistory(f);goView("wheel",true);if(tab!=="m
 {const inp=$("findFilm"),box=$("findList");let hits=[],at=-1;
   inp.addEventListener("focus",()=>{if(innerWidth<760)setTimeout(()=>{const t=inp.getBoundingClientRect().top;if(t>innerHeight*0.3)scrollBy({top:t-70,behavior:reduce?"auto":"smooth"})},250)});
  const norm=s=>s.toLocaleLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
- const close=()=>{box.hidden=true;box.innerHTML="";hits=[];at=-1;inp.setAttribute("aria-expanded","false")};
+ const close=()=>{box.hidden=true;box.innerHTML="";hits=[];at=-1;inp.setAttribute("aria-expanded","false");inp.removeAttribute("aria-activedescendant")};
  let whys=[];
- const draw=()=>{box.innerHTML=hits.length?hits.map((f,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="${i===at}"><span>${ESC(f.title)}${whys[i]?`<em>${ESC(whys[i])}</em>`:""}</span><small>${ESC(f.year)}</small></button>`).join(""):`<p class="none">Nothing on the shelves for that.${tryHTML(inp.value)||" Try fewer letters."}</p>`;box.hidden=false;inp.setAttribute("aria-expanded","true")};
+ const draw=()=>{box.innerHTML=hits.length?hits.map((f,i)=>`<button type="button" role="option" id="findOpt${i}" tabindex="-1" data-i="${i}" aria-selected="${i===at}"><span>${ESC(f.title)}${whys[i]?`<em>${ESC(whys[i])}</em>`:""}</span><small>${ESC(f.year)}</small></button>`).join(""):`<p class="none">Nothing on the shelves for that.${tryHTML(inp.value)||" Try fewer letters."}</p>`;box.hidden=false;inp.setAttribute("aria-expanded","true");if(at>=0)inp.setAttribute("aria-activedescendant","findOpt"+at);else inp.removeAttribute("aria-activedescendant")};
  const run=()=>{const q=norm(inp.value);if(q.length<2){close();return}
    const r=findFilms(inp.value,kidsMode?FILMS.filter(isKidSafe):FILMS).slice(0,8);hits=r.map(x=>x.f);whys=r.map(x=>x.tier>=4?x.why:"");at=hits.length?0:-1;draw()};
  inp.addEventListener("input",()=>{run();ensureSearch()});

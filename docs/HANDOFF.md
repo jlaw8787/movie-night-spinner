@@ -2610,3 +2610,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Josh's call: keep review 32 (whole notes before bigger type) and review 16 (24px PDF spare); the smaller type is those rules with real fonts.
 - 29 Nov: deployed on Josh's go. main fast-forwarded 0dc9f618 to 9eabc4ea; Publish site run 46224372297 passed first try; live check done: sw mns-65964f98 on reeldinner.com.
 - Still open: nothing from today.
+
+## 30 Nov: accessibility pass (weekly run, branch auto/2026-11-30-accessibility off main 573b2523, NOT deployed, held for Josh's go)
+
+- Scan (WCAG 2.1 A and AA rules, every main screen and 10 dialogs, phone 390 and desktop 1440, plus a Tab walk): focus shows on all 442 stops, dialogs trap focus, labels and reduced motion already right. Four faults, all fixed: Find a film box is a proper combobox (screen readers hear the highlighted film); shopping list aisles are labelled groups; the menu preview is a button on the Menu tab only (on Prep it holds the tick boxes, so it is a labelled region); Galaxy Video aisle chips along the shelves are cream signs like the hanging ones (purple letters on the dark board read at 2:1); a holiday chip's "Until" line prints at full strength.
+- Ripple: Box office find box, Prep sheet, Galaxy Video aisle chips, holiday strip. Guest and member the same, kids mode and diet toggles untouched, nothing saved, no per film data, print and PDF untouched (prepClean ignores the new attributes). Cinema stays red and gold, Galaxy stays in its own colours.
+- Checks: node tests pass; ripple 0 gaps; check-browser pass.
+- Next: deploy on Josh's go.

@@ -314,7 +314,7 @@ body::after{content:none}
 .cal button b{display:block;font:400 13px var(--f-board);letter-spacing:.03em}
 .cal button small{color:var(--muted);font-size:11.5px}
 .cal button.on{background:var(--sg);color:var(--sf);border-color:var(--sg)}
-.cal button.on small{color:inherit;opacity:.85}
+.cal button.on small{color:inherit;opacity:1}
 .aisle.season .aisle-sign{background:var(--sg);color:var(--sf);box-shadow:0 4px 0 var(--ss)}
 .aisle.season .aisle-spin{color:var(--sl,var(--sg));border-color:var(--sl,var(--sg))}
 .aisle.season.later .aisle-sign{opacity:.8}
@@ -2825,6 +2825,8 @@ dialog.trivia .acts .go{background:#ffcf4a;color:#1a1406;border:0}
 #viewShop .shop-filt>summary{border-color:#ffb62a;background:var(--gv-grad);color:var(--gv-deep);box-shadow:0 4px 0 var(--gv-purple)}
 #viewShop .shop-filt[open] .sf-in{background:var(--gv-night);border-color:var(--gv-teal)}
 #viewShop .sv-board{background:#12091f;box-shadow:inset 0 0 0 2px var(--gv-teal),inset 0 0 30px rgba(0,0,0,.6)}
+/* the aisle chips along the shelves are signs like the hanging ones (cream board, purple letters), not the dark price board: purple on the dark board read at 2:1 */
+#viewShop .sv-more .sv-board{background:#f3ecd8;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.45)}
 #viewShop .svb-row b{color:var(--gv-gold)}
 #viewShop .svb-fri{background:var(--gv-grad);color:var(--gv-deep);box-shadow:0 4px 0 var(--gv-purple)}
 #viewShop .an-card{background:var(--gv-grad);color:var(--gv-deep);box-shadow:0 5px 0 var(--gv-purple)}
@@ -3416,7 +3418,7 @@ button.acct-stat:focus-visible{outline:3px solid var(--gv-teal);outline-offset:2
         </div>
         <div class="field find">
           <label for="findFilm">Find a film</label>
-          <input type="search" id="findFilm" placeholder="Title, genre, mood or food" autocomplete="off" aria-controls="findList" aria-describedby="findHint">
+          <input type="search" id="findFilm" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Title, genre, mood or food" autocomplete="off" aria-controls="findList" aria-describedby="findHint">
           <div class="find-list" id="findList" role="listbox" aria-label="Matching films" hidden></div>
           <span class="sr" id="findHint">Search by title, genre, mood, era, a famous line or a dish. Pick a match to open its menu</span>
         </div>
@@ -3510,7 +3512,7 @@ button.acct-stat:focus-visible{outline:3px solid var(--gv-teal);outline-offset:2
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=6be29d08" defer></script>
+<script src="app.js?v=b0e835f7" defer></script>
 <script src="match.js?v=e828f8e1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=c9f3c0bd" defer></script>
