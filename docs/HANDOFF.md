@@ -2610,3 +2610,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Josh's call: keep review 32 (whole notes before bigger type) and review 16 (24px PDF spare); the smaller type is those rules with real fonts.
 - 29 Nov: deployed on Josh's go. main fast-forwarded 0dc9f618 to 9eabc4ea; Publish site run 46224372297 passed first try; live check done: sw mns-65964f98 on reeldinner.com.
 - Still open: nothing from today.
+
+## 30 Nov: Instagram link (branch feat/insta-link off main 573b2523, NOT deployed, held for Josh's go)
+
+- Josh: add the Instagram link; account @reeldinner (https://www.instagram.com/reeldinner/).
+- index.html: "@reeldinner" with a plain line camera glyph (currentColor) at the end of the Privacy / Help / film menus row. Desktop one line; on phones (640px and under) it drops to its own centred line with no stray dot.
+- scripts/build-seo.cjs: "Instagram @reeldinner" in every film page footer (all 1,000 plus the index pages rebuilt).
+- Build stamp: sw mns-f112b427 (rebased onto main 11083f68, the monthly where-to-watch refresh).
+- Checks: node tests pass; ripple 0 gaps; check-pages 0. Footer eyeballed on phone and desktop. No menu or card change.
+- Next: deploy on Josh's go.
