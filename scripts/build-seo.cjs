@@ -208,7 +208,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <main>
 ${body}
 </main>
-<footer><p><a href="/">Spin the wheel at Reel Dinner</a> · <a href="/menu/">All 1,000 film menus</a> · <a href="/privacy">Privacy</a></p>
+<footer><p><a href="/">Spin the wheel at Reel Dinner</a> · <a href="/menu/">All 1,000 film menus</a> · <a href="/privacy">Privacy</a> · <a href="https://www.instagram.com/reeldinner/" rel="noopener" target="_blank">Instagram @reeldinner</a></p>
 <p>Film posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
 </body>
 </html>
