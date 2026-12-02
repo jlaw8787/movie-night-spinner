@@ -5163,6 +5163,16 @@ function trimWhite(cv){const W=cv.width,H=cv.height,d=cv.getContext("2d").getIma
 const INK_LUT=(()=>{const l=new Uint8ClampedArray(256);for(let v=0;v<256;v++)l[v]=Math.round(255*Math.pow(v/255,.62));return l})();
 function inkLift(cv){if(!lightPrint||!cv||!cv.width)return cv;try{const x=cv.getContext("2d"),im=x.getImageData(0,0,cv.width,cv.height),d=im.data;
   for(let i=0;i<d.length;i+=4){d[i]=INK_LUT[d[i]];d[i+1]=INK_LUT[d[i+1]];d[i+2]=INK_LUT[d[i+2]]}x.putImageData(im,0,0)}catch(e){}return cv}
+/* Instagram tag on saved menus (3 Dec): "@reeldinner · reeldinner.com" sits outside the menu, never in a layout, so no card's fit changes.
+   PDFs print it small in the plain paper margin under each page; a saved image gets a slim strip in its own paper colour along the bottom */
+const TAG_TEXT="@reeldinner \u00b7 reeldinner.com";
+function tagInk(col){if(!col)return[120,120,120];const l=.299*col[0]+.587*col[1]+.114*col[2];
+  return l>140?col.map(v=>Math.round(v*.42)):col.map(v=>Math.round(v+(255-v)*.62))}
+function tagCanvas(cv){if(!cv||!cv.width)return cv;try{const t=trimWhite(cv),W=t.width,H=t.height,s=Math.max(36,Math.round(Math.min(W,H)*.045));
+  const o=document.createElement("canvas");o.width=W;o.height=H+s;const x=o.getContext("2d"),col=edgeColour(t,"b")||[255,255,255];
+  x.fillStyle=`rgb(${col.join(",")})`;x.fillRect(0,0,W,H+s);x.drawImage(t,0,0);
+  const ink=tagInk(col);x.fillStyle=`rgb(${ink.join(",")})`;x.font=`500 ${Math.round(s*.42)}px "Jost", "Helvetica Neue", Arial, sans-serif`;
+  x.textAlign="center";x.textBaseline="middle";x.fillText(TAG_TEXT,W/2,H+s*.5);return o}catch(e){return cv}}
 function setLightUI(){const b=$("lightBtn");if(!b)return;b.setAttribute("aria-pressed",lightPrint);b.textContent=lightPrint?"Lighter print: on":"Lighter print: off"}
 async function exportMenu(kind,parts,opts){
   parts=parts||"all";opts=opts||{};const toPrint=!!opts.print;
@@ -5184,12 +5194,16 @@ async function exportMenu(kind,parts,opts){
     if(col){this.setFillColor(col[0],col[1],col[2]);this.rect(0,0,PW,PH,"F")}
     /* a trimmed image keeps its own shape, centred in the space it was given */
     if(inf.ar){if(w/h>inf.ar){const nw=h*inf.ar;x+=(w-nw)/2;w=nw}else{const nh=w/inf.ar;y+=(h-nh)/2;h=nh}}
-    return orig2.call(this,img,fmt,PW*(1-k)/2+x*k,PH*(1-k)/2+y*k,w*k,h*k,...rest)};
+    const r=orig2.call(this,img,fmt,PW*(1-k)/2+x*k,PH*(1-k)/2+y*k,w*k,h*k,...rest);
+    /* the Instagram tag in the paper margin under the page, when there is room (always 5mm or more on A4) */
+    try{const bot=PH*(1-k)/2+(y+h)*k,gap=PH-bot;if(gap>=3){const ink=tagInk(col);this.setTextColor(ink[0],ink[1],ink[2]);this.setFont("helvetica","normal");this.setFontSize(6.5);
+      this.text(TAG_TEXT,PW/2,bot+gap/2+.8,{align:"center"});this.setTextColor(0,0,0)}}catch(e){}
+    return r};
   try{
     /* review 29: a sheet-faced menu (every shared layout) is painted face by face below, so the whole card is no longer painted first and thrown away;
        that first pass was half the wait on Save PDF */
     const shPre=kind==="pdf"&&card.classList.contains("fx-paper")&&((fmtSpec(current)&&fmtSheet(fmtSpec(current)))||current.libSheet);
-    const canvas=kind==="pdf"&&(parts==="prep"||shPre)?null:await renderCanvas(kind==="pdf"||tab==="menu"?card:prep,kind==="pdf");
+    let canvas=kind==="pdf"&&(parts==="prep"||shPre)?null:await renderCanvas(kind==="pdf"||tab==="menu"?card:prep,kind==="pdf");
     const land=(kind==="pdf"||tab==="menu")&&card.classList.contains("fmt");
     const name=`${slug(current.title)}-${current.year}-${kind==="png"&&tab==="prep"||parts==="prep"?"prep-sheet":parts==="menu"?"menu-only":"menu"}`;
     let data,filename;
@@ -5231,6 +5245,7 @@ async function exportMenu(kind,parts,opts){
       /* the app: saved to the phone (Files on iPhone) through the share sheet */
       if(globalThis.REEL_NATIVE){const r=await REEL.saveFile(data,filename);if(r){$("status").textContent=r==="cancel"?"Save cancelled.":`Saved ${filename}. ${parts==="menu"?pdfTip():"Print it at A4, actual size."}`;return}}
     }else{
+      canvas=tagCanvas(canvas);
       data=await new Promise(r=>canvas.toBlob(r,"image/jpeg",0.92));filename=name+".jpg";
       if(!data)data=await (await fetch(canvas.toDataURL("image/jpeg",0.92))).blob();
     }
@@ -5338,6 +5353,7 @@ async function storyCanvas(f){
   const site=globalThis.REEL_APP?REEL.site.replace(/^https:\/\//,""):(location.host+location.pathname).replace(/index\.html$/,"").replace(/\/$/,"");
   spaced("SPIN YOURS AT",H-130,'500 26px "Oswald"',SOFT,7);
   x.fillStyle=BRASS;x.font='600 34px "Jost"';x.fillText(site,W/2,H-80);
+  x.fillStyle=SOFT;x.font='500 28px "Jost"';x.fillText("@reeldinner",W/2,H-38);
   return c;
 }
 $("storyBtn").addEventListener("click",async()=>{

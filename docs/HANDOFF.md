@@ -2619,3 +2619,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Build stamp: sw mns-f112b427 (rebased onto main 11083f68, the monthly where-to-watch refresh).
 - Checks: node tests pass; ripple 0 gaps; check-pages 0. Footer eyeballed on phone and desktop. No menu or card change.
 - Deployed on Josh's go (3 Dec). main had moved to 11083f68 (movie-night-bot's monthly where-to-watch refresh), so the change was rebased onto it and pushed as feat/insta-link-2 (9bdaeb9d); a force push to feat/insta-link was refused, so that old branch still holds the pre-rebase copy (76e8b1a1) and can be deleted. Publish site run 46988354568 failed on GitHub's side (no artifact); fresh run 46988608543 passed. Live check done: sw mns-f112b427 on reeldinner.com.
+
+## 3 Dec: @reeldinner on saved menus (branch feat/insta-print off main c462fda8, NOT deployed, held for Josh's go)
+
+- Josh: put @reeldinner on the printed menus so shared photos point back. He chose "outside the menu": no layout touched, so no fit or ripple risk across the 1,000.
+- app.js only: "@reeldinner · reeldinner.com" (TAG_TEXT). Save PDF prints it at 6.5pt in the paper margin under every page (menu, both faces, prep sheet) when the gap is 3mm or more (always 5mm or more on A4), ink darker or lighter than that page's own margin colour (tagInk). Save image (and the phone Save to Photos overlay) gets a slim strip along the bottom in the image's own bottom paper colour (tagCanvas). Story card adds "@reeldinner" under the site line.
+- Not touched: every layout, review 32 (whole notes before bigger type), review 16 (24px PDF spare), lighter print (the tag is vector text, so ink lift never fades it).
+- Build stamp: sw mns-69d6f942.
+- Checks: node tests pass; ripple 0 gaps. Browser run (desktop): Home Alone (shared landscape), The Big Lebowski (hand-built), Hall Pass (two pages, dark paper) saved as PDF and image, story card drawn; tag in place on all, no page errors.
+- Also: old branch feat/insta-link (76e8b1a1) still on GitHub. The session proxy refuses branch deletes, so Josh deletes it in GitHub (Branches page, bin icon).
