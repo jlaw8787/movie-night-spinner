@@ -2618,4 +2618,4 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - scripts/build-seo.cjs: "Instagram @reeldinner" in every film page footer (all 1,000 plus the index pages rebuilt).
 - Build stamp: sw mns-f112b427 (rebased onto main 11083f68, the monthly where-to-watch refresh).
 - Checks: node tests pass; ripple 0 gaps; check-pages 0. Footer eyeballed on phone and desktop. No menu or card change.
-- Next: deploy on Josh's go.
+- Deployed on Josh's go (3 Dec). main had moved to 11083f68 (movie-night-bot's monthly where-to-watch refresh), so the change was rebased onto it and pushed as feat/insta-link-2 (9bdaeb9d); a force push to feat/insta-link was refused, so that old branch still holds the pre-rebase copy (76e8b1a1) and can be deleted. Publish site run 46988354568 failed on GitHub's side (no artifact); fresh run 46988608543 passed. Live check done: sw mns-f112b427 on reeldinner.com.
