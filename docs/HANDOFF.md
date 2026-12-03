@@ -2638,3 +2638,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Later, with the iPhone app: a true one-tap Stories share needs a Facebook App ID and the native bridge.
 - Build stamp: sw mns-23eb83f8.
 - Checks: node tests pass; ripple 0 gaps. Phone-sized browser run (iPhone 13): story preview shows the new words and button, Share hands over the story file, the menu image preview still says Save to Photos, no page errors.
+- Deployed on Josh's go (3 Dec). main fast-forwarded 03b5519e to ab941ad3; Publish site run 47056576446 passed first try; live check done: sw mns-23eb83f8 on reeldinner.com.
+- Still open: nothing from today. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.
