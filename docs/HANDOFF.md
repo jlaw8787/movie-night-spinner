@@ -2648,3 +2648,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - app.js: feedCanvas, 1080x1350 in the story card's cinema look (Box Office Bites header, bulbs, poster left, title, year and venue right, one dish a course two by two, an odd last course centred, "Spin yours at" site · @reeldinner along the bottom). Long titles wrap to four lines before shrinking (Narnia fits whole). Phone preview reads "Your post is ready. Tap Share, pick Instagram, then Post. Tag @reeldinner." via showOverlay(...,"post"); desktop downloads <film>-post.jpg.
 - Build stamp: sw mns-66483de9.
 - Checks: node tests pass; ripple 0 gaps. Drawn for The Big Lebowski, Home Alone (three courses), Narnia (longest title), Jaws; phone-sized run: post preview words, Share hands over the file, menu save still says Save to Photos, no page errors.
+- Deployed on Josh's go (3 Dec). main fast-forwarded f1643e0a to 63865c8b; Publish site run 47073236091 passed first try; live check done: sw mns-66483de9 on reeldinner.com.
+- Still open: nothing from today. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.
