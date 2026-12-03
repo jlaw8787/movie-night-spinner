@@ -2662,4 +2662,6 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - app.js: showOverlay(...,"quiz",{text}) hands off to quizOverlay: "Your score card is ready. Tap Share, then send it to a mate or pick Instagram. Tag @reeldinner." The share carries the text with the link (daily link, or the challenge link so a mate can tap straight in); the app wrapper passes it too. Desktop downloads reel-dinner-daily-<no>.jpg / reel-dinner-quiz-challenge.jpg. GoatCounter event quiz/share-card.
 - Build stamp: sw mns-01b4c7a9.
 - Checks: node tests pass; ripple 0 gaps; check-quiz pass. Browser run: phone played the daily, a challenge, and a second phone answered the challenge link; all three cards drawn and shared with the right text; desktop download; no page errors.
+- Deployed on Josh's go (3 Dec). main fast-forwarded 1ac7ae43 to 27207956; Publish site run 47081472109 passed first try; live check done: sw mns-01b4c7a9 on reeldinner.com.
+- Still open: nothing from today. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.
 - To check on Josh's iPhone after deploy: that Instagram still shows in the share sheet when the link text rides along with the image (if not, the fix is to drop the text for that tap).
