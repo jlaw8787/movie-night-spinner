@@ -173,7 +173,7 @@
         <section class="qz-card qz-daily"><p class="qz-ck">${k ? "Kids' daily" : 'Daily quiz'} No. ${no}</p>
           ${d ? `<p class="qz-big">${d.s}<small>/10</small></p><p class="qz-grid" role="img" aria-label="${d.s} right out of 10">${stubs(d.r)}</p>
             <p class="qz-cs">Done for today. New quiz in ${nextIn()}.${st > 1 ? ` <b>${st} day streak.</b>` : ''}</p>
-            <div class="mn-actions"><button type="button" class="mn-ghost" id="qzShareDay">Share my score</button></div>`
+            <div class="mn-actions"><button type="button" class="mn-ghost" id="qzShareDay">Share my score</button><button type="button" class="mn-ghost" id="qzCard">Score card</button></div>`
           : `<p class="qz-cs">Ten questions, the same for everyone today. One go.${st ? ` <b>${st} day streak</b>, keep it going.` : ''}</p>
             <div class="mn-actions"><button type="button" class="mn-go" id="qzDaily">Play today's quiz</button></div>`}
         </section>
@@ -187,6 +187,7 @@
     const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn };
     on('qzDaily', () => need(() => start('daily')));
     on('qzShareDay', e => shareDaily(e.currentTarget));
+    on('qzCard', e => shareCard(e.currentTarget, true));
     on('qzPass', () => { view = 'pass'; render() });
     on('qzChal', () => { if (myName()) need(() => start('chal')); else { view = 'name'; render() } });
     on('qzWin', () => { if (typeof openTrivia === 'function') openTrivia() });
@@ -322,6 +323,93 @@
   const grid = r => String(r || '').split('').map(c => c === '1' ? '🟩' : '🟥').join('');
   /* on screen the score row is ticket stubs drawn in CSS (gold for right, dark red for wrong); the emoji stay in the shared text only */
   const stubs = r => String(r || '').split('').map(c => `<i class="qz-stub${c === '1' ? ' ok' : ''}" aria-hidden="true"></i>`).join('');
+  /* the card is read by someone else, so its verdicts carry no "you" */
+  const cardLine = s => s >= 9 ? 'Projectionist level.' : s >= 7 ? 'Proper film buff.' : s >= 5 ? 'Solid night at the movies.' : s >= 3 ? 'Due for a rewatch.' : 'Popcorn first, study later.';
+  const lineFor = s => s >= 9 ? 'Projectionist level.' : s >= 7 ? 'You know your films.' : s >= 5 ? 'Solid night at the movies.' : s >= 3 ? 'Time for a rewatch.' : 'Grab the popcorn and start studying.';
+
+  /* ---------- score card (3 Dec): a 1080x1350 image in the post card's cinema look, for a feed post, a story or a text ----------
+     No posters or film names on it: the daily is the same 10 for everyone, so the card never gives away what's in today's quiz */
+  async function scoreCanvas(o) {
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    try { await Promise.all(['700 60px "Oswald"', '500 30px "Oswald"', '100px "Limelight"', '500 36px "Jost"'].map(n => document.fonts.load(n))) } catch (e) { }
+    const g = x.createRadialGradient(W / 2, 480, 60, W / 2, 600, 1000); g.addColorStop(0, '#7a1428'); g.addColorStop(.45, '#5a0f1f'); g.addColorStop(1, '#2a070f'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const BRASS = '#e7c069', CREAM = '#f4e6c8', SOFT = '#e9d9b8';
+    const spaced = (t, y, font, col, sp) => { x.font = font; x.fillStyle = col; const ch = [...t], w = ch.reduce((a, k) => a + x.measureText(k).width, 0) + sp * (ch.length - 1); let cx = (W - w) / 2; for (const k of ch) { x.fillText(k, cx, y); cx += x.measureText(k).width + sp } };
+    const fit = (t, font, size, max) => { let s = size; do { x.font = font.replace('#', s); if (x.measureText(t).width <= max) break; s -= 2 } while (s > 20); return s };
+    const bulb = (bx, by, r) => { x.beginPath(); x.arc(bx, by, r, 0, Math.PI * 2); x.fillStyle = '#ffe9a8'; x.shadowColor = 'rgba(255,214,120,.9)'; x.shadowBlur = 16; x.fill(); x.shadowBlur = 0 };
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    spaced('REEL DINNER QUIZ NIGHT', 110, '700 40px "Oswald"', BRASS, 8);
+    spaced(o.kick.toUpperCase(), 156, '500 28px "Oswald"', SOFT, 9);
+    /* the marquee board: brass frame, a run of bulbs round it, the score on the dark board */
+    const bx = 130, by = 214, bw = W - 260, bh = 560;
+    x.fillStyle = BRASS; x.fillRect(bx, by, bw, bh); x.fillStyle = '#3a0a14'; x.fillRect(bx + 14, by + 14, bw - 28, bh - 28); x.fillStyle = '#1a0409'; x.fillRect(bx + 44, by + 44, bw - 88, bh - 88);
+    for (let i = 0; i < 15; i++) { const t = 29 + i * (bw - 58) / 14; bulb(bx + t, by + 29, 7); bulb(bx + t, by + bh - 29, 7) }
+    for (let i = 1; i < 9; i++) { const t = 29 + i * (bh - 58) / 9; bulb(bx + 29, by + t, 7); bulb(bx + bw - 29, by + t, 7) }
+    x.textAlign = 'center';
+    let y = by + 130;
+    if (o.name) { const t = (o.name + ' got').toUpperCase(), fs = fit(t, '500 #px "Oswald"', 36, bw - 160); spaced(t, y, `500 ${fs}px "Oswald"`, SOFT, 7) }
+    /* the score: big number in cream, "/10" in brass, centred as one */
+    y = by + 390;
+    x.font = '280px "Limelight"'; const sw = x.measureText(String(o.s)).width; x.font = '110px "Limelight"'; const ow = x.measureText('/' + o.of).width;
+    let sx = (W - sw - ow - 12) / 2; x.textAlign = 'left';
+    x.fillStyle = CREAM; x.font = '280px "Limelight"'; x.shadowColor = 'rgba(255,200,90,.35)'; x.shadowBlur = 30; x.fillText(String(o.s), sx, y); x.shadowBlur = 0;
+    x.fillStyle = BRASS; x.font = '110px "Limelight"'; x.fillText('/' + o.of, sx + sw + 12, y);
+    /* the ticket stub row, gold for right and dark red for wrong, notched top and bottom like the ones on screen */
+    const r = String(o.r || '').padEnd(o.of, '0').slice(0, o.of), n = r.length, stw = n > 10 ? 40 : 46, gap = n > 10 ? 12 : 16, sth = Math.round(stw * 1.45), nr = 8;
+    let tx = (W - (n * stw + (n - 1) * gap)) / 2; const ty = by + 432;
+    for (const ch of r) {
+      const mx = tx + stw / 2;
+      x.save(); x.beginPath(); x.rect(tx, ty, stw, sth); x.moveTo(mx + nr, ty); x.arc(mx, ty, nr, 0, Math.PI * 2); x.moveTo(mx + nr, ty + sth); x.arc(mx, ty + sth, nr, 0, Math.PI * 2); x.clip('evenodd');
+      if (ch === '1') { const sg = x.createLinearGradient(0, ty, 0, ty + sth); sg.addColorStop(0, '#f3d27a'); sg.addColorStop(1, '#d9a83a'); x.fillStyle = sg } else x.fillStyle = '#5a1420';
+      x.fillRect(tx, ty, stw, sth); if (ch !== '1') { x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 3; x.strokeRect(tx, ty, stw, sth) } x.restore(); tx += stw + gap;
+    }
+    /* under the board: the verdict or the line, then the streak */
+    /* centred in the space between the board and the rule */
+    const ry = H - 300, blk = o.sub ? 118 : 60;
+    x.textAlign = 'center'; y = by + bh + (ry - by - bh - blk) / 2 + 50;
+    const head = o.head, hs = fit(head, '#px "Limelight"', 60, W - 160); x.fillStyle = CREAM; x.font = `${hs}px "Limelight"`; x.fillText(head, W / 2, y);
+    y += 58; if (o.sub) spaced(o.sub.toUpperCase(), y, '500 30px "Oswald"', BRASS, 6);
+    y = ry; x.strokeStyle = 'rgba(231,192,105,.5)'; x.lineWidth = 2; x.beginPath(); x.moveTo(140, y); x.lineTo(W - 140, y); x.stroke();
+    spaced(o.ask1.toUpperCase(), y + 66, '500 28px "Oswald"', SOFT, 7);
+    const as = fit(o.ask2, '#px "Limelight"', 58, W - 160); x.textAlign = 'center'; x.fillStyle = BRASS; x.font = `${as}px "Limelight"`; x.fillText(o.ask2, W / 2, y + 138);
+    const site = globalThis.REEL_APP && globalThis.REEL ? REEL.site.replace(/^https:\/\//, '').replace(/\/$/, '') : 'reeldinner.com';
+    spaced('PLAY AT', H - 92, '500 24px "Oswald"', SOFT, 7);
+    x.textAlign = 'center'; x.fillStyle = BRASS; x.font = '600 32px "Jost"'; x.fillText(site + '  ·  @reeldinner', W / 2, H - 46);
+    return c;
+  }
+  /* what goes on the card and in the share text, from the game just played or from today's saved daily */
+  function cardInfo(fromHub) {
+    const no = today() - DAY0 + 1, nm = (myName() || '').trim().slice(0, 20), st = streak();
+    if (fromHub || G.kind === 'daily') {
+      const k = fromHub ? isKids() : G.kids, d = fromHub ? S.days[dayKey(k)] : { s: G.players[0].s, r: G.players[0].r }; if (!d) return null;
+      const url = siteURL() + '?quiz=daily';
+      return { kick: `${k ? "Kids' daily" : 'Daily quiz'} No. ${no}`, name: nm, s: d.s, of: 10, r: d.r, head: cardLine(d.s), sub: st > 1 ? `${st} day streak` : '',
+        ask1: 'Same 10 questions for everyone today', ask2: 'Think you can beat it?',
+        text: `Reel Dinner ${k ? "Kids' daily" : 'Daily quiz'} No. ${no}\n${d.s}/10 ${grid(d.r)}${st > 1 ? `\n${st} day streak` : ''}\n${url}`, file: `reel-dinner-daily-${no}` };
+    }
+    const me = G.players[0], ch = G.ch, secs = Math.round(G.ms / 1000), of = G.qs.length;
+    if (ch) {
+      const w = verdict(me.s, secs, ch.s, ch.t), them = ch.n || 'my mate';
+      return { kick: `${them}'s challenge`, name: nm, s: me.s, of, r: me.r, head: w > 0 ? `I beat ${them}.` : w < 0 ? `${them} wins this one.` : 'Dead heat.',
+        sub: `${me.s} v ${ch.s}${me.s === ch.s && w ? ` · ${secs}s v ${ch.t}s` : ''}`, ask1: 'Ten film questions a day', ask2: "Try today's quiz",
+        text: `${w > 0 ? `I beat ${them}` : w < 0 ? `${them} beat me` : `Dead heat with ${them}`} on the Reel Dinner film quiz, ${me.s} v ${ch.s}.\n${siteURL()}?quiz=daily`, file: 'reel-dinner-quiz' };
+    }
+    const url = `${siteURL()}?quiz=c-${G.seed.toString(36)}-${me.s}-${secs}-${(G.kids ? 1 : 0) + (G.np ? 2 : 0)}&by=${encodeURIComponent(me.n)}`;
+    return { kick: 'Film quiz challenge', name: nm, s: me.s, of, r: me.r, head: cardLine(me.s), sub: `${secs}s on the clock`,
+      ask1: 'Same 10 questions, same order', ask2: 'Think you can beat me?',
+      text: `I got ${me.s}/10 on the Reel Dinner film quiz. Same 10 questions, think you can beat me?\n${url}`, file: 'reel-dinner-quiz-challenge' };
+  }
+  async function shareCard(b, fromHub) {
+    const o = cardInfo(fromHub); if (!o) return;
+    const was = b.textContent; b.disabled = true; b.textContent = 'Making your card...';
+    try {
+      const c = await scoreCanvas(o), data = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)), name = o.file + '.jpg';
+      if (typeof shareable === 'function' && shareable(data, name)) showOverlay(URL.createObjectURL(data), new File([data], name, { type: 'image/jpeg' }), 'quiz', { text: o.text });
+      else plainDownload(data, name);
+      count('share-card', 'Quiz: score card');
+    } catch (e) { console.warn('score card', e); say("Couldn't make the score card. Try again.") }
+    b.disabled = false; b.textContent = was;
+  }
   function results() {
     const P = G.players, me = P[0], secs = Math.round(G.ms / 1000);
     let body = '';
@@ -332,7 +420,7 @@
         <p class="mn-k">${top.length > 1 ? 'Tied at the top? The wheel settles it.' : `${ESC(top[0].n)} gets to spin for tonight's film.`}</p>
         <div class="mn-actions"><button type="button" class="mn-go" id="qzSpin">${top.length > 1 ? 'Spin the wheel' : `${ESC(top[0].n)} spins the wheel`}</button><button type="button" class="mn-ghost" id="qzAgain">Play again</button></div><button type="button" class="mn-quit" id="qzHub">Back to Quiz night</button>`;
     } else {
-      const ch = G.ch, line = me.s >= 9 ? 'Projectionist level.' : me.s >= 7 ? 'You know your films.' : me.s >= 5 ? 'Solid night at the movies.' : me.s >= 3 ? 'Time for a rewatch.' : 'Grab the popcorn and start studying.';
+      const ch = G.ch, line = lineFor(me.s);
       let vs = '';
       if (ch) { const w = me.s > ch.s || (me.s === ch.s && secs < ch.t) ? 1 : me.s === ch.s && secs === ch.t ? 0 : -1; vs = `<div class="qz-vs"><p><span>You</span><b>${me.s}</b><small>${secs}s</small></p><p><span>${ESC(ch.n)}</span><b>${ch.s}</b><small>${ch.t}s</small></p></div><p class="mn-k qz-verdict">${w > 0 ? `You beat ${ESC(ch.n)}.` : w < 0 ? `${ESC(ch.n)} wins this one.` : 'Dead heat.'}${me.s === ch.s && w ? ' Same score, so the quicker time takes it.' : ''}</p>` }
       body = `<p class="mn-tk">${G.kind === 'daily' ? `${G.kids ? "Kids' daily" : 'Daily quiz'} No. ${today() - DAY0 + 1}` : ch ? `${ESC(ch.n)}'s challenge` : 'Your score'}</p>
@@ -342,7 +430,7 @@
           : ch && ch.id ? `<button type="button" class="mn-go" id="qzRe">Rematch: new 10 for ${ESC(ch.n)}</button>`
           : G.to ? `<button type="button" class="mn-go" id="qzTo" data-to="${ESC(G.to.id)}">${G.sent.includes(G.to.id) ? `Sent to ${ESC(G.to.name)}` : `Send to ${ESC(G.to.name)}`}</button>`
           : `<button type="button" class="${!ch && mates().length ? 'mn-ghost' : 'mn-go'}" id="qzSend">${ch ? `Send it back to ${ESC(ch.n)}` : mates().length ? 'Send as a link' : 'Send this challenge'}</button>`}
-          <button type="button" class="mn-ghost" id="qzHub">Back to Quiz night</button></div>
+          <button type="button" class="mn-ghost" id="qzCard">Score card</button><button type="button" class="mn-ghost" id="qzHub">Back to Quiz night</button></div>
         ${ch && ch.id ? `<p class="qz-cs" id="qzAns">${G.answered ? `${ESC(ch.n)} can see your score now.` : 'Sending your score...'}</p>` : ''}
         ${G.kind === 'chal' && !ch && mates().filter(f => !G.to || f.id !== G.to.id).length ? `<div class="qz-send"><p class="mn-tk">Send to friends on Reel Dinner</p><div class="mn-chips">${mates().filter(f => !G.to || f.id !== G.to.id).map(f => `<button type="button" class="mn-chip" data-to="${ESC(f.id)}"${G.sent.includes(f.id) ? ' aria-pressed="true" disabled' : ''}>${ESC(f.name || 'Friend')}${G.sent.includes(f.id) ? '<small>Sent</small>' : ''}</button>`).join('')}</div>
           ${G.to ? '' : `<p class="qz-cs">They get these same 10 in their inbox and you'll see their score when they play.</p>`}</div>`
@@ -357,6 +445,7 @@
     const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn };
     on('qzShareDay', e => shareDaily(e.currentTarget));
     on('qzSend', e => shareChal(e.currentTarget));
+    on('qzCard', e => shareCard(e.currentTarget, false));
     on('qzRe', () => challenge({ id: G.ch.fid, name: G.ch.n }));
     panel.querySelectorAll('[data-to]').forEach(b => b.onclick = () => sendTo(b));
     if (G.ch && G.ch.id && !G.answered) answerBack();

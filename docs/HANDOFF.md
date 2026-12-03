@@ -2650,3 +2650,16 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Checks: node tests pass; ripple 0 gaps. Drawn for The Big Lebowski, Home Alone (three courses), Narnia (longest title), Jaws; phone-sized run: post preview words, Share hands over the file, menu save still says Save to Photos, no page errors.
 - Deployed on Josh's go (3 Dec). main fast-forwarded f1643e0a to 63865c8b; Publish site run 47073236091 passed first try; live check done: sw mns-66483de9 on reeldinner.com.
 - Still open: nothing from today. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.
+
+## 3 Dec, night: quiz score card (branch feat/quiz-card off main 1ac7ae43, NOT deployed, held for Josh's go)
+
+- Josh chose a quiz score card as the next build (over a Match night result card, still an idea for later).
+- One card, 1080x1350 (4:5), so it works as a feed post, a story and in a text. Same cinema red and gold as the post card: "Reel Dinner Quiz night" header, a brass marquee board with bulbs, "<NAME> GOT" when the phone has a name, the score big, the ticket stub row (gold right, dark red wrong, notched like the on-screen stubs), a verdict line, then "Play at reeldinner.com · @reeldinner".
+- No posters or film names on the card on purpose: the daily is the same 10 for everyone, so the card never gives away today's films.
+- Three versions: Daily (or Kids' daily) No. X with the streak when over 1, "Think you can beat it?"; a challenge you set ("Think you can beat me?", time on the clock); answering a mate's challenge ("I beat Sam." / "Sam wins this one." / "Dead heat.", score v score).
+- Card verdicts carry no "you" (Projectionist level, Proper film buff, Solid night at the movies, Due for a rewatch, Popcorn first, study later) since someone else reads it. The on-screen lines are unchanged.
+- quiz.js: scoreCanvas, cardInfo, shareCard, cardLine; "Score card" button on Daily and Challenge results and on the hub once today's daily is done. Pass the phone untouched.
+- app.js: showOverlay(...,"quiz",{text}) hands off to quizOverlay: "Your score card is ready. Tap Share, then send it to a mate or pick Instagram. Tag @reeldinner." The share carries the text with the link (daily link, or the challenge link so a mate can tap straight in); the app wrapper passes it too. Desktop downloads reel-dinner-daily-<no>.jpg / reel-dinner-quiz-challenge.jpg. GoatCounter event quiz/share-card.
+- Build stamp: sw mns-01b4c7a9.
+- Checks: node tests pass; ripple 0 gaps; check-quiz pass. Browser run: phone played the daily, a challenge, and a second phone answered the challenge link; all three cards drawn and shared with the right text; desktop download; no page errors.
+- To check on Josh's iPhone after deploy: that Instagram still shows in the share sheet when the link text rides along with the image (if not, the fix is to drop the text for that tap).
