@@ -2628,3 +2628,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Build stamp: sw mns-69d6f942.
 - Checks: node tests pass; ripple 0 gaps. Browser run (desktop): Home Alone (shared landscape), The Big Lebowski (hand-built), Hall Pass (two pages, dark paper) saved as PDF and image, story card drawn; tag in place on all, no page errors.
 - Also: old branch feat/insta-link (76e8b1a1) still on GitHub. The session proxy refuses branch deletes, so Josh deletes it in GitHub (Branches page, bin icon).
+- Deployed on Josh's go (3 Dec). main fast-forwarded c462fda8 to 03f1eebc; Publish site run 46998069886 passed first try; live check done: sw mns-69d6f942 on reeldinner.com.
+- Still open: nothing from today.
