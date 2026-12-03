@@ -5120,14 +5120,14 @@ function showOverlay(url,file,story){
   const close=()=>dismissModal(o);
   /* story card (3 Dec): websites cannot open Instagram Stories straight, so the share sheet is the way in; the words say which tile to tap */
   o.innerHTML=file
-    ?(story?`<img alt="Story image for ${ESC(current.title)}"><p>Your story is ready. Tap Share, pick Instagram, then Story. Tag @reeldinner.</p><button class="btn primary" type="button" data-share>Share to Instagram</button><button class="btn" type="button" data-close>Close</button>`
+    ?(story?`<img alt="${story==="post"?"Post":"Story"} image for ${ESC(current.title)}"><p>Your ${story==="post"?"post":"story"} is ready. Tap Share, pick Instagram, then ${story==="post"?"Post":"Story"}. Tag @reeldinner.</p><button class="btn primary" type="button" data-share>Share to Instagram</button><button class="btn" type="button" data-close>Close</button>`
       :`<img alt="Menu for ${ESC(current.title)}"><p>Your menu is ready.</p><button class="btn primary" type="button" data-share>Save to Photos</button><button class="btn" type="button" data-close>Close</button>`)
     :`<img alt="Menu for ${ESC(current.title)}"><p>Press and hold the menu, then choose Save to Photos.</p><button class="btn primary" type="button" data-close>Close</button>`;
   o.querySelector("img").src=url;
   o.querySelector("[data-close]").addEventListener("click",close);
   o.addEventListener("click",e=>{if(e.target===o)close()});
   if(file)o.querySelector("[data-share]").addEventListener("click",async()=>{
-    try{const nat=typeof REEL!=="undefined"&&await REEL.share({title:`${current.title} menu`,files:[{blob:file,name:file.name}]});if(nat==="cancel")return;if(!nat)await navigator.share({files:[file],title:`${current.title} menu`});close();$("status").textContent=story?"Story image shared.":nat?"Menu image shared.":"Saved. Check your Photos."}
+    try{const nat=typeof REEL!=="undefined"&&await REEL.share({title:`${current.title} menu`,files:[{blob:file,name:file.name}]});if(nat==="cancel")return;if(!nat)await navigator.share({files:[file],title:`${current.title} menu`});close();$("status").textContent=story?(story==="post"?"Post image shared.":"Story image shared."):nat?"Menu image shared.":"Saved. Check your Photos."}
     catch(e){if(!(e&&e.name==="AbortError"))o.querySelector("p").textContent=story?"Long-press the image, save it to Photos, then add it in Instagram.":"Long-press the menu and choose Save to Photos."}
   });
   mountModal(o,"button",modalTrigger);
@@ -5366,6 +5366,56 @@ $("storyBtn").addEventListener("click",async()=>{
     else plainDownload(data,name);
     $("status").textContent="Story image ready.";
   }catch(e){console.warn("story",e);$("status").textContent="Couldn't make the story image. Try again."}
+  b.disabled=false;
+});
+/* feed post (3 Dec): a 1080x1350 (4:5) card for an Instagram feed post, in the story card's cinema look: poster and title side by side,
+   one dish a course in a two by two grid, site and @reeldinner along the bottom */
+async function feedCanvas(f){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  try{await Promise.all(['700 60px "Oswald"','500 30px "Oswald"','100px "Limelight"','400 36px "Jost"','500 36px "Jost"'].map(n=>document.fonts.load(n)))}catch(e){}
+  const g=x.createRadialGradient(W/2,480,60,W/2,600,1000);g.addColorStop(0,"#7a1428");g.addColorStop(.45,"#5a0f1f");g.addColorStop(1,"#2a070f");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const BRASS="#e7c069",CREAM="#f4e6c8",SOFT="#e9d9b8";
+  const spaced=(t,y,font,col,sp,cx0)=>{x.font=font;x.fillStyle=col;const ch=[...t],w=ch.reduce((a,k)=>a+x.measureText(k).width,0)+sp*(ch.length-1);let cx=(cx0==null?W/2:cx0)-w/2;for(const k of ch){x.fillText(k,cx,y);cx+=x.measureText(k).width+sp}};
+  const wrap=(t,font,max)=>{x.font=font;const out=[];let line="";for(const w of String(t).split(/\s+/)){const tr=line?line+" "+w:w;if(x.measureText(tr).width>max&&line){out.push(line);line=w}else line=tr}if(line)out.push(line);return out};
+  x.textAlign="left";x.textBaseline="alphabetic";
+  spaced("BOX OFFICE BITES",110,'700 40px "Oswald"',BRASS,10);
+  spaced("TONIGHT'S FEATURE",156,'500 28px "Oswald"',SOFT,9);
+  for(let i=0;i<18;i++){const bx=90+i*(900/17);x.beginPath();x.arc(bx,200,8,0,Math.PI*2);x.fillStyle="#ffe9a8";x.shadowColor="rgba(255,214,120,.9)";x.shadowBlur=18;x.fill()}x.shadowBlur=0;
+  const pw=380,ph=570,px=90,py=258;
+  x.fillStyle=BRASS;x.fillRect(px-12,py-12,pw+24,ph+24);x.fillStyle="#1a0409";x.fillRect(px,py,pw,ph);
+  const pp=lobbyPoster(f);
+  if(pp&&globalThis.REEL_APP){try{await document.fonts.load('80px "Limelight"');x.drawImage(REEL.posterCanvas(f,pw,ph,{font:'"Limelight", Georgia, serif',ink:CREAM,bg:"#2a070f",accent:BRASS}),px,py,pw,ph)}catch(e){}}
+  else if(pp)await new Promise(ok=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{x.drawImage(im,px,py,pw,ph)}catch(e){}ok()};im.onerror=ok;im.src=TMDB_IMG+"w500"+pp;setTimeout(ok,6000)});
+  /* right of the poster: title, year and venue, centred down the poster's height */
+  const RX=760,RW=460;let tf=78,tl;do{tl=wrap(f.title,`${tf}px "Limelight"`,RW);if(tl.length<=3||(tf<=50&&tl.length<=4))break;tf-=4}while(tf>34);
+  const spec=typeof fmtSpec==="function"?fmtSpec(f):null,L=f._lib||{};
+  const venue=String((L.flavour&&L.flavour.venue)||(spec&&(Array.isArray(spec.sign)?spec.sign[1]:spec.brand))||"").toUpperCase();
+  const vl=venue?wrap(venue,'500 28px "Oswald"',RW-40).slice(0,2):[];
+  const blockH=tl.length*tf*1.08+60+vl.length*40;let y=py+(ph-blockH)/2+tf*.85;
+  x.textAlign="center";x.fillStyle=CREAM;x.font=`${tf}px "Limelight"`;for(const l of tl){x.fillText(l,RX,y);y+=tf*1.08}
+  x.textAlign="left";spaced(String(f.year||""),y+8,'500 30px "Oswald"',SOFT,6,RX);y+=60;
+  for(const l of vl){spaced(l,y,'500 28px "Oswald"',BRASS,5,RX);y+=40}
+  /* the menu: one dish a course, two by two */
+  let gy=py+ph+52;x.strokeStyle="rgba(231,192,105,.5)";x.lineWidth=2;x.beginPath();x.moveTo(140,gy);x.lineTo(W-140,gy);x.stroke();gy+=62;
+  const m=(current&&current.id===f.id&&current.menu)||makeMenu(f),NAMES={s:"STARTERS",m:"MAINS",w:"SWEETS",d:"DRINKS"};
+  const courses=["s","m","w","d"].map(k=>[k,(m[k]||[]).map(it=>it&&(it.label||it.n)).filter(Boolean)]).filter(c=>c[1].length).slice(0,4);
+  const cols=[W*.27,W*.73];
+  /* an odd last course sits in the middle of its row */
+  courses.forEach(([k,its],i)=>{const cx=i===courses.length-1&&i%2===0?W/2:cols[i%2],yy=gy+Math.floor(i/2)*142;spaced(NAMES[k],yy,'700 26px "Oswald"',BRASS,8,cx);
+    x.textAlign="center";x.fillStyle=CREAM;const ls=wrap(its[0],'500 32px "Jost"',440);x.font='500 32px "Jost"';ls.slice(0,2).forEach((l,j)=>x.fillText(j===1&&ls.length>2?l+"...":l,cx,yy+44+j*40));x.textAlign="left"});
+  const site=globalThis.REEL_APP?REEL.site.replace(/^https:\/\//,""):(location.host+location.pathname).replace(/index\.html$/,"").replace(/\/$/,"");
+  spaced("SPIN YOURS AT",H-92,'500 24px "Oswald"',SOFT,7);
+  x.textAlign="center";x.fillStyle=BRASS;x.font='600 32px "Jost"';x.fillText(site+"  ·  @reeldinner",W/2,H-46);
+  return c;
+}
+$("feedBtn").addEventListener("click",async()=>{
+  if(!current)return;const b=$("feedBtn");b.disabled=true;$("status").textContent="Making your post image...";
+  try{
+    const c=await feedCanvas(current),data=await new Promise(r=>c.toBlob(r,"image/jpeg",.9)),name=`${slug(current.title)}-${current.year}-post.jpg`;
+    if(shareable(data,name))showOverlay(URL.createObjectURL(data),new File([data],name,{type:"image/jpeg"}),"post");
+    else plainDownload(data,name);
+    $("status").textContent="Post image ready.";
+  }catch(e){console.warn("post",e);$("status").textContent="Couldn't make the post image. Try again."}
   b.disabled=false;
 });
 /* trifolds: a two-sided PDF that prints and folds into a real takeaway menu */
