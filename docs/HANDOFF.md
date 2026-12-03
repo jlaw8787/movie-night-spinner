@@ -2675,3 +2675,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - app.js: the quiz preview became cardOverlay (showOverlay(...,"card",{words})), so both cards share one share-sheet path; the quiz passes its own words, so it reads exactly as before.
 - Build stamp: sw mns-ddf369d1.
 - Checks: node tests pass; ripple 0 gaps; check-quiz pass; check-final-cut pass. Browser run: Pass the phone nights on phone (Date night landed The Graduate, Family landed Home Alone 2) and desktop (Horror), card drawn, shared with the right text, desktop download; quiz score card rerun; no page errors.
+- Deployed on Josh's go (4 Dec). main fast-forwarded 4d1f63a7 to a08b6890; Publish site run 47182029694 passed first try; live check done: sw mns-ddf369d1 on reeldinner.com.
+- Still open: nothing. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub. Josh to try a score card and a match card share from his iPhone (check Instagram shows in the share sheet with the link text riding along).
