@@ -350,7 +350,7 @@
       ${src ? `<img class="mn-rp" src="${src}" alt="${ESC(f.title)} poster" crossorigin="anonymous" onerror="this.remove()">` : ''}
       <h2 class="mn-rt">${ESC(f.title)}</h2><p class="mn-ry">${f.year}${d.ve ? ` · dinner at ${ESC(d.ve)}` : ''}</p>
       <p class="mn-rw">${fromSpin ? 'The wheel has spoken.' : M.fcOn ? 'Final Cut: the last film standing.' : M.duel ? `You and ${ESC(duelName())} both kept it.` : 'You both kept it.'}</p>
-      <div class="mn-actions"><button type="button" class="mn-go" id="mnOpen">Open the menu</button>${more && left ? `<button type="button" class="mn-ghost" id="mnMore">Keep swiping for a backup</button>` : ''}</div></div>`;
+      <div class="mn-actions"><button type="button" class="mn-go" id="mnOpen">Open the menu</button>${more && left ? `<button type="button" class="mn-ghost" id="mnMore">Keep swiping for a backup</button>` : ''}${pair() ? `<button type="button" class="mn-ghost" id="mnCard">Share our match</button>` : ''}</div></div>`;
     document.body.appendChild(box);
     try { fanfare() } catch (e) { } buzz([30, 50, 90]);
     say(`Tonight's feature: ${f.title}`);
@@ -363,7 +363,67 @@
     document.addEventListener('keydown', esc);
     $('mnOpen').onclick = () => { close(); openMenu(id, fromSpin) };
     const mo = $('mnMore'); if (mo) mo.onclick = () => { close(); render() };
+    const mc = box.querySelector('#mnCard'); if (mc) mc.onclick = () => shareMatch(mc, id, fromSpin);
     setTimeout(() => { const b = $('mnOpen'); if (b) b.focus() }, 50);
+  }
+  /* ---------- match card (3 Dec): a 1080x1350 image of the film two people landed on, in the post card's cinema look ----------
+     Only for nights with two people (Pass the phone, Room code, Dinner Duel), never Just me */
+  const pair = () => !!(M.room || M.duel || M.style !== 'solo');
+  async function matchCanvas(id, fromSpin) {
+    const f = film(id), d = DATA.films[id] || {}, t = teaser(id);
+    const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    try { await Promise.all(['700 60px "Oswald"', '500 30px "Oswald"', '100px "Limelight"', '500 36px "Jost"'].map(n => document.fonts.load(n))) } catch (e) { }
+    const g = x.createRadialGradient(W / 2, 480, 60, W / 2, 600, 1000); g.addColorStop(0, '#7a1428'); g.addColorStop(.45, '#5a0f1f'); g.addColorStop(1, '#2a070f'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const BRASS = '#e7c069', CREAM = '#f4e6c8', SOFT = '#e9d9b8';
+    const spaced = (s, y, font, col, sp, cx0) => { x.font = font; x.fillStyle = col; const ch = [...s], w = ch.reduce((a, k) => a + x.measureText(k).width, 0) + sp * (ch.length - 1); let cx = (cx0 == null ? W / 2 : cx0) - w / 2; for (const k of ch) { x.fillText(k, cx, y); cx += x.measureText(k).width + sp } };
+    const wrap = (s, font, max) => { x.font = font; const out = []; let line = ''; for (const w of String(s).split(/\s+/)) { const tr = line ? line + ' ' + w : w; if (x.measureText(tr).width > max && line) { out.push(line); line = w } else line = tr } if (line) out.push(line); return out };
+    const fit = (s, font, size, max) => { let z = size; do { x.font = font.replace('#', z); if (x.measureText(s).width <= max) break; z -= 2 } while (z > 20); return z };
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    spaced('REEL DINNER MATCH NIGHT', 110, '700 40px "Oswald"', BRASS, 8);
+    const kick = M.duel ? 'Dinner Duel' : M.fcOn ? 'Final Cut' : `${M.vibe === 'any' ? 'Surprise me' : vibeName(M.vibe)} deck`;
+    spaced(`${kick} · ${M.deck.length} films swiped`.toUpperCase(), 156, '500 28px "Oswald"', SOFT, 7);
+    for (let i = 0; i < 18; i++) { const bx = 90 + i * (900 / 17); x.beginPath(); x.arc(bx, 200, 8, 0, Math.PI * 2); x.fillStyle = '#ffe9a8'; x.shadowColor = 'rgba(255,214,120,.9)'; x.shadowBlur = 18; x.fill() } x.shadowBlur = 0;
+    /* the poster on the left in a brass frame, as on the post card */
+    const pw = 380, ph = 570, px = 90, py = 258;
+    x.fillStyle = BRASS; x.fillRect(px - 12, py - 12, pw + 24, ph + 24); x.fillStyle = '#1a0409'; x.fillRect(px, py, pw, ph);
+    const pp = typeof lobbyPoster === 'function' ? lobbyPoster(f) : null;
+    if (pp && globalThis.REEL_APP) { try { await document.fonts.load('80px "Limelight"'); x.drawImage(REEL.posterCanvas(f, pw, ph, { font: '"Limelight", Georgia, serif', ink: CREAM, bg: '#2a070f', accent: BRASS }), px, py, pw, ph) } catch (e) { } }
+    else if (pp) await new Promise(ok => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => { try { x.drawImage(im, px, py, pw, ph) } catch (e) { } ok() }; im.onerror = ok; im.src = TMDB_IMG + 'w500' + pp; setTimeout(ok, 6000) });
+    else { x.textAlign = 'center'; x.fillStyle = CREAM; const l = wrap(f.title, '60px "Limelight"', pw - 60); l.slice(0, 4).forEach((s, i) => x.fillText(s, px + pw / 2, py + ph / 2 - (l.length - 1) * 34 + i * 68)); x.textAlign = 'left' }
+    /* right of the poster: It's a match, the title, the year and where dinner is */
+    const RX = 760, RW = 460; let tf = 78, tl; do { tl = wrap(f.title, `${tf}px "Limelight"`, RW); if (tl.length <= 3 || (tf <= 50 && tl.length <= 4)) break; tf -= 4 } while (tf > 34);
+    const venue = String(d.ve || '').toUpperCase(), vl = venue ? wrap(venue, '500 28px "Oswald"', RW - 140).slice(0, 2) : []; /* narrower than the column: the letter spacing adds about a fifth */
+    const blockH = 70 + tl.length * tf * 1.08 + 60 + (vl.length ? 40 + vl.length * 40 : 0); let y = py + (ph - blockH) / 2 + 30;
+    spaced(fromSpin ? 'THE WHEEL PICKED' : "IT'S A MATCH", y, '700 34px "Oswald"', BRASS, 9, RX); y += 40 + tf * .85;
+    x.textAlign = 'center'; x.fillStyle = CREAM; x.font = `${tf}px "Limelight"`; for (const l of tl) { x.fillText(l, RX, y); y += tf * 1.08 }
+    x.textAlign = 'left'; spaced(String(f.year || ''), y + 8, '500 30px "Oswald"', SOFT, 6, RX); y += 60;
+    if (vl.length) { spaced('DINNER AT', y, '500 24px "Oswald"', SOFT, 6, RX); y += 40; for (const l of vl) { spaced(l, y, '500 28px "Oswald"', BRASS, 5, RX); y += 40 } }
+    /* under the poster: who kept it, then a taste of the menu */
+    x.textAlign = 'center';
+    const who2 = fromSpin ? 'No match, so the wheel settled it.' : M.fcOn ? 'Final Cut: the last film standing.' : M.duel ? `${duelName()} and I both kept it.` : 'We both kept it.';
+    let gy = py + ph + 98; const ws = fit(who2, '#px "Limelight"', 50, W - 160); x.fillStyle = CREAM; x.font = `${ws}px "Limelight"`; x.fillText(who2, W / 2, gy);
+    gy += 44; x.strokeStyle = 'rgba(231,192,105,.5)'; x.lineWidth = 2; x.beginPath(); x.moveTo(140, gy); x.lineTo(W - 140, gy); x.stroke();
+    const dishes = (t.d || []).filter(Boolean).slice(0, t.k ? 2 : 3);
+    gy += 54; if (dishes.length) spaced('ON THE MENU', gy, '700 26px "Oswald"', BRASS, 8);
+    x.textAlign = 'center';
+    for (const n of dishes) { gy += 46; const z = fit(n, '500 #px "Jost"', 34, W - 200); x.fillStyle = CREAM; x.font = `500 ${z}px "Jost"`; x.fillText(n, W / 2, gy) }
+    if (t.k) { gy += 46; const s2 = 'House drink: ' + t.k, z = fit(s2, '500 #px "Jost"', 30, W - 200); x.fillStyle = SOFT; x.font = `500 ${z}px "Jost"`; x.fillText(s2, W / 2, gy) }
+    const site = globalThis.REEL_APP && globalThis.REEL ? REEL.site.replace(/^https:\/\//, '').replace(/\/$/, '') : 'reeldinner.com';
+    spaced('SWIPE YOURS AT', H - 92, '500 24px "Oswald"', SOFT, 7);
+    x.textAlign = 'center'; x.fillStyle = BRASS; x.font = '600 32px "Jost"'; x.fillText(site + '  ·  @reeldinner', W / 2, H - 46);
+    return c;
+  }
+  async function shareMatch(b, id, fromSpin) {
+    const f = film(id), d = DATA.films[id] || {}, was = b.textContent; b.disabled = true; b.textContent = 'Making your card...';
+    try {
+      const c = await matchCanvas(id, fromSpin), data = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)), name = `${slug(f.title)}-${f.year}-match.jpg`;
+      const site = (globalThis.REEL_NATIVE || !/^https?:$/.test(location.protocol) || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ? 'https://reeldinner.com/' : location.origin + '/';
+      const text = `${fromSpin ? 'The wheel picked' : 'We matched on'} ${f.title} (${f.year}) on Reel Dinner Match night.${d.ve ? ` Dinner's at ${d.ve}.` : ''}\n${site}menu/${slug(f.title)}-${f.year}/`;
+      if (typeof shareable === 'function' && shareable(data, name)) showOverlay(URL.createObjectURL(data), new File([data], name, { type: 'image/jpeg' }), 'card', { text, title: 'Reel Dinner Match night', label: 'Share your match', alt: `Match card for ${f.title}`, msg: 'Your match card is ready. Tap Share, then send it or pick Instagram. Tag @reeldinner.', btn: 'Share our match', done: 'Match card shared.' });
+      else plainDownload(data, name);
+      try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'match/share-card', title: 'Match: share card', event: true }) } catch (e) { }
+    } catch (e) { console.warn('match card', e); say("Couldn't make the match card. Try again.") }
+    b.disabled = false; b.textContent = was;
   }
   function openMenu(id, already) {
     const f = film(id);
@@ -379,8 +439,9 @@
   function done() {
     const id = M.match;
     panel.innerHTML = `<div class="mn-hand"><p class="mn-tk">Tonight's feature</p><h2 class="mn-t">${ESC(film(id).title)}</h2>${M.backups.length ? `<p class="mn-k">Backups if it's not streaming anywhere: ${M.backups.map(b => `<button type="button" class="mn-link" data-open="${ESC(b)}">${ESC(film(b).title)}</button>`).join(', ')}</p>` : ''}
-      <div class="mn-actions"><button type="button" class="mn-go" id="mnOpen2">Open the menu</button><button type="button" class="mn-ghost" id="mnAgain">New Match night</button></div></div>`;
+      <div class="mn-actions"><button type="button" class="mn-go" id="mnOpen2">Open the menu</button>${pair() ? '<button type="button" class="mn-ghost" id="mnCard">Share our match</button>' : ''}<button type="button" class="mn-ghost" id="mnAgain">New Match night</button></div></div>`;
     $('mnOpen2').onclick = () => openMenu(id);
+    const mc = $('mnCard'); if (mc) mc.onclick = () => shareMatch(mc, id, !!(M.decided && M.decided.win === id));
     $('mnAgain').onclick = quit;
     panel.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openMenu(b.dataset.open));
   }

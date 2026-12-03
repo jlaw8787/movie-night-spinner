@@ -5115,8 +5115,8 @@ function shareable(data,filename){
   try{return matchMedia("(pointer:coarse)").matches&&!!navigator.canShare&&navigator.canShare({files:[new File([data],filename,{type:"image/jpeg"})]})}catch(e){return false}
 }
 function showOverlay(url,file,story,opt){
-  /* quiz score card (3 Dec): no film behind it, so it brings its own words, and its share text carries the quiz or challenge link */
-  if(story==="quiz")return quizOverlay(url,file,opt||{});
+  /* share cards (3 Dec: quiz score, Match night): they bring their own words, and their share text carries a link */
+  if(story==="card")return cardOverlay(url,file,opt||{});
   const modalTrigger=document.activeElement;
   const o=document.createElement("dialog");o.className="overlay";o.setAttribute("aria-label",story?"Share your story":"Save your menu");
   const close=()=>dismissModal(o);
@@ -5134,18 +5134,18 @@ function showOverlay(url,file,story,opt){
   });
   mountModal(o,"button",modalTrigger);
 }
-function quizOverlay(url,file,opt){
-  const modalTrigger=document.activeElement,o=document.createElement("dialog");o.className="overlay";o.setAttribute("aria-label","Share your score card");
+function cardOverlay(url,file,opt){
+  const modalTrigger=document.activeElement,o=document.createElement("dialog");o.className="overlay";o.setAttribute("aria-label",opt.label||"Share your card");
   const close=()=>dismissModal(o);
-  o.innerHTML=`<img alt="Quiz score card"><p>Your score card is ready. Tap Share, then send it to a mate or pick Instagram. Tag @reeldinner.</p><button class="btn primary" type="button" data-share>Share my score</button><button class="btn" type="button" data-close>Close</button>`;
+  o.innerHTML=`<img alt="${ESC(opt.alt||"Share card")}"><p>${ESC(opt.msg||"Your card is ready. Tap Share, then send it to a mate or pick Instagram. Tag @reeldinner.")}</p><button class="btn primary" type="button" data-share>${ESC(opt.btn||"Share")}</button><button class="btn" type="button" data-close>Close</button>`;
   o.querySelector("img").src=url;
   o.querySelector("[data-close]").addEventListener("click",close);
   o.addEventListener("click",e=>{if(e.target===o)close()});
   o.querySelector("[data-share]").addEventListener("click",async()=>{
-    const title="Reel Dinner Quiz night",text=opt.text||"";
+    const title=opt.title||"Reel Dinner",text=opt.text||"";
     try{const nat=typeof REEL!=="undefined"&&await REEL.share({title,text,files:[{blob:file,name:file.name}]});if(nat==="cancel")return;
       if(!nat){const d={files:[file],title};if(text&&(!navigator.canShare||navigator.canShare({files:[file],text})))d.text=text;await navigator.share(d)}
-      close();$("status").textContent="Score card shared."}
+      close();$("status").textContent=opt.done||"Card shared."}
     catch(e){if(!(e&&e.name==="AbortError"))o.querySelector("p").textContent="Long-press the card, save it to Photos, then send it on."}
   });
   mountModal(o,"button",modalTrigger);

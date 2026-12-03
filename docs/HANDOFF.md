@@ -2665,3 +2665,13 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Deployed on Josh's go (3 Dec). main fast-forwarded 1ac7ae43 to 27207956; Publish site run 47081472109 passed first try; live check done: sw mns-01b4c7a9 on reeldinner.com.
 - Still open: nothing from today. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.
 - To check on Josh's iPhone after deploy: that Instagram still shows in the share sheet when the link text rides along with the image (if not, the fix is to drop the text for that tap).
+
+## 3 Dec, late: Match night card (branch feat/match-card off main 4d1f63a7, NOT deployed, held for Josh's go)
+
+- Josh chose the Match night result card next.
+- "Share our match" button on the marquee reveal and on the Tonight's feature screen after it. Only on nights with two people (Pass the phone, Room code, Dinner Duel), never Just me.
+- match.js: matchCanvas and shareMatch. 1080x1350, same cinema red and gold as the post and quiz cards: "Reel Dinner Match night", the deck (Date night deck, Family deck, Dinner Duel or Final Cut) and how many films were swiped, bulbs, the poster in a brass frame on the left, "It's a match" (or "The wheel picked" after a no-match spin), title, year, "Dinner at" the venue on the right; under it "We both kept it." ("Sam and I both kept it." in a Duel, "Final Cut: the last film standing.", "No match, so the wheel settled it."), then On the menu: two dishes and the house drink from the Match teaser (three dishes when there is no drink, Vegetarian and No alcohol respected), "Swipe yours at reeldinner.com · @reeldinner". No poster: the title drawn in its place.
+- The share text links straight to that film's menu page (reeldinner.com/menu/<slug>-<year>/; all 1,000 checked to exist). Desktop downloads <film>-<year>-match.jpg. GoatCounter event match/share-card.
+- app.js: the quiz preview became cardOverlay (showOverlay(...,"card",{words})), so both cards share one share-sheet path; the quiz passes its own words, so it reads exactly as before.
+- Build stamp: sw mns-ddf369d1.
+- Checks: node tests pass; ripple 0 gaps; check-quiz pass; check-final-cut pass. Browser run: Pass the phone nights on phone (Date night landed The Graduate, Family landed Home Alone 2) and desktop (Horror), card drawn, shared with the right text, desktop download; quiz score card rerun; no page errors.

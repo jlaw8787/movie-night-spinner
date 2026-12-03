@@ -404,7 +404,7 @@
     const was = b.textContent; b.disabled = true; b.textContent = 'Making your card...';
     try {
       const c = await scoreCanvas(o), data = await new Promise(r => c.toBlob(r, 'image/jpeg', .9)), name = o.file + '.jpg';
-      if (typeof shareable === 'function' && shareable(data, name)) showOverlay(URL.createObjectURL(data), new File([data], name, { type: 'image/jpeg' }), 'quiz', { text: o.text });
+      if (typeof shareable === 'function' && shareable(data, name)) showOverlay(URL.createObjectURL(data), new File([data], name, { type: 'image/jpeg' }), 'card', { text: o.text, title: 'Reel Dinner Quiz night', label: 'Share your score card', alt: 'Quiz score card', msg: 'Your score card is ready. Tap Share, then send it to a mate or pick Instagram. Tag @reeldinner.', btn: 'Share my score', done: 'Score card shared.' });
       else plainDownload(data, name);
       count('share-card', 'Quiz: score card');
     } catch (e) { console.warn('score card', e); say("Couldn't make the score card. Try again.") }
