@@ -2687,3 +2687,15 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Checks: node tests pass; ripple 0 gaps; check-quiz pass. Browser run on phone: a 3-player 5-round win and a 6-player 3-round tie, cards drawn and shared with the right text; daily and challenge cards rerun; no page errors.
 - Deployed on Josh's go (4 Dec). main fast-forwarded 8f4d1c53 to e5c3066b; Publish site run 47186388929 passed first try; live check done: sw mns-573cfbcb on reeldinner.com.
 - Still open: nothing. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub. Josh to try the score, match and pass cards' share on his iPhone (Instagram in the share sheet with the link text).
+
+## 4 Dec, morning: Cooked it card (branch feat/cooked-card off main 97c0d48c, NOT deployed, held for Josh's go)
+
+- Josh skipped the iPhone share test for now and chose a Cooked it card as the next build (over a year recap card and a candy bar combo card).
+- index.html: "I cooked it" button in More options, after "Share as a post".
+- app.js: cookedDishes, cookedCanvas, a hidden image picker (#cookedPick, accept image/*, so the phone offers camera or library). 1080x1350 (4:5), same cinema red and gold as the post card: "Box Office Bites", "We cooked the menu", bulbs, the photo cropped from its centre in a brass frame, the film's poster tilted over the bottom right corner like a ticket, title, year and venue, "On the table" with the dishes ticked in Plan the night (mains first, the card's own names, whole names only, two lines at most; no recipes loaded means one dish a course off tonight's menu), "Cook yours at" site · @reeldinner. The photo takes whatever height the words leave (380 to 640).
+- Share goes through cardOverlay: "Your cooked it card is ready. Tap Share, then send it or pick Instagram. Tag @reeldinner." Share text: "We cooked the menu for <Title> (<Year>) from Reel Dinner. Cook yours:" plus the film's menu page link. Desktop downloads <film>-<year>-cooked.jpg. GoatCounter event menu/cooked-card.
+- Ripple: cinema only (red and gold); guest and member the same, kids mode fine; Vegetarian and No alcohol come through planDishes; saves nothing, the photo stays in the page (no upload, no storage, so privacy.html unchanged); no email; works in the app wrapper (file picker and REEL.share); stamps rebuilt; no per-film data needed.
+- tests/cooked-card.test.cjs added (button placement, 4:5, picker, menu link, card overlay, no upload or storage, no em dashes).
+- Build stamp: sw mns-5ae09c6f.
+- Checks: node tests pass; ripple 0 gaps; check-quiz pass. Browser run on an iPhone 13 size with a test plate photo: The Big Lebowski, Home Alone, Narnia (two-line title), Pulp Fiction; cards drawn, shared with the right text and file; desktop download; no page errors.
+- Still open: Josh's iPhone share test (Instagram in the share sheet with the link text; now covers this card too). Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.

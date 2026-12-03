@@ -5436,6 +5436,81 @@ $("feedBtn").addEventListener("click",async()=>{
   }catch(e){console.warn("post",e);$("status").textContent="Couldn't make the post image. Try again."}
   b.disabled=false;
 });
+/* cooked it card (4 Dec, Josh): after the cook, snap the plate and the site frames it in the cinema red and gold with the film, the venue and
+   what went on the table. 1080x1350 (4:5) like the post card. The photo is drawn on the phone and never uploaded or saved anywhere */
+function cookedDishes(f){
+  const out=[],add=n=>{n=String(n||"").trim();if(n&&!out.some(o=>o.toLowerCase()===n.toLowerCase()))out.push(n)};
+  /* the dishes ticked in Plan the night (tonight's five unless changed), mains first, under the card's own names */
+  try{if(f._r2&&f._r2.dishes&&f._r2.dishes.length){const LB=planLabels(f),ds=planDishes(f).filter(d=>d.course!=="c"&&!d.snack);
+    for(const c of ["m","s","w","d"])for(const d of ds)if(d.course===c)add(LB[d.orig||d.n]&&!d.tag?LB[d.orig||d.n]:d.n)}}catch(e){}
+  /* no recipes loaded: one dish a course off tonight's menu */
+  if(!out.length){const m=(current&&current.id===f.id&&current.menu)||makeMenu(f);for(const k of ["m","s","w","d"]){const it=(m[k]||[])[0];if(it)add(it.label||it.n)}}
+  return out.slice(0,5);
+}
+async function cookedCanvas(f,photo){
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  try{await Promise.all(['700 60px "Oswald"','500 30px "Oswald"','100px "Limelight"','400 36px "Jost"','500 36px "Jost"'].map(n=>document.fonts.load(n)))}catch(e){}
+  const g=x.createRadialGradient(W/2,480,60,W/2,600,1000);g.addColorStop(0,"#7a1428");g.addColorStop(.45,"#5a0f1f");g.addColorStop(1,"#2a070f");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const BRASS="#e7c069",CREAM="#f4e6c8",SOFT="#e9d9b8";
+  const spaced=(t,y,font,col,sp,cx0)=>{x.font=font;x.fillStyle=col;const ch=[...t],w=ch.reduce((a,k)=>a+x.measureText(k).width,0)+sp*(ch.length-1);let cx=(cx0==null?W/2:cx0)-w/2;for(const k of ch){x.fillText(k,cx,y);cx+=x.measureText(k).width+sp}};
+  const wrap=(t,font,max)=>{x.font=font;const out=[];let line="";for(const w of String(t).split(/\s+/)){const tr=line?line+" "+w:w;if(x.measureText(tr).width>max&&line){out.push(line);line=w}else line=tr}if(line)out.push(line);return out};
+  x.textAlign="left";x.textBaseline="alphabetic";
+  spaced("BOX OFFICE BITES",96,'700 40px "Oswald"',BRASS,10);
+  spaced("WE COOKED THE MENU",140,'500 28px "Oswald"',SOFT,9);
+  for(let i=0;i<18;i++){const bx=90+i*(900/17);x.beginPath();x.arc(bx,180,8,0,Math.PI*2);x.fillStyle="#ffe9a8";x.shadowColor="rgba(255,214,120,.9)";x.shadowBlur=18;x.fill()}x.shadowBlur=0;
+  /* the words under the photo first, so a long title or a two-line dish list takes room from the photo, never the other way */
+  let tf=72,tl;do{tl=wrap(f.title,`${tf}px "Limelight"`,940);if(tl.length<=2)break;tf-=6}while(tf>44);tl=tl.slice(0,2);
+  const spec=typeof fmtSpec==="function"?fmtSpec(f):null,L=f._lib||{};
+  const venue=String((L.flavour&&L.flavour.venue)||(spec&&(Array.isArray(spec.sign)?spec.sign[1]:spec.brand))||"").toUpperCase();
+  const sub=[String(f.year||""),venue].filter(Boolean).join("  ·  ");
+  /* whole dish names to a line, two lines at most; a dish that will not fit is left off rather than cut in half */
+  const dl=[];x.font='500 32px "Jost"';for(const n of cookedDishes(f)){const last=dl[dl.length-1],tr=last?last+"  ·  "+n:n;
+    if(last&&x.measureText(tr).width<=880)dl[dl.length-1]=tr;else if(dl.length<2&&x.measureText(n).width<=880)dl.push(n)}
+  /* the same steps as the drawing below, from the photo's bottom edge to the last dish line's baseline, so the photo takes what is left */
+  const words=42+tf*.85+tl.length*tf*1.05+(sub?52:0)+(dl.length?98+(dl.length-1)*42:0);
+  const top=214,py=top+12,ph=Math.max(380,Math.min(640,Math.floor(H-160-py-words))),pw=900,px=(W-pw)/2;
+  x.fillStyle=BRASS;x.fillRect(px-12,py-12,pw+24,ph+24);x.fillStyle="#1a0409";x.fillRect(px,py,pw,ph);
+  /* the plate, cropped to fill the frame from its centre */
+  const iw=photo.naturalWidth||photo.width,ih=photo.naturalHeight||photo.height,s=Math.max(pw/iw,ph/ih),sw=pw/s,sh=ph/s;
+  try{x.drawImage(photo,(iw-sw)/2,(ih-sh)/2,sw,sh,px,py,pw,ph)}catch(e){}
+  /* the film's poster tucked over the bottom right corner like a ticket left on the table */
+  const pp=lobbyPoster(f),tw=150,th=225;
+  if(pp){const pc=document.createElement("canvas");pc.width=tw;pc.height=th;const q=pc.getContext("2d");let got=false;
+    if(globalThis.REEL_APP){try{await document.fonts.load('80px "Limelight"');q.drawImage(REEL.posterCanvas(f,tw,th,{font:'"Limelight", Georgia, serif',ink:CREAM,bg:"#2a070f",accent:BRASS}),0,0,tw,th);got=true}catch(e){}}
+    else await new Promise(ok=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{try{q.drawImage(im,0,0,tw,th);got=true}catch(e){}ok()};im.onerror=ok;im.src=TMDB_IMG+"w185"+pp;setTimeout(ok,6000)});
+    if(got){x.save();x.translate(px+pw-tw/2-6,py+ph-th/2+30);x.rotate(.06);x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=24;x.shadowOffsetY=8;
+      x.fillStyle=BRASS;x.fillRect(-tw/2-8,-th/2-8,tw+16,th+16);x.shadowColor="transparent";x.drawImage(pc,-tw/2,-th/2,tw,th);x.restore()}}
+  let y=py+ph+12+30+tf*.85;
+  x.textAlign="center";x.fillStyle=CREAM;x.font=`${tf}px "Limelight"`;for(const l of tl){x.fillText(l,W/2,y);y+=tf*1.05}
+  if(sub){spaced(sub.slice(0,60),y+6,'500 28px "Oswald"',BRASS,5);y+=52}
+  if(dl.length){y+=8;x.strokeStyle="rgba(231,192,105,.5)";x.lineWidth=2;x.beginPath();x.moveTo(140,y);x.lineTo(W-140,y);x.stroke();y+=44;
+    spaced("ON THE TABLE",y,'700 24px "Oswald"',BRASS,8);y+=46;
+    x.textAlign="center";x.fillStyle=CREAM;x.font='500 32px "Jost"';for(const l of dl){x.fillText(l,W/2,y);y+=42}}
+  const site=globalThis.REEL_APP?REEL.site.replace(/^https:\/\//,""):(location.host+location.pathname).replace(/index\.html$/,"").replace(/\/$/,"");
+  spaced("COOK YOURS AT",H-92,'500 24px "Oswald"',SOFT,7);
+  x.textAlign="center";x.fillStyle=BRASS;x.font='600 32px "Jost"';x.fillText(site+"  ·  @reeldinner",W/2,H-46);
+  return c;
+}
+/* the photo comes from the phone's own picker (camera or library); nothing about it leaves the page */
+const cookedPick=document.createElement("input");cookedPick.type="file";cookedPick.accept="image/*";cookedPick.hidden=true;cookedPick.id="cookedPick";
+document.body.appendChild(cookedPick);
+$("cookedBtn").addEventListener("click",()=>{if(!current)return;cookedPick.value="";cookedPick.click()});
+cookedPick.addEventListener("change",async()=>{
+  const file=cookedPick.files&&cookedPick.files[0],f=current;if(!file||!f)return;
+  const b=$("cookedBtn");b.disabled=true;$("status").textContent="Making your cooked it card...";
+  const src=URL.createObjectURL(file);
+  try{
+    const photo=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>no(new Error("photo"));im.src=src});
+    const c=await cookedCanvas(f,photo),data=await new Promise(r=>c.toBlob(r,"image/jpeg",.9)),name=`${slug(f.title)}-${f.year}-cooked.jpg`;
+    const site=(globalThis.REEL_NATIVE||!/^https?:$/.test(location.protocol)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))?"https://reeldinner.com/":location.origin+"/";
+    const text=`We cooked the menu for ${f.title} (${f.year}) from Reel Dinner. Cook yours:\n${site}menu/${slug(f.title)}-${f.year}/`;
+    if(shareable(data,name))showOverlay(URL.createObjectURL(data),new File([data],name,{type:"image/jpeg"}),"card",{text,title:`${f.title} night`,label:"Share your cooked it card",alt:`Cooked it card for ${f.title}`,msg:"Your cooked it card is ready. Tap Share, then send it or pick Instagram. Tag @reeldinner.",btn:"Share it",done:"Cooked it card shared."});
+    else plainDownload(data,name);
+    $("status").textContent="Cooked it card ready.";
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:"menu/cooked-card",title:"Menu: cooked it card",event:true})}catch(e){}
+  }catch(e){console.warn("cooked",e);$("status").textContent=e&&e.message==="photo"?"Couldn't open that photo. Try another one.":"Couldn't make the cooked it card. Try again."}
+  URL.revokeObjectURL(src);b.disabled=false;
+});
 /* trifolds: a two-sided PDF that prints and folds into a real takeaway menu */
 async function exportFold(){
   const f=current,spec=f&&fmtSpec(f);if(!spec||!fmtCanFold(spec))return;
