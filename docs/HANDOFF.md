@@ -2677,3 +2677,11 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Checks: node tests pass; ripple 0 gaps; check-quiz pass; check-final-cut pass. Browser run: Pass the phone nights on phone (Date night landed The Graduate, Family landed Home Alone 2) and desktop (Horror), card drawn, shared with the right text, desktop download; quiz score card rerun; no page errors.
 - Deployed on Josh's go (4 Dec). main fast-forwarded 4d1f63a7 to a08b6890; Publish site run 47182029694 passed first try; live check done: sw mns-ddf369d1 on reeldinner.com.
 - Still open: nothing. Old branch feat/insta-link (76e8b1a1) still to delete in GitHub. Josh to try a score card and a match card share from his iPhone (check Instagram shows in the share sheet with the link text riding along).
+
+## 4 Dec: Pass the phone score card (branch feat/pass-card off main 8f4d1c53, NOT deployed, held for Josh's go)
+
+- Josh chose a Pass the phone winner card next.
+- "Score card" button on the Pass the phone final scores, next to Play again.
+- quiz.js: cardInfo's Pass the phone branch feeds the same scoreCanvas. Card: "Pass the phone · N rounds", "<NAME> WINS WITH" (or "<A> AND <B> TIE ON"), the top score big, the scoreboard (name and score for every player, best first) where the stubs go, on two lines when it runs long (6 players fit), "Quiz night champion." / "Tied at the top.", "2 to 6 players, one phone", "Who's the film buff in your house?". Share text: who won, the board, and the Quiz night link. scoreCanvas now takes `top` (the line above the score) in place of `name`; the daily and challenge cards still read "<NAME> GOT".
+- Build stamp: sw mns-573cfbcb.
+- Checks: node tests pass; ripple 0 gaps; check-quiz pass. Browser run on phone: a 3-player 5-round win and a 6-player 3-round tie, cards drawn and shared with the right text; daily and challenge cards rerun; no page errors.

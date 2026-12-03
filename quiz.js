@@ -347,7 +347,7 @@
     for (let i = 1; i < 9; i++) { const t = 29 + i * (bh - 58) / 9; bulb(bx + 29, by + t, 7); bulb(bx + bw - 29, by + t, 7) }
     x.textAlign = 'center';
     let y = by + 130;
-    if (o.name) { const t = (o.name + ' got').toUpperCase(), fs = fit(t, '500 #px "Oswald"', 36, bw - 160); spaced(t, y, `500 ${fs}px "Oswald"`, SOFT, 7) }
+    if (o.top) { const t = o.top.toUpperCase(), fs = fit(t, '500 #px "Oswald"', 36, bw - 160); spaced(t, y, `500 ${fs}px "Oswald"`, SOFT, 7) }
     /* the score: big number in cream, "/10" in brass, centred as one */
     y = by + 390;
     x.font = '280px "Limelight"'; const sw = x.measureText(String(o.s)).width; x.font = '110px "Limelight"'; const ow = x.measureText('/' + o.of).width;
@@ -355,6 +355,13 @@
     x.fillStyle = CREAM; x.font = '280px "Limelight"'; x.shadowColor = 'rgba(255,200,90,.35)'; x.shadowBlur = 30; x.fillText(String(o.s), sx, y); x.shadowBlur = 0;
     x.fillStyle = BRASS; x.font = '110px "Limelight"'; x.fillText('/' + o.of, sx + sw + 12, y);
     /* the ticket stub row, gold for right and dark red for wrong, notched top and bottom like the ones on screen */
+    /* Pass the phone: the scoreboard sits where the stubs go, on two lines when it runs long */
+    if (o.board) {
+      const items = o.board.map(([nm, sc]) => `${nm.toUpperCase()} ${sc}`), one = items.join('   ·   ');
+      x.font = '600 34px "Oswald"'; const two = x.measureText(one).width + one.length * 3 > bw - 140 && items.length > 2;
+      const rows = two ? [items.slice(0, Math.ceil(items.length / 2)), items.slice(Math.ceil(items.length / 2))] : [items];
+      rows.forEach((row, i) => { const t = row.join('   ·   '), fs = fit(t, '600 #px "Oswald"', 34, bw - 160); spaced(t, by + (two ? 456 : 486) + i * 46, `600 ${fs}px "Oswald"`, BRASS, 3) });
+    } else {
     const r = String(o.r || '').padEnd(o.of, '0').slice(0, o.of), n = r.length, stw = n > 10 ? 40 : 46, gap = n > 10 ? 12 : 16, sth = Math.round(stw * 1.45), nr = 8;
     let tx = (W - (n * stw + (n - 1) * gap)) / 2; const ty = by + 432;
     for (const ch of r) {
@@ -362,6 +369,7 @@
       x.save(); x.beginPath(); x.rect(tx, ty, stw, sth); x.moveTo(mx + nr, ty); x.arc(mx, ty, nr, 0, Math.PI * 2); x.moveTo(mx + nr, ty + sth); x.arc(mx, ty + sth, nr, 0, Math.PI * 2); x.clip('evenodd');
       if (ch === '1') { const sg = x.createLinearGradient(0, ty, 0, ty + sth); sg.addColorStop(0, '#f3d27a'); sg.addColorStop(1, '#d9a83a'); x.fillStyle = sg } else x.fillStyle = '#5a1420';
       x.fillRect(tx, ty, stw, sth); if (ch !== '1') { x.strokeStyle = 'rgba(255,255,255,.14)'; x.lineWidth = 3; x.strokeRect(tx, ty, stw, sth) } x.restore(); tx += stw + gap;
+    }
     }
     /* under the board: the verdict or the line, then the streak */
     /* centred in the space between the board and the rule */
@@ -380,22 +388,30 @@
   /* what goes on the card and in the share text, from the game just played or from today's saved daily */
   function cardInfo(fromHub) {
     const no = today() - DAY0 + 1, nm = (myName() || '').trim().slice(0, 20), st = streak();
+    if (!fromHub && G.kind === 'pass') {
+      const rank = G.players.slice().sort((a, b) => b.s - a.s), top = rank.filter(p => p.s === rank[0].s), names = top.map(p => p.n);
+      const tie = top.length > 1, who = tie ? (names.length > 2 ? names.slice(0, -1).join(', ') + ' and ' + names.at(-1) : names.join(' and ')) : names[0];
+      return { kick: `Pass the phone · ${G.rounds} round${G.rounds === 1 ? '' : 's'}`, top: tie ? `${who} tie on` : `${who} wins with`, s: rank[0].s, of: G.rounds, board: rank.map(p => [p.n, p.s]),
+        head: tie ? 'Tied at the top.' : 'Quiz night champion.', sub: tie ? 'The wheel settles it' : 'Winner spins for the film',
+        ask1: '2 to 6 players, one phone', ask2: "Who's the film buff in your house?",
+        text: `${tie ? `${who} tied on` : `${who} won`} Reel Dinner Quiz night, ${rank[0].s}/${G.rounds}.\n${rank.map(p => `${p.n} ${p.s}`).join(', ')}\n${siteURL()}?quiz=daily`, file: 'reel-dinner-quiz-night' };
+    }
     if (fromHub || G.kind === 'daily') {
       const k = fromHub ? isKids() : G.kids, d = fromHub ? S.days[dayKey(k)] : { s: G.players[0].s, r: G.players[0].r }; if (!d) return null;
       const url = siteURL() + '?quiz=daily';
-      return { kick: `${k ? "Kids' daily" : 'Daily quiz'} No. ${no}`, name: nm, s: d.s, of: 10, r: d.r, head: cardLine(d.s), sub: st > 1 ? `${st} day streak` : '',
+      return { kick: `${k ? "Kids' daily" : 'Daily quiz'} No. ${no}`, top: nm ? nm + ' got' : '', s: d.s, of: 10, r: d.r, head: cardLine(d.s), sub: st > 1 ? `${st} day streak` : '',
         ask1: 'Same 10 questions for everyone today', ask2: 'Think you can beat it?',
         text: `Reel Dinner ${k ? "Kids' daily" : 'Daily quiz'} No. ${no}\n${d.s}/10 ${grid(d.r)}${st > 1 ? `\n${st} day streak` : ''}\n${url}`, file: `reel-dinner-daily-${no}` };
     }
     const me = G.players[0], ch = G.ch, secs = Math.round(G.ms / 1000), of = G.qs.length;
     if (ch) {
       const w = verdict(me.s, secs, ch.s, ch.t), them = ch.n || 'my mate';
-      return { kick: `${them}'s challenge`, name: nm, s: me.s, of, r: me.r, head: w > 0 ? `I beat ${them}.` : w < 0 ? `${them} wins this one.` : 'Dead heat.',
+      return { kick: `${them}'s challenge`, top: nm ? nm + ' got' : '', s: me.s, of, r: me.r, head: w > 0 ? `I beat ${them}.` : w < 0 ? `${them} wins this one.` : 'Dead heat.',
         sub: `${me.s} v ${ch.s}${me.s === ch.s && w ? ` · ${secs}s v ${ch.t}s` : ''}`, ask1: 'Ten film questions a day', ask2: "Try today's quiz",
         text: `${w > 0 ? `I beat ${them}` : w < 0 ? `${them} beat me` : `Dead heat with ${them}`} on the Reel Dinner film quiz, ${me.s} v ${ch.s}.\n${siteURL()}?quiz=daily`, file: 'reel-dinner-quiz' };
     }
     const url = `${siteURL()}?quiz=c-${G.seed.toString(36)}-${me.s}-${secs}-${(G.kids ? 1 : 0) + (G.np ? 2 : 0)}&by=${encodeURIComponent(me.n)}`;
-    return { kick: 'Film quiz challenge', name: nm, s: me.s, of, r: me.r, head: cardLine(me.s), sub: `${secs}s on the clock`,
+    return { kick: 'Film quiz challenge', top: nm ? nm + ' got' : '', s: me.s, of, r: me.r, head: cardLine(me.s), sub: `${secs}s on the clock`,
       ask1: 'Same 10 questions, same order', ask2: 'Think you can beat me?',
       text: `I got ${me.s}/10 on the Reel Dinner film quiz. Same 10 questions, think you can beat me?\n${url}`, file: 'reel-dinner-quiz-challenge' };
   }
@@ -418,7 +434,7 @@
       body = `<p class="mn-tk">Final scores</p><h2 class="mn-t">${top.length > 1 ? `It's a tie: ${top.map(p => ESC(p.n)).join(' and ')}` : `${ESC(top[0].n)} wins`}</h2>
         <ol class="qz-board">${rank.map(p => `<li${p.s === rank[0].s ? ' class="qz-win"' : ''}><span>${ESC(p.n)}</span><b>${p.s}/${G.rounds}</b></li>`).join('')}</ol>
         <p class="mn-k">${top.length > 1 ? 'Tied at the top? The wheel settles it.' : `${ESC(top[0].n)} gets to spin for tonight's film.`}</p>
-        <div class="mn-actions"><button type="button" class="mn-go" id="qzSpin">${top.length > 1 ? 'Spin the wheel' : `${ESC(top[0].n)} spins the wheel`}</button><button type="button" class="mn-ghost" id="qzAgain">Play again</button></div><button type="button" class="mn-quit" id="qzHub">Back to Quiz night</button>`;
+        <div class="mn-actions"><button type="button" class="mn-go" id="qzSpin">${top.length > 1 ? 'Spin the wheel' : `${ESC(top[0].n)} spins the wheel`}</button><button type="button" class="mn-ghost" id="qzAgain">Play again</button><button type="button" class="mn-ghost" id="qzCard">Score card</button></div><button type="button" class="mn-quit" id="qzHub">Back to Quiz night</button>`;
     } else {
       const ch = G.ch, line = lineFor(me.s);
       let vs = '';
