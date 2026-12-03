@@ -5114,19 +5114,21 @@ function shareable(data,filename){
   if(globalThis.REEL_NATIVE)return true;
   try{return matchMedia("(pointer:coarse)").matches&&!!navigator.canShare&&navigator.canShare({files:[new File([data],filename,{type:"image/jpeg"})]})}catch(e){return false}
 }
-function showOverlay(url,file){
+function showOverlay(url,file,story){
   const modalTrigger=document.activeElement;
-  const o=document.createElement("dialog");o.className="overlay";o.setAttribute("aria-label","Save your menu");
+  const o=document.createElement("dialog");o.className="overlay";o.setAttribute("aria-label",story?"Share your story":"Save your menu");
   const close=()=>dismissModal(o);
+  /* story card (3 Dec): websites cannot open Instagram Stories straight, so the share sheet is the way in; the words say which tile to tap */
   o.innerHTML=file
-    ?`<img alt="Menu for ${ESC(current.title)}"><p>Your menu is ready.</p><button class="btn primary" type="button" data-share>Save to Photos</button><button class="btn" type="button" data-close>Close</button>`
+    ?(story?`<img alt="Story image for ${ESC(current.title)}"><p>Your story is ready. Tap Share, pick Instagram, then Story. Tag @reeldinner.</p><button class="btn primary" type="button" data-share>Share to Instagram</button><button class="btn" type="button" data-close>Close</button>`
+      :`<img alt="Menu for ${ESC(current.title)}"><p>Your menu is ready.</p><button class="btn primary" type="button" data-share>Save to Photos</button><button class="btn" type="button" data-close>Close</button>`)
     :`<img alt="Menu for ${ESC(current.title)}"><p>Press and hold the menu, then choose Save to Photos.</p><button class="btn primary" type="button" data-close>Close</button>`;
   o.querySelector("img").src=url;
   o.querySelector("[data-close]").addEventListener("click",close);
   o.addEventListener("click",e=>{if(e.target===o)close()});
   if(file)o.querySelector("[data-share]").addEventListener("click",async()=>{
-    try{const nat=typeof REEL!=="undefined"&&await REEL.share({title:`${current.title} menu`,files:[{blob:file,name:file.name}]});if(nat==="cancel")return;if(!nat)await navigator.share({files:[file],title:`${current.title} menu`});close();$("status").textContent=nat?"Menu image shared.":"Saved. Check your Photos."}
-    catch(e){if(!(e&&e.name==="AbortError"))o.querySelector("p").textContent="Long-press the menu and choose Save to Photos."}
+    try{const nat=typeof REEL!=="undefined"&&await REEL.share({title:`${current.title} menu`,files:[{blob:file,name:file.name}]});if(nat==="cancel")return;if(!nat)await navigator.share({files:[file],title:`${current.title} menu`});close();$("status").textContent=story?"Story image shared.":nat?"Menu image shared.":"Saved. Check your Photos."}
+    catch(e){if(!(e&&e.name==="AbortError"))o.querySelector("p").textContent=story?"Long-press the image, save it to Photos, then add it in Instagram.":"Long-press the menu and choose Save to Photos."}
   });
   mountModal(o,"button",modalTrigger);
 }
@@ -5360,7 +5362,7 @@ $("storyBtn").addEventListener("click",async()=>{
   if(!current)return;const b=$("storyBtn");b.disabled=true;$("status").textContent="Making your story image...";
   try{
     const c=await storyCanvas(current),data=await new Promise(r=>c.toBlob(r,"image/jpeg",.9)),name=`${slug(current.title)}-${current.year}-story.jpg`;
-    if(shareable(data,name))showOverlay(URL.createObjectURL(data),new File([data],name,{type:"image/jpeg"}));
+    if(shareable(data,name))showOverlay(URL.createObjectURL(data),new File([data],name,{type:"image/jpeg"}),true);
     else plainDownload(data,name);
     $("status").textContent="Story image ready.";
   }catch(e){console.warn("story",e);$("status").textContent="Couldn't make the story image. Try again."}

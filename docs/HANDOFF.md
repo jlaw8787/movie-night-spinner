@@ -2630,3 +2630,11 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Also: old branch feat/insta-link (76e8b1a1) still on GitHub. The session proxy refuses branch deletes, so Josh deletes it in GitHub (Branches page, bin icon).
 - Deployed on Josh's go (3 Dec). main fast-forwarded c462fda8 to 03f1eebc; Publish site run 46998069886 passed first try; live check done: sw mns-69d6f942 on reeldinner.com.
 - Still open: nothing from today.
+
+## 3 Dec, 4:15pm: Share to story points at Instagram (branch feat/story-share off main 03b5519e, NOT deployed, held for Josh's go)
+
+- Josh chose an Instagram Stories share. A website cannot open Instagram Stories directly (Instagram only allows that from a registered app), so the phone share sheet is the way in: two taps, Share, then Instagram.
+- app.js only: showOverlay takes a story flag. The story preview reads "Your story is ready. Tap Share, pick Instagram, then Story. Tag @reeldinner." with a "Share to Instagram" button; status "Story image shared."; the fallback line says to save to Photos and add it in Instagram. Menu saves keep "Save to Photos". Desktop still downloads the story image.
+- Later, with the iPhone app: a true one-tap Stories share needs a Facebook App ID and the native bridge.
+- Build stamp: sw mns-23eb83f8.
+- Checks: node tests pass; ripple 0 gaps. Phone-sized browser run (iPhone 13): story preview shows the new words and button, Share hands over the story file, the menu image preview still says Save to Photos, no page errors.
