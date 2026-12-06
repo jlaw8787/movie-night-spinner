@@ -365,6 +365,8 @@ const tapWord=t=>isTouch()?t:String(t).replace(/\bTap\b/,"Click").replace(/\btap
 if(!isTouch())document.querySelectorAll(".cb-k,.sv-tap,.skip-k,[data-tap]").forEach(e=>{e.textContent=tapWord(e.textContent)});
 /* ---------- curtains and the easel tilt ---------- */
 const theatre=$("theatre"),easel=$("easel");
+/* the drape picture is held back until here (speed on phones), before any curtain can close */
+document.documentElement.classList.add("rd-late");
 function closeCurtains(){theatre.classList.add("closed");$("tease").textContent=pick(["Setting the table","Warming the plates","Popping the corn","Chilling the glasses","Lighting the candles"])}
 /* the old film-leader countdown on the curtain before it opens */
 function leader(done){

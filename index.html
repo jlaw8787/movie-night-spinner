@@ -1390,6 +1390,8 @@ body.winner .bulbs-glow i{animation:bulbFlash .3s steps(2) 6;animation-delay:0s}
 .theatre .curtain.l{left:0;background-position:0 100%;transform:translateX(-102%) scaleX(.55);transform-origin:0 50%;box-shadow:inset -18px 0 24px rgba(0,0,0,.45)}
 .theatre .curtain.r{right:0;background-position:100% 100%;transform:translateX(102%) scaleX(.55);transform-origin:100% 50%;box-shadow:inset 18px 0 24px rgba(0,0,0,.45)}
 .theatre.closed .curtain{transform:translateX(0) scaleX(1)}
+/* speed on phones: the drape picture waits until the app has loaded (the curtains are open and off screen until then), so it doesn't slow the first screen */
+html:not(.rd-late) .theatre .curtain{background-image:none}
 .theatre .valance{display:none}
 
 .theatre .valance::after{display:none}
@@ -3512,7 +3514,7 @@ button.acct-stat:focus-visible{outline:3px solid var(--gv-teal);outline-offset:2
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=1ca02c2b" defer></script>
+<script src="app.js?v=6f034dda" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
