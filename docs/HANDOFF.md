@@ -2700,3 +2700,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Checks: node tests pass; ripple 0 gaps; check-quiz pass. Browser run on an iPhone 13 size with a test plate photo: The Big Lebowski, Home Alone, Narnia (two-line title), Pulp Fiction; cards drawn, shared with the right text and file; desktop download; no page errors.
 - Deployed on Josh's go (4 Dec). main fast-forwarded 97c0d48c to 953d2c14; Publish site run 47206379135 passed first try; live check done: sw mns-5ae09c6f on reeldinner.com.
 - Still open: Josh's iPhone share test (Instagram in the share sheet with the link text; now covers this card too). Old branch feat/insta-link (76e8b1a1) still to delete in GitHub.
+
+## 7 Dec: speed on phones, weekly run (branch auto/2026-12-07-phone-speed off main 9403b831, NOT deployed, held for Josh's go)
+
+- Roadmap item 4 (wip/ROADMAP.md). Measured a first visit on a mid phone (slow 4G: 150ms, 1.6 Mbps; CPU 4x slower; 390x844): front screen at 0.2s, wheel drawn 4.3s, Spin works 6.0s, about 1.6 MB. Download size is the hold-up: app.js is 287 KB zipped and shares the line with about 400 KB of pictures.
+- index.html and app.js: the curtain drape (assets/hero/curtain.webp, 83 KB) waits until the app runs (rd-late class on <html>), before any curtain can close. Spin works 0.35s sooner (5.97s to 5.6s), wheel drawn 0.3s sooner. Settled pages are pixel identical on phone and desktop.
+- Ripple: cinema only, no colours touched; guest and member, kids mode, diet toggles unaffected; saves nothing; works the same in the app wrapper; stamps rebuilt; no per-film data.
+- Build stamp: rebuilt by build-data.
+- Checks: node --check, ripple 0 gaps, every test, check-browser all pass.
+- Still open: Josh's call on a publish step that shrinks app.js (the next big speed win).
