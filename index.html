@@ -3763,6 +3763,28 @@ dialog.trolley[aria-label^="Shopping list"] h4{margin-top:16px}
   dialog.trolley[aria-label^="Shopping list"] ul{columns:2;column-gap:32px}
   dialog.trolley[aria-label^="Shopping list"] li{break-inside:avoid}}
 @media (prefers-reduced-motion:reduce){#viewWheel .tab,#viewWheel .planner .pl-b,dialog.trolley[aria-label^="Shopping list"] li input{transition:none}}
+/* ===== Cinematic upgrade, step 10: the film page actions under the menu. Save PDF as the gold pill, Print, Lock in and More options
+   as ghost pills, the More options drawer as a dark glass card. A toggle that is on (favourites, watched, easy cook, lighter print) turns gold.
+   What every button does is unchanged. ===== */
+#viewWheel .side .actions .btn{-webkit-mask:none;mask:none;border:0;border-radius:26px;min-height:50px;padding:0 18px;background:transparent;color:#f4ede3;
+  box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);font:600 13px/1.15 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;text-align:center;transition:background .2s,box-shadow .2s,transform .15s}
+#viewWheel .side .actions .btn:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#fff}
+#viewWheel .side .actions .btn:active{transform:scale(.97)}
+#viewWheel .side .actions .btn:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+#viewWheel .side .actions .btn:disabled{opacity:.45}
+#viewWheel .side .actions .btn.primary,#viewWheel .side .actions .btn[aria-pressed="true"]{background:#d9a441;color:#1d1404;box-shadow:none}
+#viewWheel .side .actions .btn.primary:hover,#viewWheel .side .actions .btn[aria-pressed="true"]:hover{background:#e6b552;color:#1d1404}
+#viewWheel .side .actions>.btn.primary{box-shadow:0 10px 26px rgba(217,164,65,.28)}
+#viewWheel .side .actions>details.more>summary.btn{gap:10px}
+#viewWheel .side .actions>details.more[open]>summary.btn{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
+#viewWheel .side .actions .more-menu{gap:10px;padding:18px 16px 16px;border:0;border-radius:18px;
+  background:radial-gradient(90% 140% at 0 0,rgba(217,164,65,.14),transparent 60%),rgba(13,5,8,.8);box-shadow:inset 0 0 0 1px rgba(217,164,65,.35),0 18px 40px rgba(0,0,0,.45)}
+#viewWheel .side .actions .more-menu .btn{min-height:48px;padding:6px 12px;font-size:12.5px;letter-spacing:.1em;line-height:1.2}
+@media (max-width:420px){#viewWheel .side .actions .more-menu .btn{letter-spacing:.05em;padding:6px 8px}}
+#viewWheel .side .actions .mo-k{margin-top:10px}
+#viewWheel .side .actions .mo-k:first-child{margin-top:0}
+@media (prefers-reduced-motion:reduce){#viewWheel .side .actions .btn{transition:none}}
 </style>
 
 <div id="printArea"></div>
