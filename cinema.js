@@ -65,7 +65,7 @@
 
   function build(){
     films=lineup();if(!films.length)return;built=true;
-    films.forEach(f=>{f._big=bigWord(f.title);const p=palette&&palette[fid(f)];f._g=glowOf(p&&p.accent)});
+    films.forEach(f=>{f._big=bigWord(f.title);const p=palette&&palette[fid(f)];f._g=glowOf(p&&p.g)});
     const track=$("cineTrack");
     track.innerHTML=films.map((f,i)=>`<section class="cine-slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${films.length}: ${esc(f.title)}" style="--g:${f._g}">
       <div class="cine-scene"><div class="cine-big" aria-hidden="true">${esc(f._big)}</div><div class="cine-poster"><img src="${esc(poster(f))}" alt="${esc(f.title)} poster" ${i>1?'loading="lazy"':""} decoding="async"></div><div class="cine-big line" aria-hidden="true">${esc(f._big)}</div></div><div class="cine-fade" aria-hidden="true"></div>
@@ -121,7 +121,7 @@
 
   function showReveal(f){
     if(!f)return;
-    const g=glowOf(palette&&palette[fid(f)]&&palette[fid(f)].accent),big=bigWord(f.title);
+    const g=glowOf(palette&&palette[fid(f)]&&palette[fid(f)].g),big=bigWord(f.title);
     rv.style.setProperty("--rg",g);
     rv.querySelectorAll(".crv-big").forEach(b=>b.textContent=big);
     const im=rv.querySelector(".crv-poster img"),src=poster(f);im.src=src;im.alt=f.title+" poster";rv.querySelector(".crv-poster").hidden=!src;
@@ -152,12 +152,57 @@
       was=c}).observe(doc.body,{attributes:true,attributeFilter:["class"]});
   }
 
+
+  /* ===== Step 3: film page header. Whatever film the menu is showing gets a cinematic header above it:
+     a still behind, the giant title, the poster and the printed menu floating, then the cue and the numbers.
+     The menu, tabs, prep sheet and shopping list below are untouched. ===== */
+  const head=doc.createElement("section");
+  head.className="cine-head";head.id="cineHead";head.hidden=true;head.setAttribute("aria-label","Tonight's film");
+  head.innerHTML=`<div class="ch-hero"><img class="ch-still" alt="" decoding="async"><div class="ch-shade" aria-hidden="true"></div>
+    <div class="ch-big" aria-hidden="true"></div><div class="ch-poster"><img alt="" decoding="async"></div>
+    <button type="button" class="ch-menu" aria-label="Read the printed menu"><img alt="" decoding="async"></button><div class="ch-big line" aria-hidden="true"></div></div>
+  <div class="ch-body"><div class="ch-kick"></div><h2 class="ch-title"></h2><p class="ch-tag"></p>
+    <div class="ch-cue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span class="ch-cue-k">Tonight's cue</span><span class="ch-cue-t"></span></div></div>
+    <div class="ch-stats"><div><b class="ch-n"></b><span>On the menu</span></div><div><b class="ch-c"></b><span>To cook</span></div><div><b class="ch-y"></b><span>Released</span></div></div></div>`;
+  let shown=null;
+  const slugOf=f=>fid(f).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  function renderHead(f){
+    if(!f){head.hidden=true;shown=null;return}
+    if(shown===f&&!head.hidden)return;shown=f;
+    const c=(palette&&palette[fid(f)])||{},q=sel=>head.querySelector(sel);
+    head.style.setProperty("--hg",glowOf(c.g));
+    const st=q(".ch-still");if(c.s){st.src="https://image.tmdb.org/t/p/w780"+c.s;st.hidden=false}else st.hidden=true;
+    head.querySelectorAll(".ch-big").forEach(b=>b.textContent=bigWord(f.title));
+    const pi=q(".ch-poster img"),ps=poster(f);pi.src=ps;pi.alt=f.title+" poster";q(".ch-poster").hidden=!ps;
+    const mi=q(".ch-menu img");mi.src="assets/menu-previews/"+slugOf(f)+".jpg";mi.alt=f.title+" printed menu";q(".ch-menu").hidden=false;mi.onerror=()=>{q(".ch-menu").hidden=true};
+    q(".ch-kick").textContent=[f.year,c.v].filter(Boolean).join(" · ");
+    q(".ch-title").textContent=f.title;q(".ch-y").textContent=f.year;
+    q(".ch-tag").textContent="";q(".ch-cue").hidden=true;q(".ch-n").textContent="";q(".ch-c").textContent="";
+    fetch(fpath(f)).then(r=>r.ok?r.json():null).then(j=>{if(!j||shown!==f)return;
+      q(".ch-tag").textContent=j.T||j.D||"";
+      let cue=j.P||"";try{if(cue&&typeof dietText==="function")cue=dietText(f,cue)}catch(e){}
+      q(".ch-cue-t").textContent=cue;q(".ch-cue").hidden=!cue;
+      const n=["S","M","W","K"].reduce((a,k)=>a+((j[k]&&j[k].length)||0),0);
+      q(".ch-n").textContent=n||"";q(".ch-c").textContent=n?Math.min(5,n):"";}).catch(()=>{});
+    head.hidden=false;
+  }
+  function watchFilm(){
+    const tabs=doc.querySelector(".side .tabs");if(!tabs)return;
+    tabs.before(head);
+    head.querySelector(".ch-menu").onclick=()=>{const t=$("theatre");if(t){const y=t.getBoundingClientRect().top+scrollY-((doc.querySelector(".top")||{}).offsetHeight||0)-8;scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"})}};
+    /* the film dressed behind the curtain on a first visit isn't anyone's pick yet, so no header for it */
+    const check=()=>{let f=null;try{f=typeof current!=="undefined"?current:null}catch(e){}renderHead(doc.body.classList.contains("staged")?null:f)};
+    const pv=$("preview");if(pv)new MutationObserver(check).observe(pv,{childList:true,subtree:true});
+    new MutationObserver(check).observe(doc.body,{attributes:true,attributeFilter:["class"]});
+    check();
+  }
+
   function init(){
     const palace=doc.querySelector(".palace");if(!palace||$("cine"))return;
     palace.after(cine);doc.body.classList.add("cine-on");wire();wireReveal();
     /* the hero has its own spin button, so the floating spin bar waits until the hero scrolls away */
     new IntersectionObserver(es=>es.forEach(e=>doc.body.classList.toggle("cine-in",e.isIntersecting)),{threshold:.35}).observe(cine);
-    fetch("data/film-palette.json").then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{palette=p;build()});
+    fetch("data/cine.json").then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{palette=p||{};build();watchFilm()});
   }
   if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",init);else init();
 })();
