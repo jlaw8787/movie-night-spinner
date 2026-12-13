@@ -6,7 +6,7 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 
 const more = html.slice(html.indexOf('<div class="more-menu">'), html.indexOf('</div>', html.indexOf('<div class="more-menu">')));
-assert(/id="feedBtn"[^]*id="cookedBtn"[^>]*>I cooked it</.test(more), 'I cooked it button follows Share as a post in More options');
+assert(/>Tonight<\/p>[^]*id="cookedBtn"[^>]*>I cooked it<[^]*>In the kitchen</.test(more), 'I cooked it button sits in the Tonight group of More options');
 
 const start = app.indexOf('function cookedDishes('), end = app.indexOf('/* trifolds:', start);
 assert(start > 0 && end > start, 'cooked it code found');
