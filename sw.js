@@ -7,10 +7,11 @@
    After the first visit the page sends the full list and the worker saves anything missing in the background, so every film works offline.
    Photos: saved on first view in their own store that updates never wipe, capped so it can't grow forever. Posters from TMDB are saved
    with permission headers, so a saved poster still works in Save PDF and Save image.
+   Offline and never saved: the home page gets the saved app, any other page gets offline.html.
    Fonts (assets/fonts/files) and the save tools (assets/lib): saved the first time a menu or a save needs them,
    never all at once. Their names change whenever their content does, so they sit in their own store that app updates
    leave alone, and a menu that worked offline once keeps working after an update. */
-const VERSION = 'mns-acdacb42';
+const VERSION = 'mns-44d95ec7';
 const FILMS_CACHE = 'mns-films';
 const IMAGES_CACHE = 'mns-images';
 const STATIC_CACHE = 'mns-static';
@@ -18,7 +19,7 @@ const IMAGES_MAX = 600;
 const FILM_RX = /data\/film\/[^/]+\.json$|data\/(dish-names|dish-notes|trivia|quiz|search-index|match-deck)\.json$|(^|\/)(menu-)?formats\/[^/]+\.js$/;
 const IMG_RX = /\.(webp|jpe?g|png|gif|svg|avif)$/i;
 const STATIC_RX = /\/assets\/(fonts\/files|lib)\/[^/]+$/;
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'assets/app/icon-192.png', 'assets/app/icon-512.png'];
+const SHELL = ['./', 'index.html', 'offline.html', 'manifest.webmanifest', 'assets/app/icon-192.png', 'assets/app/icon-512.png', 'assets/app/icon-512-round.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -70,7 +71,17 @@ const filmFetch = async req => {
 const networkFirst = async req => {
   const cache = await caches.open(VERSION);
   try { const res = await fetch(req); if (res.ok) cache.put(req, res.clone()).catch(() => {}); return res; }
-  catch (e) { return (await cache.match(req, {ignoreSearch: true})) || (await cache.match('index.html')) || Response.error(); }
+  catch (e) {
+    const hit = await cache.match(req, {ignoreSearch: true});
+    if (hit) return hit;
+    /* the home page falls back to the saved app. Any other page that was never saved (a film menu page, privacy, support)
+       gets the offline page instead of the browser's error screen, with its links pointed back at the home page */
+    const home = new URL(self.registration.scope).pathname, path = new URL(req.url).pathname;
+    if (path === home || path === home + 'index.html') { const app = await cache.match('index.html'); if (app) return app; }
+    const off = await cache.match('offline.html');
+    if (off && req.mode === 'navigate') return new Response((await off.text()).split('__HOME__').join(home), {headers: {'Content-Type': 'text/html; charset=utf-8'}});
+    return Response.error();
+  }
 };
 const staleWhileRevalidate = async (req, e) => {
   const cache = await caches.open(VERSION);

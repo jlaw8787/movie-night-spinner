@@ -94,7 +94,7 @@ let html = rd('index.html');
 html = html.replace(/(src|href)="((?:assets\/fonts\/)?[\w.-]+\.(?:js|css))(\?v=[\w_]+)?"/g, (m, a, f) => fs.existsSync(path.join(root, f)) ? `${a}="${f}?v=${hash(f)}"` : m);
 fs.writeFileSync(path.join(root, 'index.html'), html);
 let sw = rd('sw.js');
-const ver = crypto.createHash('sha1').update(html + rd('app.js') + rd('formats-core.js') + rd('films.js')).digest('hex').slice(0, 8);
+const ver = crypto.createHash('sha1').update(html + rd('app.js') + rd('formats-core.js') + rd('films.js') + rd('offline.html') + rd('manifest.webmanifest')).digest('hex').slice(0, 8);
 sw = sw.replace(/const VERSION = '[^']*'/, `const VERSION = 'mns-${ver}'`);
 fs.writeFileSync(path.join(root, 'sw.js'), sw);
 console.log(`films ${lite.length}, editions ${lite.filter(f => f.e).length}, missing recipes ${missing}`);

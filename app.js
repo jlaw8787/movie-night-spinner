@@ -5600,6 +5600,33 @@ setList();size();renderHist();scalePreview();renderWeek();renderMotw();
 try{document.documentElement.style.setProperty("--grainTile",`url("${noiseTile()}")`)}catch(e){}
 /* the app carries every file already and Android serves it from https://localhost, so app mode never registers the worker */
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!globalThis.REEL_APP)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+/* add to home screen: a gentle note from the second visit on, at the box office only, once the welcome card is done and nothing else is open.
+   Chrome and Edge get a real Add button (their install prompt). iPhone and iPad Safari get the two taps to do it. Other browsers can't install, so no note.
+   Not now or Got it means never again on this device; installing means never again. Visits are counted once per browser session. Nothing leaves the device */
+{const A2HS="mns-a2hs";let ask=null,shown=false;
+ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+ const installed=()=>matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||navigator.standalone===true;
+ const ua=navigator.userAgent,ios=(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))&&/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+ let visits=+get("mns-visits")||0;try{if(!sessionStorage.getItem("mns-visit-on")){sessionStorage.setItem("mns-visit-on","1");visits++;set("mns-visits",String(visits))}}catch(e){}
+ const busy=()=>!!document.querySelector("dialog[open],.welcome,[aria-modal=true]:not([hidden])")||$("viewWheel").hidden||document.visibilityState!=="visible";
+ const offer=()=>{
+  if(shown||globalThis.REEL_APP||installed()||get(A2HS)||visits<2||!get("mns-welcome")||!(ask||ios))return;
+  if(busy())return void setTimeout(offer,4000);
+  shown=true;
+  const n=document.createElement("aside");n.className="a2hs";n.setAttribute("aria-label","Add Reel Dinner to your home screen");
+  const phone=matchMedia("(max-width:900px)").matches;
+  n.innerHTML=`<img src="assets/app/icon-192.png" alt="" width="48" height="48"><div class="a2hs-t"><b>${phone?"Add it to your home screen":"Install Reel Dinner"}</b><span>${ios?"Tap Share, then Add to Home Screen. Menus you've opened work offline.":phone?"Opens full screen. Menus you've opened work offline.":"It opens in its own window, and menus you've opened work offline."}</span></div><div class="a2hs-b">${ios?"":`<button class="btn primary" type="button" data-a="add">Add it</button>`}<button class="btn" type="button" data-a="no">${ios?"Got it":"Not now"}</button></div>`;
+  const close=v=>{if(v)set(A2HS,v);n.classList.remove("on");setTimeout(()=>n.remove(),300)};
+  n.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+   if(b.dataset.a==="add"&&ask){const p=ask;ask=null;try{await p.prompt();const r=await p.userChoice;close(r&&r.outcome==="accepted"?"installed":"no")}catch(err){close("no")}}else close("no")});
+  n.addEventListener("keydown",e=>{if(e.key==="Escape")close("no")});
+  document.body.appendChild(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.add("on")));
+ };
+ addEventListener("beforeinstallprompt",e=>{if(globalThis.REEL_APP||get(A2HS)||visits<2)return;e.preventDefault();ask=e;setTimeout(offer,8000)});
+ addEventListener("appinstalled",()=>{set(A2HS,"installed");const n=document.querySelector(".a2hs");if(n)n.remove()});
+ if(ios)addEventListener("load",()=>setTimeout(offer,8000));
+ globalThis.__a2hs={offer,visits:()=>visits};
+}
 /* offline: once the page has settled, the worker saves every film's menu, the layouts and the dish lists in the background (about 4 MB over the wire),
    and the candy bar and Galaxy Video photos load once, so a spin works anywhere with no signal. Skipped when the phone is set to save data */
 function warmOffline(reg){
