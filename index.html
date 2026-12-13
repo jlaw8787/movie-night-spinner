@@ -3532,6 +3532,16 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
 @media (hover:hover){.ch-st:hover{border-color:#d9a441;background:linear-gradient(180deg,rgba(217,164,65,.2),rgba(255,255,255,.03))}}
 .ch-see{display:flex;width:100%;justify-content:center;margin-top:12px;min-height:52px}
 .ch-menu{cursor:zoom-in}
+/* Review 4: the big word gets the top of the header to itself, the poster and printed menu tuck in just under it,
+   so the full title reads on every screen. The number tiles line up along the top. */
+.ch-hero{height:calc(var(--bigH,120px)*.86 + 300px)}
+.ch-big{top:14px}
+.ch-poster{top:calc(14px + var(--bigH,120px)*.86)}
+.ch-menu{top:calc(14px + var(--bigH,120px)*.86 + 40px)}
+.ch-hero .ch-big.line{z-index:1}
+.ch-stats>.ch-st{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left}
+.ch-st span,.ch-stats>div span{display:block}
+.acs.guest .acs-big{font-size:clamp(60px,18vw,118px)}
 /* More options, tidied: Save PDF and Lock in side by side, More options full width, and inside it even rows in three labelled groups */
 .side .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 .side .actions>.btn{width:100%;min-height:50px;justify-content:center;margin:0}
@@ -3759,10 +3769,10 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=af92bd4b" defer></script>
+<script src="cinema.js?v=b875caa0" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
-<script src="acct-cine.js?v=9d03963e" defer></script>
+<script src="acct-cine.js?v=7e90b5ce" defer></script>
 
 <dialog class="trolley settings" id="settings" aria-label="Settings" data-keep>
   <div class="trolley-in">

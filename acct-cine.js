@@ -12,9 +12,10 @@
     if(!card)return;
     card.classList.add("acs-done");
     const guest=!!card.querySelector(".mc.guest")||/guest pass/i.test(card.getAttribute("aria-label")||card.textContent||"");
-    const word=guest?"GUEST":card.classList.contains("acct-tix")?"ADMIT":"MEMBER";
-    const st=doc.createElement("div");st.className="acs"+(card.classList.contains("acct-mc")?" gv":"");
-    st.innerHTML=`<div class="acs-big" aria-hidden="true">${word}</div><div class="acs-tilt"></div><div class="acs-big line" aria-hidden="true">${word}</div>`;
+    /* a guest pass already says GUEST PASS on the heading and the ticket, so the stage just says welcome, once */
+    const word=guest?"WELCOME":card.classList.contains("acct-tix")?"ADMIT":"MEMBER";
+    const st=doc.createElement("div");st.className="acs"+(card.classList.contains("acct-mc")?" gv":"")+(guest?" guest":"");
+    st.innerHTML=`<div class="acs-big" aria-hidden="true">${word}</div><div class="acs-tilt"></div>${guest?"":`<div class="acs-big line" aria-hidden="true">${word}</div>`}`;
     card.parentNode.insertBefore(st,card);
     st.querySelector(".acs-tilt").appendChild(card);
     const sh=doc.createElement("span");sh.className="acs-shine";sh.setAttribute("aria-hidden","true");

@@ -31,6 +31,15 @@
     const len=el.textContent.replace(/\s/g,"").length,top=len<=4?Math.round(cap*1.35):cap;
     el.style.fontSize=top+"px";const w=el.scrollWidth,t=box.clientWidth*.94;
     if(w>t)el.style.fontSize=Math.max(36,Math.floor(top*t/w))+"px";
+    /* film header: the poster and printed menu sit just under the big word so the whole word reads */
+    if(el.classList.contains("ch-big")&&!el.classList.contains("line")){const h=el.closest(".cine-head");if(h){h.style.setProperty("--bigH",parseFloat(el.style.fontSize)+"px");fitHero(h)}}
+  }
+  /* the header is as tall as the poster and printed menu need, no dead space under a wide menu, no cut-off tall one */
+  function fitHero(h){
+    const hero=h&&h.querySelector(".ch-hero");if(!hero||h.hidden)return;
+    const top=hero.getBoundingClientRect().top;let low=0;
+    h.querySelectorAll(".ch-poster:not([hidden]) img,.ch-menu:not([hidden]) img").forEach(i=>{if(i.complete&&i.naturalWidth){const b=i.getBoundingClientRect().bottom-top;if(b>low)low=b}});
+    if(low>0)hero.style.height=Math.min(Math.round(low+22),parseFloat(getComputedStyle(h).getPropertyValue("--bigH")||120)*.86+440)+"px";
   }
   function fitAll(){
     doc.querySelectorAll(".cine-big").forEach(b=>fitBig(b,300,cine));
@@ -203,6 +212,7 @@
     const st=q(".ch-still");if(c.s){st.src="https://image.tmdb.org/t/p/w780"+c.s;st.hidden=false}else st.hidden=true;
     {const bw=bigWord(f.title);head.querySelectorAll(".ch-big").forEach(b=>{b.textContent=bw;b.setAttribute("style",bigFit(bw,210))})}
     const pi=q(".ch-poster img"),ps=poster(f);pi.src=ps;pi.alt=f.title+" poster";q(".ch-poster").hidden=!ps;
+    q(".ch-hero").style.height="";head.querySelectorAll(".ch-hero img").forEach(i=>i.onload=()=>setTimeout(()=>fitHero(head),30));
     const mi=q(".ch-menu img");mi.src="assets/menu-previews/"+slugOf(f)+".jpg";mi.alt=f.title+" printed menu";q(".ch-menu").hidden=false;mi.onerror=()=>{q(".ch-menu").hidden=true};
     q(".ch-kick").textContent=[f.year,c.v].filter(Boolean).join(" · ");
     q(".ch-title").textContent=f.title;q(".ch-y").textContent=f.year;
