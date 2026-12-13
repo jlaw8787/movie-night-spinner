@@ -3913,6 +3913,59 @@ dialog.trolley[aria-label="Double feature"] .df .acts button:last-child:nth-chil
 @media (max-width:420px){dialog.trolley[aria-label="Double feature"] .df .acts button,dialog.mystery .acts button{letter-spacing:.06em;padding:0 10px}}
 #viewWheel .controls #mysBtn.on{background:#d9a441;color:#1d1404;box-shadow:none}
 @media (prefers-reduced-motion:reduce){dialog.trolley[aria-label="Double feature"] .df .acts button,dialog.mystery .acts button,dialog.mystery .my-dish,dialog.trolley[aria-label="Double feature"] .df .df-g button{transition:none}}
+/* ===== Cinematic upgrade, step 13: Settings and Request a movie on the night stage. Dark glass card, Anton title, Oswald brass section labels,
+   gold switches, brass-edged fields, ghost pill buttons, gold Send request. Reset everything keeps its red warning. What everything does is unchanged. ===== */
+dialog.settings{background:rgba(8,3,5,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.settings .trolley-in{color:#f4ede3;border:0;border-radius:18px;padding:22px 20px 24px;
+  background:radial-gradient(90% 50% at 50% 0,rgba(217,164,65,.14),transparent 70%),#140a0d;box-shadow:inset 0 0 0 1px rgba(217,164,65,.38),0 24px 60px rgba(0,0,0,.7)}
+dialog.settings h3{font:400 clamp(30px,8vw,42px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4ede3;margin:0}
+dialog.settings .x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);font:400 26px/1 var(--f-body);display:grid;place-items:center;padding:0 0 2px;transition:background .2s,box-shadow .2s}
+dialog.settings .x:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
+dialog.settings .x:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px;border-radius:50%}
+dialog.settings h4{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441;margin:22px 0 4px}
+dialog.settings .set-row{min-height:56px;border-bottom:1px solid rgba(217,164,65,.16);color:#f4ede3}
+dialog.settings .tp{color:#c4b3a4;font-size:14px;line-height:1.45}
+dialog.settings .set-chk input,dialog.settings .set-row .toggle{--sw-off:rgba(244,237,227,.1);--sw-on:#d9a441;--sw-knob:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.45)}
+dialog.settings .set-chk input:checked,dialog.settings .set-row .toggle[aria-pressed=true]{--sw-knob:#1d1404;box-shadow:0 0 14px rgba(217,164,65,.35)}
+dialog.settings .set-row .toggle:focus-visible,dialog.settings .set-chk input:focus-visible{outline:2px solid #ffe3a1;outline-offset:3px}
+dialog.settings .set-row select{min-height:48px;border:0;border-radius:14px;padding:0 40px 0 14px;font:400 16px/1.2 var(--f-body);color:#f4ede3;background-color:rgba(244,237,227,.05);
+  background-image:linear-gradient(45deg,transparent 50%,#d9a441 50%),linear-gradient(-45deg,transparent 50%,#d9a441 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;
+  box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+dialog.settings .set-row select option{background:#1a0f12;color:#f4ede3}
+dialog.settings .set-row select:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.settings .set-g .pl-b{border:0;background:transparent;color:#d9a441;box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);transition:background .2s}
+dialog.settings .set-g .pl-b:hover{background:rgba(217,164,65,.12)}
+dialog.settings .set-g .pl-b:active{transform:scale(.95)}
+dialog.settings .set-g .pl-b:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.settings .set-g output{font:400 26px/1 Anton,Impact,sans-serif;color:#f4ede3}
+dialog.settings .set-acts{gap:10px;margin-top:12px}
+dialog.settings .set-acts button{min-height:50px;padding:0 12px;border:0;border-radius:26px;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);
+  font:600 12.5px/1.15 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,box-shadow .2s,transform .15s}
+dialog.settings .set-acts button:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#fff}
+dialog.settings .set-acts button:active{transform:scale(.97)}
+dialog.settings .set-acts button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.settings .set-acts .danger{color:#ff8f8a;box-shadow:inset 0 0 0 1px rgba(229,72,77,.7)}
+dialog.settings .set-acts .danger:hover{background:rgba(229,72,77,.12);box-shadow:inset 0 0 0 1px #e5484d;color:#ffb3ae}
+dialog.settings .set-acts .danger.arm{background:#c62a2f;color:#fff;box-shadow:none}
+/* Request a movie */
+dialog.reqm .set-top{gap:12px}
+dialog.reqm label{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.24em;color:#d9a441;margin:16px 0 6px}
+dialog.reqm label small{font:400 12px/1 var(--f-body);letter-spacing:0;color:#c4b3a4}
+dialog.reqm input[type=text],dialog.reqm input[type=number],dialog.reqm textarea{min-height:52px;border:0;border-radius:14px;padding:12px 16px;background:rgba(244,237,227,.05);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+dialog.reqm textarea{min-height:96px}
+dialog.reqm input:focus-visible,dialog.reqm textarea:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.reqm .req-priv a{color:#d9a441}
+dialog.reqm .req-go{min-height:52px;border:0;border-radius:26px;background:#d9a441;color:#1d1404;box-shadow:0 10px 26px rgba(217,164,65,.28);
+  font:600 14px/1 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,transform .15s}
+dialog.reqm .req-go:hover{background:#e6b552}
+dialog.reqm .req-go:active{transform:scale(.98)}
+dialog.reqm .req-go:focus-visible,dialog.reqm .req-thanks button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.reqm .req-thanks h4{font:400 clamp(24px,6vw,30px)/1.06 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#d9a441;margin:0 0 10px}
+dialog.reqm .req-thanks p{color:#c4b3a4}
+dialog.reqm .req-thanks button{min-height:50px;padding:0 28px;border:0;border-radius:26px;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);
+  font:600 13px/1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+dialog.reqm .req-thanks button:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
+@media (prefers-reduced-motion:reduce){dialog.settings .x,dialog.settings .set-acts button,dialog.settings .set-g .pl-b,dialog.reqm .req-go{transition:none}}
 </style>
 
 <div id="printArea"></div>
