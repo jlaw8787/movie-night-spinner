@@ -3542,6 +3542,14 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
 .ch-stats>.ch-st{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left}
 .ch-st span,.ch-stats>div span{display:block}
 .acs.guest .acs-big{font-size:clamp(60px,18vw,118px)}
+/* Review 4: one type family through the cinema. The old chunky board font stays in Galaxy Video only;
+   at the box office labels and buttons go Oswald and the big headings go Anton, same as the landing and film header. */
+body:not(.in-shop){--f-board:"Oswald",Impact,sans-serif}
+#viewShop,body.in-shop,dialog.acct:not(.cinema){--f-board:"Bungee",Impact,sans-serif}
+body:not(.in-shop) .mode-sw button{font-weight:600;letter-spacing:.14em;font-size:15px}
+body:not(.in-shop) :is(.mn-t,.qz-big,.mn-fb b,.qz-vs b,.mn-ve,.df h3,.trolley h3,.welcome h2){font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+body:not(.in-shop) .mn-t{text-transform:uppercase;font-size:clamp(30px,8vw,44px)}
+body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k,.where-k,.mn-stamp){font-weight:600;letter-spacing:.1em}
 /* More options, tidied: Save PDF and Lock in side by side, More options full width, and inside it even rows in three labelled groups */
 .side .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
 .side .actions>.btn{width:100%;min-height:50px;justify-content:center;margin:0}
