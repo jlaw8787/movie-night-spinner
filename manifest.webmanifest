@@ -1,14 +1,20 @@
 {
+  "id": "./",
   "name": "Reel Dinner",
   "short_name": "Reel Dinner",
   "description": "Spin for a film and get a themed menu, prep sheet and shopping list for four.",
+  "lang": "en-AU",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0d0508",
   "theme_color": "#5a0f1f",
+  "categories": ["food", "entertainment", "lifestyle"],
   "icons": [
-    {"src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app/icon-512-round.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
