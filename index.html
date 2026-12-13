@@ -3466,6 +3466,23 @@ body.in-shop .cine-head{display:none!important}
   .gv-aisle{flex-basis:340px}
 }
 @media (prefers-reduced-motion:reduce){.gv-glow,.gv-logo,.gv-open{animation:none}.gv-vhs{transition:none}}
+/* ===== Cinematic upgrade, step 5: Match night and Quiz night stages (stage-modes.js). Own glow per mode, giant word behind, real posters floating. ===== */
+.mstage{position:relative;width:100%;max-width:640px;box-sizing:border-box;align-self:stretch;margin-inline:auto;height:clamp(330px,48svh,440px);margin-top:14px;margin-bottom:6px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(var(--mg),.42),rgba(var(--mg),.06) 70%,transparent),#0d0508;isolation:isolate;box-shadow:0 0 0 1px rgba(var(--mg),.35),0 24px 50px rgba(0,0,0,.55)}
+.mstage[hidden]{display:none}
+.ms-glow{position:absolute;inset:-25%;background:radial-gradient(40% 35% at 30% 40%,rgba(var(--mg),.35),transparent 70%),radial-gradient(35% 30% at 72% 60%,rgba(217,164,65,.18),transparent 70%);filter:blur(30px);animation:msDrift 14s ease-in-out infinite alternate;z-index:-1}
+@keyframes msDrift{to{transform:translate(4%,-3%) scale(1.06)}}
+.ms-big{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:400 clamp(110px,36vw,240px)/1 "Anton",Impact,sans-serif;letter-spacing:.01em;white-space:nowrap;color:rgba(var(--mg),.2);pointer-events:none}
+.ms-big.line{top:auto;bottom:18%;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.4);font-size:clamp(80px,26vw,170px)}
+.ms-fan{position:absolute;left:50%;top:46%;width:1px;height:1px;z-index:2}
+.ms-card{position:absolute;left:-62px;top:-96px;width:124px;height:186px;border-radius:10px;overflow:hidden;box-shadow:0 26px 40px rgba(0,0,0,.6),0 0 0 1px rgba(244,237,227,.18);transform:translateX(calc(var(--o) * 92px)) rotate(calc(var(--o) * 10deg)) translateY(calc(var(--o) * var(--o) * 14px));animation:msFloat 6s ease-in-out var(--d) infinite;z-index:calc(5 - var(--o) * var(--o))}
+.ms-card img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes msFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.ms-keep{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) rotate(-8deg);padding:5px 12px;border:2px solid #f2c14e;border-radius:6px;font:400 15px/1 "Anton",Impact,sans-serif;letter-spacing:.14em;color:#f2c14e;background:rgba(13,5,8,.6);box-shadow:0 0 18px rgba(242,193,78,.45)}
+.ms-q{position:absolute;inset:0;display:grid;place-items:center;font:400 96px/1 "Anton",Impact,sans-serif;color:#f4ede3;background:rgba(40,20,80,.55);text-shadow:0 0 30px rgba(var(--mg),.9);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ms-cap{position:absolute;left:0;right:0;bottom:16px;z-index:4;text-align:center;padding:0 18px}
+.ms-cap span{font:500 12px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d9a441}
+.ms-cap p{margin:6px 0 0;font:400 15px/1.35 "Jost",var(--f-body);color:#f4ede3}
+@media (prefers-reduced-motion:reduce){.ms-glow,.ms-card{animation:none}}
 </style>
 
 <div id="printArea"></div>
@@ -3677,6 +3694,7 @@ body.in-shop .cine-head{display:none!important}
 <script src="quiz.js?v=cbe30965" defer></script>
 <script src="cinema.js?v=61537eec" defer></script>
 <script src="galaxy-cine.js?v=1" defer></script>
+<script src="stage-modes.js?v=1" defer></script>
 
 <dialog class="trolley settings" id="settings" aria-label="Settings" data-keep>
   <div class="trolley-in">
