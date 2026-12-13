@@ -29,8 +29,14 @@
   function fitBig(el,cap,frame){
     const box=frame||el.offsetParent||el.parentNode;if(!box||!box.clientWidth||!el.textContent)return;
     const len=el.textContent.replace(/\s/g,"").length,top=len<=4?Math.round(cap*1.35):cap;
+    el.style.removeProperty("letter-spacing");el.style.removeProperty("padding-left");
     el.style.fontSize=top+"px";const w=el.scrollWidth,t=box.clientWidth*.94;
     if(w>t)el.style.fontSize=Math.max(36,Math.floor(top*t/w))+"px";
+    /* a tiny word like IT can end up no wider than the poster and hide behind it: spread the letters
+       so they show either side (important, so the drop-in letter spacing can't undo it) */
+    const po=el.parentNode&&el.parentNode.querySelector(".cine-poster:not([hidden]),.crv-poster:not([hidden])");
+    if(po&&len>1){const pw=po.getBoundingClientRect().width,want=Math.min(t,pw*1.7),w2=el.scrollWidth,ls=Math.round((want-w2)/(len-1));
+      if(pw&&ls>2){el.style.setProperty("letter-spacing",ls+"px","important");el.style.paddingLeft=ls+"px"}}
     /* film header: the poster and printed menu sit just under the big word so the whole word reads */
     if(el.classList.contains("ch-big")&&!el.classList.contains("line")){const h=el.closest(".cine-head");if(h){h.style.setProperty("--bigH",parseFloat(el.style.fontSize)+"px");fitHero(h)}}
   }
@@ -51,6 +57,8 @@
   doc.addEventListener("animationend",e=>{const t=e.target;if(!t||!t.classList)return;
     if(t.classList.contains("ch-big"))fitBig(t,210);else if(t.classList.contains("crv-big"))fitBig(t,300,rv);else if(t.classList.contains("cine-big"))fitBig(t,300,cine)},true);
   if(doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(()=>setTimeout(fitAll,50));
+  /* Anton can arrive after fonts.ready has already settled, so measure again when it lands */
+  if(doc.fonts&&doc.fonts.addEventListener)doc.fonts.addEventListener("loadingdone",()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,60)});
 
   /* glow from the film's palette accent, lifted so it reads on a dark stage */
   function glowOf(hex){
