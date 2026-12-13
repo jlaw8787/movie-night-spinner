@@ -3565,6 +3565,110 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 .side .actions>#print:not([hidden])~#weekSet{grid-column:1 / -1}
 .side .actions .more-menu #lightBtn,.side .actions .more-menu #copy{grid-column:1 / -1}
 .side .actions .more-menu:has(#foldPdf:not([hidden])) #lightBtn{grid-column:auto}
+/* ===== Cinematic upgrade, step 7: the candy bar (candy-cine.js). A dark stage like the landing: giant CANDY behind a floating popcorn box,
+   outline BAR over the top, tonight's snacks floating either side, glowing in tonight's film colour (--kg).
+   Tonight's combos become big swipe cards, the whole counter goes onto dark cards. What adding does is unchanged. ===== */
+#viewCrave.kb-on{--kg:217,164,65;background:radial-gradient(90% 40% at 50% 0,rgba(var(--kg),.10),transparent 70%),#0d0508!important;box-shadow:inset 0 0 0 1px rgba(217,164,65,.22)!important;color:#f4ede3}
+.kb-stage{position:relative;margin:-14px -14px 18px;height:clamp(540px,80svh,700px);overflow:hidden;border-radius:16px 16px 0 0;background:#0d0508;isolation:isolate}
+.kb-glow{position:absolute;inset:0;z-index:0;background:radial-gradient(62% 44% at 50% 36%,rgba(var(--kg),.55),rgba(var(--kg),.12) 55%,transparent 80%);transition:background 1s ease}
+.kb-stage .cine-grain{z-index:7}
+.kb-big{position:absolute;left:50%;top:5%;z-index:1;transform:translateX(-50%);white-space:nowrap;font:400 clamp(110px,31vw,300px)/.9 Anton,Impact,sans-serif;letter-spacing:.02em;color:rgba(var(--kg),.92);pointer-events:none;animation:kbIn .9s cubic-bezier(.2,.8,.2,1) both}
+.kb-big.line{top:33%;z-index:3;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.62);filter:drop-shadow(0 0 12px rgba(var(--kg),.45));font-size:clamp(130px,40vw,360px);animation-delay:.12s}
+@keyframes kbIn{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
+.kb-float{position:absolute;left:50%;top:14%;height:46%;width:min(100%,640px);transform:translateX(-50%);z-index:2;pointer-events:none}
+.kb-pop{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));animation:kbFloat 6s ease-in-out infinite}
+.kb-side{position:absolute;bottom:8%;width:clamp(84px,25vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 22px 40px rgba(0,0,0,.7),0 0 0 3px rgba(244,237,227,.9),0 0 40px rgba(var(--kg),.45);animation:kbFloat 7s ease-in-out infinite;background:#1a0f12}
+.kb-side:empty{display:none}
+.kb-side img{width:100%;height:100%;object-fit:cover;display:block}
+.kb-side.a{left:4%;--r:-8deg;animation-delay:-2s}
+.kb-side.b{right:4%;bottom:22%;--r:9deg;animation-delay:-4.5s}
+@keyframes kbFloat{0%,100%{transform:translateY(0) rotate(var(--r,-3deg))}50%{transform:translateY(-14px) rotate(calc(var(--r,-3deg) + 2deg))}}
+.kb-fade{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:4;background:linear-gradient(transparent,#0d0508 62%);pointer-events:none}
+.kb-copy{position:absolute;left:20px;right:20px;bottom:26px;z-index:6;max-width:560px}
+.kb-kick{margin:0;font:500 11px/1.3 Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--kg))}
+.kb-h{margin:8px 0 6px;font:400 clamp(32px,8.5vw,56px)/1.04 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f4ede3;text-wrap:balance;text-transform:none}
+.kb-h span{color:rgb(var(--kg))}
+.kb-line{margin:0 0 18px;max-width:440px;font:400 15px/1.45 var(--f-body);color:#c4b3a4}
+.kb-actions{display:flex;gap:10px;max-width:520px}
+@media (min-width:760px){
+  .kb-stage{height:clamp(560px,74svh,660px)}
+  .kb-big{font-size:clamp(150px,20vw,290px)}
+  .kb-big.line{top:36%;font-size:clamp(170px,24vw,330px)}
+  .kb-float{left:66%;top:10%;height:60%;width:min(60%,680px)}
+  .kb-side.a{left:2%;bottom:6%}.kb-side.b{right:2%;bottom:34%}
+  .kb-big.line{left:66%;top:40%;-webkit-text-stroke-width:2.5px}
+  .kb-glow{background:radial-gradient(50% 50% at 64% 40%,rgba(var(--kg),.5),rgba(var(--kg),.1) 55%,transparent 80%)}
+  .kb-copy{left:40px;bottom:40px}
+}
+@media (prefers-reduced-motion:reduce){.kb-pop,.kb-side{animation:none}.kb-big{animation:none}}
+/* the old board title is now the stage, so the board keeps just its prices */
+#viewCrave.kb-on .sc{background:transparent;box-shadow:none;padding:0;margin:0 0 14px;gap:30px}
+#viewCrave.kb-on .scb-top{display:none}
+#viewCrave.kb-on .sc-k{font:500 12px/1.3 Oswald,sans-serif;letter-spacing:.24em;color:rgb(var(--kg))}
+#viewCrave.kb-on .sc-k span{color:#c4b3a4;letter-spacing:.14em}
+/* tonight's combos: big dark cards, a fan of snack photos, the price big in Anton */
+#viewCrave.kb-on .scc-list{gap:16px}
+#viewCrave.kb-on .scc-card{position:relative;padding:0 18px 18px;border-radius:18px;border:1px solid rgba(244,237,227,.12);background:radial-gradient(90% 60% at 50% 0,rgba(var(--kg),.28),transparent 75%),#1a0d10;box-shadow:0 24px 50px -18px rgba(0,0,0,.8);overflow:hidden;gap:6px}
+#viewCrave.kb-on .scc-card.hot{background:radial-gradient(90% 60% at 50% 0,rgba(var(--kg),.5),transparent 75%),#22100f;border-color:rgba(var(--kg),.7);box-shadow:0 0 0 1px rgba(var(--kg),.35),0 24px 50px -18px rgba(0,0,0,.8),0 0 50px -10px rgba(var(--kg),.5)}
+#viewCrave.kb-on .scc-card.on{border-color:#d9a441}
+#viewCrave.kb-on .scc-pics{position:relative;display:block;height:176px;margin:0 -18px 4px;padding:0}
+#viewCrave.kb-on .scc-ph{position:absolute;left:50%;top:26px;width:120px;height:120px;margin-left:-60px;border-radius:16px;overflow:hidden;transform:translateX(calc(var(--o)*78px)) rotate(calc(var(--o)*9deg)) translateY(calc(var(--o)*var(--o)*10px));box-shadow:0 18px 30px rgba(0,0,0,.6),0 0 0 3px rgba(244,237,227,.92);z-index:calc(2 - var(--o)*var(--o));background:#2a1a10}
+#viewCrave.kb-on .scc-pic{width:100%;height:100%;border:0;border-radius:0;margin:0;object-fit:cover;box-shadow:none;display:block}
+#viewCrave.kb-on .scc-no{margin:0;font:500 11px/1 Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--kg))}
+#viewCrave.kb-on .scc-n{margin:2px 0 0;font:400 30px/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4ede3}
+#viewCrave.kb-on .scc-d,#viewCrave.kb-on .scc-card.hot .scc-d{color:#c4b3a4;font-size:14.5px}
+#viewCrave.kb-on .scc-s{color:#e7c069}
+#viewCrave.kb-on .scc-foot{padding-top:14px;border-top:1px solid rgba(244,237,227,.1);margin-top:auto}
+#viewCrave.kb-on .scc-p,#viewCrave.kb-on .scc-card.hot .scc-p{font:400 44px/.95 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f4ede3}
+#viewCrave.kb-on .scc-p small,#viewCrave.kb-on .scc-card.hot .scc-p small{font:500 11px/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--kg));margin-top:7px}
+#viewCrave.kb-on .scc-add,#viewCrave.kb-on .scc-card.hot .scc-add{min-height:50px;padding:0 22px;border-radius:25px;font:600 13.5px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:#d9a441;border:0;color:#1d1404}
+#viewCrave.kb-on .scc-add[aria-pressed="true"]{background:#f4ede3;color:#1d1404}
+/* the glass case on the same dark cards as the counter */
+#viewCrave.kb-on .scg-list{border:1px solid rgba(244,237,227,.12);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 40%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#viewCrave.kb-on .scg-item{background:#1a0d10;color:#f4ede3;border-radius:14px;border:1px solid rgba(244,237,227,.1)}
+#viewCrave.kb-on .scg-item.on{box-shadow:0 0 0 2px rgba(var(--kg),.8)}
+#viewCrave.kb-on .scg-n{font:400 18px/1.1 Anton,Impact,sans-serif;letter-spacing:.02em;color:#f4ede3}
+#viewCrave.kb-on .scg-p{font:400 22px/1 Anton,Impact,sans-serif;color:#f4ede3}
+#viewCrave.kb-on .scg-b .sc-add{border-radius:22px;border:1px solid rgba(244,237,227,.35);background:transparent;color:#f4ede3;font:600 12.5px/1 Oswald,sans-serif;letter-spacing:.1em}
+#viewCrave.kb-on .scg-b .sc-add[aria-pressed="true"]{background:#d9a441;border-color:#d9a441;color:#1d1404}
+/* the whole counter: dark cards, bigger photos, the snack types stay up top while you scroll */
+#viewCrave.kb-on .sc-more{border-color:rgba(244,237,227,.35);color:#f4ede3;font:600 13.5px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;min-height:50px;border-radius:25px;padding:0 22px}
+#viewCrave.kb-on .sc-body{background:transparent;box-shadow:none;padding:0;color:#f4ede3}
+#viewCrave.kb-on .sc-head{text-align:left;margin-bottom:6px}
+#viewCrave.kb-on .sc-t{font:400 clamp(34px,7vw,52px)/1 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f4ede3}
+#viewCrave.kb-on .sc-sub{margin:6px 0 0;color:#c4b3a4;font-size:14.5px}
+#viewCrave.kb-on .sc-sub b{color:#f4ede3}
+#viewCrave.kb-on .sc-cats{position:sticky;top:var(--topH,70px);z-index:6;margin:0 -14px 12px;padding:10px 14px;background:rgba(13,5,8,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(244,237,227,.08)}
+#viewCrave.kb-on .sc-cats button{border:1px solid rgba(244,237,227,.25);color:#f4ede3;font:600 12.5px/1 Oswald,sans-serif;letter-spacing:.1em}
+#viewCrave.kb-on .sc-cats button[aria-pressed="true"]{background:#d9a441;border-color:#d9a441;color:#1d1404}
+#viewCrave.kb-on .sc-list{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+#viewCrave.kb-on .sc-item{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid rgba(244,237,227,.1);border-radius:16px;background:#1a0d10;overflow:hidden;box-shadow:0 18px 36px -18px rgba(0,0,0,.8)}
+#viewCrave.kb-on .sc-item.on{border-color:rgba(var(--kg),.8);box-shadow:0 0 0 1px rgba(var(--kg),.5),0 0 30px -8px rgba(var(--kg),.5)}
+#viewCrave.kb-on .sc-img{width:100%;height:auto;aspect-ratio:4/3;border-radius:0;box-shadow:none}
+#viewCrave.kb-on .sc-n{padding:12px 14px 0;flex:1}
+#viewCrave.kb-on .sc-n span{font:400 19px/1.08 Anton,Impact,sans-serif;letter-spacing:.02em;color:#f4ede3}
+#viewCrave.kb-on .sc-item.on .sc-n span{color:rgb(var(--kg))}
+#viewCrave.kb-on .sc-n small{color:#a8978a;font-size:13px}
+#viewCrave.kb-on .sc-meta{padding:10px 14px 0;justify-content:space-between}
+#viewCrave.kb-on .sc-pr{font:400 24px/1 Anton,Impact,sans-serif;color:#f4ede3}
+#viewCrave.kb-on .sc-item .sc-kind.make,#viewCrave.kb-on .scg-item .sc-kind.make{background:transparent;color:#e7c069;border-color:rgba(231,192,105,.6)}
+#viewCrave.kb-on .sc-item .sc-kind.buy,#viewCrave.kb-on .scg-item .sc-kind.buy{color:#c4b3a4;border-color:rgba(196,179,164,.5)}
+#viewCrave.kb-on .sc-item .sc-add{margin:12px 14px 14px;min-height:44px;border-radius:22px;border:1px solid rgba(244,237,227,.35);background:transparent;color:#f4ede3;font:600 12.5px/1 Oswald,sans-serif;letter-spacing:.1em}
+#viewCrave.kb-on .sc-item .sc-add[aria-pressed="true"]{background:#d9a441;border-color:#d9a441;color:#1d1404}
+#viewCrave.kb-on .sc-bar{background:#1d1404;border:1px solid rgba(217,164,65,.5)}
+#viewCrave.kb-on .sc-go{background:#d9a441;color:#1d1404;border-radius:22px}
+@media (max-width:620px){
+  #viewCrave.kb-on .sc{margin-left:0;margin-right:0}
+  #viewCrave.kb-on .scc-list{grid-auto-columns:86%;margin:0 -14px;padding:4px 14px 8px;scroll-padding:0 14px}
+  #viewCrave.kb-on .scc-n{font-size:28px}
+  #viewCrave.kb-on .sc-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #viewCrave.kb-on .sc-n{padding:10px 10px 0}
+  #viewCrave.kb-on .sc-n span{font-size:17px}
+  #viewCrave.kb-on .sc-meta{padding:8px 10px 0;flex-wrap:wrap;gap:6px}
+  #viewCrave.kb-on .sc-pr{font-size:21px}
+  #viewCrave.kb-on .sc-item .sc-add{margin:10px}
+}
+
 </style>
 
 <div id="printArea"></div>
@@ -3773,12 +3877,13 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=70514d38" defer></script>
+<script src="app.js?v=bde9d73b" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=b875caa0" defer></script>
+<script src="cinema.js?v=16df2c77" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
+<script src="candy-cine.js?v=c145fcd9" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
 <script src="acct-cine.js?v=7e90b5ce" defer></script>
 

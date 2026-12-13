@@ -64,6 +64,9 @@
     return [hue(h+1/3),hue(h),hue(h-1/3)].map(v=>Math.round(v*255)).join(",");
   }
 
+  /* shared with the candy bar stage, so it glows in the same colour as the film */
+  window.cineGlowOf=glowOf;
+
   function poster(f){const p=typeof TMDB_POSTERS!=="undefined"&&TMDB_POSTERS[fid(f)];return p?"https://image.tmdb.org/t/p/w500"+p:""}
 
   /* tonight's line-up: the film you last locked in (if any) up front, then eight picked fresh each day */
