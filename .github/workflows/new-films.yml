@@ -12,13 +12,13 @@ jobs:
   lookup:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: wip/new-films
       - name: Already done?
         id: done
         run: if [ -f wip/newfilms/tmdb.json ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: steps.done.outputs.skip != '1'
         with:
           python-version: '3.12'
