@@ -53,9 +53,10 @@
     if(!show)return;
     box.innerHTML=secs.map((s,i)=>{
       const n=s.dataset.name,c=+s.dataset.count||0;
-      const imgs=[...s.querySelectorAll(".shelf .tape img")].slice(0,3).map(im=>im.getAttribute("src"));
+      /* covers from the poster list itself (the shelf may still be showing its lazy-load placeholder), same size the tapes use */
+      const imgs=[...s.querySelectorAll(".shelf .tape[data-id]")].map(t=>{const p=typeof TMDB_POSTERS!=="undefined"&&TMDB_POSTERS[t.dataset.id];return p?"https://image.tmdb.org/t/p/w185"+p:""}).filter(Boolean).slice(0,3);
       const k=imgs.length;
-      const fan=imgs.map((src,j)=>{const o=j-(k-1)/2;return `<span class="gv-vhs" style="--o:${o}"><img${/image\.tmdb\.org/.test(src)?' crossorigin="anonymous"':""} src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`}).join("");
+      const fan=imgs.map((src,j)=>{const o=j-(k-1)/2;return `<span class="gv-vhs" style="--o:${o}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`}).join("");
       return `<button type="button" class="gv-aisle" data-go="${esc(n)}" style="--ac:${acOf(n,i)}"><span class="gv-an">${esc(n)}</span><span class="gv-ac">${c} tape${c==1?"":"s"}</span><span class="gv-fan" aria-hidden="true">${fan}</span><span class="gv-go">Walk down this aisle</span></button>`;
     }).join("");
   }

@@ -38,6 +38,9 @@
     doc.querySelectorAll(".ch-big").forEach(b=>fitBig(b,210));
   }
   let fitT=0;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,120)});
+  /* the drop-in animation runs with wide letter spacing, so measure again once it has landed */
+  doc.addEventListener("animationend",e=>{const t=e.target;if(!t||!t.classList)return;
+    if(t.classList.contains("ch-big"))fitBig(t,210);else if(t.classList.contains("crv-big"))fitBig(t,300,rv);else if(t.classList.contains("cine-big"))fitBig(t,300,cine)},true);
   if(doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(()=>setTimeout(fitAll,50));
 
   /* glow from the film's palette accent, lifted so it reads on a dark stage */
@@ -157,7 +160,7 @@
   }
   function hideReveal(){if(rv.hidden)return;rv.hidden=true;rv.classList.remove("landed");doc.documentElement.classList.remove("crv-open");
     doc.querySelectorAll("[data-crv-inert]").forEach(el=>{el.inert=false;delete el.dataset.crvInert});
-    if(lastFocus&&lastFocus.focus&&lastFocus!==doc.body)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+    const back=lastFocus&&lastFocus.focus&&lastFocus!==doc.body&&lastFocus.isConnected?lastFocus:$("spin");if(back)try{back.focus({preventScroll:true})}catch(e){}}
 
   function wireReveal(){
     doc.body.appendChild(rv);
@@ -214,6 +217,7 @@
       cookCount(f);}).catch(()=>{});
     head.hidden=false;
     requestAnimationFrame(()=>head.querySelectorAll(".ch-big").forEach(b=>fitBig(b,210)));
+    setTimeout(()=>head.querySelectorAll(".ch-big").forEach(b=>fitBig(b,210)),1300);
   }
   function cookCount(f){
     try{if(typeof ensureExact!=="function"||typeof planDishes!=="function")return;

@@ -3532,6 +3532,21 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
 @media (hover:hover){.ch-st:hover{border-color:#d9a441;background:linear-gradient(180deg,rgba(217,164,65,.2),rgba(255,255,255,.03))}}
 .ch-see{display:flex;width:100%;justify-content:center;margin-top:12px;min-height:52px}
 .ch-menu{cursor:zoom-in}
+/* More options, tidied: Save PDF and Lock in side by side, More options full width, and inside it even rows in three labelled groups */
+.side .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.side .actions>.btn{width:100%;min-height:50px;justify-content:center;margin:0}
+.side .actions>#print:not([hidden]){grid-column:span 1}
+.side .actions>details.more{grid-column:1 / -1;display:block}
+.side .actions>details.more>summary{width:100%;min-height:50px;justify-content:center;box-sizing:border-box}
+.side .actions>details.more[open]{display:block}
+.side .actions .more-menu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;padding:14px 12px 12px;border:1px solid rgba(217,164,65,.3);border-radius:16px;background:rgba(13,5,8,.55)}
+.side .actions .more-menu .btn{width:100%;min-height:46px;margin:0;justify-content:center;text-align:center;font-size:15px;line-height:1.15;padding:6px 10px;white-space:normal}
+.side .actions .more-menu .btn[hidden]{display:none}
+.mo-k{grid-column:1 / -1;margin:6px 2px 0;font:500 11px/1 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441}
+.mo-k:first-child{margin-top:0}
+.side .actions>#print:not([hidden])~#weekSet{grid-column:1 / -1}
+.side .actions .more-menu #lightBtn,.side .actions .more-menu #copy{grid-column:1 / -1}
+.side .actions .more-menu:has(#foldPdf:not([hidden])) #lightBtn{grid-column:auto}
 </style>
 
 <div id="printArea"></div>
@@ -3681,18 +3696,21 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
         <details class="more">
           <summary class="btn">More options</summary>
           <div class="more-menu">
+            <p class="mo-k">Tonight</p>
             <button class="btn" id="favBtn" type="button" aria-pressed="false">Save to favourites</button>
             <button class="btn" id="watchCurrent" type="button" aria-pressed="false" disabled>Mark as watched</button>
-            <button class="btn" id="lazyBtn" type="button" aria-pressed="false">Easy cook mode: off</button>
-            <button class="btn" id="showBtn" type="button" data-show>Start the show</button>
-            <button class="btn" id="kitBtn" type="button">Table kit</button>
-            <button class="btn" id="png" type="button">Save image</button>
-            <button class="btn" id="storyBtn" type="button">Share to story</button>
-            <button class="btn" id="feedBtn" type="button">Share as a post</button>
             <button class="btn" id="cookedBtn" type="button">I cooked it</button>
+            <button class="btn" id="showBtn" type="button" data-show>Start the show</button>
+            <p class="mo-k">In the kitchen</p>
+            <button class="btn" id="lazyBtn" type="button" aria-pressed="false">Easy cook mode: off</button>
+            <button class="btn" id="kitBtn" type="button">Table kit</button>
             <button class="btn" id="lightBtn" type="button" aria-pressed="false">Lighter print: off</button>
             <button class="btn" id="foldPdf" type="button" hidden>Print to fold (2 sides)</button>
+            <p class="mo-k">Share and save</p>
+            <button class="btn" id="png" type="button">Save image</button>
             <button class="btn" id="shareLink" type="button">Share this menu</button>
+            <button class="btn" id="storyBtn" type="button">Share to story</button>
+            <button class="btn" id="feedBtn" type="button">Share as a post</button>
             <button class="btn" id="copy" type="button">Copy text</button>
           </div>
         </details>
@@ -3741,8 +3759,8 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=c0f4144b" defer></script>
-<script src="galaxy-cine.js?v=a63d842d" defer></script>
+<script src="cinema.js?v=af92bd4b" defer></script>
+<script src="galaxy-cine.js?v=59f4a39a" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
 <script src="acct-cine.js?v=9d03963e" defer></script>
 
