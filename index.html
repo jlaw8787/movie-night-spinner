@@ -3521,6 +3521,17 @@ dialog.acct .acct-more{padding-left:12px}
 dialog.acct.cinema .acct-tier{font:500 11px/1.4 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase}
 dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialog.acct.cinema .acct-tierrow h3,dialog.acct.cinema .acct-tierrow h4{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.acs-tilt,.acs-shine{animation:none;transition:none}}
+/* See the menu, no fuss: the header's tiles are real buttons and one big button opens the whole printed menu */
+.ch-stats>.ch-st{all:unset;box-sizing:border-box;flex:1 1 0;min-width:0;position:relative;cursor:pointer;border:1px solid rgba(217,164,65,.45);border-radius:12px;padding:9px 12px 24px;background:linear-gradient(180deg,rgba(217,164,65,.12),rgba(255,255,255,.02));transition:transform .15s,border-color .15s,background .15s}
+.ch-st b{display:block;font:400 24px/1.1 Anton,Impact,sans-serif;min-height:1.1em}
+.ch-st span{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c4b3a4}
+.ch-st i{position:absolute;left:12px;bottom:7px;font:500 10px/1 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;font-style:normal;color:#d9a441}
+.ch-st i::after{content:" \203A"}
+.ch-st:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+.ch-st:active{transform:translateY(1px)}
+@media (hover:hover){.ch-st:hover{border-color:#d9a441;background:linear-gradient(180deg,rgba(217,164,65,.2),rgba(255,255,255,.03))}}
+.ch-see{display:flex;width:100%;justify-content:center;margin-top:12px;min-height:52px}
+.ch-menu{cursor:zoom-in}
 </style>
 
 <div id="printArea"></div>
@@ -3726,11 +3737,11 @@ dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialo
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=1ca02c2b" defer></script>
+<script src="app.js?v=70514d38" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=bac9b263" defer></script>
+<script src="cinema.js?v=0bc36250" defer></script>
 <script src="galaxy-cine.js?v=a63d842d" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
 <script src="acct-cine.js?v=9d03963e" defer></script>

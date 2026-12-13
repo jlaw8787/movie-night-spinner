@@ -1417,17 +1417,32 @@ function phoneView(f,spec,menu){
 $("fmtBack").addEventListener("click",()=>{phoneOn=true;applyPhone()});
 /* full size printed menu: the card itself moves into a pop-up you can zoom and pan, then goes back.
    Phones open one page at a time at fit to width: pinch to zoom, swipe or use the arrows to turn the page. */
-function openMenuZoom(trigger){
+/* See the menu, no fuss: once the film's printed menu has drawn, open it whole in the pop-up */
+function seeWholeMenu(f,trigger){
+  /* wait for this film's card to draw: it must change after the ask (unless it's already this film on screen), then sit still a moment */
+  const already=!f||(typeof current!=="undefined"&&current===f&&!!card.innerHTML.trim());
+  let changed=already,last=Date.now();const t0=last;
+  const mo=new MutationObserver(()=>{changed=true;last=Date.now()});mo.observe(card,{childList:true,subtree:true,characterData:true});
+  const tick=()=>{let ok=false;try{ok=(!f||current===f)&&changed&&!!card.innerHTML.trim()&&!document.body.classList.contains("staged")}catch(e){}
+    if(ok&&Date.now()-last>300){mo.disconnect();document.fonts.ready.then(()=>{if(tab!=="menu")setTab("menu");if(document.querySelector("dialog.mzoom[open]"))return;openMenuZoom(trigger,{whole:true});
+      /* closing it puts you back on the film's header, not somewhere down the page */
+      const d=document.querySelector("dialog.mzoom");if(d)d.addEventListener("close",()=>setTimeout(()=>{const h=$("cineHead");if(h&&!h.hidden){const y=h.getBoundingClientRect().top+scrollY-topH()-8;window.scrollTo({top:Math.max(0,y),behavior:"auto"})}},60),{once:true})});return}
+    if(Date.now()-t0<10000)setTimeout(tick,120);else mo.disconnect()};
+  setTimeout(tick,120);
+}
+/* opts.whole: the whole printed menu in one view, fitted to the screen, then pinch or +/- to read (See the menu) */
+function openMenuZoom(trigger,opts){
+  const whole=!!(opts&&opts.whole);
   if(tab!=="menu"||!card.innerHTML.trim())return;
   const land=card.classList.contains("fmt"),cw=+card.dataset.w||(land?1123:794),ch=+card.dataset.h||(land?794:1123);
   const phone=narrow();
   /* review 38: on a desktop the full size view opens where the dish notes read at 13px or more (Storm Boy opened at 9px): fit to the screen when
      that is big enough, else fit to the width and scroll down, else one panel at a time (the half view's panels), else zoomed in to pan */
   const small=!phone&&typeof cardSmallPx==="function"?cardSmallPx():0,wholeK=Math.min(1.4,(innerWidth-80)/cw,(innerHeight-120)/ch),widthK=Math.min(1.4,(innerWidth-80)/cw);
-  const deskRead=!phone&&small>0&&small<99&&wholeK*small<13;
+  const deskRead=!whole&&!phone&&small>0&&small<99&&wholeK*small<13;
   /* review 47: a card the desktop column shows a page or panel at a time opens full size with the same pages and the page buttons (Gremlins, Zoolander, Hot Shots! opened on one clipped panel with no way to turn) */
-  const deskFaces=!phone&&pvDesk?cardFaces():[];
-  const faces=phone?cardFaces():deskFaces.slice();
+  const deskFaces=!whole&&!phone&&pvDesk?cardFaces():[];
+  const faces=whole?[]:phone?cardFaces():deskFaces.slice();
   /* review 52: on a desktop, a menu shown in panels or reading views also gets a last page with the whole menu at reading size (its smallest
      text at 13px, pan to read): the pub sign and footer straddled Left side and Right side, and the hospital, prom, food court, dim sum and
      kiosk side panels only ever showed on a small overview */
@@ -1440,7 +1455,7 @@ function openMenuZoom(trigger){
   if(!phone&&faces.length>1&&small>0&&small<99&&(wholeK*Math.min(small,tiny)<12.5||cutsText()))faces.push({el:card,w:cw,h:ch,x:0,y:0,px:0,row:true,part:"whole",whole:1});
   /* 27 Nov: a desktop card shown whole whose smallest line reads under 12px at the opening zoom (the 13px Showtime cue label on Elf, Die Hard
      with a Vengeance, C.H.U.D. and A Goofy Movie at 11.6px) gets the same last page, so every line reads at 12px somewhere; the print is untouched */
-  let fit0=false;if(!phone&&!faces.length&&small>0&&small<99){const k0=deskRead?(widthK*small>=13?widthK:Math.min(2.5,13/small)):wholeK;if(k0*tiny<12){fit0=true;faces.push({el:card,w:cw,h:ch,x:0,y:0,px:0,row:true,part:"fit",cover:deskRead?0:1/* opens at the same zoom as before */},{el:card,w:cw,h:ch,x:0,y:0,px:0,row:true,part:"whole",whole:1})}}
+  let fit0=false;if(!whole&&!phone&&!faces.length&&small>0&&small<99){const k0=deskRead?(widthK*small>=13?widthK:Math.min(2.5,13/small)):wholeK;if(k0*tiny<12){fit0=true;faces.push({el:card,w:cw,h:ch,x:0,y:0,px:0,row:true,part:"fit",cover:deskRead?0:1/* opens at the same zoom as before */},{el:card,w:cw,h:ch,x:0,y:0,px:0,row:true,part:"whole",whole:1})}}
   const paged=faces.length>1;let fi=fit0?0:paged?Math.min(pvFace,faces.length-1):0;
   const fw=()=>paged?faces[fi].w:cw,fh=()=>paged?faces[fi].h:ch;
   const o=document.createElement("dialog");o.className="mzoom"+(paged?" mz-paged":"");o.setAttribute("aria-label","Printed menu, full size");
@@ -1449,7 +1464,7 @@ function openMenuZoom(trigger){
     (phone&&fw()>fh()*1.15?`<p class="mz-turn">Turn your phone sideways for a bigger view</p>`:"");
   const sc=o.querySelector(".mz-scroll"),sheet=o.querySelector(".mz-sheet");
   const home=card.nextSibling,keepT=card.style.transform;card.style.clipPath="";pvMask(null);/* review 47: the column view's clip and panel mask do not come into the full size view */sheet.appendChild(card);card.style.transformOrigin="0 0";card.style.transition="none";card.style.opacity="";
-  const fit=()=>phone?Math.min(2,((sc.clientWidth||innerWidth)-16)/fw()):paged?Math.min(1.4,(innerWidth-80)/fw(),faces[fi]&&faces[fi].cover?(innerHeight-160)/fh():9):Math.min(1.4,(innerWidth-80)/cw,(innerHeight-120)/ch);
+  const fit=()=>whole?Math.min(1.4,((sc.clientWidth||innerWidth)-16)/cw,((sc.clientHeight||innerHeight)-16)/ch):phone?Math.min(2,((sc.clientWidth||innerWidth)-16)/fw()):paged?Math.min(1.4,(innerWidth-80)/fw(),faces[fi]&&faces[fi].cover?(innerHeight-160)/fh():9):Math.min(1.4,(innerWidth-80)/cw,(innerHeight-120)/ch);
   /* the opening zoom on a desktop: big enough to read, never wider than the screen unless there is no other way */
   const readK=()=>paged&&faces[fi]&&faces[fi].whole?Math.max(fit(),Math.min(3.5,13.2/Math.min(small,tiny))):!deskRead||paged&&faces[fi]&&faces[fi].cover?fit():paged?Math.min(1.4,(innerWidth-80)/fw()):widthK*small>=13?widthK:Math.min(2.5,13/small);
   let k=1;
@@ -1472,6 +1487,10 @@ function openMenuZoom(trigger){
     sc.addEventListener("touchmove",e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const [a,b]=e.touches;set(pz.k0*gap(a,b)/pz.d,...mid(a,b))},{passive:false});
     sc.addEventListener("touchend",e=>{if(pz){if(e.touches.length<2)pz=null;sw=null;return}
       if(sw&&sw.fits&&paged&&e.changedTouches.length){const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(fi+(dx<0?1:-1))}sw=null});
+    /* double tap (or double click) to zoom in on that spot, again to fit the whole menu back on screen */
+    {let lt=0;const dz=(x,y)=>{const r=sc.getBoundingClientRect();if(k>fit()*1.3)toFit();else set(Math.max(fit()*2.6,1),x-r.left,y-r.top)};
+      sc.addEventListener("touchend",e=>{if(e.touches.length||e.changedTouches.length!==1)return;const n=Date.now(),t=e.changedTouches[0];if(n-lt<300){e.preventDefault();dz(t.clientX,t.clientY);lt=0}else lt=n},{passive:false});
+      sc.addEventListener("dblclick",e=>{e.preventDefault();dz(e.clientX,e.clientY)})}
     /* trackpad pinch on a laptop */
     sc.addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();const r=sc.getBoundingClientRect();set(k*Math.exp(-e.deltaY/200),e.clientX-r.left,e.clientY-r.top)},{passive:false})}
   o.addEventListener("click",e=>{if(e.target===o||e.target===sc)dismissModal(o)});
@@ -3426,7 +3445,7 @@ function renderMotw(){
   const sp={fmt:FMT_INDEX[f.id]},p=lobbyPoster(f);
   box.hidden=false;
   box.innerHTML=`${p?`<img alt="" src="https://image.tmdb.org/t/p/w154${ESC(p)}" loading="lazy">`:"<span></span>"}<p class="week-k">Menu of the week</p><p class="week-t${f.title.length>26?" long":""}"><span class="motw-n">${ESC(f.title)} (${f.year})</span><small>${ESC(MOTW_KIND[sp.fmt]||"A printed menu from the film")}</small></p><div class="week-acts"><button class="go" type="button" id="motwOpen">Open the menu</button><button type="button" id="motwLock">Lock it in</button></div>`;
-  $("motwOpen").addEventListener("click",()=>{setView("wheel");replay(f);addHistory(f);toMenu()});
+  $("motwOpen").addEventListener("click",()=>{setView("wheel");replay(f);addHistory(f);toMenu();seeWholeMenu(f,$("motwOpen"))});
   $("motwLock").addEventListener("click",()=>{setWeek(f);replay(f);lockAsk(f,$("weekSet"))});
 }
 function setWeek(f){week=newWeekPlan(f.id);saveWeek(true);renderWeek();updateWatchButton();if(typeof refreshPrepTime==="function")refreshPrepTime();$("status").textContent=`${f.title} is locked in for this week.`;
@@ -4286,7 +4305,7 @@ async function openCase(f){
   const close=()=>dismissModal(o);
   o.addEventListener("click",e=>{if(e.target===o)close()});
   /* the menu is one tap from any tape; renting is just for fun and never needed to see it */
-  o.querySelector(".menu-go").addEventListener("click",()=>{close();openRentalMenu(f)});
+  o.querySelector(".menu-go").addEventListener("click",()=>{close();openRentalMenu(f);seeWholeMenu(f)});
   {const rb2=o.querySelector(".rent");if(rb2)rb2.addEventListener("click",()=>{close();sfx.clunk();openSlip(f,()=>openRentalMenu(f))})}
   if(seen)wireStars(o,f,()=>renderShop());
   const rb=o.querySelector(".ret");if(rb)rb.addEventListener("click",()=>{close();openChute(f)});
