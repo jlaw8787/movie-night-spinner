@@ -233,6 +233,8 @@
     head.querySelector('.ch-st[data-go="prep"]').onclick=()=>{if(typeof setTab==="function")setTab("prep");const t=$("theatre")||doc.querySelector(".side .tabs");if(t){const y=t.getBoundingClientRect().top+scrollY-((doc.querySelector(".top")||{}).offsetHeight||0)-8;scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"})}};
     /* the film dressed behind the curtain on a first visit isn't anyone's pick yet, so no header for it */
     const check=()=>{let f=null;try{f=typeof current!=="undefined"?current:null}catch(e){}renderHead(doc.body.classList.contains("staged")?null:f)};
+    /* the floating spin bar steps aside while the film header is on screen, so it never sits over the title */
+    new IntersectionObserver(es=>es.forEach(e=>doc.body.classList.toggle("ch-in",e.isIntersecting&&!head.hidden)),{threshold:0}).observe(head);
     const pv=$("preview");if(pv)new MutationObserver(check).observe(pv,{childList:true,subtree:true});
     new MutationObserver(check).observe(doc.body,{attributes:true,attributeFilter:["class"]});
     check();
