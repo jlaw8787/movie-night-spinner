@@ -3445,7 +3445,7 @@ body.in-shop .cine-head{display:none!important}
 @keyframes gvBlink{0%,100%{opacity:1}50%{opacity:.55}}
 /* walk the aisles: one neon card per aisle, three real tapes fanned out */
 #viewShop .gv-walk{order:8;margin:26px -16px 6px}
-body.gv-deck-on #aisleNav{display:none}
+body.gv-deck-on #aisleNav,body.gv-deck-on #viewShop .sv-jump{display:none}
 .gv-h{margin:0 16px 2px;font:400 22px/1.1 "Bungee",Impact,sans-serif;color:#ffc04d}
 .gv-sub{margin:0 16px 12px;font:400 14px/1.4 "Jost",var(--f-body);color:#c9b8e6}
 .gv-deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -3498,8 +3498,8 @@ dialog.acct:not(.cinema) .acct-t,dialog.acct:not(.cinema) .acct-h{font-family:"B
 .acs::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(217,164,65,.28),transparent 70%);z-index:-1}
 .acs.gv::before{background:radial-gradient(60% 55% at 50% 50%,rgba(150,90,255,.4),transparent 70%)}
 .acs-big{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:400 clamp(88px,26vw,150px)/1 "Anton",Impact,sans-serif;white-space:nowrap;color:rgba(217,164,65,.14);pointer-events:none;z-index:-1}
-.acs-big.line{top:auto;bottom:-30px;opacity:.7;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.3);font-size:clamp(60px,18vw,104px)}
-.acs.gv .acs-big{color:rgba(255,190,60,.13);font-family:"Bungee",Impact,sans-serif}.acs.gv .acs-big.line{-webkit-text-stroke-color:rgba(120,240,230,.4);color:transparent}
+.acs-big.line{top:auto;bottom:-10px;opacity:.7;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.3);font-size:clamp(60px,18vw,104px)}
+.acs.gv .acs-big{color:rgba(255,190,60,.13);font-family:"Bungee",Impact,sans-serif;font-size:clamp(52px,16vw,110px)}.acs.gv .acs-big.line{bottom:-14px;-webkit-text-stroke-color:rgba(120,240,230,.4);color:transparent;font-size:clamp(44px,13vw,84px)}
 .acs-tilt{--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;animation:acsFloat 6s ease-in-out infinite;position:relative;z-index:2}
 @keyframes acsFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
 .acs .acct-tix,.acs .acct-mc{margin-bottom:0;filter:drop-shadow(0 28px 30px rgba(0,0,0,.6))}
@@ -3518,6 +3518,8 @@ dialog.acct.cinema .acct-tix .tx-k{font-family:"Oswald",sans-serif;font-weight:6
 dialog.acct.cinema .acct-tix .tx-n{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
 dialog.acct.cinema .acct-tix .tx-no{font-family:"Oswald",sans-serif;letter-spacing:.2em}
 dialog.acct .acct-more{padding-left:12px}
+dialog.acct.cinema .acct-tier{font:500 11px/1.4 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+dialog.acct.cinema .acct-tierrow b,dialog.acct.cinema .acct-tierrow strong,dialog.acct.cinema .acct-tierrow h3,dialog.acct.cinema .acct-tierrow h4{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
 @media (prefers-reduced-motion:reduce){.acs-tilt,.acs-shine{animation:none;transition:none}}
 </style>
 
@@ -3728,9 +3730,9 @@ dialog.acct .acct-more{padding-left:12px}
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=7e438093" defer></script>
-<script src="galaxy-cine.js?v=0acfe113" defer></script>
-<script src="stage-modes.js?v=74dda180" defer></script>
+<script src="cinema.js?v=bac9b263" defer></script>
+<script src="galaxy-cine.js?v=a63d842d" defer></script>
+<script src="stage-modes.js?v=ed64673d" defer></script>
 <script src="acct-cine.js?v=9d03963e" defer></script>
 
 <dialog class="trolley settings" id="settings" aria-label="Settings" data-keep>

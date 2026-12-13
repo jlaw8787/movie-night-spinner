@@ -24,6 +24,21 @@
   }
   /* fit the big word: about 1.15 screens wide on a phone, capped so short titles don't blow up on desktop */
   function bigFit(w,cap){const n=Math.max(3,String(w).length);return `font-size:min(${cap}px,${Math.min(34,94/(n*.5)).toFixed(1)}vw)`}
+  /* measure and fit: the word fills about 94% of its own frame (the header is narrower than the screen on desktop),
+     and short words can grow past the normal cap so they still show either side of the poster */
+  function fitBig(el,cap,frame){
+    const box=frame||el.offsetParent||el.parentNode;if(!box||!box.clientWidth||!el.textContent)return;
+    const len=el.textContent.replace(/\s/g,"").length,top=len<=4?Math.round(cap*1.35):cap;
+    el.style.fontSize=top+"px";const w=el.scrollWidth,t=box.clientWidth*.94;
+    if(w>t)el.style.fontSize=Math.max(36,Math.floor(top*t/w))+"px";
+  }
+  function fitAll(){
+    doc.querySelectorAll(".cine-big").forEach(b=>fitBig(b,300,cine));
+    doc.querySelectorAll(".crv-big").forEach(b=>fitBig(b,300,rv));
+    doc.querySelectorAll(".ch-big").forEach(b=>fitBig(b,210));
+  }
+  let fitT=0;addEventListener("resize",()=>{clearTimeout(fitT);fitT=setTimeout(fitAll,120)});
+  if(doc.fonts&&doc.fonts.ready)doc.fonts.ready.then(()=>setTimeout(fitAll,50));
 
   /* glow from the film's palette accent, lifted so it reads on a dark stage */
   function glowOf(hex){
@@ -73,7 +88,7 @@
     films.forEach(f=>{f._big=bigWord(f.title);const p=palette&&palette[fid(f)];f._g=glowOf(p&&p.g)});
     const track=$("cineTrack");
     track.innerHTML=films.map((f,i)=>`<section class="cine-slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${films.length}: ${esc(f.title)}" style="--g:${f._g}">
-      <div class="cine-scene"><div class="cine-big" aria-hidden="true" style="${bigFit(f._big,300)}">${esc(f._big)}</div><div class="cine-poster"><img src="${esc(poster(f))}" alt="${esc(f.title)} poster" ${i>1?'loading="lazy"':""} decoding="async"></div><div class="cine-big line" aria-hidden="true" style="${bigFit(f._big,300)}">${esc(f._big)}</div></div><div class="cine-fade" aria-hidden="true"></div>
+      <div class="cine-scene"><div class="cine-big" aria-hidden="true" style="${bigFit(f._big,300)}">${esc(f._big)}</div><div class="cine-poster"><img crossorigin="anonymous" src="${esc(poster(f))}" alt="${esc(f.title)} poster" ${i>1?'loading="lazy"':""} decoding="async"></div><div class="cine-big line" aria-hidden="true" style="${bigFit(f._big,300)}">${esc(f._big)}</div></div><div class="cine-fade" aria-hidden="true"></div>
       <div class="cine-copy"><div class="cine-kick">${i===0&&typeof current!=="undefined"&&current===f?"Your feature":"Tonight's pick"} &middot; ${esc(f.year)}</div><h2>${esc(f.title)}</h2><p class="cine-line"></p></div></section>`).join("");
     slides=[...track.children];
     $("cineDots").innerHTML=films.map((f,i)=>`<button type="button" class="cine-dot" role="tab" aria-label="${esc(f.title)}" data-i="${i}"></button>`).join("");
@@ -82,6 +97,7 @@
     slides.forEach(s=>io.observe(s));
     dots.forEach(d=>d.onclick=()=>slideTo(+d.dataset.i));
     setActive(0);
+    requestAnimationFrame(()=>slides.forEach(sl=>sl.querySelectorAll(".cine-big").forEach(b=>fitBig(b,300,cine))));
   }
 
   function setActive(i){
@@ -119,7 +135,7 @@
   rv.innerHTML=`<div class="crv-glow" aria-hidden="true"></div><div class="cine-grain" aria-hidden="true"></div>
   <div class="crv-bulbs" aria-hidden="true">${"<i></i>".repeat(9)}</div>
   <div class="crv-top"><div class="crv-head">The wheel has spoken</div><div class="crv-sub">Tonight's feature</div></div>
-  <div class="crv-scene"><div class="crv-big" aria-hidden="true"></div><div class="crv-poster"><img alt=""></div><div class="crv-big line" aria-hidden="true"></div></div>
+  <div class="crv-scene"><div class="crv-big" aria-hidden="true"></div><div class="crv-poster"><img crossorigin="anonymous" alt=""></div><div class="crv-big line" aria-hidden="true"></div></div>
   <div class="crv-copy"><h2 id="crvTitle"></h2><p class="crv-line"></p></div>
   <div class="crv-actions"><button type="button" class="cine-btn gold" id="crvOpen">Open tonight's menu</button><button type="button" class="cine-btn ghost" id="crvAgain">Spin again</button></div>`;
   let forced=false,lastFocus=null;
@@ -133,11 +149,11 @@
     $("crvTitle").textContent=f.title;
     const ln=rv.querySelector(".crv-line");ln.textContent=f.year;
     fetch(fpath(f)).then(r=>r.ok?r.json():null).then(j=>{const t=j&&(j.T||"");ln.textContent=t?f.year+". "+t:f.year}).catch(()=>{});
-    lastFocus=doc.activeElement;rv.hidden=false;rv.classList.remove("landed");void rv.offsetWidth;rv.classList.add("landed");
+    lastFocus=doc.activeElement;rv.hidden=false;rv.querySelectorAll(".crv-big").forEach(b=>fitBig(b,300,rv));rv.classList.remove("landed");void rv.offsetWidth;rv.classList.add("landed");
     doc.documentElement.classList.add("crv-open");
     [...doc.body.children].forEach(el=>{if(el!==rv&&!el.inert&&el.tagName!=="SCRIPT"){el.inert=true;el.dataset.crvInert="1"}});
     /* the app moves focus to the menu about now too, so land ours after it */
-    setTimeout(()=>{if(!rv.hidden)$("crvOpen").focus({preventScroll:true})},950);
+    $("crvOpen").focus({preventScroll:true});setTimeout(()=>{if(!rv.hidden&&!rv.contains(doc.activeElement))$("crvOpen").focus({preventScroll:true})},RM?60:950);
   }
   function hideReveal(){if(rv.hidden)return;rv.hidden=true;rv.classList.remove("landed");doc.documentElement.classList.remove("crv-open");
     doc.querySelectorAll("[data-crv-inert]").forEach(el=>{el.inert=false;delete el.dataset.crvInert});
@@ -167,8 +183,8 @@
      The menu, tabs, prep sheet and shopping list below are untouched. ===== */
   const head=doc.createElement("section");
   head.className="cine-head";head.id="cineHead";head.hidden=true;head.setAttribute("aria-label","Tonight's film");
-  head.innerHTML=`<div class="ch-hero"><img class="ch-still" alt="" decoding="async"><div class="ch-shade" aria-hidden="true"></div>
-    <div class="ch-big" aria-hidden="true"></div><div class="ch-poster"><img alt="" decoding="async"></div>
+  head.innerHTML=`<div class="ch-hero"><img class="ch-still" crossorigin="anonymous" alt="" decoding="async"><div class="ch-shade" aria-hidden="true"></div>
+    <div class="ch-big" aria-hidden="true"></div><div class="ch-poster"><img crossorigin="anonymous" alt="" decoding="async"></div>
     <button type="button" class="ch-menu" aria-label="Read the printed menu"><img alt="" decoding="async"></button><div class="ch-big line" aria-hidden="true"></div></div>
   <div class="ch-body"><div class="ch-kick"></div><h2 class="ch-title"></h2><p class="ch-tag"></p>
     <div class="ch-cue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><span class="ch-cue-k">Tonight's cue</span><span class="ch-cue-t"></span></div></div>
@@ -192,8 +208,16 @@
       let cue=j.P||"";try{if(cue&&typeof dietText==="function")cue=dietText(f,cue)}catch(e){}
       q(".ch-cue-t").textContent=cue;q(".ch-cue").hidden=!cue;
       const n=["S","M","W","K"].reduce((a,k)=>a+((j[k]&&j[k].length)||0),0);
-      q(".ch-n").textContent=n||"";/* same count the prep sheet cooks: the recipe menu's dishes, or up to five picked from the film's recipes */const rm=j.recipe||null,rc=rm?["s","m","w","d"].reduce((a,k)=>a+((rm[k]&&rm[k].length)||0),0):Math.min(5,(j.r2&&j.r2.dishes&&j.r2.dishes.length)||0);q(".ch-c").textContent=rc||"";q(".ch-c").parentNode.hidden=!rc;}).catch(()=>{});
+      q(".ch-n").textContent=n||"";/* same count the prep sheet cooks: the recipe menu's dishes, or up to five picked from the film's recipes */const rm=j.recipe||null,rc=rm?["s","m","w","d"].reduce((a,k)=>a+((rm[k]&&rm[k].length)||0),0):Math.min(5,(j.r2&&j.r2.dishes&&j.r2.dishes.length)||0);q(".ch-c").textContent=rc||"";q(".ch-c").parentNode.hidden=!rc;
+      /* then the exact number the prep sheet cooks, ticks included */
+      cookCount(f);}).catch(()=>{});
     head.hidden=false;
+    requestAnimationFrame(()=>head.querySelectorAll(".ch-big").forEach(b=>fitBig(b,210)));
+  }
+  function cookCount(f){
+    try{if(typeof ensureExact!=="function"||typeof planDishes!=="function")return;
+      ensureExact(f).then(()=>{if(shown!==f)return;let n=0;try{n=planDishes(f).filter(d=>!d.extra).length}catch(e){return}
+        const c=head.querySelector(".ch-c");c.textContent=n||"";c.parentNode.hidden=!n}).catch(()=>{})}catch(e){}
   }
   function watchFilm(){
     const tabs=doc.querySelector(".side .tabs");if(!tabs)return;

@@ -55,7 +55,7 @@
       const n=s.dataset.name,c=+s.dataset.count||0;
       const imgs=[...s.querySelectorAll(".shelf .tape img")].slice(0,3).map(im=>im.getAttribute("src"));
       const k=imgs.length;
-      const fan=imgs.map((src,j)=>{const o=j-(k-1)/2;return `<span class="gv-vhs" style="--o:${o}"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`}).join("");
+      const fan=imgs.map((src,j)=>{const o=j-(k-1)/2;return `<span class="gv-vhs" style="--o:${o}"><img${/image\.tmdb\.org/.test(src)?' crossorigin="anonymous"':""} src="${esc(src)}" alt="" loading="lazy" decoding="async"></span>`}).join("");
       return `<button type="button" class="gv-aisle" data-go="${esc(n)}" style="--ac:${acOf(n,i)}"><span class="gv-an">${esc(n)}</span><span class="gv-ac">${c} tape${c==1?"":"s"}</span><span class="gv-fan" aria-hidden="true">${fan}</span><span class="gv-go">Walk down this aisle</span></button>`;
     }).join("");
   }

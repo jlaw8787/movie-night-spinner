@@ -36,7 +36,7 @@
     const m=MODES[id],st=stageFor(id);if(!st)return;
     const fs=three(m.salt);
     const cards=fs.map((f,i)=>{const o=i-1;
-      return `<span class="ms-card" style="--o:${o};--d:${i*.6}s"><img src="${esc(poster(f))}" alt="" loading="lazy" decoding="async">${m.quiz&&i===1?'<b class="ms-q">?</b>':""}${!m.quiz&&i===1?'<b class="ms-keep">KEEP</b>':""}</span>`}).join("");
+      return `<span class="ms-card" style="--o:${o};--d:${i*.6}s"><img crossorigin="anonymous" src="${esc(poster(f))}" alt="" loading="lazy" decoding="async">${m.quiz&&i===1?'<b class="ms-q">?</b>':""}${!m.quiz&&i===1?'<b class="ms-keep">KEEP</b>':""}</span>`}).join("");
     st.innerHTML=`<div class="ms-glow"></div><div class="ms-big">${m.word}</div><div class="ms-fan">${cards}</div><div class="ms-big line">${m.word}</div>`;
     st.dataset.k=typeof kidsMode!=="undefined"&&kidsMode?"1":"0";
   }
