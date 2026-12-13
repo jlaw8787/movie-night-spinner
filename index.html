@@ -3701,6 +3701,62 @@ body.picked #motw .week-t,body.picked #weekPanel .week-t{font-size:20px}
 #viewWheel .watch-panel summary{font:600 14px/1.2 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f4ede3;display:flex;align-items:center}
 #viewWheel .history .empty{color:#a89d90}
 @media (prefers-reduced-motion:reduce){#viewWheel .controls .toggle{transition:none}}
+/* ===== Cinematic upgrade, step 9: Prep sheet and shopping list. Menu and Prep tabs as a brass pill switch, the planner as a dark glass card,
+   the on-screen Prep sheet paper framed in brass, and every shopping list dialog moved onto the night stage with gold ticks.
+   The Prep sheet itself keeps the film's own paper, colours and type, so save, PDF and print are unchanged. ===== */
+#viewWheel .tabs{display:inline-flex;gap:4px;padding:4px;border:0;border-radius:30px;background:rgba(13,5,8,.75);box-shadow:inset 0 0 0 1px rgba(217,164,65,.4)}
+#viewWheel .tab{min-height:44px;padding:0 18px;border:0;border-radius:24px;background:transparent;color:#c4b3a4;box-shadow:none;
+  font:600 13px/1.1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s}
+#viewWheel .tab:hover{color:#f4ede3}
+#viewWheel .tab.on{background:#d9a441;color:#1d1404}
+#viewWheel .tab:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+#viewWheel .planner{padding:16px 18px;border:0;border-radius:18px;color:#f4ede3;
+  background:radial-gradient(90% 140% at 0 0,rgba(217,164,65,.14),transparent 60%),rgba(13,5,8,.8);box-shadow:inset 0 0 0 1px rgba(217,164,65,.35),0 18px 40px rgba(0,0,0,.45)}
+#viewWheel .planner .pl-l,#viewWheel .planner .pl-c legend{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441}
+#viewWheel .planner .pl-g{font:400 30px/1 Anton,Impact,sans-serif;color:#f4ede3}
+#viewWheel .planner .pl-b{border:0;box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#d9a441;background:transparent;transition:background .2s}
+#viewWheel .planner .pl-b:hover{background:rgba(217,164,65,.12)}
+#viewWheel .planner .pl-b:active{transform:scale(.95)}
+#viewWheel .planner input[type=checkbox],dialog.trolley[aria-label^="Shopping list"] li input{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border-radius:7px;cursor:pointer;flex:none;
+  background:rgba(244,237,227,.05);box-shadow:inset 0 0 0 1.5px rgba(217,164,65,.6);transition:background-color .15s}
+#viewWheel .planner input[type=checkbox]:checked,dialog.trolley[aria-label^="Shopping list"] li input:checked{background:#d9a441 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231d1404' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:none}
+#viewWheel .planner input[type=checkbox]:disabled{opacity:.45;cursor:default}
+#viewWheel .planner input[type=checkbox]:focus-visible,dialog.trolley[aria-label^="Shopping list"] li input:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+@media (max-width:400px){#viewWheel .tab{padding:0 12px;letter-spacing:.06em}}
+#viewWheel .planner .pl-hint{color:#c4b3a4;opacity:1}
+#viewWheel .planner .pl-pick{border-top-color:rgba(217,164,65,.25)}
+#viewWheel .planner .pl-pick>summary{color:#c4b3a4}
+#viewWheel .planner .pl-pick>summary>:last-child{font:600 13px/1.1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#d9a441}
+#viewWheel .planner .pl-tag{background:rgba(217,164,65,.16);color:#d9a441}
+#viewWheel .planner .pl-move{border:0;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);color:#f4ede3;font:600 12.5px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.preview .mcard.pp-sheet{border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(217,164,65,.45),0 24px 50px rgba(0,0,0,.55)}
+/* shopping lists (the film's own, double feature, mystery night, marathon): a dark glass card with gold ticks */
+dialog.trolley[aria-label^="Shopping list"]{background:rgba(8,3,5,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.trolley[aria-label^="Shopping list"] .trolley-in{color-scheme:dark;color:#f4ede3;border-radius:18px;padding:22px 20px 24px;
+  background:radial-gradient(90% 60% at 50% 0,rgba(217,164,65,.14),transparent 70%),#140a0d;box-shadow:inset 0 0 0 1px rgba(217,164,65,.38),0 24px 60px rgba(0,0,0,.7)}
+dialog.trolley[aria-label^="Shopping list"] h3{font:400 clamp(30px,8vw,42px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4ede3;padding-right:44px}
+dialog.trolley[aria-label^="Shopping list"] .tp{font:500 12px/1.4 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c4b3a4;margin:8px 0 12px}
+dialog.trolley[aria-label^="Shopping list"] .bar{height:6px;background:rgba(244,237,227,.1)}
+dialog.trolley[aria-label^="Shopping list"] .bar i{background:linear-gradient(90deg,#b8862f,#d9a441,#ffe3a1);box-shadow:0 0 12px rgba(217,164,65,.6)}
+dialog.trolley[aria-label^="Shopping list"] .tk-mode{border:0;padding:4px;gap:4px;border-radius:30px;background:rgba(13,5,8,.75);box-shadow:inset 0 0 0 1px rgba(217,164,65,.4)}
+dialog.trolley[aria-label^="Shopping list"] .tk-mode button{border-radius:24px;color:#c4b3a4;font:600 13px/1.1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+dialog.trolley[aria-label^="Shopping list"] .tk-mode button[aria-pressed="true"]{background:#d9a441;color:#1d1404}
+dialog.trolley[aria-label^="Shopping list"] .tk-hint{color:#c4b3a4;opacity:1}
+dialog.trolley[aria-label^="Shopping list"] h4{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441;margin:20px 0 4px}
+dialog.trolley[aria-label^="Shopping list"] li label{border-bottom:1px solid rgba(244,237,227,.09);padding:11px 2px;align-items:center;color:#f4ede3}
+dialog.trolley[aria-label^="Shopping list"] li input:checked+span{color:#8d7f72;text-decoration-color:rgba(217,164,65,.7)}
+dialog.trolley[aria-label^="Shopping list"].pantry-mode li input:checked+span{color:#f4ede3}
+dialog.trolley[aria-label^="Shopping list"] .tk-add label{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441;margin-bottom:8px}
+dialog.trolley[aria-label^="Shopping list"] .tk-add input{min-height:48px;border:0;border-radius:14px;padding:10px 14px;color:#f4ede3;background:rgba(244,237,227,.05);box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+dialog.trolley[aria-label^="Shopping list"] .tk-add input::placeholder{color:#a89d90}
+dialog.trolley[aria-label^="Shopping list"] :is(.tk-add button,.acts button,.tk-del){border:0;border-radius:24px;min-height:44px;padding:0 18px;background:transparent;color:#f4ede3;
+  box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);font:600 12.5px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+dialog.trolley[aria-label^="Shopping list"] .tk-del{min-height:36px;padding:0 12px;font-size:11px;color:#e8a0a8;box-shadow:inset 0 0 0 1px rgba(232,160,168,.4)}
+dialog.trolley[aria-label^="Shopping list"] .acts{gap:10px;margin-top:20px}
+dialog.trolley[aria-label^="Shopping list"] .acts .go{background:#d9a441;color:#1d1404;box-shadow:none}
+dialog.trolley[aria-label^="Shopping list"] :is(.acts button,.tk-add button,.tk-mode button,.tk-del):focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.trolley[aria-label^="Shopping list"] .msg{color:#c4b3a4}
+@media (prefers-reduced-motion:reduce){#viewWheel .tab,#viewWheel .planner .pl-b,dialog.trolley[aria-label^="Shopping list"] li input{transition:none}}
 </style>
 
 <div id="printArea"></div>
