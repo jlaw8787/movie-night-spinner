@@ -18,8 +18,8 @@
   }
 
   const MODES={
-    matchPanel:{word:"MATCH",kick:"Match night",line:"Two of you. Twenty films. One night.",glow:"214,70,140",salt:7,quiz:false},
-    quizPanel:{word:"QUIZ",kick:"Quiz night",line:"Stills, menus, quotes and cast from 1,000 films.",glow:"140,110,255",salt:13,quiz:true}
+    matchPanel:{word:"MATCH",home:"#mnDeal",glow:"214,70,140",salt:7,quiz:false},
+    quizPanel:{word:"QUIZ",home:".qz-cards",glow:"140,110,255",salt:13,quiz:true}
   };
 
   function stageFor(id){
@@ -37,14 +37,15 @@
     const fs=three(m.salt);
     const cards=fs.map((f,i)=>{const o=i-1;
       return `<span class="ms-card" style="--o:${o};--d:${i*.6}s"><img src="${esc(poster(f))}" alt="" loading="lazy" decoding="async">${m.quiz&&i===1?'<b class="ms-q">?</b>':""}${!m.quiz&&i===1?'<b class="ms-keep">KEEP</b>':""}</span>`}).join("");
-    st.innerHTML=`<div class="ms-glow"></div><div class="ms-big">${m.word}</div><div class="ms-fan">${cards}</div><div class="ms-big line">${m.word}</div><div class="ms-cap"><span>${m.kick}</span><p>${m.line}</p></div>`;
+    st.innerHTML=`<div class="ms-glow"></div><div class="ms-big">${m.word}</div><div class="ms-fan">${cards}</div><div class="ms-big line">${m.word}</div>`;
     st.dataset.k=typeof kidsMode!=="undefined"&&kidsMode?"1":"0";
   }
 
   function sync(){
     Object.keys(MODES).forEach(id=>{
       const p=$(id);if(!p)return;const st=stageFor(id);if(!st)return;
-      const on=!p.hidden;
+      /* only on the mode's opening screen: once a game is dealt or a quiz starts, the stage gets out of the way */
+      const on=!p.hidden&&!!p.querySelector(MODES[id].home);
       const k=typeof kidsMode!=="undefined"&&kidsMode?"1":"0";
       if(on&&(!st.firstChild||st.dataset.k!==k))paint(id);
       st.hidden=!on;
@@ -52,7 +53,7 @@
   }
 
   function init(){
-    Object.keys(MODES).forEach(id=>{const p=$(id);if(p)new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:["hidden"]})});
+    Object.keys(MODES).forEach(id=>{const p=$(id);if(p)new MutationObserver(sync).observe(p,{attributes:true,attributeFilter:["hidden"],childList:true})});
     sync();
   }
   if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",init);else init();

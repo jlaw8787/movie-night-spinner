@@ -8,7 +8,7 @@
   const doc=document,$=id=>doc.getElementById(id);
   const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   /* one neon colour per aisle, the rest cycle through the shop's stripes */
-  const AC={"New releases":"255,181,71","Comedy and teen":"255,181,71","Family":"120,220,120","Horror":"240,60,70","Sci-fi":"46,211,200",
+  const AC={"New release wall":"255,181,71","Comedy and teen":"255,181,71","Family":"120,220,120","Horror":"240,60,70","Sci-fi":"46,211,200",
     "Drama":"190,150,255","Action and cops":"90,140,255","Superheroes":"255,90,90","Romance":"255,110,170","Crime and mob":"240,80,122",
     "Fantasy and adventure":"190,120,255","Westerns":"230,150,70","Musicals":"255,200,90","Around the world":"60,200,160","Late Show":"200,40,60"};
   const CYCLE=["240,80,122","255,181,71","46,211,200","190,120,255"];
@@ -18,9 +18,9 @@
     const shop=$("viewShop");if(!shop||$("gvStage"))return;
     const hero=doc.createElement("div");hero.className="gv-stage";hero.id="gvStage";
     hero.innerHTML=`<div class="gv-glow" aria-hidden="true"></div>
-      <div class="gv-big" aria-hidden="true">GALAXY</div>
+      <div class="gv-big" aria-hidden="true">BE KIND</div>
       <picture><source type="image/webp" srcset="assets/brand/galaxy-video-cut-800.webp 800w, assets/brand/galaxy-video-cut-1200.webp 1200w" sizes="(max-width:640px) 78vw, 420px"><img class="gv-logo" src="assets/brand/galaxy-video-cut-800.webp" alt="Galaxy Video, entertainment out of this world" width="800" height="533"></picture>
-      <div class="gv-big line" aria-hidden="true">VIDEO</div>
+      <div class="gv-big line" aria-hidden="true">REWIND</div>
       <div class="gv-intro"><div class="gv-stripes" aria-hidden="true"></div><p>The video store inside the cinema. Walk the aisles, grab a tape, take the menu home.</p></div>`;
     shop.insertBefore(hero,shop.firstChild);
 
@@ -33,14 +33,24 @@
       if(typeof goAisle==="function")goAisle(c.dataset.go||null);
       const tgt=$("aisleNav")&&!$("aisleNav").hidden?$("aisleNav"):$("shopAisles");if(typeof toEl==="function")toEl(tgt);else tgt.scrollIntoView()});
     fill();
-    new MutationObserver(()=>{clearTimeout(fill.t);fill.t=setTimeout(fill,60)}).observe($("shopAisles"),{childList:true});
+    const later=()=>{clearTimeout(fill.t);fill.t=setTimeout(fill,60)};
+    new MutationObserver(later).observe($("shopAisles"),{childList:true,attributes:true,attributeFilter:["class"]});
+    ["shopSearch","shopDecade","shopSvc","shopUnwatched"].forEach(id=>{const el=$(id);if(el){el.addEventListener("input",later);el.addEventListener("change",later)}});
+    if($("aisleNav"))$("aisleNav").addEventListener("click",later);
   }
 
   /* the deck follows whatever the shop is showing now, so search, filters and kids mode carry through */
   function fill(){
     const box=$("gvDeck"),wrap=$("gvWalk");if(!box)return;
     const secs=[...doc.querySelectorAll("#shopAisles .aisle[data-name]")].filter(s=>!s.closest(".aisles-later"));
-    wrap.hidden=secs.length<2;if(secs.length<2){box.innerHTML="";return}
+    /* the deck is the way in to the shop: it steps aside while you search, filter or walk an aisle,
+       and while it shows, the old aisle strip stays out of the way so there's only one picker */
+    const v=id=>{const el=$(id);return el?(el.type==="checkbox"?el.checked:String(el.value||"").trim()):""};
+    const busy=!!(v("shopSearch")||v("shopDecade")||v("shopSvc")||v("shopUnwatched"));
+    let walking=false;try{walking=typeof hereAisle!=="undefined"&&!!hereAisle}catch(e){}
+    const show=secs.length>=2&&!busy&&!walking;
+    wrap.hidden=!show;doc.body.classList.toggle("gv-deck-on",show);
+    if(!show)return;
     box.innerHTML=secs.map((s,i)=>{
       const n=s.dataset.name,c=+s.dataset.count||0;
       const imgs=[...s.querySelectorAll(".shelf .tape img")].slice(0,3).map(im=>im.getAttribute("src"));

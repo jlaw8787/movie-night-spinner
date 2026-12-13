@@ -3419,19 +3419,20 @@ body.in-shop .cine-head{display:none!important}
 .ch-cue[hidden]{display:none}
 .ch-cue svg{flex:none;margin-top:2px}
 .ch-cue-k{display:block;margin-bottom:3px;font:500 10.5px/1 Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#a89d90}
-.ch-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ch-stats{display:flex;gap:8px}.ch-stats>div{flex:1 1 0;min-width:0}
 .ch-stats>div{border:1px solid rgba(244,237,227,.15);border-radius:12px;padding:9px 12px;background:rgba(255,255,255,.03)}
 .ch-stats b{display:block;font:400 24px/1.1 Anton,Impact,sans-serif;min-height:1.1em}
 .ch-stats span{font:500 10px/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#a89d90}
 @media (prefers-reduced-motion:reduce){.ch-still,.ch-big,.ch-poster,.ch-menu{animation:none}}
+.cine-slide:not(.on) .cine-poster img{animation-play-state:paused}
 /* ===== Cinematic upgrade, step 4: Galaxy Video stage (galaxy-cine.js). Neon purple and teal, giant GALAXY behind the floating logo, aisles as a swipe deck. ===== */
 #viewShop{--gv-base:#160b33}
 #viewShop .gv-stage{order:0;position:relative;margin:-18px -16px 0;height:clamp(400px,56svh,540px);overflow:hidden;border-radius:14px 14px 0 0;background:radial-gradient(70% 60% at 50% 38%,rgba(150,90,255,.38),transparent 70%),radial-gradient(50% 40% at 50% 80%,rgba(46,211,200,.18),transparent 70%),var(--gv-base);isolation:isolate}
 #viewShop .gv-stage~.sv-front{margin-top:0;border-radius:0}
 .gv-glow{position:absolute;inset:-20%;background:conic-gradient(from 200deg at 50% 45%,rgba(240,80,122,.0),rgba(240,80,122,.18),rgba(46,211,200,.18),rgba(255,181,71,.12),rgba(240,80,122,0));filter:blur(40px);animation:gvSpin 26s linear infinite;z-index:-1}
 @keyframes gvSpin{to{transform:rotate(1turn)}}
-.gv-big{position:absolute;left:50%;top:6%;transform:translateX(-50%);font:400 clamp(96px,30vw,260px)/1 "Bungee",Impact,sans-serif;white-space:nowrap;color:rgba(255,190,60,.15);letter-spacing:.02em;pointer-events:none}
-.gv-big.line{top:auto;bottom:25%;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(120,240,230,.45);font-size:clamp(66px,21vw,190px)}
+.gv-big{position:absolute;left:50%;top:5%;transform:translateX(-50%);font:400 clamp(56px,18vw,190px)/1 "Bungee",Impact,sans-serif;white-space:nowrap;color:rgba(255,80,140,.3);text-shadow:0 0 40px rgba(255,61,110,.45);letter-spacing:.02em;pointer-events:none}
+.gv-big.line{top:auto;bottom:24%;z-index:3;color:transparent;text-shadow:none;-webkit-text-stroke:1.5px rgba(120,240,230,.7);filter:drop-shadow(0 0 10px rgba(46,211,200,.55));font-size:clamp(56px,17vw,170px)}
 .gv-stage picture{position:absolute;left:50%;top:13%;width:min(78vw,440px);transform:translateX(-50%);z-index:2}
 .gv-logo{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 34px rgba(0,0,0,.55));animation:gvFloat 6s ease-in-out infinite}
 @keyframes gvFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
@@ -3444,6 +3445,7 @@ body.in-shop .cine-head{display:none!important}
 @keyframes gvBlink{0%,100%{opacity:1}50%{opacity:.55}}
 /* walk the aisles: one neon card per aisle, three real tapes fanned out */
 #viewShop .gv-walk{order:8;margin:26px -16px 6px}
+body.gv-deck-on #aisleNav{display:none}
 .gv-h{margin:0 16px 2px;font:400 22px/1.1 "Bungee",Impact,sans-serif;color:#ffc04d}
 .gv-sub{margin:0 16px 12px;font:400 14px/1.4 "Jost",var(--f-body);color:#c9b8e6}
 .gv-deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 12px;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -3467,18 +3469,18 @@ body.in-shop .cine-head{display:none!important}
 }
 @media (prefers-reduced-motion:reduce){.gv-glow,.gv-logo,.gv-open{animation:none}.gv-vhs{transition:none}}
 /* ===== Cinematic upgrade, step 5: Match night and Quiz night stages (stage-modes.js). Own glow per mode, giant word behind, real posters floating. ===== */
-.mstage{position:relative;width:100%;max-width:640px;box-sizing:border-box;align-self:stretch;margin-inline:auto;height:clamp(330px,48svh,440px);margin-top:14px;margin-bottom:6px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(var(--mg),.42),rgba(var(--mg),.06) 70%,transparent),#0d0508;isolation:isolate;box-shadow:0 0 0 1px rgba(var(--mg),.35),0 24px 50px rgba(0,0,0,.55)}
+.mstage{position:relative;width:100%;max-width:640px;box-sizing:border-box;align-self:stretch;margin-inline:auto;height:clamp(220px,32svh,300px);margin-top:12px;margin-bottom:6px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(var(--mg),.42),rgba(var(--mg),.06) 70%,transparent),#0d0508;isolation:isolate;box-shadow:0 0 0 1px rgba(var(--mg),.35),0 24px 50px rgba(0,0,0,.55)}
 .mstage[hidden]{display:none}
 .ms-glow{position:absolute;inset:-25%;background:radial-gradient(40% 35% at 30% 40%,rgba(var(--mg),.35),transparent 70%),radial-gradient(35% 30% at 72% 60%,rgba(217,164,65,.18),transparent 70%);filter:blur(30px);animation:msDrift 14s ease-in-out infinite alternate;z-index:-1}
 @keyframes msDrift{to{transform:translate(4%,-3%) scale(1.06)}}
-.ms-big{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:400 clamp(110px,36vw,240px)/1 "Anton",Impact,sans-serif;letter-spacing:.01em;white-space:nowrap;color:rgba(var(--mg),.2);pointer-events:none}
-.ms-big.line{top:auto;bottom:18%;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.4);font-size:clamp(80px,26vw,170px)}
-.ms-fan{position:absolute;left:50%;top:46%;width:1px;height:1px;z-index:2}
-.ms-card{position:absolute;left:-62px;top:-96px;width:124px;height:186px;border-radius:10px;overflow:hidden;box-shadow:0 26px 40px rgba(0,0,0,.6),0 0 0 1px rgba(244,237,227,.18);transform:translateX(calc(var(--o) * 92px)) rotate(calc(var(--o) * 10deg)) translateY(calc(var(--o) * var(--o) * 14px));animation:msFloat 6s ease-in-out var(--d) infinite;z-index:calc(5 - var(--o) * var(--o))}
+.ms-big{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:400 clamp(90px,30vw,200px)/1 "Anton",Impact,sans-serif;letter-spacing:.01em;white-space:nowrap;color:rgba(var(--mg),.24);pointer-events:none}
+.ms-big.line{top:auto;bottom:4%;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.4);font-size:clamp(80px,26vw,170px)}
+.ms-fan{position:absolute;left:50%;top:50%;width:1px;height:1px;z-index:2}
+.ms-card{position:absolute;left:-48px;top:-72px;width:96px;height:144px;border-radius:10px;overflow:hidden;box-shadow:0 26px 40px rgba(0,0,0,.6),0 0 0 1px rgba(244,237,227,.18);transform:translateX(calc(var(--o) * 72px)) rotate(calc(var(--o) * 10deg)) translateY(calc(var(--o) * var(--o) * 10px));animation:msFloat 6s ease-in-out var(--d) infinite;z-index:calc(5 - var(--o) * var(--o))}
 .ms-card img{width:100%;height:100%;object-fit:cover;display:block}
 @keyframes msFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.ms-keep{position:absolute;left:50%;bottom:12px;transform:translateX(-50%) rotate(-8deg);padding:5px 12px;border:2px solid #f2c14e;border-radius:6px;font:400 15px/1 "Anton",Impact,sans-serif;letter-spacing:.14em;color:#f2c14e;background:rgba(13,5,8,.6);box-shadow:0 0 18px rgba(242,193,78,.45)}
-.ms-q{position:absolute;inset:0;display:grid;place-items:center;font:400 96px/1 "Anton",Impact,sans-serif;color:#f4ede3;background:rgba(40,20,80,.55);text-shadow:0 0 30px rgba(var(--mg),.9);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.ms-keep{position:absolute;left:50%;bottom:10px;transform:translateX(-50%) rotate(-8deg);padding:4px 9px;border:2px solid #f2c14e;border-radius:6px;font:400 12px/1 "Anton",Impact,sans-serif;letter-spacing:.14em;color:#f2c14e;background:rgba(13,5,8,.6);box-shadow:0 0 18px rgba(242,193,78,.45)}
+.ms-q{position:absolute;inset:0;display:grid;place-items:center;font:400 72px/1 "Anton",Impact,sans-serif;color:#f4ede3;background:rgba(40,20,80,.55);text-shadow:0 0 30px rgba(var(--mg),.9);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .ms-cap{position:absolute;left:0;right:0;bottom:16px;z-index:4;text-align:center;padding:0 18px}
 .ms-cap span{font:500 12px/1 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d9a441}
 .ms-cap p{margin:6px 0 0;font:400 15px/1.35 "Jost",var(--f-body);color:#f4ede3}
@@ -3496,7 +3498,7 @@ dialog.acct:not(.cinema) .acct-t,dialog.acct:not(.cinema) .acct-h{font-family:"B
 .acs::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 50%,rgba(217,164,65,.28),transparent 70%);z-index:-1}
 .acs.gv::before{background:radial-gradient(60% 55% at 50% 50%,rgba(150,90,255,.4),transparent 70%)}
 .acs-big{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:400 clamp(88px,26vw,150px)/1 "Anton",Impact,sans-serif;white-space:nowrap;color:rgba(217,164,65,.14);pointer-events:none;z-index:-1}
-.acs-big.line{top:auto;bottom:-6px;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.3);font-size:clamp(60px,18vw,104px)}
+.acs-big.line{top:auto;bottom:-30px;opacity:.7;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.3);font-size:clamp(60px,18vw,104px)}
 .acs.gv .acs-big{color:rgba(255,190,60,.13);font-family:"Bungee",Impact,sans-serif}.acs.gv .acs-big.line{-webkit-text-stroke-color:rgba(120,240,230,.4);color:transparent}
 .acs-tilt{--rx:0deg;--ry:0deg;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;animation:acsFloat 6s ease-in-out infinite;position:relative;z-index:2}
 @keyframes acsFloat{0%,100%{translate:0 0}50%{translate:0 -8px}}
@@ -3511,6 +3513,11 @@ dialog.acct .acct-stat b{font:400 30px/1 "Anton",Impact,sans-serif;color:#f4ede3
 dialog.acct:not(.cinema) .acct-stat b{text-shadow:0 0 18px rgba(46,211,200,.45)}
 dialog.acct .acct-stat span{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#c4b3a4}
 @media (hover:hover){dialog.acct .acct-stat:hover{transform:translateY(-2px);border-color:rgba(217,164,65,.7)}}
+dialog.acct.cinema .acct-tabs button{font-family:"Oswald",sans-serif;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+dialog.acct.cinema .acct-tix .tx-k{font-family:"Oswald",sans-serif;font-weight:600;letter-spacing:.3em}
+dialog.acct.cinema .acct-tix .tx-n{font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+dialog.acct.cinema .acct-tix .tx-no{font-family:"Oswald",sans-serif;letter-spacing:.2em}
+dialog.acct .acct-more{padding-left:12px}
 @media (prefers-reduced-motion:reduce){.acs-tilt,.acs-shine{animation:none;transition:none}}
 </style>
 
@@ -3721,10 +3728,10 @@ dialog.acct .acct-stat span{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=61537eec" defer></script>
-<script src="galaxy-cine.js?v=1" defer></script>
-<script src="stage-modes.js?v=1" defer></script>
-<script src="acct-cine.js?v=1" defer></script>
+<script src="cinema.js?v=7e438093" defer></script>
+<script src="galaxy-cine.js?v=0acfe113" defer></script>
+<script src="stage-modes.js?v=74dda180" defer></script>
+<script src="acct-cine.js?v=9d03963e" defer></script>
 
 <dialog class="trolley settings" id="settings" aria-label="Settings" data-keep>
   <div class="trolley-in">
