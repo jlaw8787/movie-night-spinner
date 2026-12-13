@@ -3669,6 +3669,38 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
   #viewCrave.kb-on .sc-item .sc-add{margin:10px}
 }
 
+/* ===== Cinematic upgrade, step 8: the box office wheel area. The same night stage as the landing and candy bar:
+   plain night behind the wheel, Oswald labels and pill buttons, Anton titles, dark glass cards with a brass edge.
+   The wheel itself (hub font included), the curtain and what every button does are unchanged. ===== */
+body:not(.in-shop){background:radial-gradient(70% 40% at 50% 0,rgba(217,164,65,.07),transparent 70%) fixed,#0d0508}
+#viewWheel .field label,#viewWheel .history h2,#viewWheel .week-k{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441}
+#viewWheel select,#viewWheel #findFilm{font:400 16px/1.2 var(--f-body);color:#f4ede3;border:0;border-radius:14px;min-height:52px;box-sizing:border-box;
+  background-color:rgba(244,237,227,.05);box-shadow:inset 0 0 0 1px rgba(217,164,65,.35)}
+#viewWheel select{background-image:linear-gradient(45deg,transparent 50%,#d9a441 50%),linear-gradient(-45deg,transparent 50%,#d9a441 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat;padding:12px 44px 12px 16px}
+#viewWheel select option{background:#1a0f12;color:#f4ede3}
+#viewWheel #findFilm{padding:12px 16px}
+#viewWheel #findFilm::placeholder{color:#a89d90}
+#viewWheel select:focus-visible,#viewWheel #findFilm:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+#viewWheel .controls .toggle{-webkit-mask:none;mask:none;border:0;border-radius:26px;min-height:48px;padding:0 14px;background:transparent;color:#f4ede3;
+  box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);font:600 13px/1.1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:box-shadow .2s,background .2s,transform .15s}
+#viewWheel .controls .toggle:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#fff}
+#viewWheel .controls .toggle:active{transform:scale(.97)}
+#viewWheel .controls .toggle[aria-pressed="true"]{background:#d9a441;color:#1d1404;box-shadow:none}
+#viewWheel .count{font:500 11px/1.4 "Oswald",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a89d90}
+#motw,#weekPanel{background:radial-gradient(90% 140% at 0 0,rgba(217,164,65,.16),transparent 60%),rgba(13,5,8,.8);border:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(217,164,65,.35),0 18px 40px rgba(0,0,0,.45)}
+#motw img,#weekPanel img{border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.6);transform:rotate(-3deg)}
+#motw .week-t,#weekPanel .week-t{font:400 clamp(24px,5.5vw,32px)/1.04 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f4ede3}
+#motw .week-t small,#weekPanel .week-t small{font:400 14px/1.4 var(--f-body);letter-spacing:0;color:#c4b3a4}
+#motw .week-acts button,#weekPanel .week-acts button{-webkit-mask:none;mask:none;border:0;border-radius:24px;min-height:44px;padding:0 18px;background:transparent;color:#f4ede3;
+  box-shadow:inset 0 0 0 1px rgba(244,237,227,.35);font:600 12.5px/1 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#motw .week-acts .go,#weekPanel .week-acts .go{background:#d9a441;color:#1d1404;box-shadow:none}
+#motw .week-acts button:focus-visible,#weekPanel .week-acts button:focus-visible{outline:2px solid #ffe3a1;outline-offset:3px}
+body.picked #motw .week-t,body.picked #weekPanel .week-t{font-size:20px}
+#viewWheel .theatre .tease{font:400 clamp(28px,4.4vw,48px)/1.04 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f4ede3;text-shadow:0 0 30px rgba(217,164,65,.55),0 2px 14px rgba(0,0,0,.8);padding:0 18px;text-align:center}
+#viewWheel .watch-panel{background:rgba(13,5,8,.7);border:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(217,164,65,.3)}
+#viewWheel .watch-panel summary{font:600 14px/1.2 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f4ede3;display:flex;align-items:center}
+#viewWheel .history .empty{color:#a89d90}
+@media (prefers-reduced-motion:reduce){#viewWheel .controls .toggle{transition:none}}
 </style>
 
 <div id="printArea"></div>
