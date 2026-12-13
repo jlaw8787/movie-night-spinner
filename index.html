@@ -3469,12 +3469,12 @@ body.gv-deck-on #aisleNav,body.gv-deck-on #viewShop .sv-jump{display:none}
 }
 @media (prefers-reduced-motion:reduce){.gv-glow,.gv-logo,.gv-open{animation:none}.gv-vhs{transition:none}}
 /* ===== Cinematic upgrade, step 5: Match night and Quiz night stages (stage-modes.js). Own glow per mode, giant word behind, real posters floating. ===== */
-.mstage{position:relative;width:100%;max-width:640px;box-sizing:border-box;align-self:stretch;margin-inline:auto;height:clamp(220px,32svh,300px);margin-top:12px;margin-bottom:6px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(var(--mg),.42),rgba(var(--mg),.06) 70%,transparent),#0d0508;isolation:isolate;box-shadow:0 0 0 1px rgba(var(--mg),.35),0 24px 50px rgba(0,0,0,.55)}
+.mstage{position:relative;container-type:inline-size;width:100%;max-width:640px;box-sizing:border-box;align-self:stretch;margin-inline:auto;height:clamp(220px,32svh,300px);margin-top:12px;margin-bottom:6px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 45%,rgba(var(--mg),.42),rgba(var(--mg),.06) 70%,transparent),#0d0508;isolation:isolate;box-shadow:0 0 0 1px rgba(var(--mg),.35),0 24px 50px rgba(0,0,0,.55)}
 .mstage[hidden]{display:none}
 .ms-glow{position:absolute;inset:-25%;background:radial-gradient(40% 35% at 30% 40%,rgba(var(--mg),.35),transparent 70%),radial-gradient(35% 30% at 72% 60%,rgba(217,164,65,.18),transparent 70%);filter:blur(30px);animation:msDrift 14s ease-in-out infinite alternate;z-index:-1}
 @keyframes msDrift{to{transform:translate(4%,-3%) scale(1.06)}}
-.ms-big{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:400 clamp(90px,30vw,200px)/1 "Anton",Impact,sans-serif;letter-spacing:.01em;white-space:nowrap;color:rgba(var(--mg),.24);pointer-events:none}
-.ms-big.line{top:auto;bottom:4%;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.4);font-size:clamp(80px,26vw,170px)}
+.ms-big{position:absolute;left:50%;top:8%;transform:translateX(-50%);font:400 clamp(90px,32cqw,200px)/1 "Anton",Impact,sans-serif;letter-spacing:.01em;white-space:nowrap;color:rgba(var(--mg),.24);pointer-events:none}
+.ms-big.line{top:auto;bottom:4%;z-index:3;color:transparent;-webkit-text-stroke:1px rgba(244,237,227,.4);font-size:clamp(80px,28cqw,170px)}
 .ms-fan{position:absolute;left:50%;top:50%;width:1px;height:1px;z-index:2}
 .ms-card{position:absolute;left:-48px;top:-72px;width:96px;height:144px;border-radius:10px;overflow:hidden;box-shadow:0 26px 40px rgba(0,0,0,.6),0 0 0 1px rgba(244,237,227,.18);transform:translateX(calc(var(--o) * 72px)) rotate(calc(var(--o) * 10deg)) translateY(calc(var(--o) * var(--o) * 10px));animation:msFloat 6s ease-in-out var(--d) infinite;z-index:calc(5 - var(--o) * var(--o))}
 .ms-card img{width:100%;height:100%;object-fit:cover;display:block}
