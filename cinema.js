@@ -105,9 +105,56 @@
       s.querySelector(".cine-poster img").style.translate=`${x*-18}px ${y*-12}px`;s.querySelectorAll(".cine-big").forEach(b=>b.style.marginLeft=(x*30)+"px")},{passive:true});
   }
 
+
+  /* ===== Step 2: the wheel reveal. When the real wheel lands, the lights drop and tonight's film takes the stage.
+     The wheel, menu build, countdown and curtains all still run underneath; this only sits over the top. ===== */
+  const rv=doc.createElement("div");
+  rv.className="cine-reveal";rv.id="cineReveal";rv.hidden=true;
+  rv.setAttribute("role","dialog");rv.setAttribute("aria-modal","true");rv.setAttribute("aria-labelledby","crvTitle");
+  rv.innerHTML=`<div class="crv-glow" aria-hidden="true"></div><div class="cine-grain" aria-hidden="true"></div>
+  <div class="crv-bulbs" aria-hidden="true">${"<i></i>".repeat(9)}</div>
+  <div class="crv-top"><div class="crv-head">The wheel has spoken</div><div class="crv-sub">Tonight's feature</div></div>
+  <div class="crv-scene"><div class="crv-big" aria-hidden="true"></div><div class="crv-poster"><img alt=""></div><div class="crv-big line" aria-hidden="true"></div></div>
+  <div class="crv-copy"><h2 id="crvTitle"></h2><p class="crv-line"></p></div>
+  <div class="crv-actions"><button type="button" class="cine-btn gold" id="crvOpen">Open tonight's menu</button><button type="button" class="cine-btn ghost" id="crvAgain">Spin again</button></div>`;
+  let forced=false,lastFocus=null;
+
+  function showReveal(f){
+    if(!f)return;
+    const g=glowOf(palette&&palette[fid(f)]&&palette[fid(f)].accent),big=bigWord(f.title);
+    rv.style.setProperty("--rg",g);
+    rv.querySelectorAll(".crv-big").forEach(b=>b.textContent=big);
+    const im=rv.querySelector(".crv-poster img"),src=poster(f);im.src=src;im.alt=f.title+" poster";rv.querySelector(".crv-poster").hidden=!src;
+    $("crvTitle").textContent=f.title;
+    const ln=rv.querySelector(".crv-line");ln.textContent=f.year;
+    fetch(fpath(f)).then(r=>r.ok?r.json():null).then(j=>{const t=j&&(j.T||"");ln.textContent=t?f.year+". "+t:f.year}).catch(()=>{});
+    lastFocus=doc.activeElement;rv.hidden=false;rv.classList.remove("landed");void rv.offsetWidth;rv.classList.add("landed");
+    doc.documentElement.classList.add("crv-open");
+    setTimeout(()=>$("crvOpen").focus({preventScroll:true}),RM?0:900);
+  }
+  function hideReveal(){if(rv.hidden)return;rv.hidden=true;rv.classList.remove("landed");doc.documentElement.classList.remove("crv-open");
+    if(lastFocus&&lastFocus.focus&&lastFocus!==doc.body)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+
+  function wireReveal(){
+    doc.body.appendChild(rv);
+    $("crvOpen").onclick=()=>{hideReveal();const t=$("easel")||$("theatre");if(t)setTimeout(()=>{const y=t.getBoundingClientRect().top+scrollY-((doc.querySelector(".top")||{}).offsetHeight||0)-8;scrollTo({top:Math.max(0,y),behavior:RM?"auto":"smooth"})},50)};
+    $("crvAgain").onclick=()=>{hideReveal();toWheel(()=>{const b=$("spin");if(b&&!b.disabled)b.click();else setTimeout(()=>{const c=$("spin");if(c&&!c.disabled)c.click()},1500)})};
+    rv.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();hideReveal()}
+      if(e.key==="Tab"){const fs=[$("crvOpen"),$("crvAgain")],i=fs.indexOf(doc.activeElement);e.preventDefault();fs[(i+(e.shiftKey?-1:1)+fs.length)%fs.length].focus()}});
+    /* watch the real wheel: note Match night's forced spins at the start (they have their own reveal), show ours when it lands */
+    let was="";
+    new MutationObserver(()=>{const c=doc.body.className;
+      if(/\bspinning\b/.test(c)&&!/\bspinning\b/.test(was))forced=!!window.spinForce;
+      if(/\bwinner\b/.test(c)&&!/\bwinner\b/.test(was)&&!forced){
+        let f=null;try{f=(typeof wedges!=="undefined"&&typeof winner!=="undefined"&&winner>=0)?wedges[winner]:null}catch(e){}
+        if(f)setTimeout(()=>showReveal(f),RM?0:350);
+      }
+      was=c}).observe(doc.body,{attributes:true,attributeFilter:["class"]});
+  }
+
   function init(){
     const palace=doc.querySelector(".palace");if(!palace||$("cine"))return;
-    palace.after(cine);doc.body.classList.add("cine-on");wire();
+    palace.after(cine);doc.body.classList.add("cine-on");wire();wireReveal();
     /* the hero has its own spin button, so the floating spin bar waits until the hero scrolls away */
     new IntersectionObserver(es=>es.forEach(e=>doc.body.classList.toggle("cine-in",e.isIntersecting)),{threshold:.35}).observe(cine);
     fetch("data/film-palette.json").then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{palette=p;build()});
