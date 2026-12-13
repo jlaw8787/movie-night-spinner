@@ -3307,6 +3307,59 @@ button.acct-stat:focus-visible{outline:3px solid var(--gv-teal);outline-offset:2
 .rd-toast.on{transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.rd-toast{transition:none}}
 .mn-styles .mn-chip.wide{flex:1 1 40%}
+
+/* ===== Cinematic upgrade, step 1: cinema landing (cinema.js). Dark stage, one glow per film, giant title behind a floating poster. ===== */
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/files/anton-b9beea0804.woff2) format('woff2')}
+body.cine-on .palace{display:none}
+.cine{--cg:232,176,74;--cbase:13,5,8;position:relative;margin:0 calc(50% - 50vw);height:clamp(560px,86svh,860px);overflow:hidden;background:rgb(var(--cbase));color:#f4ede3;isolation:isolate}
+body.in-shop .cine{display:none!important}
+.cine-glow{position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 38%,rgba(var(--cg),.55),rgba(var(--cg),.12) 55%,transparent 80%);transition:background 1s ease;z-index:0}
+.cine-grain{position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1px);background-size:3px 3px;z-index:7}
+.cine-brand{position:absolute;top:14px;left:20px;z-index:6;display:flex;align-items:center;gap:10px;font:600 15px/1 Oswald,sans-serif;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+.cine-brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.cine-meta{position:absolute;top:70px;left:20px;right:20px;z-index:6;display:flex;justify-content:space-between;font:500 11px/1 Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#c4b3a4;pointer-events:none}
+.cine-track{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;z-index:2;overscroll-behavior-x:contain}
+.cine-track::-webkit-scrollbar{display:none}
+.cine-slide{flex:0 0 100%;height:100%;scroll-snap-align:center;position:relative;overflow:hidden}
+.cine-scene{position:absolute;left:0;right:0;top:calc(9% + 40px);height:48%;min-height:280px}
+.cine-big{position:absolute;left:50%;top:14%;white-space:nowrap;font:400 clamp(100px,30vw,300px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;transform:translateX(-50%);color:rgba(var(--g),.92);transition:opacity .9s,translate .9s cubic-bezier(.2,.8,.2,1);text-transform:uppercase}
+.cine-big.line{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.38);z-index:3;pointer-events:none}
+.cine-poster{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;max-width:62vw;transform:translateX(-50%);z-index:2;transition:opacity 1s .15s,translate 1s cubic-bezier(.2,.8,.2,1) .15s}
+.cine-poster img{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 34px 70px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);animation:cineFloat 6s ease-in-out infinite;background:#1a0f12}
+@keyframes cineFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(-2deg)}}
+.cine-slide .cine-big{opacity:0;translate:90px 0}.cine-slide.on .cine-big{opacity:1;translate:0 0}
+.cine-slide .cine-poster{opacity:0;translate:0 50px}.cine-slide.on .cine-poster{opacity:1;translate:0 0}
+.cine-copy{position:absolute;left:20px;right:20px;bottom:150px;z-index:4;max-width:560px;opacity:0;translate:0 20px;transition:opacity .8s .3s,translate .8s cubic-bezier(.2,.8,.2,1) .3s}
+.cine-slide.on .cine-copy{opacity:1;translate:0 0}
+.cine-kick{font:500 11px/1 Oswald,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgb(var(--g))}
+.cine-copy h2{font:400 clamp(32px,8.5vw,58px)/1.04 Anton,Impact,sans-serif;margin:8px 0 6px;color:#f4ede3;letter-spacing:.01em;text-wrap:balance}
+.cine-line{color:#c4b3a4;font:400 15px/1.45 var(--f-body);max-width:440px;min-height:2.9em;margin:0}
+.cine-fade{position:absolute;left:0;right:0;bottom:0;height:56%;background:linear-gradient(transparent,rgb(var(--cbase)) 66%);z-index:3;pointer-events:none}
+body.cine-in .spinbar{display:none!important}
+.cine-actions{position:absolute;left:20px;right:20px;bottom:62px;z-index:6;display:flex;gap:10px;max-width:520px}
+.cine-btn{flex:1;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 13.5px/1 Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:0 12px;white-space:nowrap;cursor:pointer;transition:transform .15s;color:#f4ede3}
+.cine-btn:active{transform:scale(.96)}
+.cine-btn.gold{background:#d9a441;color:#1d1404;border:0}
+.cine-btn.ghost{background:transparent;border:1px solid rgba(244,237,227,.35)}
+.cine-btn:focus-visible,.cine-dot:focus-visible,.cine-down:focus-visible{outline:2px solid #ffe3a1;outline-offset:3px}
+.cine-dots{position:absolute;left:0;right:0;bottom:30px;display:flex;gap:6px;justify-content:center;z-index:6}
+.cine-dot{height:6px;width:6px;border-radius:3px;background:rgba(244,237,227,.3);transition:all .35s;padding:0;border:0;cursor:pointer}
+.cine-dot::before{content:"";position:absolute;margin:-12px -6px;width:18px;height:30px}
+.cine-dot{position:relative}
+.cine-dot.on{width:24px;background:rgb(var(--cg))}
+.cine-down{position:absolute;right:16px;bottom:18px;z-index:6;width:40px;height:40px;border-radius:50%;border:1px solid rgba(244,237,227,.25);background:rgba(13,5,8,.35);color:#f4ede3;display:grid;place-items:center;cursor:pointer}
+@media (min-width:760px){
+  .cine-scene{top:10%;height:58%}
+  .cine-copy{left:max(40px,calc(50vw - 560px));bottom:140px}
+  .cine-actions{left:max(40px,calc(50vw - 560px));bottom:60px}
+  .cine-meta{left:max(40px,calc(50vw - 560px));right:max(40px,calc(50vw - 560px));top:30px}
+  .cine-brand{left:auto;right:auto;left:50%;transform:translateX(-50%);top:20px}
+  .cine-big{font-size:clamp(100px,22vw,300px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cine-poster img{animation:none;transform:rotate(-3deg)}
+  .cine-glow,.cine-big,.cine-poster,.cine-copy,.cine-dot{transition:none}
+}
 </style>
 
 <div id="printArea"></div>
@@ -3516,6 +3569,7 @@ button.acct-stat:focus-visible{outline:3px solid var(--gv-teal);outline-offset:2
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
+<script src="cinema.js?v=2c9e233d" defer></script>
 
 <dialog class="trolley settings" id="settings" aria-label="Settings" data-keep>
   <div class="trolley-in">

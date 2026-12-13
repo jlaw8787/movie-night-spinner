@@ -1,0 +1,116 @@
+/* Cinema landing (cinematic upgrade, step 1).
+   A dark stage on the Box office view: one glow per film, a giant title behind a floating poster,
+   an outline title over the top, swipe to change the film. The wheel, menus and everything under it
+   are unchanged; this only sits on top and hands off to spin() and openFilm(). */
+(function(){
+  "use strict";
+  const doc=document,$=id=>doc.getElementById(id);
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const STOP=new Set(["the","a","an","of","and","in","on","to","at","for","with","part","ii","iii","iv","vol","from","my","i","is","it","who","what","me"]);
+  const fid=f=>f.id||`${f.title} (${f.year})`;
+  const fpath=f=>"data/film/"+fid(f).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".json";
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  /* the one big word: the longest word that isn't filler, so Back to the Future reads FUTURE */
+  function bigWord(t){
+    const w=String(t).replace(/[:.,!?]/g," ").split(/\s+/).filter(Boolean);
+    const keep=w.filter(x=>!STOP.has(x.toLowerCase())&&!/^\d+$/.test(x));
+    const pool=keep.length?keep:w;let best=pool[0]||t;
+    pool.forEach(x=>{if(x.replace(/[^A-Za-z]/g,"").length>best.replace(/[^A-Za-z]/g,"").length)best=x});
+    return best.replace(/'s$/i,"").toUpperCase();
+  }
+
+  /* glow from the film's palette accent, lifted so it reads on a dark stage */
+  function glowOf(hex){
+    const m=/^#?([0-9a-f]{6})$/i.exec(hex||"");if(!m)return"232,176,74";
+    let r=parseInt(m[1].slice(0,2),16)/255,g=parseInt(m[1].slice(2,4),16)/255,b=parseInt(m[1].slice(4,6),16)/255;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+    if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h/=6}
+    if(s<.12)return"232,176,74";
+    s=Math.max(s,.6);l=Math.min(Math.max(l,.52),.62);
+    const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,hue=t=>{t<0&&(t+=1);t>1&&(t-=1);return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
+    return [hue(h+1/3),hue(h),hue(h-1/3)].map(v=>Math.round(v*255)).join(",");
+  }
+
+  function poster(f){const p=typeof TMDB_POSTERS!=="undefined"&&TMDB_POSTERS[fid(f)];return p?"https://image.tmdb.org/t/p/w500"+p:""}
+
+  /* tonight's line-up: the film you last locked in (if any) up front, then eight picked fresh each day */
+  function lineup(){
+    const all=(typeof FILMS!=="undefined"?FILMS:[]).filter(f=>poster(f)&&(!(typeof kidsMode!=="undefined"&&kidsMode)||typeof isKidSafe!=="function"||isKidSafe(f)));
+    const d=new Date(),seed0=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+    let s=seed0;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+    const out=[],seen=new Set();
+    const cur=typeof current!=="undefined"&&current;if(cur&&poster(cur)){out.push(cur);seen.add(fid(cur))}
+    let guard=0;while(out.length<8&&guard++<500&&all.length){const f=all[Math.floor(rnd()*all.length)];if(!seen.has(fid(f))){seen.add(fid(f));out.push(f)}}
+    return out;
+  }
+
+  let films=[],at=0,palette=null,slides=[],dots=[],built=false;
+  const cine=doc.createElement("section");
+  cine.className="cine";cine.id="cine";cine.setAttribute("aria-label","Now showing");cine.setAttribute("aria-roledescription","carousel");
+  cine.innerHTML=`<div class="cine-glow" aria-hidden="true"></div><div class="cine-grain" aria-hidden="true"></div>
+  <div class="cine-brand"><img src="assets/app/reel-dinner-logo.webp" alt="" width="40" height="40"><span>Reel Dinner</span></div>
+  <div class="cine-meta"><span>Now showing</span><span id="cineCount"></span></div>
+  <div class="cine-track" id="cineTrack"></div>
+  <div class="cine-actions"><button type="button" class="cine-btn gold" id="cineSpin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Spin the wheel</button><button type="button" class="cine-btn ghost" id="cineMenu">See the menu</button></div>
+  <div class="cine-dots" id="cineDots" role="tablist" aria-label="Films"></div>
+  <button type="button" class="cine-down" id="cineDown" aria-label="Down to the box office"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+
+  function setGlow(i){const f=films[i];if(!f)return;cine.style.setProperty("--cg",f._g)}
+
+  function fillLine(f,el){
+    if(f._line!==undefined){el.textContent=f._line;return}
+    fetch(fpath(f)).then(r=>r.ok?r.json():null).then(j=>{f._line=(j&&(j.T||j.D))||"";el.textContent=f._line}).catch(()=>{f._line=""});
+  }
+
+  function build(){
+    films=lineup();if(!films.length)return;built=true;
+    films.forEach(f=>{f._big=bigWord(f.title);const p=palette&&palette[fid(f)];f._g=glowOf(p&&p.accent)});
+    const track=$("cineTrack");
+    track.innerHTML=films.map((f,i)=>`<section class="cine-slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${films.length}: ${esc(f.title)}" style="--g:${f._g}">
+      <div class="cine-scene"><div class="cine-big" aria-hidden="true">${esc(f._big)}</div><div class="cine-poster"><img src="${esc(poster(f))}" alt="${esc(f.title)} poster" ${i>1?'loading="lazy"':""} decoding="async"></div><div class="cine-big line" aria-hidden="true">${esc(f._big)}</div></div><div class="cine-fade" aria-hidden="true"></div>
+      <div class="cine-copy"><div class="cine-kick">${i===0&&typeof current!=="undefined"&&current===f?"Your feature":"Tonight's pick"} &middot; ${esc(f.year)}</div><h2>${esc(f.title)}</h2><p class="cine-line"></p></div></section>`).join("");
+    slides=[...track.children];
+    $("cineDots").innerHTML=films.map((f,i)=>`<button type="button" class="cine-dot" role="tab" aria-label="${esc(f.title)}" data-i="${i}"></button>`).join("");
+    dots=[...$("cineDots").children];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(slides.indexOf(e.target))}),{root:track,threshold:.6});
+    slides.forEach(s=>io.observe(s));
+    dots.forEach(d=>d.onclick=()=>slideTo(+d.dataset.i));
+    setActive(0);
+  }
+
+  function setActive(i){
+    if(i<0)return;at=i;
+    slides.forEach((s,k)=>s.classList.toggle("on",k===i));
+    dots.forEach((d,k)=>{d.classList.toggle("on",k===i);d.setAttribute("aria-selected",String(k===i))});
+    $("cineCount").textContent=String(i+1).padStart(2,"0")+" / "+String(films.length).padStart(2,"0");
+    setGlow(i);fillLine(films[i],slides[i].querySelector(".cine-line"));
+    if(slides[i+1])fillLine(films[i+1],slides[i+1].querySelector(".cine-line"));
+  }
+  function slideTo(i){const t=$("cineTrack");i=(i+films.length)%films.length;t.scrollTo({left:i*t.clientWidth,behavior:RM?"auto":"smooth"})}
+
+  function toWheel(then){
+    const w=$("viewWheel")||$("spin");if(!w){then&&then();return}
+    const y=w.getBoundingClientRect().top+scrollY-((doc.querySelector(".top")||{}).offsetHeight||0)-8;
+    scrollTo({top:y,behavior:RM?"auto":"smooth"});if(then)setTimeout(then,RM?50:650);
+  }
+
+  function wire(){
+    $("cineSpin").onclick=()=>toWheel(()=>{const b=$("spin");if(b&&!b.disabled)b.click()});
+    $("cineMenu").onclick=()=>{const f=films[at];if(f&&typeof openFilm==="function")openFilm(f)};
+    $("cineDown").onclick=()=>toWheel();
+    cine.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();slideTo(at+1)}else if(e.key==="ArrowLeft"){e.preventDefault();slideTo(at-1)}});
+    if(!RM)addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!slides[at])return;const r=cine.getBoundingClientRect();if(e.clientY>r.bottom)return;
+      const x=e.clientX/innerWidth-.5,y=(e.clientY-r.top)/r.height-.5,s=slides[at];
+      s.querySelector(".cine-poster img").style.translate=`${x*-18}px ${y*-12}px`;s.querySelectorAll(".cine-big").forEach(b=>b.style.marginLeft=(x*30)+"px")},{passive:true});
+  }
+
+  function init(){
+    const palace=doc.querySelector(".palace");if(!palace||$("cine"))return;
+    palace.after(cine);doc.body.classList.add("cine-on");wire();
+    /* the hero has its own spin button, so the floating spin bar waits until the hero scrolls away */
+    new IntersectionObserver(es=>es.forEach(e=>doc.body.classList.toggle("cine-in",e.isIntersecting)),{threshold:.35}).observe(cine);
+    fetch("data/film-palette.json").then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{palette=p;build()});
+  }
+  if(doc.readyState==="loading")doc.addEventListener("DOMContentLoaded",init);else init();
+})();
