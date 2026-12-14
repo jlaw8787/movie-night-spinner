@@ -4066,6 +4066,58 @@ dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .
 dialog.kit .kit-box .acts button:focus-visible,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button:focus-visible,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .df-g button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
 @media (max-width:420px){dialog.kit .kit-box .acts button,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button{letter-spacing:.06em;padding:0 10px}}
 @media (prefers-reduced-motion:reduce){dialog.wall .wstub,dialog.kit .kit-box .acts button,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .df-g button{transition:none}}
+/* ===== Cinematic upgrade, step 16: the Galaxy Video pop-ups (rental slip, return chute, card sync, member card sign-up, friend note, invite,
+   back of the box). Same pattern as the cinema cards but in the store's neon: dark purple glass with a neon purple edge, Bungee titles with a
+   pink glow, Oswald teal labels, a gold go pill and lavender ghost pills. The rental slip stays paper and the tape box stays a VHS sleeve
+   (the props); only their buttons become pills. What every button does is unchanged. ===== */
+dialog.counter.galaxy{background:radial-gradient(70% 50% at 50% 30%,rgba(150,90,255,.28),transparent 70%),rgba(10,5,24,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.counter.galaxy .syncbox,dialog.counter.galaxy .chute{width:min(380px,100%);color-scheme:dark;color:#fff4dc;border:0;border-radius:18px;padding:24px 20px;text-align:left;
+  background:radial-gradient(90% 50% at 50% 0,rgba(150,90,255,.26),transparent 70%),radial-gradient(70% 40% at 50% 100%,rgba(46,211,200,.1),transparent 70%),#160b33;
+  box-shadow:inset 0 0 0 1px rgba(160,120,255,.55),0 0 40px rgba(150,90,255,.25),0 24px 60px rgba(0,0,0,.7)}
+dialog.counter.galaxy .chute{text-align:center}
+dialog.counter.galaxy .syncbox h3,dialog.counter.galaxy .chute h3{font:400 clamp(22px,6.2vw,28px)/1.1 "Bungee",Impact,sans-serif;color:#fff4dc;text-shadow:0 0 18px rgba(255,61,110,.55);margin:0 0 10px;text-wrap:balance}
+dialog.counter.galaxy .syncbox p,dialog.counter.galaxy .chute>p{color:#d9c9f2;font:400 15px/1.5 "Jost",var(--f-body);margin:0 0 14px}
+dialog.counter.galaxy .syncbox p b{color:#fff4dc}
+dialog.counter.galaxy .syncbox label{font:500 11px/1.3 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#2ed3c8;margin:0 0 6px}
+dialog.counter.galaxy .syncbox input:not([type=checkbox]){border:0;border-radius:14px;padding:12px 16px;margin:0 0 14px;background:rgba(255,244,220,.05);color:#fff4dc;box-shadow:inset 0 0 0 1px rgba(46,211,200,.45)}
+dialog.counter.galaxy .syncbox input::placeholder{color:rgba(217,201,242,.5)}
+dialog.counter.galaxy .syncbox input:focus-visible{outline:2px solid #2ed3c8;outline-offset:2px}
+dialog.counter.galaxy .syncbox .err{color:#ff8fae}
+dialog.counter.galaxy .syncbox .off-note,dialog.counter.galaxy .syncbox .acct-small.dark,dialog.counter.galaxy .joinbox .j-small{color:#b8a6d9;font-size:13px}
+dialog.counter.galaxy .joinbox .j18{font:500 15px/1.3 "Jost",var(--f-body);letter-spacing:0;text-transform:none;color:#fff4dc}
+dialog.counter.galaxy .joinbox .j18 input{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:7px;background:rgba(255,244,220,.05);box-shadow:inset 0 0 0 1.5px rgba(46,211,200,.7);cursor:pointer}
+dialog.counter.galaxy .joinbox .j18 input:checked{background:#2ed3c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23160b33' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:none}
+dialog.counter.galaxy .joinbox .j18 input:focus-visible{outline:2px solid #ffc04d;outline-offset:2px}
+dialog.counter.galaxy .joinbox .j-google{border:0;border-radius:26px;min-height:50px;background:#fff;color:#1f1f1f;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+dialog.counter.galaxy .joinbox .j-or{color:#b8a6d9;font:500 11px/1 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase}
+dialog.counter.galaxy .joinbox .j-or::before,dialog.counter.galaxy .joinbox .j-or::after{background:rgba(160,120,255,.35)}
+dialog.counter.galaxy .joinbox .j-link,dialog.counter.galaxy .joinbox .j-small a,dialog.counter.galaxy .syncbox .acct-small a{color:#2ed3c8}
+/* return chute: the slot stays, the stars glow gold */
+dialog.counter.galaxy .chute .slot{box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 0 0 1px rgba(160,120,255,.4)}
+dialog.counter.galaxy .stars-k{font:500 11px/1.3 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#2ed3c8}
+dialog.counter.galaxy .chute .stars button,dialog.counter.galaxy .syncbox .stars button{color:rgba(217,201,242,.3)}
+dialog.counter.galaxy .chute .stars button.on,dialog.counter.galaxy .syncbox .stars button.on{color:#ffc04d;text-shadow:0 0 12px rgba(255,192,77,.6)}
+/* pills: lavender ghost, gold go, on the glass cards and the tape box */
+dialog.counter.galaxy .syncbox .acts,dialog.counter.galaxy .chute .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+dialog.counter.galaxy .syncbox .acts button,dialog.counter.galaxy .chute .acts button,dialog.counter.galaxy .case.vhs .acts button{min-height:50px;padding:0 14px;border:0;border-radius:26px;background:transparent;color:#fff4dc;
+  box-shadow:inset 0 0 0 1px rgba(217,201,242,.4);font:600 13px/1.15 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,box-shadow .2s,transform .15s}
+dialog.counter.galaxy .syncbox .acts button:hover:not(:disabled),dialog.counter.galaxy .chute .acts button:hover,dialog.counter.galaxy .case.vhs .acts button:hover{background:rgba(150,90,255,.16);box-shadow:inset 0 0 0 1px rgba(46,211,200,.7);color:#fff}
+dialog.counter.galaxy .syncbox .acts .go,dialog.counter.galaxy .chute .acts .go,dialog.counter.galaxy .case.vhs .acts .menu-go{background:#ffc04d;color:#1b0f30;box-shadow:0 0 22px rgba(255,192,77,.35)}
+dialog.counter.galaxy .syncbox .acts .go:hover:not(:disabled),dialog.counter.galaxy .chute .acts .go:hover,dialog.counter.galaxy .case.vhs .acts .menu-go:hover{background:#ffd06e;color:#1b0f30;box-shadow:0 0 26px rgba(255,192,77,.45)}
+dialog.counter.galaxy .syncbox .acts button:only-child{grid-column:1/-1}
+dialog.counter.galaxy .syncbox .acts button:active,dialog.counter.galaxy .chute .acts button:active,dialog.counter.galaxy .case.vhs .acts button:active,dialog.counter.galaxy .slip .acts button:active{transform:scale(.97)}
+dialog.counter.galaxy .case.vhs .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:620px){dialog.counter.galaxy .case.vhs .acts{grid-template-columns:1fr 1fr}dialog.counter.galaxy .case.vhs .acts .menu-go{grid-column:1/-1}}
+/* the rental slip stays paper: its buttons become navy pills, gold go */
+dialog.counter.galaxy .slip .acts button{min-height:48px;border-radius:26px;font:600 13px/1.15 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:2px solid #1b0f30;background:transparent;color:#1b0f30}
+dialog.counter.galaxy .slip .acts .go{background:#1b0f30;color:#ffc04d}
+dialog.counter.galaxy .slip .peek{border-radius:26px;font:600 13px/1.15 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:10px 18px}
+dialog.counter.galaxy .syncbox .acts button:focus-visible,dialog.counter.galaxy .chute .acts button:focus-visible,dialog.counter.galaxy .case.vhs .acts button:focus-visible,dialog.counter.galaxy .joinbox .j-google:focus-visible,dialog.counter.galaxy .stars button:focus-visible{outline:2px solid #2ed3c8;outline-offset:2px}
+dialog.counter.galaxy .slip .acts button:focus-visible,dialog.counter.galaxy .slip .peek:focus-visible{outline:2px solid #ff3d6e;outline-offset:2px}
+dialog.counter.galaxy .case.vhs .vb-h:focus{outline:none}
+dialog.counter.galaxy .joinbox .acts+.j-small,dialog.counter.galaxy .syncbox .acts+.acct-small{margin-top:16px}
+@media (max-width:420px){dialog.counter.galaxy .acts button{letter-spacing:.06em}}
+@media (prefers-reduced-motion:reduce){dialog.counter.galaxy .acts button{transition:none}}
 </style>
 
 <div id="printArea"></div>
