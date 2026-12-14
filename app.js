@@ -304,6 +304,8 @@ function spinPick(L){const ids=new Set(L.map(f=>f.id)),keep=Math.floor(L.length*
 /* tap to skip: a tap on the wheel or the curtain while it spins or counts down jumps straight to the menu */
 var skipReq=false;
 window.spinForce=null;
+/* filming cue (Box Office Bites, 14 Dec): ?cue=the-big-lebowski-1998 (or a film id) makes every spin on this page land on that film. Wedges, sound, countdown and reveal stay exactly as normal, and the curtain starts closed, so a phone screen recording gets the landing in one take. No cue in the link, no change. */
+const CUE=(()=>{try{const q=new URLSearchParams(location.search).get("cue");if(!q)return null;const s=x=>String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");const k=s(q);return FILMS.find(f=>f.id===q)||FILMS.find(f=>s(f.title+" "+f.year)===k)||FILMS.find(f=>s(f.title)===k)||null}catch(e){return null}})();
 /* opt.power (0 to 1) and opt.dir (1 or -1) come from a finger flick on the wheel: a harder flick turns more times and runs longer */
 function spin(opt){
   if(spinning||(!list.length&&!window.spinForce))return;opt=opt||{};
@@ -315,7 +317,7 @@ function spin(opt){
   const L=spinPool(),pool=shuffle(list);far.forEach((i,k)=>{wedges[i]=pool[k%pool.length]});
   /* Match night decider: the picks (two, or up to 8 for Just me) take turns round the wedges, landing on the film already drawn */
   const force=window.spinForce;if(force)for(let i=0;i<N;i++)wedges[i]=force.pair[i%force.pair.length];
-  const fw=force?far.filter(i=>wedges[i]===force.win):[],w=fw.length?pick(fw):pick(far),f=force?force.win:L.length?spinPick(L):wedges[w];wedges[w]=f;
+  const fw=force?far.filter(i=>wedges[i]===force.win):[],w=fw.length?pick(fw):pick(far),f=force?force.win:CUE?CUE:L.length?spinPick(L):wedges[w];wedges[w]=f;
   closeCurtains();sfx.whirrStart();
   const target=-(w+0.5+(Math.random()-0.5)*0.55)*A;
   const pw=opt.power==null?null:Math.max(0,Math.min(1,opt.power)),dir=opt.dir<0?-1:1;
@@ -5633,7 +5635,7 @@ try{if(!localStorage.getItem("mns-welcome"))setTimeout(()=>{const w=document.get
 /* a shared film link always opens on its menu, whatever tab was open last */try{const v=new URLSearchParams(location.search).get("film")?"wheel":localStorage.getItem("mns-view");if(location.hash==="#shop"||v==="shop")setView("shop");else if(location.hash==="#crave"||v==="crave")setView("crave")}catch(e){}
 document.fonts.ready.then(draw);
 const initialFilmId=new URLSearchParams(window.location.search).get("film");
-const startId=initialFilmId||(week&&week.id)||hist[0];
+const startId=initialFilmId||(CUE?null:(week&&week.id)||hist[0]);
 const initialFilm=FILMS.find(f=>f.id===startId)||FILMS.find(f=>f.id==="Ghostbusters (1984)")||FILMS[0];
 if(FILMS.some(f=>f.id===startId)){$("now").textContent=initialFilm.title;show(initialFilm,true).then(()=>setTimeout(toSharedFilm,250))}
 else{theatre.classList.add("closed");$("tease").textContent=initialFilmId?"That film isn't on the shelf. Spin the wheel instead":"Spin the wheel to raise the curtain";
