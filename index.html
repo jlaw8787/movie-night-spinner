@@ -4118,6 +4118,33 @@ dialog.counter.galaxy .case.vhs .vb-h:focus{outline:none}
 dialog.counter.galaxy .joinbox .acts+.j-small,dialog.counter.galaxy .syncbox .acts+.acct-small{margin-top:16px}
 @media (max-width:420px){dialog.counter.galaxy .acts button{letter-spacing:.06em}}
 @media (prefers-reduced-motion:reduce){dialog.counter.galaxy .acts button{transition:none}}
+/* ===== Cinematic upgrade, step 17: the last gaps from the sweep. My movie checklist on the wheel page moves off the cream notebook onto
+   the night stage (brass-edged search and filter, glass list with gold ticks), the Save picture pop-up gets pill buttons, and toasts in the
+   cinema become dark glass with a brass edge (Galaxy keeps its neon toast). What every control does is unchanged. ===== */
+#viewWheel .watch-tools input,#viewWheel .watch-tools select{border:0;border-radius:14px;padding:12px 16px;background-color:rgba(244,237,227,.05);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.45)}
+#viewWheel .watch-tools input::placeholder{color:rgba(196,179,164,.6)}
+#viewWheel .watch-tools input:focus-visible,#viewWheel .watch-tools select:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+#viewWheel #watchResults{font-size:13px;color:#a8978a;margin:4px 0 0}
+#viewWheel .watch-list{background:rgba(244,237,227,.03);background-image:none;border-radius:14px;padding:2px 14px;box-shadow:inset 0 0 0 1px rgba(217,164,65,.22);scrollbar-color:rgba(217,164,65,.5) transparent}
+#viewWheel .watch-row{border-top:1px solid rgba(217,164,65,.14);color:#f4ede3}
+#viewWheel .watch-row:first-child{border-top:0}
+#viewWheel .watch-row small{color:#a8978a}
+#viewWheel .watch-row.is-watched span{color:#a8978a;text-decoration:line-through;text-decoration-color:rgba(217,164,65,.7)}
+#viewWheel .watch-list input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border:0;border-radius:7px;background:rgba(244,237,227,.05);box-shadow:inset 0 0 0 1.5px rgba(217,164,65,.6);cursor:pointer}
+#viewWheel .watch-list input[type=checkbox]:checked{background:#d9a441 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231d1404' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:none}
+#viewWheel .watch-list input[type=checkbox]:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+#viewWheel .watch-save:not(:empty){color:#ffe3a1;font-size:14px}
+/* Save picture and share pop-ups: gold pill for the main button, ghost pill for Close */
+dialog.overlay .btn{min-height:50px;padding:0 26px;border:0;border-radius:26px;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);font:600 13px/1.15 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,box-shadow .2s,transform .15s}
+dialog.overlay .btn:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
+dialog.overlay .btn.primary{background:#d9a441;color:#1d1404;box-shadow:0 10px 26px rgba(217,164,65,.28);min-width:200px}
+dialog.overlay .btn.primary:hover{background:#e6b552;color:#1d1404}
+dialog.overlay .btn:active{transform:scale(.97)}
+dialog.overlay .btn:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.overlay p{color:#c4b3a4;font-size:15px;line-height:1.5}
+/* toasts: dark glass with a brass edge in the cinema; Galaxy keeps its neon toast */
+body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;background:rgba(20,10,13,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.5),0 14px 34px rgba(0,0,0,.6)}
+@media (prefers-reduced-motion:reduce){dialog.overlay .btn{transition:none}}
 </style>
 
 <div id="printArea"></div>
