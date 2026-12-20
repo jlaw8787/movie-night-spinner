@@ -6048,8 +6048,51 @@ $("setClearSaved").addEventListener("click",()=>{FAV=[];favSave();renderFav();$(
 {let armed=0;$("setReset").addEventListener("click",()=>{const b=$("setReset");
   if(!armed){armed=setTimeout(()=>{armed=0;b.classList.remove("arm");b.textContent="Reset everything"},5000);b.classList.add("arm");b.textContent=tapWord("Tap again to reset");$("setMsg").textContent="This clears everything saved on this device. Tap again to confirm.";return}
   clearTimeout(armed);try{Object.keys(localStorage).filter(k=>k.startsWith("mns-")&&k!=="mns-welcome").forEach(k=>localStorage.removeItem(k))}catch(e){}
-  location.replace(location.pathname)})}
+  try{sessionStorage.removeItem("mns-last-err")}catch(e){}location.replace(location.pathname)})}
 renderFav();setSync();
+
+/* problem report: start. Settings, Something not right? Built on the device from what is on screen; copied, or put in an email, only when the person taps. tests/problem-report.test.cjs runs this part */
+function repDevice(ua,touch){ua=String(ua||"");let m;
+  const ipad=/iPad/.test(ua)||(/Macintosh/.test(ua)&&touch>1);
+  const os=/iPhone/.test(ua)?"iPhone":ipad?"iPad":(m=ua.match(/Android (\d+)/))?"Android "+m[1]:/Android/.test(ua)?"Android":/Windows/.test(ua)?"Windows":/CrOS/.test(ua)?"Chromebook":/Mac OS X/.test(ua)?"Mac":/Linux/.test(ua)?"Linux":"Unknown device";
+  const ios=(/iPhone|iPad/.test(ua)&&(m=ua.match(/OS (\d+)_(\d+)/)))?`, iOS ${m[1]}.${m[2]}`:"";
+  const br=(m=ua.match(/EdgA?\/(\d+)/))?"Edge "+m[1]:(m=ua.match(/EdgiOS\/(\d+)/))?"Edge "+m[1]:(m=ua.match(/SamsungBrowser\/(\d+)/))?"Samsung Internet "+m[1]:(m=ua.match(/(?:Firefox|FxiOS)\/(\d+)/))?"Firefox "+m[1]:(m=ua.match(/CriOS\/(\d+)/))?"Chrome "+m[1]:(m=ua.match(/Chrome\/(\d+)/))?"Chrome "+m[1]:(m=ua.match(/Version\/(\d+(?:\.\d+)?).*Safari/))?"Safari "+m[1]:/AppleWebKit/.test(ua)?"in-app browser":"";
+  return os+ios+(br?", "+br:"")}
+function repErr(e,now){if(!e||!e.m)return "none this visit";const mins=Math.max(0,Math.round((now-(e.t||now))/60000));
+  return `${e.m}${e.f?` (${e.f}${e.l?" line "+e.l:""})`:""}, ${mins<1?"just now":mins===1?"1 minute ago":mins<120?mins+" minutes ago":"over an hour ago"}`}
+function repText(o){return ["Reel Dinner problem report",
+  "When: "+o.when,
+  "Screen: "+o.screen,
+  "Pop-ups open: "+(o.pops&&o.pops.length?o.pops.join(", "):"none"),
+  "Film: "+(o.film||"none picked yet"),
+  "Device: "+o.device,
+  "Window: "+o.win,
+  "Settings: "+o.settings,
+  "Version: "+(o.ver||"unknown"),
+  "Last error: "+repErr(o.err,o.now),
+  "",
+  "What went wrong (type it here): ",""].join("\n")}
+/* problem report: end */
+function repGather(){const now=Date.now(),v=curView(),place={wheel:"Box office",shop:"Galaxy Video",crave:"Candy bar"}[v]||v;
+  const pops=[...document.querySelectorAll("dialog[open]")].filter(d=>d.id!=="settings").map(d=>d.getAttribute("aria-label")||d.id).filter(Boolean);
+  let err=window.__lastErr;if(!err)try{err=JSON.parse(sessionStorage.getItem("mns-last-err")||"null")}catch(e){}
+  let inst=false;try{inst=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
+  const mode=globalThis.REEL_APP?"phone app":inst?"added to home screen":"website";
+  const sc=document.querySelector('script[src*="app.js?v="]'),ver=sc?(sc.getAttribute("src").split("v=")[1]||""):"";
+  let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+  let when;try{when=new Date(now).toLocaleString("en-AU",{day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){when=new Date(now).toISOString()}
+  return repText({now,when:when+(tz?` (${tz})`:""),screen:place+(v==="wheel"&&current?(tab==="prep"?", Prep tab":", Menu tab"):""),pops,film:current&&current.id,
+    device:repDevice(navigator.userAgent,navigator.maxTouchPoints||0),win:`${innerWidth} x ${innerHeight}, ${mode}${navigator.onLine===false?", offline":""}`,
+    settings:`kids mode ${kidsMode?"on":"off"}, vegetarian ${DIET.veg?"on":"off"}, no alcohol ${DIET.af||kidsMode?"on":"off"}, ${USUAL} guest${USUAL===1?"":"s"}`,ver,err})}
+{const btn=$("setRep"),ta=$("setRepTxt"),msg=$("setRepMsg"),mail=$("setRepMail");
+ if(btn&&ta&&msg&&mail){
+  /* each time Settings opens the old report is put away, so a fresh one is made from what is on screen now */
+  $("setBtn").addEventListener("click",()=>{ta.hidden=true;ta.value="";mail.hidden=true;msg.textContent=""});
+  btn.addEventListener("click",async()=>{const t=repGather();ta.value=t;ta.hidden=false;
+   mail.href="mailto:privacy@reeldinner.com?subject="+encodeURIComponent("Reel Dinner problem report")+"&body="+encodeURIComponent(t);mail.hidden=false;
+   let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{ta.focus({preventScroll:true});ta.select();ok=document.execCommand("copy");btn.focus({preventScroll:true})}catch(x){}}
+   msg.textContent=ok?"Copied. Paste it into an email and say what went wrong, or tap Email it.":"This device would not copy it. Tap Email it, or select the report below and copy it.";
+   ta.scrollIntoView({block:"nearest",behavior:reduce?"auto":"smooth"})})}}
 
 
 /* video store on phone: keep the pinned search below the top bar, fold the filters, and show how many are on */

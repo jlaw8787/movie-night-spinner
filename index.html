@@ -9,6 +9,9 @@
 (function(){var W=window,c=W.Capacitor,n=!!(c&&typeof c.isNativePlatform==="function"&&c.isNativePlatform()),f=false;
 try{var q=location.search.match(/[?&]app=([01])(?:&|$)/);if(q)sessionStorage.setItem("reel-app",q[1]);f=sessionStorage.getItem("reel-app")==="1"}catch(e){}
 if(n||f||W.REEL_APP_BUILD)document.write('<script src="app-art.js?v=d308a24c"><\/script><script src="app-mode.js?v=c60ea5a0"><\/script>');else{W.REEL_APP=false;W.REEL_NATIVE=false;if(/(^|\.)reeldinner\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://reeldinner.goatcounter.com/count");document.head.appendChild(g)}}})();</script>
+<script>/* problem reports: keep the last error of this visit (this tab only, sessionStorage mns-last-err) so Settings can put it in a report. Never sent anywhere */
+(function(){function keep(m,src,ln){try{var e={m:String(m||"Unknown error").replace(/https?:\/\/[^\s)]+/g,function(u){return u.split(/[?#]/)[0].split("/").pop()||"link"}).slice(0,200),f:src?String(src).split(/[?#]/)[0].split("/").pop():"",l:ln||0,t:Date.now()};window.__lastErr=e;sessionStorage.setItem("mns-last-err",JSON.stringify(e))}catch(x){}}
+addEventListener("error",function(e){keep(e.message,e.filename,e.lineno)});addEventListener("unhandledrejection",function(e){var r=e.reason;keep(r&&r.message?r.message:r)})})();</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reel Dinner">
@@ -3947,6 +3950,18 @@ dialog.settings .set-acts button:focus-visible{outline:2px solid #ffe3a1;outline
 dialog.settings .set-acts .danger{color:#ff8f8a;box-shadow:inset 0 0 0 1px rgba(229,72,77,.7)}
 dialog.settings .set-acts .danger:hover{background:rgba(229,72,77,.12);box-shadow:inset 0 0 0 1px #e5484d;color:#ffb3ae}
 dialog.settings .set-acts .danger.arm{background:#c62a2f;color:#fff;box-shadow:none}
+/* Something not right? The Email it link wears the same ghost pill as the buttons, the report sits in a glass box */
+.settings .set-rep{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.settings .set-rep{grid-template-columns:1fr}}
+dialog.settings .set-acts .set-mail{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 12px;border-radius:26px;color:#f4ede3;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);
+  font:600 12.5px/1.15 "Oswald",sans-serif;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,box-shadow .2s}
+dialog.settings .set-acts .set-mail[hidden]{display:none}
+dialog.settings .set-acts .set-mail:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#fff}
+dialog.settings .set-acts .set-mail:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.settings .set-rep-txt{display:block;width:100%;box-sizing:border-box;margin:4px 0 0;padding:12px 14px;border:0;border-radius:14px;resize:vertical;background:rgba(244,237,227,.05);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.35);
+  font:400 13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap}
+dialog.settings .set-rep-txt[hidden]{display:none}
+dialog.settings .set-rep-txt:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
 /* Request a movie */
 dialog.reqm .set-top{gap:12px}
 dialog.reqm label{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.24em;color:#d9a441;margin:16px 0 6px}
@@ -3965,7 +3980,7 @@ dialog.reqm .req-thanks p{color:#c4b3a4}
 dialog.reqm .req-thanks button{min-height:50px;padding:0 28px;border:0;border-radius:26px;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);
   font:600 13px/1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 dialog.reqm .req-thanks button:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
-@media (prefers-reduced-motion:reduce){dialog.settings .x,dialog.settings .set-acts button,dialog.settings .set-g .pl-b,dialog.reqm .req-go{transition:none}}
+@media (prefers-reduced-motion:reduce){dialog.settings .x,dialog.settings .set-acts button,dialog.settings .set-acts .set-mail,dialog.settings .set-g .pl-b,dialog.reqm .req-go{transition:none}}
 /* ===== Cinematic upgrade, step 14: Trivia spin and Rate the night on the night stage. Dark glass cards, Anton titles, Oswald brass labels,
    gold and ghost pills. Trivia answers sit in glass rows and keep green for right and red for wrong. The popcorn scores are unchanged.
    What every button does is unchanged. ===== */
@@ -4353,7 +4368,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=bde9d73b" defer></script>
+<script src="app.js?v=59455188" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
@@ -4382,6 +4397,14 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
       <button type="button" class="danger" id="setReset">Reset everything</button>
     </div>
     <p class="tp" id="setMsg" role="status" aria-live="polite">Saved on this device. Reset clears stubs, saved menus, watched films, this week's film, rentals and settings.</p>
+    <h4>Something not right?</h4>
+    <p class="tp">Copy a short report of what was on screen and what this device is, then paste it into an email to privacy@reeldinner.com. Nothing is sent unless you send it.</p>
+    <div class="set-acts set-rep">
+      <button type="button" id="setRep">Copy a problem report</button>
+      <a class="set-mail" id="setRepMail" href="mailto:privacy@reeldinner.com" hidden>Email it</a>
+    </div>
+    <p class="tp" id="setRepMsg" role="status" aria-live="polite"></p>
+    <textarea class="set-rep-txt" id="setRepTxt" readonly hidden aria-label="Your problem report" rows="11"></textarea>
   </div>
 </dialog>
 <dialog class="trolley settings reqm" id="reqMovie" aria-label="Request a movie" data-keep>
