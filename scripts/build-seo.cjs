@@ -210,6 +210,7 @@ ${body}
 </main>
 <footer><p><a href="/">Spin the wheel at Reel Dinner</a> · <a href="/menu/">All 1,000 film menus</a> · <a href="/privacy">Privacy</a> · <a href="https://www.instagram.com/reeldinner/" rel="noopener" target="_blank">Instagram @reeldinner</a></p>
 <p>Film posters from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p></footer>
+<script>if(/^(www\\.)?reeldinner\\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://reeldinner.goatcounter.com/count');document.head.appendChild(g)}</script>
 </body>
 </html>
 `;
@@ -317,7 +318,7 @@ for (const x of ALL) urls.push(`${SITE}/menu/${x.s}/`);
 const themes = Object.keys(BY_THEME).sort((a, b) => themeName(a).localeCompare(themeName(b)));
 const genres = Object.keys(BY_GENRE).sort();
 for (const t of themes) {
-  write(`menu/theme/${t}/index.html`, listPage(`menu/theme/${t}/`, `${themeName(t)} movie night menus`, `${BY_THEME[t].length} films in the ${themeName(t)} theme, each with its own dinner menu. Pick one to see the dishes and recipes, then open it in Reel Dinner to print the menu.`, BY_THEME[t], esc(themeName(t))));
+  write(`menu/theme/${t}/index.html`, listPage(`menu/theme/${t}/`, t === 'xmas' ? 'Christmas movie dinner menus' : `${themeName(t)} movie night menus`, `${BY_THEME[t].length} ${t === 'xmas' ? 'Christmas films' : `films in the ${themeName(t)} theme`}, each with its own dinner menu. Pick one to see the dishes and recipes, then open it in Reel Dinner to print the menu.`, BY_THEME[t], esc(themeName(t))));
   urls.push(`${SITE}/menu/theme/${t}/`); keep.add('theme');
 }
 for (const g of genres) {

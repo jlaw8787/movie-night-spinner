@@ -305,9 +305,12 @@ function spinPick(L){const ids=new Set(L.map(f=>f.id)),keep=Math.floor(L.length*
 var skipReq=false;
 window.spinForce=null;
 /* opt.power (0 to 1) and opt.dir (1 or -1) come from a finger flick on the wheel: a harder flick turns more times and runs longer */
+/* counts a tap, never who tapped (GoatCounter, website only). Nothing is sent from the phone app, the beta or a local copy */
+function goatEvent(path,title){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path,title:title||path,event:true})}catch(e){}}
 function spin(opt){
   if(spinning||(!list.length&&!window.spinForce))return;opt=opt||{};
   if(navigator.onLine===false&&!spinPool().length&&!window.spinForce){const st=$("status");if(st)st.textContent="You're offline and no menus are saved on this device yet. Open a few films while you're online and they'll be here next time.";savedScan();return}
+  goatEvent("wheel/spin","Wheel: spin");
   spinning=true;sel.disabled=true;$("skipWatched").disabled=true;updateWatchButton();renderWatchList();$("spin").disabled=true;winner=-1;document.body.classList.add("spinning");document.body.classList.remove("winner");
   if(soundOn&&ac()&&audio.state==="suspended")audio.resume();
   /* refresh the wedges on the far side so every spin shows new titles, and plant the winner there */
@@ -1424,6 +1427,7 @@ $("fmtBack").addEventListener("click",()=>{phoneOn=true;applyPhone()});
    Phones open one page at a time at fit to width: pinch to zoom, swipe or use the arrows to turn the page. */
 /* See the menu, no fuss: once the film's printed menu has drawn, open it whole in the pop-up */
 function seeWholeMenu(f,trigger){
+  goatEvent("menu/open","Menu: opened whole");
   /* wait for this film's card to draw: it must change after the ask (unless it's already this film on screen), then sit still a moment */
   const already=!f||(typeof current!=="undefined"&&current===f&&!!card.innerHTML.trim());
   let changed=already,last=Date.now();const t0=last;
@@ -3445,6 +3449,7 @@ function renderMotw(){
   const box=$("motw");if(!box||typeof FMT_INDEX==="undefined")return;
   const ids=Object.keys(FMT_INDEX).filter(id=>FILMS.some(f=>f.id===id)&&(!kidsMode||isKidSafe(FILMS.find(f=>f.id===id)))).sort();
   if(!ids.length){box.hidden=true;return}
+  try{const S=bigSeason(),l=S?ids.filter(id=>S.ids.has(id)):[];if(l.length)ids.splice(0,ids.length,...l)}catch(e){}
   const f=FILMS.find(x=>x.id===ids[weekNo(new Date())%ids.length]);
   if(week&&week.id===f.id){box.hidden=true;return}
   const sp={fmt:FMT_INDEX[f.id]},p=lobbyPoster(f);
@@ -3453,7 +3458,7 @@ function renderMotw(){
   $("motwOpen").addEventListener("click",()=>{setView("wheel");replay(f);addHistory(f);toMenu();seeWholeMenu(f,$("motwOpen"))});
   $("motwLock").addEventListener("click",()=>{setWeek(f);replay(f);lockAsk(f,$("weekSet"))});
 }
-function setWeek(f){week=newWeekPlan(f.id);saveWeek(true);renderWeek();updateWatchButton();if(typeof refreshPrepTime==="function")refreshPrepTime();$("status").textContent=`${f.title} is locked in for this week.`;
+function setWeek(f){if(typeof goatEvent==="function")goatEvent("menu/lock-in","Menu: locked in");week=newWeekPlan(f.id);saveWeek(true);renderWeek();updateWatchButton();if(typeof refreshPrepTime==="function")refreshPrepTime();$("status").textContent=`${f.title} is locked in for this week.`;
   /* the app: locking in only updates reminders already allowed; the permission is asked from the calendar button */
   if(globalThis.REEL_NATIVE)appRemind(false).then(r=>{if(/^set/.test(r))$("status").textContent+=" We'll remind you on this phone when each step is due.";else if(r==="ask"&&!calPassed())$("status").textContent+=" Tap Add to calendar to get reminders on this phone."})}
 function listText(f,groups,serves){return `${f.title} (${f.year}) shopping list, serves ${serves||(f._r2?PLAN.guests:4)}\n`+groups.map(([a,l])=>`\n${a}\n${l.map(x=>"- "+x).join("\n")}`).join("\n")}
@@ -3777,6 +3782,14 @@ function seasonState(now){
   return SEASONS.map(s=>{let on=false,next=null,day=null,end=null;
     for(const yy of[y-1,y,y+1]){const w=s.win(yy);if(!w)continue;const[a,b,c]=w;if(t>=a&&t<=b){on=true;end=b}if(a>t&&(!next||a<next)){next=a;day=c||b}}
     return{s,on,next,day,end}});
+}
+/* the big day coming up in the next two weeks, for the front stage and Menu of the week. Uses the store's own shelves, so there is one calendar to keep */
+function bigSeason(now){
+  const t=dayStart(now||new Date()),y=t.getFullYear(),up=[];
+  for(const s of SEASONS){if(!s.big)continue;for(const yy of[y-1,y,y+1]){const w=s.win(yy);if(!w)continue;const day=w[2]||w[1];if(t>=w[0]&&t<=w[1]&&t>=addD(day,-14))up.push({s,day})}}
+  if(!up.length)return null;
+  const {s}=up.sort((a,b)=>a.day-b.day)[0],l=s.rows?s.rows(FILMS).flatMap(r=>r[1]):FILMS.filter(s.has),ids=new Set(l.map(f=>f.id));
+  return ids.size?{id:s.id,name:s.name,ids}:null;
 }
 const daysTo=d=>Math.round((d-dayStart(new Date()))/864e5);
 /* a shelf colour as text on the aisle's purple (its lightest stripe): lifted toward white until it reads at 4.5 to 1 (Movember's brown, Friday the 13th's red) */
@@ -4133,7 +4146,7 @@ async function afterSignIn(){
     delete member.pin;try{localStorage.setItem("mns-member",JSON.stringify(member))}catch(e){}
   }
   await acctPull();
-  if(typeof goatEvent==="function")goatEvent("member-signin");
+  if(typeof goatEvent==="function")goatEvent("member-signin","Member: signed in");
   /* friends.js picks up a waiting invite link here */
   try{window.dispatchEvent(new Event("rd-signed-in"))}catch(e){}
 }
@@ -5219,6 +5232,7 @@ function tagCanvas(cv){if(!cv||!cv.width)return cv;try{const t=trimWhite(cv),W=t
   x.textAlign="center";x.textBaseline="middle";x.fillText(TAG_TEXT,W/2,H+s*.5);return o}catch(e){return cv}}
 function setLightUI(){const b=$("lightBtn");if(!b)return;b.setAttribute("aria-pressed",lightPrint);b.textContent=lightPrint?"Lighter print: on":"Lighter print: off"}
 async function exportMenu(kind,parts,opts){
+  goatEvent(opts&&opts.print?"menu/print":"menu/save",opts&&opts.print?"Menu: print":"Menu: save");
   parts=parts||"all";opts=opts||{};const toPrint=!!opts.print;
   /* printing: every page sits on A4 with an even 5mm white margin, so home printers never clip the border (see addImage below) */let sides=0,orient="portrait";
   if(!current)return;
@@ -5661,7 +5675,8 @@ setKidsUI();if(kidsMode)setList();
 /* back from Google: finish the sign-in. Otherwise the usual pull for a signed-in member or an old PIN card. */
 if(globalThis.RDAuth&&RDAuth.fromGoogle()){try{localStorage.removeItem("rd-join")}catch(e){}afterSignIn().then(welcomeMember)}else pullSync();
 if(globalThis.RD_AUTH_ERROR){try{const j=localStorage.getItem("rd-join");localStorage.removeItem("rd-join");if(j){const st=$("shopCount");if(st)st.textContent="Google sign-in didn't finish. Try again, or use the email code."}}catch(e){}}
-try{if(!localStorage.getItem("mns-welcome"))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
+/* 22 Dec: someone who tapped through to a film (Google, Instagram, a mate) gets the film, not the welcome card. The card waits for their first plain visit */
+try{if(!localStorage.getItem("mns-welcome")&&!new URLSearchParams(location.search).get("film"))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
 /* a shared film link always opens on its menu, whatever tab was open last */try{const v=new URLSearchParams(location.search).get("film")?"wheel":localStorage.getItem("mns-view");if(location.hash==="#shop"||v==="shop")setView("shop");else if(location.hash==="#crave"||v==="crave")setView("crave")}catch(e){}
 document.fonts.ready.then(draw);
 const initialFilmId=new URLSearchParams(window.location.search).get("film");

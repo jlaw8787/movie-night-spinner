@@ -1,10 +1,8 @@
 name: New films from TMDB
 # Looks up the films in wip/newfilms/films-new.txt on the wip/new-films branch and commits
 # wip/newfilms/tmdb.json back to that branch. Never touches main or the live site.
-# Runs on a timer, or by the Run workflow button, and does nothing once tmdb.json exists.
+# Runs by the Run workflow button only (the timer came off 22 Dec 2026, the lookup was long done), and does nothing once tmdb.json exists.
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch: {}
 permissions:
   contents: write

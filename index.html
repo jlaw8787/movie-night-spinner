@@ -8,7 +8,7 @@
    The iPhone and Android app, the www/ build and a browser opened with ?app=1 (sticks for the tab, ?app=0 turns it off) load app-art.js and app-mode.js here */
 (function(){var W=window,c=W.Capacitor,n=!!(c&&typeof c.isNativePlatform==="function"&&c.isNativePlatform()),f=false;
 try{var q=location.search.match(/[?&]app=([01])(?:&|$)/);if(q)sessionStorage.setItem("reel-app",q[1]);f=sessionStorage.getItem("reel-app")==="1"}catch(e){}
-if(n||f||W.REEL_APP_BUILD)document.write('<script src="app-art.js?v=d308a24c"><\/script><script src="app-mode.js?v=c60ea5a0"><\/script>');else{W.REEL_APP=false;W.REEL_NATIVE=false;if(/(^|\.)reeldinner\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://reeldinner.goatcounter.com/count");document.head.appendChild(g)}}})();</script>
+if(n||f||W.REEL_APP_BUILD)document.write('<script src="app-art.js?v=d308a24c"><\/script><script src="app-mode.js?v=c60ea5a0"><\/script>');else{W.REEL_APP=false;W.REEL_NATIVE=false;if(/^(www\.)?reeldinner\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://reeldinner.goatcounter.com/count");document.head.appendChild(g)}}})();</script>
 <script>/* problem reports: keep the last error of this visit (this tab only, sessionStorage mns-last-err) so Settings can put it in a report. Never sent anywhere */
 (function(){function keep(m,src,ln){try{var e={m:String(m||"Unknown error").replace(/https?:\/\/[^\s)]+/g,function(u){return u.split(/[?#]/)[0].split("/").pop()||"link"}).slice(0,200),f:src?String(src).split(/[?#]/)[0].split("/").pop():"",l:ln||0,t:Date.now()};window.__lastErr=e;sessionStorage.setItem("mns-last-err",JSON.stringify(e))}catch(x){}}
 addEventListener("error",function(e){keep(e.message,e.filename,e.lineno)});addEventListener("unhandledrejection",function(e){var r=e.reason;keep(r&&r.message?r.message:r)})})();</script>
@@ -129,7 +129,7 @@ addEventListener("error",function(e){keep(e.message,e.filename,e.lineno)});addEv
 </head>
 <body>
 <a class="skip-link" href="#spin" id="skipLink">Skip to the wheel</a>
-<title>Reel Dinner</title>
+<title>Reel Dinner: spin the wheel, cook the movie</title>
 <meta name="description" content="Spin the wheel for tonight's film and get a themed menu to cook, with a shopping list and prep sheet. 1,000 films to land on.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Reel Dinner">
@@ -4381,11 +4381,11 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=59455188" defer></script>
+<script src="app.js?v=aed6f1cf" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=8271c6d3" defer></script>
+<script src="cinema.js?v=638ae6bd" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
 <script src="candy-cine.js?v=c145fcd9" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>

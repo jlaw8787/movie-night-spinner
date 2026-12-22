@@ -2709,3 +2709,14 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Build stamp: rebuilt by build-data.
 - Checks: node --check, ripple 0 gaps, every test, check-browser all pass.
 - Still open: Josh's call on a publish step that shrinks app.js (the next big speed win).
+
+## 22 Dec: fresh audit and update (branch update/22-dec off main a0b632ae, NOT deployed, held for Josh's go)
+
+- Audit of the live site: 37 test files pass, ripple 0 gaps, no page errors or sideways scroll on phone or desktop, live matches main. The gap is traffic, not the build: 51 counted visits from 22 Nov to 22 Dec, 4 accounts, no film requests.
+- Bundled the five weekly background builds waiting for a yes: problem reports, install like an app with an offline page, phone speed, accessibility, checks on every push. All cherry-picked onto main.
+- Front stage and Menu of the week follow the store calendar (bigSeason in app.js, big days only, from 14 days out): four of the eight front films come off that shelf, kicker reads "Christmas pick".
+- The 1,000 film pages had no visitor counting, so Google landings never showed. build-seo.cjs now adds GoatCounter. Counted taps: wheel/spin, menu/open, menu/save, menu/print, menu/lock-in, member-signin (goatEvent was called but never existed). The beta is no longer counted. privacy.html says taps are counted.
+- A film link (Google, Instagram, a mate) opens the film with no welcome card on top; the card waits for the first plain visit.
+- Home title now says what the site is. Christmas theme page is titled "Christmas movie dinner menus".
+- new-films.yml timer removed: it ran around the clock on a finished job.
+- tests/season-front.test.cjs added. All 39 test files, ripple, check-browser, check-quiz and check-members pass.
