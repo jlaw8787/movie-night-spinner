@@ -21,4 +21,7 @@ for (const h of [page, idx]) { const m = h.match(/if\(\/(\^\(www\\\.\)\?reeldinn
   const rx = new RegExp(m[1]); assert(rx.test('reeldinner.com') && rx.test('www.reeldinner.com') && !rx.test('beta.reeldinner.com')); }
 assert(/mns-welcome"\)&&!new URLSearchParams\(location\.search\)\.get\("film"\)/.test(app), 'no welcome card over a film link');
 assert(/function goatEvent\(/.test(app), 'goatEvent exists');
+const wp = new Function('FILMS', 'const kidsMode=false,isKidSafe=()=>true;' + app.slice(app.indexOf('const WEEK_PICK='), app.indexOf('const MOTW_KIND=')) + ';return {weekPick,WEEK_PICK}')(FILMS);
+for (const [k, id] of Object.entries(wp.WEEK_PICK)) { assert.equal(new Date(k + 'T12:00').getDay(), 1, k + ' is a Monday'); assert(FILMS.some(f => f.id === id), id + ' is on the wheel'); }
+assert.equal(wp.weekPick(new Date(2026, 11, 27)).title, "National Lampoon's Christmas Vacation"); assert.equal(wp.weekPick(new Date(2026, 11, 28)), null);
 console.log('season front: ok');

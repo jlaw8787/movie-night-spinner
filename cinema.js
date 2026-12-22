@@ -87,6 +87,7 @@
     const out=[],seen=new Set();
     const cur=typeof current!=="undefined"&&current;if(cur&&poster(cur)){out.push(cur);seen.add(fid(cur))}
     /* close to a big day (Christmas, Easter, Halloween and so on) half the line-up comes off that shelf, first in line */
+    try{const w=typeof weekPick==="function"&&weekPick();if(w&&poster(w)&&!seen.has(fid(w))){seen.add(fid(w));w._season="This week's";out.push(w)}}catch(e){}
     const S=seasonNow();if(S){const pool=all.filter(f=>S.ids.has(fid(f))),n=out.length+4;let g=0;while(out.length<n&&g++<200&&pool.length){const f=pool[Math.floor(rnd()*pool.length)];if(!seen.has(fid(f))){seen.add(fid(f));f._season=S.name;out.push(f)}}}
     let guard=0;while(out.length<8&&guard++<500&&all.length){const f=all[Math.floor(rnd()*all.length)];if(!seen.has(fid(f))){seen.add(fid(f));out.push(f)}}
     return out;
@@ -114,7 +115,7 @@
     films=lineup();if(!films.length)return;built=true;
     films.forEach(f=>{f._big=bigWord(f.title);const p=palette&&palette[fid(f)];f._g=glowOf(p&&p.g)});
     const track=$("cineTrack");
-    track.innerHTML=films.map((f,i)=>`<section class="cine-slide" role="group" aria-roledescription="slide" aria-label="${i+1} of ${films.length}: ${esc(f.title)}" style="--g:${f._g}">
+    track.innerHTML=films.map((f,i)=>`<section class="cine-slide${f.title.length>24?" long":""}" role="group" aria-roledescription="slide" aria-label="${i+1} of ${films.length}: ${esc(f.title)}" style="--g:${f._g}">
       <div class="cine-scene"><div class="cine-big" aria-hidden="true" style="${bigFit(f._big,300)}">${esc(f._big)}</div><div class="cine-poster"><img crossorigin="anonymous" src="${esc(poster(f))}" alt="${esc(f.title)} poster" ${i>1?'loading="lazy"':""} decoding="async"></div><div class="cine-big line" aria-hidden="true" style="${bigFit(f._big,300)}">${esc(f._big)}</div></div><div class="cine-fade" aria-hidden="true"></div>
       <div class="cine-copy"><div class="cine-kick">${i===0&&typeof current!=="undefined"&&current===f?"Your feature":f._season?esc(f._season)+" pick":"Tonight's pick"} &middot; ${esc(f.year)}</div><h2>${esc(f.title)}</h2><p class="cine-line"></p></div></section>`).join("");
     slides=[...track.children];

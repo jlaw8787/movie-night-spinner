@@ -2720,3 +2720,6 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Home title now says what the site is. Christmas theme page is titled "Christmas movie dinner menus".
 - new-films.yml timer removed: it ran around the clock on a finished job.
 - tests/season-front.test.cjs added. All 39 test files, ripple, check-browser, check-quiz and check-members pass.
+
+- Deployed on Josh's go (22 Dec): main a0b632ae to 75488ebb.
+- Film of the week (22 Dec, branch feat/week-pick): WEEK_PICK in app.js, keyed by the Monday, sets Menu of the week and the first front stage film. Josh picked National Lampoon's Christmas Vacation for 21 to 27 Dec.

@@ -3444,13 +3444,17 @@ function tickShowtime(){
 }
 /* menu of the week: the printed era menus take turns, a new one every Monday */
 function weekNo(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)+t.getUTCFullYear()*53}
+/* Josh's own pick for a week, by the Monday it starts (22 Dec 2026). It takes Menu of the week and the first spot on the front stage; no entry means the usual turn */
+const WEEK_PICK={"2026-12-21":"National Lampoon's Christmas Vacation (1989)"};
+function weekPick(now){const d=now||new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7),k=`${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,"0")}-${String(m.getDate()).padStart(2,"0")}`;
+  const f=WEEK_PICK[k]&&FILMS.find(x=>x.id===WEEK_PICK[k]);return f&&(!kidsMode||isKidSafe(f))?f:null}
 const MOTW_KIND={workorder:"A firehouse work order",lanes:"A league night score sheet",market:"The corner market wall",takeaway:"A Chinatown takeaway trifold",diner:"The Wazoo Diner trifold",casefile:"The Lexington Hotel banquet menu",noodle:"Mr Ping's noodle shop wall",slims:"The Jack Rabbit Slim's menu",nero:"A Little Nero's pizza box",lous:"The Lou's Cafe letter board",pad:"Henry's notepad, May 1980"};
 function renderMotw(){
   const box=$("motw");if(!box||typeof FMT_INDEX==="undefined")return;
   const ids=Object.keys(FMT_INDEX).filter(id=>FILMS.some(f=>f.id===id)&&(!kidsMode||isKidSafe(FILMS.find(f=>f.id===id)))).sort();
   if(!ids.length){box.hidden=true;return}
   try{const S=bigSeason(),l=S?ids.filter(id=>S.ids.has(id)):[];if(l.length)ids.splice(0,ids.length,...l)}catch(e){}
-  const f=FILMS.find(x=>x.id===ids[weekNo(new Date())%ids.length]);
+  const f=weekPick()||FILMS.find(x=>x.id===ids[weekNo(new Date())%ids.length]);
   if(week&&week.id===f.id){box.hidden=true;return}
   const sp={fmt:FMT_INDEX[f.id]},p=lobbyPoster(f);
   box.hidden=false;

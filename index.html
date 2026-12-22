@@ -3340,6 +3340,8 @@ body.in-shop .cine{display:none!important}
 .cine-scene{position:absolute;left:0;right:0;top:calc(9% + 40px);height:48%;min-height:280px}
 .cine-big{position:absolute;left:50%;top:14%;white-space:nowrap;font:400 clamp(100px,30vw,300px)/1 Anton,Impact,sans-serif;letter-spacing:.02em;transform:translateX(-50%);color:rgba(var(--g),.92);transition:opacity .9s,translate .9s cubic-bezier(.2,.8,.2,1);text-transform:uppercase}
 .cine-big.line{color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.38);z-index:3;pointer-events:none}
+/* a title on two lines: a slightly shorter poster keeps the small label clear of it (phones) */
+@media (max-width:899px){.cine-slide.long .cine-scene{height:43%;min-height:250px}}
 .cine-poster{position:absolute;left:50%;top:0;height:100%;aspect-ratio:2/3;max-width:62vw;transform:translateX(-50%);z-index:2;transition:opacity 1s .15s,translate 1s cubic-bezier(.2,.8,.2,1) .15s}
 .cine-poster img{width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 34px 70px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.08);animation:cineFloat 6s ease-in-out infinite;background:#1a0f12}
 @keyframes cineFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(-2deg)}}
@@ -4381,11 +4383,11 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=aed6f1cf" defer></script>
+<script src="app.js?v=7b6204fa" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=cbe30965" defer></script>
-<script src="cinema.js?v=638ae6bd" defer></script>
+<script src="cinema.js?v=3ff9f18d" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
 <script src="candy-cine.js?v=c145fcd9" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
