@@ -2725,3 +2725,11 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Film of the week (22 Dec, branch feat/week-pick): WEEK_PICK in app.js, keyed by the Monday, sets Menu of the week and the first front stage film. Josh picked National Lampoon's Christmas Vacation for 21 to 27 Dec.
 - Film of the week (branch feat/week-pick-jan, deployed on Josh's go 26 Dec): Pulp Fiction, 28 Dec to 3 Jan. Josh wants one film set at a time, not a queue.
 - Fixed: on a first visit Ghostbusters (the film dressed behind the curtain) could load first and take the front spot as "Your feature". lineup() in cinema.js now skips it while body.staged.
+
+## 26 Dec: Name that film (branch feat/name-that-film off main ba8cc280, on beta only, NOT deployed, held for Josh's go)
+
+- Takes over from Trivia spin. namefilm.js is the whole game; rounds are written by hand in data/name-film-src.txt and checked into data/name-film.json by scripts/build-namefilm.cjs (runs inside build-data).
+- One film a night, the same for everyone, turning over at midnight Brisbane from 26 Dec 2026 (DAY0). The order is the order of the lines: only add new rounds at the bottom. 50 rounds, 20 of them kid safe, so it repeats after 50 nights.
+- Clues: dish, blurry picture, quote, then cast with four tickets. 100 points, 25 less a clue. Three wrong takes is Fin. and a booby prize dish.
+- Pictures are blurred on a canvas (CSS filters draw wrong in Safari).
+- Ripple: 1 box office button, strip and Quiz night card. 2 guest and member the same, kids mode deals only kid safe films and tickets. 3 menus open in the normal viewer, so toggles still work. 4 checked in Chrome and Safari's engine, five sizes from 360x640 to 1440x900; not yet on Josh's own phone. 5 saves on the device only (rd-namefilm), privacy.html updated. 6 no email. 7 data is kept offline; the app build has no menu pictures, so that picture steps aside. 8 stamps rebuilt. 9 plain words. 10 not needed for every film, 50 written rounds. 11 GoatCounter counts namefilm/ taps. 12 tests/namefilm.test.cjs.

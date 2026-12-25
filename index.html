@@ -2769,28 +2769,6 @@ body.quizzing .deck>.wheel-wrap,body.quizzing #spinbar,body.quizzing .stage .con
 .qz-review li.ok b{color:#5fe08f}.qz-review li.no b{color:var(--screen)}
 .qz-review .qz-said{display:block;font-style:normal;color:#ff9aa2;margin:2px 0}
 .qz-review .mn-link{font-size:13.5px}
-/* trivia spin */
-dialog.trivia .tv-box{background:#1d0b10;color:#f3e6c8;border:1px solid #6b4a2a;border-radius:18px;padding:22px 20px;width:min(520px,94vw);box-sizing:border-box;margin:auto;max-height:90vh;overflow:auto;text-align:center}
-dialog.trivia .tv-k{font:700 12px var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:#ffcf4a;margin:0}
-dialog.trivia .tv-t{font:700 24px var(--f-display,var(--f-body));margin:6px 0 2px}
-dialog.trivia .tv-say{opacity:.85;margin:6px 0 10px}
-dialog.trivia .tv-dots{display:flex;gap:10px;justify-content:center;margin:8px 0 14px}
-dialog.trivia .tv-dots i{width:14px;height:14px;border-radius:50%;border:2px solid #8a6a3a;display:block}
-dialog.trivia .tv-dots i.ok{background:#3fcf7a;border-color:#3fcf7a}
-dialog.trivia .tv-dots i.no{background:#e0505a;border-color:#e0505a}
-dialog.trivia .tv-n{font:600 13px var(--f-body);opacity:.7;margin:0 0 6px}
-dialog.trivia .tv-q{font:600 19px/1.35 var(--f-body);margin:0 0 14px;outline:none}
-dialog.trivia .tv-opts{display:grid;gap:10px}
-dialog.trivia .tv-opts button{font:600 16px var(--f-body);text-align:left;padding:14px 16px;border-radius:12px;border:1px solid #6b4a2a;background:#2a1016;color:#f3e6c8;cursor:pointer;min-height:48px}
-dialog.trivia .tv-opts button:hover:not(:disabled){border-color:#ffcf4a}
-dialog.trivia .tv-opts button.ok{background:#1d5a38;border-color:#3fcf7a}
-dialog.trivia .tv-opts button.no{background:#5a1d24;border-color:#e0505a}
-dialog.trivia .tv-opts button:disabled{cursor:default}
-dialog.trivia .tv-res{font:700 26px var(--f-body);margin:6px 0}
-dialog.trivia .tv-res.win{color:#ffcf4a}
-dialog.trivia .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-dialog.trivia .acts button{font:600 15px var(--f-body);border-radius:999px;padding:12px 18px;cursor:pointer;border:1px solid #8a6a3a;background:transparent;color:#f3e6c8}
-dialog.trivia .acts .go{background:#ffcf4a;color:#1a1406;border:0}
 .wi-scene img,.sv-front img{object-position:50% 0}
 @media (max-width:640px){.wi-scene{aspect-ratio:1/1;width:100%}.sv-front{aspect-ratio:5/4}.walkin{gap:16px}}
 /* member card: the printed plastic card, with the name and number embossed on top */
@@ -3996,44 +3974,28 @@ dialog.reqm .req-thanks button{min-height:50px;padding:0 28px;border:0;border-ra
   font:600 13px/1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase}
 dialog.reqm .req-thanks button:hover{background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7)}
 @media (prefers-reduced-motion:reduce){dialog.settings .x,dialog.settings .set-acts button,dialog.settings .set-acts .set-mail,dialog.settings .set-g .pl-b,dialog.reqm .req-go{transition:none}}
-/* ===== Cinematic upgrade, step 14: Trivia spin and Rate the night on the night stage. Dark glass cards, Anton titles, Oswald brass labels,
-   gold and ghost pills. Trivia answers sit in glass rows and keep green for right and red for wrong. The popcorn scores are unchanged.
+/* ===== Cinematic upgrade, step 14: Rate the night on the night stage. Dark glass cards, Anton titles, Oswald brass labels,
+   gold and ghost pills. The popcorn scores are unchanged.
    What every button does is unchanged. ===== */
-dialog.counter.trivia,dialog.counter.rate{background:rgba(8,3,5,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-dialog.trivia .tv-box,dialog.rate .rate-box{color-scheme:dark;color:#f4ede3;border:0;border-radius:18px;padding:24px 20px;
+dialog.counter.rate{background:rgba(8,3,5,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.rate .rate-box{color-scheme:dark;color:#f4ede3;border:0;border-radius:18px;padding:24px 20px;
   background:radial-gradient(90% 55% at 50% 0,rgba(217,164,65,.15),transparent 70%),#140a0d;box-shadow:inset 0 0 0 1px rgba(217,164,65,.38),0 24px 60px rgba(0,0,0,.7)}
-dialog.trivia .tv-k,dialog.rate .rate-k{font:500 11px/1.3 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d9a441}
-dialog.trivia .tv-t,dialog.rate .rate-box h3{font:400 clamp(28px,7.4vw,40px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4ede3;margin:8px 0 6px}
-dialog.trivia .tv-say,dialog.rate .rate-q{color:#c4b3a4;opacity:1;font-size:15px;line-height:1.5}
-dialog.trivia .tv-dots i{width:14px;height:14px;border:0;box-shadow:inset 0 0 0 1.5px rgba(217,164,65,.6)}
-dialog.trivia .tv-dots i.ok{background:#3fcf7a;box-shadow:0 0 10px rgba(63,207,122,.5)}
-dialog.trivia .tv-dots i.no{background:#e0505a;box-shadow:0 0 10px rgba(224,80,90,.45)}
-dialog.trivia .tv-n{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9a441;opacity:1;margin:0 0 8px}
-dialog.trivia .tv-q{font:500 19px/1.4 var(--f-body);color:#f4ede3}
-dialog.trivia .tv-opts button{min-height:52px;border:0;border-radius:14px;padding:12px 16px;background:rgba(244,237,227,.04);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.3);
-  font:500 16px/1.3 var(--f-body);transition:background .2s,box-shadow .2s}
-dialog.trivia .tv-opts button:hover:not(:disabled){background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.75)}
-dialog.trivia .tv-opts button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
-dialog.trivia .tv-opts button.ok{background:rgba(63,207,122,.16);box-shadow:inset 0 0 0 1.5px #3fcf7a}
-dialog.trivia .tv-opts button.no{background:rgba(224,80,90,.16);box-shadow:inset 0 0 0 1.5px #e0505a}
-dialog.trivia .tv-opts button:disabled:not(.ok):not(.no){opacity:.55}
-dialog.trivia .tv-res{font:400 clamp(30px,8vw,40px)/1.05 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4ede3}
-dialog.trivia .tv-res.win{color:#d9a441;text-shadow:0 0 24px rgba(217,164,65,.45)}
+dialog.rate .rate-k{font:500 11px/1.3 "Oswald",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d9a441}
+dialog.rate .rate-box h3{font:400 clamp(28px,7.4vw,40px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase;color:#f4ede3;margin:8px 0 6px}
+dialog.rate .rate-q{color:#c4b3a4;opacity:1;font-size:15px;line-height:1.5}
 dialog.rate .rate-pops button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
-dialog.trivia .tv-t{text-wrap:balance}
 dialog.rate .rate-word{font:400 24px/1.2 Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#d9a441}
-dialog.trivia .acts,dialog.rate .rate-box .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-dialog.trivia .acts button,dialog.rate .rate-box .acts button{min-height:50px;padding:0 14px;border:0;border-radius:26px;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);
+dialog.rate .rate-box .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+dialog.rate .rate-box .acts button{min-height:50px;padding:0 14px;border:0;border-radius:26px;background:transparent;color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(244,237,227,.3);
   font:600 13px/1.15 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,box-shadow .2s,transform .15s}
-dialog.trivia .acts button:hover,dialog.rate .rate-box .acts button:hover:not(:disabled){background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#fff}
-dialog.trivia .acts button:active,dialog.rate .rate-box .acts button:active{transform:scale(.97)}
-dialog.trivia .acts .go,dialog.rate .rate-box .acts .go{background:#d9a441;color:#1d1404;box-shadow:0 10px 26px rgba(217,164,65,.28)}
-dialog.trivia .acts .go:hover,dialog.rate .rate-box .acts .go:hover:not(:disabled){background:#e6b552;color:#1d1404;box-shadow:0 10px 26px rgba(217,164,65,.28)}
-dialog.trivia .acts .go:only-child{grid-column:1/-1}
+dialog.rate .rate-box .acts button:hover:not(:disabled){background:rgba(217,164,65,.1);box-shadow:inset 0 0 0 1px rgba(217,164,65,.7);color:#fff}
+dialog.rate .rate-box .acts button:active{transform:scale(.97)}
+dialog.rate .rate-box .acts .go{background:#d9a441;color:#1d1404;box-shadow:0 10px 26px rgba(217,164,65,.28)}
+dialog.rate .rate-box .acts .go:hover:not(:disabled){background:#e6b552;color:#1d1404;box-shadow:0 10px 26px rgba(217,164,65,.28)}
 dialog.rate .rate-box .acts .go:disabled{opacity:.4;box-shadow:none}
-dialog.trivia .acts button:focus-visible,dialog.rate .rate-box .acts button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
-@media (max-width:420px){dialog.trivia .acts button,dialog.rate .rate-box .acts button{letter-spacing:.06em;padding:0 10px}}
-@media (prefers-reduced-motion:reduce){dialog.trivia .tv-opts button,dialog.trivia .acts button,dialog.rate .rate-box .acts button{transition:none}}
+dialog.rate .rate-box .acts button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+@media (max-width:420px){dialog.rate .rate-box .acts button{letter-spacing:.06em;padding:0 10px}}
+@media (prefers-reduced-motion:reduce){dialog.rate .rate-box .acts button{transition:none}}
 /* ===== Cinematic upgrade, step 15: Table kit, the stub wall and the series marathon planner on the night stage. Dark glass cards,
    Anton titles, Oswald brass labels, gold and ghost pills. The stubs on the wall stay paper tickets (the one prop on the card), and the
    kit's page thumbnails are untouched since they are the print. What every button does is unchanged. ===== */
@@ -4290,7 +4252,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
         </div>
         <button class="toggle df-btn" id="dfBtn" type="button">Double feature</button>
         <button class="toggle df-btn" id="mysBtn" type="button">Mystery night</button>
-        <button class="toggle df-btn" id="trivBtn" type="button">Trivia spin</button>
+        <button class="toggle df-btn" id="trivBtn" type="button" aria-haspopup="dialog">Name that film</button>
         <button class="toggle df-btn" data-req type="button" aria-haspopup="dialog">Request a movie</button>
         <button class="toggle set-btn" id="setBtn" type="button" aria-haspopup="dialog">Settings</button>
       </div>
@@ -4300,6 +4262,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
     <section class="side" aria-label="Printable menu">
       <section class="week" id="weekPanel" aria-label="This week's film" hidden></section>
       <section class="week motw" id="motw" aria-label="Menu of the week" hidden></section>
+      <section id="nfStrip" aria-label="Name that film" hidden></section>
       <h2 class="sr" id="nowShowing" tabindex="-1" aria-live="polite"></h2>
       <div class="tabs" role="tablist" aria-label="Which page">
         <button class="tab on" id="tabMenu" type="button" role="tab" aria-selected="true">Menu</button>
@@ -4378,15 +4341,16 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="ratings.js?v=05d32e10" defer></script>
 <script src="aisles.js?v=9681ee44" defer></script>
 <script src="providers.js?v=ecbdcca9" defer></script>
-<script src="films.js?v=f7eac61c" defer></script>
+<script src="films.js?v=2a6293ad" defer></script>
 <script src="assets/fonts/fonts.js?v=d8909e45" defer></script>
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=9d878431" defer></script>
+<script src="app.js?v=8ca3ef93" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
-<script src="quiz.js?v=cbe30965" defer></script>
+<script src="quiz.js?v=58058f05" defer></script>
+<script src="namefilm.js?v=fc7d3bd8" defer></script>
 <script src="cinema.js?v=e30a94b7" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
 <script src="candy-cine.js?v=c145fcd9" defer></script>

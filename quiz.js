@@ -6,12 +6,12 @@
      the end, and the winner spins the wheel.
    - Challenge a friend: play 10, send the link. The link carries the seed, the score and the name, so the friend
      plays the same 10 in the same order with no sign-in and no database. Results side by side, then send one back.
-   - Win the film: the old Trivia spin (openTrivia in app.js), three questions, two right unlocks the film.
+   - Name that film: opens namefilm.js, tonight's guessing game.
    Questions: the written three per film (data/trivia.json) plus rounds built from the site's own data
    (data/quiz.json, scripts/build-quiz.cjs): a real still (which film?), three dishes off the film's menu (which film?),
    and the year. Wrong answers in the film rounds come from films that share a genre, never from the same series.
    Every game is built from a seed, so the daily and a challenge come out the same on every phone.
-   Loads after friends.js and uses app.js globals: FILMS, ESC, TMDB_IMG, ensureTrivia, openTrivia, isKidSafe,
+   Loads after friends.js and uses app.js globals: FILMS, ESC, TMDB_IMG, ensureTrivia, isKidSafe,
    kidsMode, sfx, buzz, setView, member. */
 (function () {
   'use strict';
@@ -181,8 +181,8 @@
           <div class="mn-actions"><button type="button" class="mn-go" id="qzPass">Set up players</button></div></section>
         <section class="qz-card"><p class="qz-ck">Challenge a friend</p><p class="qz-cs">${inn() ? 'Play 10, then send them to friends on Reel Dinner or as a link.' : 'Play 10, send the link. They get the same 10 and see if they can beat you. No sign-in needed.'}</p>
           <div id="qzIncoming"></div><div class="mn-actions"><button type="button" class="mn-go" id="qzChal">Play and send</button></div></section>
-        <section class="qz-card"><p class="qz-ck">Win the film</p><p class="qz-cs">The wheel hides a film. Get two of three right and it's tonight's feature.</p>
-          <div class="mn-actions"><button type="button" class="mn-ghost" id="qzWin">Try your luck</button></div></section>
+        <section class="qz-card"><p class="qz-ck">Name that film</p><p class="qz-cs">One dish, one blurry still. Fewer clues, bigger score. A new film every night.</p>
+          <div class="mn-actions"><button type="button" class="mn-ghost" id="qzWin">Take a guess</button></div></section>
       </div>${S.played ? `<p class="qz-foot">Games played on this phone: ${S.played}. Best score: ${S.best}/10.</p>` : ''}`;
     const on = (id, fn) => { const b = $(id); if (b) b.onclick = fn };
     on('qzDaily', () => need(() => start('daily')));
@@ -190,7 +190,7 @@
     on('qzCard', e => shareCard(e.currentTarget, true));
     on('qzPass', () => { view = 'pass'; render() });
     on('qzChal', () => { if (myName()) need(() => start('chal')); else { view = 'name'; render() } });
-    on('qzWin', () => { if (typeof openTrivia === 'function') openTrivia() });
+    on('qzWin', () => { if (window.RDNameFilm) RDNameFilm.open() });
     if (inn()) incoming();
   }
   /* challenges from friends waiting on you, straight on the hub */

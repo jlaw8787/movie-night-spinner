@@ -5657,7 +5657,7 @@ function warmOffline(reg){
   const u=FILMS.map(filmFile);
   if(typeof FMT_VER!=="undefined")for(const k in FMT_VER)u.push("formats/"+k+".js?v="+FMT_VER[k]);
   if(window.LIB_VER)for(const k in LIB_VER)u.push("menu-formats/"+k+".js?v="+LIB_VER[k]);
-  if(window.DATA_V){u.push("data/dish-names.json?v="+DATA_V.names,"data/dish-notes.json?v="+DATA_V.notes);if(DATA_V.search)u.push("data/search-index.json?v="+DATA_V.search);if(DATA_V.match)u.push("data/match-deck.json?v="+DATA_V.match);if(DATA_V.trivia)u.push("data/trivia.json?v="+DATA_V.trivia);if(DATA_V.quiz)u.push("data/quiz.json?v="+DATA_V.quiz)}
+  if(window.DATA_V){u.push("data/dish-names.json?v="+DATA_V.names,"data/dish-notes.json?v="+DATA_V.notes);if(DATA_V.search)u.push("data/search-index.json?v="+DATA_V.search);if(DATA_V.match)u.push("data/match-deck.json?v="+DATA_V.match);if(DATA_V.trivia)u.push("data/trivia.json?v="+DATA_V.trivia);if(DATA_V.quiz)u.push("data/quiz.json?v="+DATA_V.quiz);if(DATA_V.namefilm)u.push("data/name-film.json?v="+DATA_V.namefilm)}
   reg.active.postMessage({warm:u});
   /* review 22: the Save PDF and Save image libraries too, so a first save offline works (the worker keeps them on first use) */
   ["assets/lib/html2canvas-1.4.1.min.js","assets/lib/jspdf-2.5.1.umd.min.js"].forEach(x=>{try{fetch(x).catch(()=>{})}catch(e){}});
@@ -5761,7 +5761,6 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   const [d]=cookDate();$("status").textContent=`Moved to ${DAYS[d.getDay()]} ${d.getDate()} ${d.toLocaleString("en-AU",{month:"short"})}, ${clock(week.time)}.`});
 $("kitBtn").addEventListener("click",()=>openKit());
 $("mysBtn").addEventListener("click",()=>openMystery(false));mystButton();
-$("trivBtn").addEventListener("click",()=>openTrivia());
 
 /* mystery night: the menu is cooked blind, the film stays sealed in an envelope until showtime */
 var MYST=null;try{MYST=JSON.parse(localStorage.getItem("mns-mystery")||"null")}catch(e){MYST=null}
@@ -5796,37 +5795,9 @@ async function openMystery(fresh){
     if(a==="reveal"){dismissModal(o);MYST=null;mystSave();mystButton();addHistory(f);goView("wheel",true);replay(f,true).then(()=>toMenu());setTimeout(()=>startShow(f),reduce?0:300)}});
   mountModal(o,"[data-a=reveal]",document.activeElement);mystButton();
 }
-/* trivia spin: the wheel hides a film, three questions stand between you and it, two right unlocks the show */
+/* the written quiz questions, for Quiz night (Trivia spin itself became Name that film, namefilm.js, 26 Dec 2026) */
 let _triv=null;
 const ensureTrivia=()=>_triv||(_triv=fetch("data/trivia.json"+(window.DATA_V&&DATA_V.trivia?"?v="+DATA_V.trivia:"")).then(r=>r.json()).catch(()=>{_triv=null;return {}}));
-async function openTrivia(){
-  const T=await ensureTrivia();
-  const pool=(list&&list.length?list:FILMS).filter(x=>(!kidsMode||isKidSafe(x))&&T[x.id]&&T[x.id].length>=3);
-  if(!pool.length)return;
-  const f=pool[Math.floor(Math.random()*pool.length)];
-  const Q=T[f.id].slice(0,3).map(q=>{const o=q.a.map((t,i)=>({t,ok:i===q.c}));for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return {q:q.q,o}});
-  let i=0,right=0,wrong=0;
-  const o=document.createElement("dialog");o.className="counter trivia";o.setAttribute("aria-label","Trivia spin");
-  o.innerHTML=`<div class="tv-box"><p class="tv-k">Trivia spin</p><p class="tv-t">The wheel has picked a film</p>
-    <p class="tv-say">Get two of three right and it's yours.</p><div class="tv-dots"><i></i><i></i><i></i></div><div class="tv-stage" aria-live="polite"></div></div>`;
-  const stage=o.querySelector(".tv-stage"),dots=[...o.querySelectorAll(".tv-dots i")];
-  const ask=()=>{const q=Q[i];stage.innerHTML=`<p class="tv-n">Clue ${i+1} of 3</p><p class="tv-q">${ESC(q.q)}</p><div class="tv-opts">${q.o.map((x,k)=>`<button type="button" data-o="${k}">${ESC(x.t)}</button>`).join("")}</div>`;const h=stage.querySelector(".tv-q");h.tabIndex=-1;h.focus({preventScroll:true})};
-  const end=win=>{
-    if(win)stage.innerHTML=`<p class="tv-res win">You got it.</p><p class="tv-say">The film is unlocked. Lights down.</p><div class="acts"><button type="button" class="go" data-a="reveal">Roll the film</button></div>`;
-    else stage.innerHTML=`<p class="tv-res">Not this time.</p><p class="tv-say">The film stays sealed. Spin again for a new one.</p><div class="acts"><button type="button" class="go" data-a="again">Spin again</button><button type="button" data-a="close">Close</button></div>`;
-    const g=stage.querySelector(".go");g&&g.focus()};
-  o.addEventListener("click",e=>{if(e.target===o)return dismissModal(o);
-    const ob=e.target.closest("[data-o]");
-    if(ob&&!stage.dataset.lock){stage.dataset.lock=1;const q=Q[i],k=+ob.dataset.o,ok=q.o[k].ok;
-      stage.querySelectorAll("[data-o]").forEach((b,n)=>{b.disabled=true;if(q.o[n].ok)b.classList.add("ok");else if(n===k)b.classList.add("no")});
-      dots[i].className=ok?"ok":"no";ok?right++:wrong++;try{ok?sfx.beep&&sfx.beep():0}catch(_){}
-      setTimeout(()=>{delete stage.dataset.lock;i++;if(right>=2)end(true);else if(wrong>=2)end(false);else ask()},reduce?400:1100);return}
-    const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
-    if(a==="close")return dismissModal(o);
-    if(a==="again"){dismissModal(o);return openTrivia()}
-    if(a==="reveal"){dismissModal(o);addHistory(f);goView("wheel",true);replay(f,true).then(()=>toMenu());setTimeout(()=>startShow(f),reduce?0:300)}});
-  mountModal(o,".tv-stage",document.activeElement);ask();
-}
 /* table kit: a door sign, place cards and an intermission card, printed in tonight's film's colours and type */
 const kitTime=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(t||"");if(!m)return "";let h=+m[1];const ap=h>=12?"pm":"am";h=h%12||12;return `${h}${m[2]==="00"?"":":"+m[2]}${ap}`};/* review 16: "6:45pm", as the strip, bar, Prep sheet and calendar write it */
 const KIT_SIGN={club:"neon",bartab:"neon",diner:"letterboard",motel:"neon",tiki:"neon",kiosk:"letterboard",candybar:"marquee",takeaway:"letterboard",stadium:"marquee",prom:"marquee",

@@ -76,7 +76,8 @@ Kids mode shows only films rated G or PG, and every menu, prep sheet and shoppin
 MORE
 - Double feature: two films, one menu and one shopping list
 - Mystery night: cook the menu blind and open the envelope to find out the film
-- Trivia spin, a Table kit with place cards and a door sign, and a story image to share
+- Name that film: a dish, a blurry picture and a quote, one film a night
+- A Table kit with place cards and a door sign, and a story image to share
 - Where to watch, by streaming service
 - Favourites, star ratings, a watched list and your ticket stubs
 - Request a movie if the one you want is missing
@@ -144,7 +145,7 @@ Content descriptors
 | Graphic Sexual Content and Nudity | None | |
 | Gambling | None | No real money |
 | Simulated Gambling | None | The wheel picks a film. Nothing is staked or won |
-| Contests | None | Trivia spin has no prizes |
+| Contests | None | Name that film and Quiz night have no prizes |
 | Loot Boxes | None | No purchases of any kind |
 | Medical or Treatment Information | None | |
 | Health or Wellness Topics | No | Vegetarian is a menu option, not health advice |
