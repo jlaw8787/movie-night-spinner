@@ -19,7 +19,7 @@ const page = R('menu/die-hard-1988/index.html');
 assert(page.includes('reeldinner.goatcounter.com/count'), 'film pages are counted');
 for (const h of [page, idx]) { const m = h.match(/if\(\/(\^\(www\\\.\)\?reeldinner\\\.com\$)\/\.test\(location\.hostname\)\)/); assert(m, 'host check');
   const rx = new RegExp(m[1]); assert(rx.test('reeldinner.com') && rx.test('www.reeldinner.com') && !rx.test('beta.reeldinner.com')); }
-assert(/mns-welcome"\)&&!new URLSearchParams\(location\.search\)\.get\("film"\)/.test(app), 'no welcome card over a film link');
+assert(/mns-welcome"\)&&!\/\[\?&\]\(film\|/.test(app), 'no welcome card over a film link');
 assert(/function goatEvent\(/.test(app), 'goatEvent exists');
 const wp = new Function('FILMS', 'const kidsMode=false,isKidSafe=()=>true;' + app.slice(app.indexOf('const WEEK_PICK='), app.indexOf('const MOTW_KIND=')) + ';return {weekPick,WEEK_PICK}')(FILMS);
 for (const [k, id] of Object.entries(wp.WEEK_PICK)) { assert.equal(new Date(k + 'T12:00').getDay(), 1, k + ' is a Monday'); assert(FILMS.some(f => f.id === id), id + ' is on the wheel'); }

@@ -318,7 +318,8 @@
     shown = ''; dlg.querySelector('.nf-x').onclick = () => dismissModal(dlg);
     dlg.addEventListener('click', e => { const o = e.target.closest('[data-g]'); if (o) return guess(o.dataset.g); const a = e.target.closest('[data-a]'); if (a && ACT[a.dataset.a]) ACT[a.dataset.a]() });
     dlg.addEventListener('input', e => { if (e.target.id === 'nfGuess') suggest(e.target) });
-    dlg.addEventListener('pointerdown', e => { if (e.target.closest('#nfList')) e.preventDefault() });
+    /* keeps the keyboard up while a match is tapped. It has to be mousedown: stopping pointerdown makes Safari's engine swallow the tap */
+    dlg.addEventListener('mousedown', e => { if (e.target.closest('#nfList')) e.preventDefault() });
     dlg.addEventListener('keydown', e => {
       if (e.target.id !== 'nfGuess') return; const n = list.length;
       if (e.key === 'ArrowDown' && n) { e.preventDefault(); at = (at + 1) % n; mark(e.target) } else if (e.key === 'ArrowUp' && n) { e.preventDefault(); at = (at - 1 + n) % n; mark(e.target) }

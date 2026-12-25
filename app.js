@@ -5679,8 +5679,8 @@ setKidsUI();if(kidsMode)setList();
 /* back from Google: finish the sign-in. Otherwise the usual pull for a signed-in member or an old PIN card. */
 if(globalThis.RDAuth&&RDAuth.fromGoogle()){try{localStorage.removeItem("rd-join")}catch(e){}afterSignIn().then(welcomeMember)}else pullSync();
 if(globalThis.RD_AUTH_ERROR){try{const j=localStorage.getItem("rd-join");localStorage.removeItem("rd-join");if(j){const st=$("shopCount");if(st)st.textContent="Google sign-in didn't finish. Try again, or use the email code."}}catch(e){}}
-/* 22 Dec: someone who tapped through to a film (Google, Instagram, a mate) gets the film, not the welcome card. The card waits for their first plain visit */
-try{if(!localStorage.getItem("mns-welcome")&&!new URLSearchParams(location.search).get("film"))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
+/* 22 Dec: someone who tapped through to a film (Google, Instagram, a mate) gets the film, not the welcome card (26 Dec: the same for a shared score, quiz, match or friend link). The card waits for their first plain visit */
+try{if(!localStorage.getItem("mns-welcome")&&!/[?&](film|play|quiz|match|invite)=/.test(location.search))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
 /* a shared film link always opens on its menu, whatever tab was open last */try{const v=new URLSearchParams(location.search).get("film")?"wheel":localStorage.getItem("mns-view");if(location.hash==="#shop"||v==="shop")setView("shop");else if(location.hash==="#crave"||v==="crave")setView("crave")}catch(e){}
 document.fonts.ready.then(draw);
 const initialFilmId=new URLSearchParams(window.location.search).get("film");

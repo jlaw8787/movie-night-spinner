@@ -2733,3 +2733,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Clues: dish, blurry picture, quote, then cast with four tickets. 100 points, 25 less a clue. Three wrong takes is Fin. and a booby prize dish.
 - Pictures are blurred on a canvas (CSS filters draw wrong in Safari).
 - Ripple: 1 box office button, strip and Quiz night card. 2 guest and member the same, kids mode deals only kid safe films and tickets. 3 menus open in the normal viewer, so toggles still work. 4 checked in Chrome and Safari's engine, five sizes from 360x640 to 1440x900; not yet on Josh's own phone. 5 saves on the device only (rd-namefilm), privacy.html updated. 6 no email. 7 data is kept offline; the app build has no menu pictures, so that picture steps aside. 8 stamps rebuilt. 9 plain words. 10 not needed for every film, 50 written rounds. 11 GoatCounter counts namefilm/ taps. 12 tests/namefilm.test.cjs.
+- Phone run by Claude (26 Dec, Josh asked for it in place of his own test): the whole game on the test site in Safari's engine at 360x640, 375x667, 390x664 and 430x740, plus Chrome at two sizes, with a stand-in keyboard and share sheet. Not a real iPhone.
+  - Fixed: tapping a film in the list did nothing in Safari's engine (namefilm.js stopped pointerdown; now mousedown, which still keeps the keyboard up).
+  - Fixed: a first-time visitor opening a shared score got the welcome card on top of the game. It now waits for a plain visit after any film, play, quiz, match or invite link (app.js).
+  - Both are covered in tests/namefilm.test.cjs.
