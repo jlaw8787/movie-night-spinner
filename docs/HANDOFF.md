@@ -2751,3 +2751,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Name that film: Done on the keyboard now counts only a clear match (whole title, or the only film left in the list).
 - Ripple: 1 box office button, cinema red and gold. 2 guest and member the same; kids mode deals 19 kid safe films. 3 vegetarian and no alcohol change menu, shopping, methods and link; films with no fitting main sit out (Clueless and Airplane! vegetarian, Airplane! and Gladiator no alcohol). 4 checked in Safari's engine at four phone sizes, Chrome phone and desktop; not a real iPhone. 5 saves on the device only (rd-mystery, rd-mystery-seen), privacy.html updated. 6 no email. 7 data kept offline; the clue picture needs a connection and says so. 8 stamps rebuilt. 9 plain words. 10 not needed for every film. 11 GoatCounter counts mystery/ taps, never a film. 12 tests/mystery.test.cjs.
 - Deployed on Josh's go (26 Dec). main fast-forwarded 7a7e43a8 to d53a2738; Publish site run 51857663778 passed first try; sw mns-6841f01a on reeldinner.com.
+
+## 26 Dec: next two films of the week (branch feat/mystery-night, on beta only, NOT deployed, held for Josh's go)
+
+- Josh picked Office Space for 4 to 10 Jan, then Point Break for 11 to 17 Jan. Both are in WEEK_PICK (app.js). Nothing set from 18 Jan.
+- Known clash: Point Break is also the Name that film answer on Sat 16 Jan, while it is on the front page. Round order is locked, so it was left alone. Josh to say if he wants it moved.
+- tests/season-front.test.cjs covers both weeks. All tests pass, ripple 0 gaps.

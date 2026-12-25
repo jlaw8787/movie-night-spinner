@@ -3445,7 +3445,7 @@ function tickShowtime(){
 /* menu of the week: the printed era menus take turns, a new one every Monday */
 function weekNo(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)+t.getUTCFullYear()*53}
 /* Josh's own pick for a week, by the Monday it starts (22 Dec 2026). It takes Menu of the week and the first spot on the front stage; no entry means the usual turn */
-const WEEK_PICK={"2026-12-21":"National Lampoon's Christmas Vacation (1989)","2026-12-28":"Pulp Fiction (1994)"};
+const WEEK_PICK={"2026-12-21":"National Lampoon's Christmas Vacation (1989)","2026-12-28":"Pulp Fiction (1994)","2027-01-04":"Office Space (1999)","2027-01-11":"Point Break (1991)"};
 function weekPick(now){const d=now||new Date(),m=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7),k=`${m.getFullYear()}-${String(m.getMonth()+1).padStart(2,"0")}-${String(m.getDate()).padStart(2,"0")}`;
   const f=WEEK_PICK[k]&&FILMS.find(x=>x.id===WEEK_PICK[k]);return f&&(!kidsMode||isKidSafe(f))?f:null}
 const MOTW_KIND={workorder:"A firehouse work order",lanes:"A league night score sheet",market:"The corner market wall",takeaway:"A Chinatown takeaway trifold",diner:"The Wazoo Diner trifold",casefile:"The Lexington Hotel banquet menu",noodle:"Mr Ping's noodle shop wall",slims:"The Jack Rabbit Slim's menu",nero:"A Little Nero's pizza box",lous:"The Lou's Cafe letter board",pad:"Henry's notepad, May 1980"};
