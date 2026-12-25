@@ -2737,3 +2737,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
   - Fixed: tapping a film in the list did nothing in Safari's engine (namefilm.js stopped pointerdown; now mousedown, which still keeps the keyboard up).
   - Fixed: a first-time visitor opening a shared score got the welcome card on top of the game. It now waits for a plain visit after any film, play, quiz, match or invite link (app.js).
   - Both are covered in tests/namefilm.test.cjs.
+- Deployed on Josh's go (26 Dec). main fast-forwarded ba8cc280 to 7a7e43a8; Publish site run 51850738960 passed first try; sw mns-e5929655 on reeldinner.com.
+- Still open: the keyboard's Done key guesses the top film in the list, so "the" then Done costs a take. Claude suggested counting Done only on a clear match; not built. Next up: Mystery night, from the mock ups.
