@@ -85,7 +85,8 @@
     const d=new Date(),seed0=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
     let s=seed0;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
     const out=[],seen=new Set();
-    const cur=typeof current!=="undefined"&&current;if(cur&&poster(cur)){out.push(cur);seen.add(fid(cur))}
+    /* the film dressed behind the curtain on a first visit is nobody's pick, so it never takes the first spot */
+    const cur=typeof current!=="undefined"&&!doc.body.classList.contains("staged")&&current;if(cur&&poster(cur)){out.push(cur);seen.add(fid(cur))}
     /* close to a big day (Christmas, Easter, Halloween and so on) half the line-up comes off that shelf, first in line */
     try{const w=typeof weekPick==="function"&&weekPick();if(w&&poster(w)&&!seen.has(fid(w))){seen.add(fid(w));w._season="This week's";out.push(w)}}catch(e){}
     const S=seasonNow();if(S){const pool=all.filter(f=>S.ids.has(fid(f))),n=out.length+4;let g=0;while(out.length<n&&g++<200&&pool.length){const f=pool[Math.floor(rnd()*pool.length)];if(!seen.has(fid(f))){seen.add(fid(f));f._season=S.name;out.push(f)}}}

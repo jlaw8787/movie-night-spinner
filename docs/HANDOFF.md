@@ -2723,3 +2723,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 
 - Deployed on Josh's go (22 Dec): main a0b632ae to 75488ebb.
 - Film of the week (22 Dec, branch feat/week-pick): WEEK_PICK in app.js, keyed by the Monday, sets Menu of the week and the first front stage film. Josh picked National Lampoon's Christmas Vacation for 21 to 27 Dec.
+- Film of the week (branch feat/week-pick-jan, deployed on Josh's go 26 Dec): Pulp Fiction, 28 Dec to 3 Jan. Josh wants one film set at a time, not a queue.
+- Fixed: on a first visit Ghostbusters (the film dressed behind the curtain) could load first and take the front spot as "Your feature". lineup() in cinema.js now skips it while body.staged.
