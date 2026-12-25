@@ -224,8 +224,10 @@
     return FILMS.map(f => [filmScore(q, f), f]).filter(([s, f]) => s >= 0 && !G.wrong.includes(f.id) && (!k || isKidSafe(f)))
       .sort((a, b) => a[0] - b[0] || a[1].title.length - b[1].title.length || a[1].year - b[1].year).slice(0, dlg.classList.contains('kb') && dlg.clientHeight < 420 ? 3 : 4).map(x => x[1]);
   }
+  /* Done on the keyboard only counts a clear match: the whole title, or the only film left in the list */
+  const bare = s => s.toLowerCase().replace(/^the /, '').replace(/[^a-z0-9]+/g, '');
   function suggest(i) {
-    const q = i.value; list = search(q); at = list.length ? 0 : -1; const l = dlg.querySelector('#nfList');
+    const q = i.value; list = search(q); at = list.length && (list.length === 1 || bare(list[0].title) === bare(q)) ? 0 : -1; const l = dlg.querySelector('#nfList');
     l.innerHTML = list.map((f, n) => `<button type="button" role="option" id="nfO${n}" tabindex="-1" aria-selected="${n === at}" data-g="${ESC(f.id)}"><span>${ESC(f.title)}</span><small>${f.year}</small></button>`).join('') || (q.trim().length > 2 ? '<p>No film by that name on our menus.</p>' : '');
     l.hidden = !l.innerHTML; i.setAttribute('aria-expanded', String(!!list.length)); mark(i); fitList();
   }
@@ -323,7 +325,7 @@
     dlg.addEventListener('keydown', e => {
       if (e.target.id !== 'nfGuess') return; const n = list.length;
       if (e.key === 'ArrowDown' && n) { e.preventDefault(); at = (at + 1) % n; mark(e.target) } else if (e.key === 'ArrowUp' && n) { e.preventDefault(); at = (at - 1 + n) % n; mark(e.target) }
-      else if (e.key === 'Enter') { e.preventDefault(); if (at >= 0 && e.target.value.trim().length > 1) guess(list[at].id) }
+      else if (e.key === 'Enter') { e.preventDefault(); if (at >= 0 && e.target.value.trim().length > 1) guess(list[at].id); else if (n) { G.said = 'Tap the film in the list.'; dlg.querySelector('.nf-say').textContent = G.said } }
       else if (e.key === 'Escape' && e.target.value) { e.preventDefault(); e.stopPropagation(); e.target.value = ''; suggest(e.target) }
     });
     dlg.addEventListener('focusin', () => setTimeout(sizer, 60)); dlg.addEventListener('focusout', () => setTimeout(sizer, 60));

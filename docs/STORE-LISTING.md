@@ -75,7 +75,7 @@ Kids mode shows only films rated G or PG, and every menu, prep sheet and shoppin
 
 MORE
 - Double feature: two films, one menu and one shopping list
-- Mystery night: cook the menu blind and open the envelope to find out the film
+- Mystery night: cook a sealed menu, get a clue with every course, and open the envelope to find out the film
 - Name that film: a dish, a blurry picture and a quote, one film a night
 - A Table kit with place cards and a door sign, and a story image to share
 - Where to watch, by streaming service

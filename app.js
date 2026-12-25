@@ -5657,7 +5657,7 @@ function warmOffline(reg){
   const u=FILMS.map(filmFile);
   if(typeof FMT_VER!=="undefined")for(const k in FMT_VER)u.push("formats/"+k+".js?v="+FMT_VER[k]);
   if(window.LIB_VER)for(const k in LIB_VER)u.push("menu-formats/"+k+".js?v="+LIB_VER[k]);
-  if(window.DATA_V){u.push("data/dish-names.json?v="+DATA_V.names,"data/dish-notes.json?v="+DATA_V.notes);if(DATA_V.search)u.push("data/search-index.json?v="+DATA_V.search);if(DATA_V.match)u.push("data/match-deck.json?v="+DATA_V.match);if(DATA_V.trivia)u.push("data/trivia.json?v="+DATA_V.trivia);if(DATA_V.quiz)u.push("data/quiz.json?v="+DATA_V.quiz);if(DATA_V.namefilm)u.push("data/name-film.json?v="+DATA_V.namefilm)}
+  if(window.DATA_V){u.push("data/dish-names.json?v="+DATA_V.names,"data/dish-notes.json?v="+DATA_V.notes);if(DATA_V.search)u.push("data/search-index.json?v="+DATA_V.search);if(DATA_V.match)u.push("data/match-deck.json?v="+DATA_V.match);if(DATA_V.trivia)u.push("data/trivia.json?v="+DATA_V.trivia);if(DATA_V.quiz)u.push("data/quiz.json?v="+DATA_V.quiz);if(DATA_V.namefilm)u.push("data/name-film.json?v="+DATA_V.namefilm);if(DATA_V.mystery)u.push("data/mystery.json?v="+DATA_V.mystery)}
   reg.active.postMessage({warm:u});
   /* review 22: the Save PDF and Save image libraries too, so a first save offline works (the worker keeps them on first use) */
   ["assets/lib/html2canvas-1.4.1.min.js","assets/lib/jspdf-2.5.1.umd.min.js"].forEach(x=>{try{fetch(x).catch(()=>{})}catch(e){}});
@@ -5680,7 +5680,7 @@ setKidsUI();if(kidsMode)setList();
 if(globalThis.RDAuth&&RDAuth.fromGoogle()){try{localStorage.removeItem("rd-join")}catch(e){}afterSignIn().then(welcomeMember)}else pullSync();
 if(globalThis.RD_AUTH_ERROR){try{const j=localStorage.getItem("rd-join");localStorage.removeItem("rd-join");if(j){const st=$("shopCount");if(st)st.textContent="Google sign-in didn't finish. Try again, or use the email code."}}catch(e){}}
 /* 22 Dec: someone who tapped through to a film (Google, Instagram, a mate) gets the film, not the welcome card (26 Dec: the same for a shared score, quiz, match or friend link). The card waits for their first plain visit */
-try{if(!localStorage.getItem("mns-welcome")&&!/[?&](film|play|quiz|match|invite)=/.test(location.search))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
+try{if(!localStorage.getItem("mns-welcome")&&!/[?&](film|play|quiz|match|invite|mystery)=/.test(location.search))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
 /* a shared film link always opens on its menu, whatever tab was open last */try{const v=new URLSearchParams(location.search).get("film")?"wheel":localStorage.getItem("mns-view");if(location.hash==="#shop"||v==="shop")setView("shop");else if(location.hash==="#crave"||v==="crave")setView("crave")}catch(e){}
 document.fonts.ready.then(draw);
 const initialFilmId=new URLSearchParams(window.location.search).get("film");
@@ -5760,41 +5760,8 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-next]");if(!b||!week)return;week.date=nextWeekDate(week.day,week.time);saveWeek();renderWeek();refreshPrepTime();
   const [d]=cookDate();$("status").textContent=`Moved to ${DAYS[d.getDay()]} ${d.getDate()} ${d.toLocaleString("en-AU",{month:"short"})}, ${clock(week.time)}.`});
 $("kitBtn").addEventListener("click",()=>openKit());
-$("mysBtn").addEventListener("click",()=>openMystery(false));mystButton();
 
-/* mystery night: the menu is cooked blind, the film stays sealed in an envelope until showtime */
-var MYST=null;try{MYST=JSON.parse(localStorage.getItem("mns-mystery")||"null")}catch(e){MYST=null}
-const mystSave=()=>{try{MYST?localStorage.setItem("mns-mystery",JSON.stringify(MYST)):localStorage.removeItem("mns-mystery")}catch(e){}};
-function mystScrub(f,t){
-  t=String(t||"");const words=f.title.split(/[^A-Za-z0-9']+/).filter(w=>w.length>3&&!/^(the|and|with|from|part)$/i.test(w));
-  for(const w of words)t=t.replace(new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"\\b","gi"),"?");
-  return t.replace(/\b[A-Z][a-z]+(?:\s[A-Z][a-z]+)?['’]s\b/g,"the house").replace(/\?(\s\?)+/g,"?");
-}
-function mystGenre(f){return aisleOf(f)||"A good one"}
-function mystButton(){const b=$("mysBtn");if(!b)return;const f=MYST&&FILMS.find(x=>x.id===MYST.id);b.textContent=f?"Your mystery night":"Mystery night";b.classList.toggle("on",!!f)}
-async function openMystery(fresh){
-  let f=MYST&&!fresh&&FILMS.find(x=>x.id===MYST.id);
-  if(!f){const pool=(list&&list.length?list:FILMS).filter(x=>!kidsMode||isKidSafe(x));f=pool[Math.floor(Math.random()*pool.length)];MYST={id:f.id,at:Date.now()};mystSave()}
-  await ensureExact(f);
-  const m=makeMenu(f,true),C=[["s","Snacks"],["m","Main"],["w","Dessert"],["d","To drink"]];
-  const r2=(f._r2&&f._r2.dishes)||[];
-  const steps=it=>{const d=r2.find(z=>z.n===(it.orig||it.k||it.n));return d&&d.steps?d.steps.map(x=>mystScrub(f,x.text)):String(it.how||"").split(/(?<=\.)\s+/).map(t=>mystScrub(f,t)).filter(Boolean)};
-  let n=0;const courses=C.filter(([k])=>(m[k]||[]).length).map(([k,h])=>`<h4>${h}</h4>${m[k].map(it=>{n++;return `<details class="my-dish"><summary><b>Dish ${n}</b><span>${ESC(mystScrub(f,it.note||it.d||""))}</span></summary><ol>${steps(it).map(t=>`<li>${ESC(t)}</li>`).join("")}</ol></details>`}).join("")}`).join("");
-  const rate=ratingOf(f);
-  const o=document.createElement("dialog");o.className="counter mystery";o.setAttribute("aria-label","Mystery night");
-  o.innerHTML=`<div class="my-box"><div class="my-env"><div class="my-flap"></div><div class="my-seal">?</div><p class="my-k">Tonight's mystery</p><p class="my-t">Sealed until showtime</p>
-    <div class="my-clues"><span>${ESC(mystGenre(f))}</span><span>${ESC(String(f.year).slice(0,3))}0s</span>${rate?`<span>Rated ${ESC(rate)}</span>`:""}</div></div>
-    <p class="my-say">Cook the menu blind. Nobody finds out the film until you open the envelope.</p>
-    <div class="my-menu">${courses}</div>
-    <details class="my-hint"><summary>Need a hint?</summary><p>${ESC(mystScrub(f,f.D))}</p></details>
-    <div class="acts"><button type="button" class="go" data-a="reveal">Open the envelope</button><button type="button" data-a="shop">Shopping list</button><button type="button" data-a="new">Different mystery</button><button type="button" data-a="drop">Cancel mystery</button></div></div>`;
-  o.addEventListener("click",async e=>{if(e.target===o)return dismissModal(o);const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
-    if(a==="shop")return openTrolley(f,undefined,"Mystery night shopping");
-    if(a==="new"){dismissModal(o);return openMystery(true)}
-    if(a==="drop"){MYST=null;mystSave();mystButton();return dismissModal(o)}
-    if(a==="reveal"){dismissModal(o);MYST=null;mystSave();mystButton();addHistory(f);goView("wheel",true);replay(f,true).then(()=>toMenu());setTimeout(()=>startShow(f),reduce?0:300)}});
-  mountModal(o,"[data-a=reveal]",document.activeElement);mystButton();
-}
+/* Mystery night moved to mystery.js (26 Dec 2026) */
 /* the written quiz questions, for Quiz night (Trivia spin itself became Name that film, namefilm.js, 26 Dec 2026) */
 let _triv=null;
 const ensureTrivia=()=>_triv||(_triv=fetch("data/trivia.json"+(window.DATA_V&&DATA_V.trivia?"?v="+DATA_V.trivia:"")).then(r=>r.json()).catch(()=>{_triv=null;return {}}));

@@ -1,0 +1,383 @@
+# Mystery night: one sealed menu per film. Built into data/mystery.json by scripts/build-mystery.cjs (runs inside build-data).
+# The film must also have a round in data/name-film-src.txt: the picture and the quote come from there.
+# = film | close-up for snacks: across, down (%) | wider shot for mains: across, down (%) | dessert clue line | reveal line
+# dish number in data/recipes2 | the blacked out word (only its first letter is ever shown) | the rest of the name | menu line | v: vegetarian name ~ line | a: no alcohol name ~ line
+# ! dish number | the cook's step that gives the film away (first words) | what the cook reads instead
+# + dish number | words in an ingredient | swap          * dish number | words in a step | swap (blank drops them)
+# Guest links count on the order of the films. Add new films at the bottom, never in the middle.
+
+= Jaws (1975) | 57,50 | 88,40 | Nice day for a swim. | You've been eating on the Orca, off Amity Island.
+1 | Amity | fried calamari | Cornmeal crust, tartare sauce, lemon. | v: fried mushroom rings ~ Cornmeal crust, tartare sauce, lemon.
+2 | Chum | smoked trout dip | Horseradish, dill, crackers for digging. | v: horseradish and dill dip ~ Cream cheese, lemon, crackers for digging.
+3 | Orca | lobster rolls | Celery, chives, buttered buns. | v: hearts of palm rolls ~ Celery, chives, buttered buns.
+4 | Sheriff | hot fudge sundae | Vanilla, chocolate, crushed peanuts. | 
+5 | Quint | chilli lime red eye | Cold lager, tomato, hot sauce, salt rim. | v: chilli lime red eye ~ Cold lager, tomato, hot sauce, salt rim. | a: chilli lime red eye ~ Alcohol-free lager, tomato, hot sauce.
+
+= Fight Club (1999) | 50,62 | 85,55 | He should get more sleep. | You've been eating at Lou's Tavern. You didn't hear it from us.
+1 | Tavern | spiced nuts | Rosemary, brown sugar, butter, cayenne. | 
+2 | Wedding | chicken vol-au-vents | Mushrooms and cream in crisp pastry. | v: mushroom vol-au-vents ~ Leeks and cream in crisp pastry.
+3 | Cabin | chicken and rice | Braised thighs, buttery rice, peas. | v: tofu and rice ~ Crisp tofu, buttery rice, peas.
+4 | Group | chocolate pots | Dark, rich and one each. | 
+5 | Basement | boilermaker | Cold lager with a bourbon beside it. | a: maple tea chaser ~ Alcohol-free lager, maple tea beside it.
+* 3 | , like the airline trays |
+
+= Toy Story (1995) | 33,18 | 28,20 | The new guy thinks he's the real deal. | You've been eating at Pizza Planet.
+1 | Spud | loaded potato bites | Bacon, cheddar, sour cream, chives. | v: loaded potato bites ~ Cheddar, sour cream, chives.
+2 | Army | pea and broad bean salad | Mint, lemon, good olive oil. | 
+3 | Moon | pepperoni pizza | Mozzarella, tomato, black olives. | v: olive pizza ~ Mozzarella, tomato, black olives.
+4 | Birthday | chocolate cake | Two layers, cocoa buttercream, candles. | 
+5 | Arcade | pineapple lime punch | Green, fizzy, grapes on a stick. | 
+! 4 | Top with a fondant | Top with candles.
+! 5 | Thread the grapes | Thread the grapes on sticks.
+! 3 | Cover with mozz | Cover with mozzarella, then add the pepperoni and olive slices.
+
+= Legally Blonde (2001) | 51,92 | 14,40 | Everyone thought she'd last a week. | You've been eating with Delta Nu.
+1 | Sorority | white chocolate popcorn | Pink, sweet, a little salty. | 
+2 | Bruiser | white chocolate strawberries | Dipped, set, pink sprinkles. | 
+3 | Dumped | sun-dried tomato penne | Chicken, spinach, garlic cream. | v: sun-dried tomato penne ~ Spinach, garlic cream, plenty of it.
+4 | Salon | pink lemonade cupcakes | Lemon cake, raspberry buttercream. | 
+5 | Poolside | pink lemonade | Raspberries, lemon, lots of ice. | 
+
+= The Silence of the Lambs (1991) | 88,55 | 57,40 | The best seat is on the other side of the glass. | You've been eating with Dr Lecter. The peas were fava beans.
+1 | Doctor | liver toasts | Silky pâté, thyme, broad beans. | v: mushroom toasts ~ Silky pâté, thyme, broad beans.
+2 | Moth | parmesan crisps | Lacy, golden, black pepper. | 
+3 | Quiet | braised lamb shanks | Rosemary, tomato, falling off the bone. | v: braised mushrooms and borlotti ~ Rosemary, tomato, cooked low and slow.
+4 | Cellar | poached pears | Red wine, cinnamon, mascarpone. | a: poached pears ~ Red grape, cinnamon, mascarpone.
+5 | Census | blood orange cooler | Red grape, black tea, honey. | 
+! 2 | Spoon into small | Spoon into small mounds on 2 lined trays and grind over black pepper.
+
+= Frozen (2013) | 84,86 | 76,38 | Two sisters. One bad day at work. | You've been eating in the kingdom of Arendelle.
+2 | Sven | honey roasted carrots | Thyme, butter, whipped feta dip. | 
+3 | Castle | meatballs in cream gravy | Beef, pork, a pinch of allspice. | v: mushroom and lentil meatballs ~ Cream gravy, a pinch of allspice.
+1 | Coronation | chocolate truffles | Dark and white, rolled in cocoa. | 
+4 | Winter | custard buns | Cardamom dough, baked golden. | 
+5 | Sauna | cardamom hot chocolate | Cinnamon, brown sugar, whipped cream. | v: cardamom hot chocolate ~ Cinnamon, brown sugar, whipped cream.
+! 2 | Whip the feta | Whip the feta with the yoghurt for the dip.
+* 1 |  like snow |
+
+= The Matrix (1999) | 82,54 | 22,64 | He should have stayed in bed. He sort of did. | You've been eating on the Nebuchadnezzar. The steak wasn't real.
+1 | Deck | steak bites | Garlic butter, cracked pepper, sour cream. | v: mushroom bites ~ Garlic butter, cracked pepper, sour cream.
+2 | Code | herb crackers | Parsley, dill, sea salt. | 
+3 | Traitor | steak, medium rare | Butter, thyme, a dark pan sauce. | v: portobello steak ~ Butter, thyme, a dark pan sauce.
+4 | Kitchen | choc chip cookies | Brown sugar, crisp edges, soft middle. | 
+5 | Choice | gin fizz | Two red, two blue. Pick one. | a: berry fizz ~ Two red, two blue. Pick one.
+
+= The Lord of the Rings: The Fellowship of the Ring (2001) | 45,27 | 18,50 | Nine set out. They really should have packed more lunch. | You've been eating at the Prancing Pony.
+1 | Second | fry-up | Bacon, mushrooms, marmalade toast. | v: fry-up ~ Mushrooms, tomatoes, marmalade toast.
+2 | Farmer | stuffed mushrooms | Gruyère, garlic, thyme crumbs. | 
+3 | Pony | beef pie | Slow beef, onions, puff pastry lid. | v: mushroom pie ~ Dark gravy, onions, puff pastry lid.
+4 | Shire | seed cake | Butter cake, caraway, extra butter. | 
+5 | Tavern | hot buttered ale | Honey, cinnamon, cloves, nutmeg. | a: hot buttered apple ~ Honey, cinnamon, cloves, nutmeg.
+
+= Psycho (1960) | 88,72 | 66,30 | She only stopped for the night. | You've been eating at the Bates Motel. Skip the shower.
+1 | Parlour | ham and Swiss sandwiches | White bread, no crusts, Dijon. | v: Swiss cheese sandwiches ~ White bread, no crusts, Dijon.
+2 | Mother | pickled onions | Malt vinegar, black peppercorns. | 
+3 | Highway | chicken and dumplings | Carrots, celery, fluffy dumplings. | v: mushroom and dumplings ~ Chickpeas, carrots, fluffy dumplings.
+4 | Shower | swirled meringues | Crisp shells, raspberry sauce. | 
+5 | Office | brandy milk punch | Cold milk, vanilla, nutmeg on top. | a: vanilla milk punch ~ Cold milk, sugar syrup, nutmeg on top.
+
+= Clueless (1995) | 42,14 | 40,72 | She'll fix your love life. She can't park. | You've been eating around Beverly Hills with Cher.
+2 | Mall | soft pretzels | Cinnamon sugar, sweet cream cheese dip. | 
+3 | Painter | tomato and mozzarella | Basil, balsamic, garlic toast. | 
+4 | Makeover | California rolls | Crab, avocado, cucumber, seasoned rice. | 
+5 | Pastel | strawberry cupcakes | Soft pink icing, a berry on top. | 
+6 | Drive | mango strawberry smoothie | Banana, orange juice, yoghurt. | 
+
+= Star Wars (1977) | 14,44 | 57,48 | The farm was never going to be enough. | You've been eating at the Mos Eisley cantina.
+1 | Cantina | smoky snack mix | Pretzels, chickpeas, nuts, paprika. | 
+2 | Station | meatballs | Mushrooms, cream, a dent in each one. | v: meatless meatballs ~ Mushrooms, cream, a dent in each one.
+3 | Ronto | roast pork wrap | Sausage, slaw, cracked pepper sauce. | v: veggie sausage wrap ~ Slaw, cracked pepper sauce, warm pita.
+4 | Aunt | vanilla milk pudding | Set cold, crushed shortbread on top. | 
+5 | Desert | pineapple lime milk | Cold, sweet, an odd colour. | 
+
+= Reservoir Dogs (1992) | 40,54 | 64,60 | It was a simple job. It was not a simple job. | You've been eating at Uncle Bob's Pancake House. Leave a tip.
+1 | Breakfast | silver dollar pancakes | Buttermilk, butter, maple syrup. | 
+2 | Warehouse | hash browns | Crisp, salty, fried in butter. | 
+3 | Eddie | steak sandwich | Provolone, soft onions, horseradish. | v: portobello steak sandwich ~ Provolone, soft onions, horseradish.
+4 | Radio | lemon meringue pie | Sharp curd, tall meringue. | 
+5 | Tip | maple iced coffee | Cold brewed, cream floated on top. | 
+
+= The Breakfast Club (1985) | 55,84 | 14,42 | They were only meant to be there till four. | You've been eating in detention at Shermer High.
+1 | Athlete | ham and cheese stack | Three layers, mustard, dill pickles. | v: cheese and pickle stack ~ Three layers, mustard, mayo.
+2 | Rebel | cheese and crackers | Salami, cheddar, share it round. | v: cheese and crackers ~ Smoked tofu, cheddar, share it round.
+3 | Packed | tomato soup and PB and J | Crusts off. Bring your own thermos. | v: tomato soup and PB and J ~ Crusts off. Bring your own thermos.
+4 | Saturday | chocolate brownies | Dark, fudgy, a pinch of salt. | 
+5 | Library | strawberry milkshake | Fresh berries, whipped cream. | 
+
+= The Avengers (2012) | 50,66 | 91,30 | Nobody at this table gets on. | You've been eating shawarma. Nobody said a word.
+1 | Battle | hummus with spiced lamb | Tahini, lemon, warm cumin mince. | v: hummus with spiced mince ~ Tahini, lemon, warm cumin.
+2 | Thunder | honey roasted nuts | Thyme, butter, sea salt. | 
+3 | Victory | spiced chicken wraps | Yoghurt, garlic, cumin, warm bread. | v: spiced cauliflower wraps ~ Yoghurt, garlic, cumin, warm bread.
+4 | Shield | iced sugar cookies | Butter biscuits, bright icing. | 
+5 | Thunder | honey ginger mead | Lemon, ginger beer, plenty of ice. | a: honey ginger beer ~ Lemon, chilled, plenty of ice.
+! 4 | Mix the icing sugar | Mix the icing sugar with water to a thick icing and tint half of it.
+! 4 | Ice the rings | Ice the biscuits in rings.
+
+= Step Brothers (2008) | 50,84 | 92,52 | Both of them should have moved out years ago. | You've been eating at the Catalina Wine Mixer.
+1 | Yacht | wine mixer canapés | Prawns on cucumber, honeyed ricotta toast. | v: cucumber canapés ~ Lemon mayo, honeyed ricotta toast.
+2 | Bunk | parmesan popcorn | Garlic butter, parsley. | 
+3 | Sailboat | lemon caper snapper | New potatoes, dill, brown butter. | v: lemon caper eggplant ~ New potatoes, dill, brown butter.
+4 | Tree | sundae bar | Hot fudge, sprinkles, cherries. | 
+5 | Helicopter | strawberry rosé spritz | Elderflower, lemon, soda. | a: strawberry fizz ~ Elderflower, lemon, soda.
+
+= Finding Nemo (2003) | 28,60 | 45,60 | Dad's a worrier. Fair enough. | You've been eating at 42 Wallaby Way, Sydney.
+1 | Bruce | veggie platter | Crunchy, cold, herby cream dip. | 
+2 | Reef | fairy bread | White bread, butter, hundreds and thousands. | 
+3 | Harbour | chicken schnitzel | Panko crumb, lemon, hot chips. | v: eggplant schnitzel ~ Panko crumb, lemon, hot chips.
+4 | Clown | orange yoghurt pops | Honey, fresh orange, vanilla. | 
+5 | Current | pineapple coconut cooler | Bright blue, crushed ice. | 
+! 1 | Cut the cucumber | Cut the cucumber, carrots and capsicum into sharp triangles and arrange with the sugar snap peas.
+! 1 | Serve the dip | Serve the dip in the middle.
+
+= Grease (1978) | 30,92 | 89,60 | They tell the holiday very differently. | You've been eating at the Frosty Palace.
+1 | Drive | chilli fries | Beef chilli, onions, paper boat. | v: chilli fries ~ Bean chilli, onions, paper boat.
+2 | Drive | butter toffee popcorn | Golden syrup, crunchy, salted. | 
+3 | Palace | cheeseburger | Pickles, mustard, soft bun. | v: veggie cheeseburger ~ Pickles, mustard, soft bun.
+5 | Summer | strawberry fudge sundae | Whipped cream, cherry on top. | 
+7 | Jukebox | cherry cola float | Vanilla ice cream, cherry syrup. | 
+
+= The Hangover (2009) | 90,68 | 52,62 | Nobody can find the groom. | You've been eating at Caesars Palace. Check the bathroom.
+1 | Buffet | prawns on ice | Horseradish cocktail sauce, lemon. | v: hearts of palm cocktail ~ Horseradish sauce, lemon, ice cold.
+2 | Morning | hash browns | Crisp edges, fried egg on top. | 
+3 | Carlos | breakfast burrito | Chorizo, egg, potato, cheddar. | v: breakfast burrito ~ Egg, potato, cheddar, tomato.
+4 | Wedding | lemon layer cake | Lemon curd, white buttercream. | 
+5 | Rooftop | herbal ginger fizz | A strong green liqueur, lime, ginger beer. | a: spiced tea ginger fizz ~ Lime, orange, ginger beer.
+
+= The Wizard of Oz (1939) | 8,68 | 14,60 | Bad weather. Long walk. Good company. | You've been eating in the Emerald City.
+1 | Emerald | pea and mint soup | Bright green, swirl of cream. | 
+2 | Village | cheese straws | Cheddar, parmesan, paprika. | 
+5 | Farm | fried chicken | Buttermilk crust, mash, gravy. | v: fried mushrooms ~ Buttermilk crust, mash, gravy.
+4 | Guild | toffee apples | Red, shiny, on a stick. | 
+7 | Brick | pineapple ginger lemonade | Gold, fizzy, very cold. | 
+
+= Pirates of the Caribbean: The Curse of the Black Pearl (2003) | 82,86 | 86,30 | He'd like his boat back. | You've been eating aboard the Black Pearl.
+1 | Captain | apples and caramel | Green apples, salted caramel, sharp cheddar. | 
+2 | Cursed | fried plantain coins | Crisp, salty, a gold shimmer. | 
+3 | Island | jerk chicken | Scotch bonnet, allspice, lime. | v: jerk cauliflower ~ Scotch bonnet, allspice, lime.
+4 | Port | pineapple tarts | Sticky pineapple, cinnamon, shortcrust. | 
+5 | Missing | rum punch | Dark rum, pineapple, orange, nutmeg. | a: spiced tea punch ~ Pineapple, orange, lime, nutmeg.
+
+= Dirty Dancing (1987) | 78,86 | 12,36 | She carried something in. She never left. | You've been eating at Kellerman's.
+1 | Staircase | watermelon wedges | Mint, lime, sea salt. | 
+2 | Staff | onion dip and pretzels | Slow onions, sour cream, chives. | v: onion dip and pretzels ~ Slow onions, sour cream, chives.
+3 | Sunday | beef brisket | Paprika, onions, cooked till it gives in. | v: braised cauliflower ~ Paprika, onions, rich gravy.
+4 | Lake | watermelon sorbet | Lime, sugar, scooped icy. | 
+5 | Resort | pineapple ginger punch | Orange, lime, ginger ale. | 
+
+= Point Break (1991) | 9,46 | 14,50 | The new guy can't swim. Well, not on one of those. | You've been eating with the Ex-Presidents.
+1 | Bonfire | chilli lime prawns | Skewered, charred, garlicky. | v: chilli lime mushrooms ~ Skewered, charred, garlicky.
+2 | Shack | fish tacos | Crisp batter, cabbage, lime cream. | v: haloumi tacos ~ Crisp batter, cabbage, lime cream.
+3 | Partner | meatball subs | Get two. Melted cheese, red sauce. | v: mushroom ricotta subs ~ Get two. Melted cheese, red sauce.
+4 | President | banana split | Three scoops, hot fudge, strawberries. | 
+5 | Masked | lime margaritas | Tequila, orange liqueur, salt rim. | a: lime orange coolers ~ Fresh lime, orange, salt rim.
+
+= Mean Girls (2004) | 63,86 | 20,40 | New school. Pick a table. | You've been eating at the Plastics' table. On Wednesday, we hope.
+1 | Weekday | pink beetroot wraps | Beetroot hummus, roast chicken. | v: pink beetroot wraps ~ Beetroot hummus, sweet potato, feta.
+2 | Diet | loaded potato gems | Cheddar, sour cream, paprika. | 
+4 | Costume | beef tacos | Cumin, smoked paprika, all the toppings. | v: lentil tacos ~ Cumin, smoked paprika, all the toppings.
+5 | Weekday | raspberry cupcakes | Pink icing, very neat. | 
+6 | Plastic | raspberry lemonade | Lemon, soda, ice. | 
+
+= Airplane! (1980) | 74,80 | 84,55 | Somebody here had the fish. | You've been eating on Flight 209. You had the lasagne.
+1 | Class | prawn cocktail | Iceberg, pink sauce, lemon. | 
+2 | Deck | cheddar onion puffs | Puff pastry, sweet onions, grapes. | 
+3 | Meal | beef and pork lasagne | Slow sauce, bubbling cheese. | 
+4 | Trolley | cherry cheesecake | Baked, biscuit base, cherries. | 
+5 | Quit | Black Russian | Vodka, coffee liqueur, one big sip. | a: iced coffee ~ Strong, dark, coffee beans on top.
+
+= Dumb and Dumber (1994) | 30,80 | 90,60 | They're returning a briefcase. What could go wrong? | You've been eating on the road to Aspen.
+1 | Shag | road snack mix | Chips, cheese puffs, pretzels. | 
+2 | Truckstop | onion rings | Lager batter, salt, too hot to wait. | a: onion rings ~ Crisp batter, salt, too hot to wait.
+3 | Dare | chilli cheeseburger | Hot. Water on the side. | v: chilli veggie burger ~ Hot. Water on the side.
+4 | Mountain | iced butter cookies | Vanilla, white icing, a bit of sparkle. | 
+5 | Lodge | hot chocolate | Dark chocolate, cream, marshmallows. | v: hot chocolate ~ Dark chocolate, cream, marshmallows.
+! 1 | Tip the potato | Tip the potato chips, cheese puffs and pretzels into a big shared bowl.
+! 1 | Share between | Share between four people.
++ 1 | dog-bone-shaped pretzels | pretzels
+
+= Notting Hill (1999) | 17,86 | 52,40 | A shop with one sort of book, and one big customer. | You've been eating at Honey's birthday dinner.
+1 | Bookshop | brie and ham sandwiches | Tomato chutney, green olives. | v: brie and capsicum sandwiches ~ Tomato chutney, green olives.
+2 | Flatmate | cheese and tomato sandwich | Pickle, butter, white bread. | 
+3 | Friends | tarragon chicken | Mushrooms, cream, buttery mash. | v: tarragon mushrooms ~ Butter beans, cream, buttery mash.
+4 | Last | chocolate brownie | You'll have to argue for it. | 
+5 | Spilled | mimosas | Fresh orange, sparkling wine. | a: orange spritz ~ Fresh orange, sparkling water.
+
+= The Shining (1980) | 86,64 | 34,60 | Snowed in. Pantry's stocked. | You've been eating at the Overlook Hotel.
+1 | Overlook | antipasto board | Orange olives, salami, provolone, pickles. | v: antipasto board ~ Orange olives, provolone, pickles.
+2 | Gold | spiced nuts | Rosemary, brown sugar, butter and cayenne. | 
+3 | Hallorann | roast leg of lamb | Garlic, rosemary, roast potatoes, gravy. | v: roast pumpkin ~ Garlic, rosemary, roast potatoes.
+4 | Hallorann | chocolate ice cream | Dark, rich chocolate custard in a cold bowl. | 
+5 | Lloyd | bourbon old fashioned | Demerara and bitters over ice, orange peel. | a: smoky old fashioned ~ Dark tea, orange peel, one big cube.
+
+= Rocky (1976) | 80,30 | 15,50 | Nobody gave him a chance. He took the stairs. | You've been eating in South Philly.
+1 | Street | cheesesteak bites | Provolone, soft onions, tiny rolls. | v: mushroom cheesesteak bites ~ Provolone, soft onions, tiny rolls.
+2 | Market | antipasto | Salami, artichokes, olives, crusty bread. | v: antipasto ~ Provolone, artichokes, olives, crusty bread.
+3 | Locker | pepper steak | Garlic butter, thyme, potatoes. | v: cauliflower steak ~ Garlic butter, thyme, potatoes.
+4 | Pet | pecan caramel clusters | Dark chocolate, salted caramel. | 
+5 | Dawn | banana peanut shake | Oats, honey. Not raw eggs. | 
+! 5 | Pour into four | Pour into four glasses.
+
+= Shrek (2001) | 67,34 | 12,80 | He just wanted a quiet life. | You've been eating in Shrek's swamp.
+1 | Layers | onion rings | Buttermilk, panko crunch, mayo. | 
+2 | Layers | onion dip | Slow onions, sour cream, corn chips. | 
+3 | Swamp | beef stew | Dark gravy, celery, soft onions. | v: mushroom stew ~ Dark gravy, celery, soft onions.
+4 | Morning | buttermilk waffles | Whipped cream, strawberries. | 
+5 | Bog | apple cucumber juice | Green, minty, better than it looks. | 
+
+= Top Gun (1986) | 52,41 | 28,62 | Good at his job. Bad at being told. | You've been eating at the officers' club, Miramar.
+1 | Danger | hot wings | Butter, honey, blue cheese dip. | v: hot eggplant wings ~ Butter, honey, blue cheese dip.
+2 | Volley | fish tacos | Crisp batter, lime cream, cabbage. | v: haloumi tacos ~ Crisp batter, lime cream, cabbage.
+3 | Teacher | lemon chicken, Greek salad | Oregano, feta, olives. | v: lemon haloumi, Greek salad ~ Oregano, feta, olives.
+4 | Shades | chocolate brownies | Dark, fudgy, a drizzle of more chocolate. | 
+5 | Wingman | frozen lemon lager slushie | Icy, sharp, cold as you like. | a: frozen lemon shandy slushie ~ Icy, sharp, cold as you like.
+
+= Kill Bill: Vol. 1 (2003) | 5,46 | 84,40 | She has a list. | You've been eating at the House of Blue Leaves.
+1 | Retired | salmon and tuna nigiri | Seasoned rice, wasabi, pickled ginger. | v: avocado and egg nigiri ~ Seasoned rice, sweet omelette, wasabi.
+2 | Tracksuit | miso butter corn | Charred, spring onion, chilli pepper. | 
+3 | House | chicken yakitori | Sticky soy glaze, spring onions, rice. | v: tofu and mushroom yakitori ~ Sticky soy glaze, spring onions, rice.
+4 | Garden | matcha ice cream | Green tea, cream, a little bitter. | 
+5 | Swordsmith | yuzu sake sour | Honey, lemon, a frothy top. | a: yuzu green tea sour ~ Honey, lemon, a frothy top.
+
+= The Lion King (1994) | 44,92 | 18,22 | Family business. The uncle's a problem. | You've been eating at Pride Rock.
+1 | Wise | fruit plate | Mango, papaya, chilli, lime, mint. | 
+2 | Worry | spiced red beans | Coconut, ginger, turmeric. | 
+3 | Pride | beef pilau | Cardamom, cumin, fried onions. | v: chickpea pilau ~ Cardamom, cumin, fried onions.
+4 | Grub | chocolate mousse | Biscuit crumbs and a surprise on top. | 
+6 | Waterhole | mango passionfruit punch | Pineapple, lime, crushed ice. | 
+
+= Caddyshack (1980) | 88,50 | 87,50 | Something is digging up the lawn. | You've been eating at Bushwood Country Club.
+1 | Bushwood | club sandwiches | Turkey, bacon, triple decker. | v: club sandwiches ~ Egg, smoked tofu, triple decker.
+2 | Tunnel | spinach cob dip | Warm, cheesy, bread for digging. | 
+3 | Judge | prime rib | Horseradish cream, baked potatoes. | v: hasselback pumpkin roast ~ Horseradish cream, baked potatoes.
+4 | Snack | hot fudge sundae | Peanuts, cream, cherry. | 
+5 | Nineteenth | peach iced tea lemonade | Fresh peach, lemon, mint. | 
+
+= Braveheart (1995) | 42,26 | 45,84 | He only came home to farm. | You've been eating in the Highlands with William Wallace.
+1 | Clan | oatcakes and cheddar | Sharp cheese, apple chutney. | 
+2 | Thistle | smoked salmon toasts | Dill butter, capers, lemon. | v: smoked tofu toasts ~ Dill butter, capers, lemon.
+3 | Glen | lamb and barley broth | Leeks, carrots, turnip, split peas. | v: barley broth ~ Leeks, carrots, turnip, split peas.
+4 | Bramble | blackberries and oats | Toasted oats, soft cheese, honey. | 
+5 | Wallace | hot spiced mead | Honey, cloves, lemon. | a: hot spiced apple ~ Honey, cloves, lemon.
+
+= Crocodile Dundee (1986) | 9,82 | 88,40 | A long way from home, and not that fussed. | You've been eating at the Walkabout Creek pub.
+1 | Creek | garlic prawn skewers | Chilli, lemon butter, off the grill. | v: garlic haloumi skewers ~ Chilli, lemon butter, off the grill.
+2 | Counter | crumbed calamari | Tartare sauce, lemon wedges. | v: crumbed haloumi fingers ~ Tartare sauce, lemon wedges.
+3 | Outback | barbecued fish | Garlic butter, lemon, crisp skin. | v: barbecued eggplant ~ Garlic butter, lemon, smoky edges.
+4 | Pub | apple crumble | Oat topping, warm custard. | 
+5 | Creek | cold beer | Straight from the esky. | a: cold lager ~ Alcohol-free, straight from the esky.
+
+= Gladiator (2000) | 38,18 | 40,68 | He quit his job. His boss took it badly. | You've been eating in ancient Rome, near the Colosseum.
+1 | General | bread and olives | Orange, fennel seed, warm oil. | 
+2 | Villa | figs with honey | Goat's cheese, walnuts, thyme. | 
+3 | Arena | roast lamb | Anchovy, rosemary, chickpeas, greens. | v: roast eggplant ~ Rosemary, garlic, chickpeas, greens.
+4 | Empire | honey cakes | Ricotta, bay leaf, poppy seeds. | 
+5 | Emperor | spiced honey wine | Red wine, saffron, black pepper. | a: spiced honey grape ~ Red grape, saffron, black pepper.
+
+= Groundhog Day (1993) | 57,82 | 47,52 | Same again tomorrow? | You've been eating at the Tip Top Cafe. Again.
+2 | Ned | devilled eggs | Dijon, hot sauce, smoked paprika. | 
+3 | Cafe | silver dollar pancakes | Bacon, butter, maple syrup. | v: silver dollar pancakes ~ Chives, butter, maple syrup.
+4 | Phil | full diner breakfast | Eggs, bacon, pancakes, all of it. | v: full diner breakfast ~ Eggs, pancakes, all of it.
+5 | Producer | angel food cake | Light as air, berries, cream. | 
+6 | Rita | sweet vermouth on the rocks | Bitters, a twist of orange. | a: spiced grape on the rocks ~ Bitters, a twist of orange.
+
+= Zoolander (2001) | 68,86 | 88,62 | He can only turn one way. | You've been eating at the Derek Zoolander Center for Kids Who Can't Read Good.
+1 | Runway | crudités | Celery, radish, blue cheese dip. | v: crudités ~ Celery, radish, sour cream dip.
+2 | Spa | smoked salmon cucumber bites | Goat's cheese, dill, lemon. | v: beetroot cucumber bites ~ Goat's cheese, dill, lemon.
+3 | Designer | vodka pasta | Tomato, cream, a chilli kick. | a: tomato cream pasta ~ Garlic, cream, a chilli kick.
+4 | Tiny | vanilla butter cake | One big, one very small. | 
+5 | Mocha | orange iced coffee | Dark chocolate, orange, cold milk. | 
+
+= Babe (1995) | 14,84 | 70,60 | He's not from a working family. | You've been eating at Hoggett's farm.
+1 | Rooster | egg sandwiches | Chives, white pepper, soft bread. | 
+2 | Trial | sheep's cheese plate | Pecorino, feta, figs, honey. | 
+3 | Farmhouse | cottage pie | Beef, carrots, golden mash. | v: cottage pie ~ Lentils, carrots, golden mash.
+4 | Orchard | apple crumble | Cinnamon, oats, brown sugar. | 
+5 | County | vanilla malted shake | Honey, malt, cream. | 
+
+= Cast Away (2000) | 14,60 | 38,12 | Four years late with one delivery. | You've been eating on the island with Chuck and Wilson.
+1 | Island | crab claws | Garlic butter, chilli, lime. | v: grilled corn ~ Garlic butter, chilli, lime.
+2 | Lagoon | lime ceviche | Kingfish, coconut milk, coriander. | v: mango lime ceviche ~ Coconut milk, chilli, coriander.
+3 | Spear | whole grilled snapper | Lemon, dill, cooked over coals. | v: whole roast cauliflower ~ Lemon, dill, cooked over coals.
+5 | Parcel | mango passionfruit meringue | Crisp shell, soft middle, cream. | 
+6 | Homecoming | Dr Pepper on ice | Lime wedge, two cups of ice. | 
+
+= Men in Black (1997) | 93,12 | 49,70 | You'll love this film. You won't remember it. | You've been eating around New York with Agents J and K.
+1 | Edgar | cornbread | Buttermilk, golden crust. | 
+2 | Galaxy | black bean dip | Chipotle, lime, feta. | 
+3 | Agent | pastrami on rye | Swiss, mustard, pickles. | v: smoked tofu on rye ~ Swiss, mustard, pickles.
+4 | Flash | white chocolate cake pops | Soft cake, a silver shine. | 
+5 | Skin | lemonade slush | Sharp, sweet, crushed ice, mint. | 
+
+= Up (2009) | 58,18 | 11,73 | He's not selling. He's leaving. | You've been eating on the way to Paradise Falls.
+2 | Scout | honey trail mix bars | Peanut butter, oats, banana chips. | 
+1 | Badge | grape jellies | Set cold, dot of cream. | v: grape jellies ~ Set cold, dot of cream.
+3 | Airship | roast sirloin | Roast potatoes, gravy, green beans. | v: roast cauliflower ~ Roast potatoes, gravy, green beans.
+4 | Kevin | cherry hazelnut chocolate | Dark, snapped into shards, sea salt. | 
+5 | Bottlecap | grape floats | Vanilla ice cream, soda, lime. | 
+! 4 | Set in the fridge | Set in the fridge, then break into shards.
+
+= Con Air (1997) | 68,46 | 90,30 | Terrible flight. Worse passengers. | You've been eating on the Jailbird, bound for Vegas.
+1 | Inflight | honey roasted peanuts | Chilli, smoked salt. | 
+2 | Strip | prawn cocktail | Horseradish sauce, lemon, iceberg. | v: hearts of palm cocktail ~ Horseradish sauce, lemon, iceberg.
+3 | Buffet | steak and baked potato | Garlic butter, sour cream, chives. | v: cauliflower steak and baked potato ~ Garlic butter, sour cream, chives.
+4 | Bunny | coconut cake | Buttercream, soft sponge, lots of coconut. | 
+5 | Virus | bourbon smash | Lemon, mint, crushed ice. | a: mint tea smash ~ Lemon, mint, crushed ice.
+! 4 | Cut the sponge | Cut the sponge into a round and two long ovals.
+! 4 | Tint a little | Tint a little coconut pink for the ovals.
+! 4 | Put it in a box | Tie the bow around the cake stand.
+
+= The Castle (1997) | 82,10 | 14,88 | They won't sell. It's the vibe. | You've been eating at 3 Highview Crescent, Coolaroo.
+1 | Lakeside | cheese and kabana | Pickled onions, crackers, toothpicks. | v: cheese and meat-free kabana ~ Pickled onions, crackers, toothpicks.
+2 | Trophy | prawns on ice | Seafood sauce, lemon. | v: hearts of palm on ice ~ Pink sauce, lemon.
+3 | Mum | rissoles and gravy | Beef, onion, straight to the table. | v: lentil rissoles ~ Onion gravy, straight to the table.
+4 | Darl | jam and cream sponge | Strawberry jam, whipped cream. | 
+5 | Serene | lager and lime shandy | Cold lager, lemonade, fresh lime. | a: lime shandy ~ Lemonade, fresh lime, very cold.
+! 2 | Serve with lemon | Serve with lemon wedges.
+
+= The Incredibles (2004) | 90,16 | 97,60 | Dad misses his old job. The whole family gets it. | You've been eating with the Parr family.
+1 | Icy | frozen grapes | Lime, sugar, straight from the freezer. | 
+2 | Volcano | coconut prawns | Panko, mango dipping sauce. | v: coconut tofu ~ Panko, mango dipping sauce.
+3 | Leftover | family meatloaf | Beef, pork, sticky glaze. | v: lentil loaf ~ Onion, crumbs, sticky glaze.
+4 | Darling | dark chocolate cake | Almond meal, no fuss, no decoration. | 
+5 | Icy | frozen mint lemonade | Cold, sharp, lots of mint. | 
+* 4 | No decoration, no capes. | No decoration.
+
+= The Dark Knight (2008) | 48,32 | 46,66 | One of them is having a lovely time. | You've been eating at Bruce Wayne's penthouse.
+1 | Penthouse | party canapés | Beef and horseradish, prawns on blinis. | v: party canapés ~ Mushrooms and horseradish, beetroot on blinis.
+2 | Harbour | hoisin pork belly bites | Honey, five spice, pickled cucumber. | v: hoisin tofu bites ~ Honey, five spice, pickled cucumber.
+3 | Table | crisp-skin salmon | Caper butter, baby potatoes. | v: crisp tofu ~ Caper butter, baby potatoes.
+4 | Fundraiser | lemon tart | Sharp filling, short pastry, cream. | 
+5 | Butler | smoky ginger sour | Scotch, honey, candied ginger. | a: smoky tea ginger sour ~ Honey, lemon, candied ginger.
+
+= Wayne's World (1992) | 78,72 | 14,14 | Cable access. Big dreams. | You've been eating at Stan Mikita's Donuts. Excellent.
+1 | Puck | mini jam doughnuts | Yeasted, fried, rolled in sugar. | 
+2 | Sponsored | pizza bites | Pepperoni, mozzarella, two bites each. | v: pizza bites ~ Tomato, mozzarella, two bites each.
+3 | Backseat | pepperoni pizza squares | Mushrooms, crisp cheesy edges. | v: hot pepper pizza squares ~ Mushrooms, crisp cheesy edges.
+4 | Hockey | honey glazed crullers | Light, eggy, sticky. | 
+5 | Suburb | cherry cola float | Vanilla ice cream, cherry on top. | 
+* 2 | Present one to the camera with a cheesy grin before eating. |
+
+= The Princess Bride (1987) | 91,20 | 80,62 | Grandpa reads. The kid skips the kissing. | You've been eating at Miracle Max's.
+1 | Max | lamb and tomato sandwich | Lettuce, mint mayo, sourdough. | v: mushroom and tomato sandwich ~ Lettuce, mint mayo, sourdough.
+2 | Miracle | chocolate truffles | Dark, salted, dusted in cocoa. | 
+3 | Giant | beef pie | Thyme, onions, puff pastry lid. | v: mushroom and lentil pie ~ Thyme, onions, puff pastry lid.
+4 | Cliffs | chocolate caramel cake | Tall, dark, caramel down the sides. | 
+5 | Harmless | spiced grape goblets | Cinnamon, star anise, honey. | 
+! 1 | Build with crisp | Build with crisp cos, ripe tomato and the filling.
+* 2 | Have fun storming the castle. |
+* 5 | Set out two goblets each and let someone swap them around while nobody's looking. | Serve in goblets.
+
+= Pretty Woman (1990) | 37,78 | 91,64 | He only asked for directions. | You've been eating at the Regent Beverly Wilshire.
+1 | Suite | strawberries and champagne | Chilled, sugared, bubbles over. | a: strawberries and bubbles ~ Chilled, sugared, something fizzy.
+2 | Slippery | garlic butter snails | Parsley, brandy, baguette. | v: garlic butter mushrooms ~ Parsley, shallot, baguette. | a: garlic butter snails ~ Parsley, shallot, baguette.
+3 | Business | steak and creamy potatoes | Eye fillet, shallots, a glossy sauce. | v: portobello steak and creamy potatoes ~ Shallots, garlic, a glossy sauce.
+4 | Penthouse | chocolate strawberries | Dark chocolate, white drizzle. | 
+5 | Opera | champagne cocktail | Brandy, bitters, a sugar cube. | a: sparkling apple cocktail ~ Bitters, orange, a sugar cube.
+
+= The Karate Kid (1984) | 85,62 | 15,50 | He came for lessons. He got chores. | You've been eating at Mr Miyagi's.
+1 | Bonsai | green beans and cucumbers | Sesame, chilli, quick pickle. | 
+2 | Bonsai | charred broccoli | Garlic, oyster sauce, sesame. | v: charred broccoli ~ Garlic, mushroom sauce, sesame.
+3 | Dance | spaghetti and meat sauce | Slow tomato, oregano, parmesan. | v: spaghetti and red sauce ~ Slow tomato, oregano, parmesan.
+4 | Teacher | red bean mochi | Soft, chewy, sweet. | 
+5 | Teacher | honey ginger green tea | Hot, clear, lemon. |
+* 2 | Stand them up in a dish like trees. | Stand them up in a dish. 

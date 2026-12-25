@@ -2739,3 +2739,14 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
   - Both are covered in tests/namefilm.test.cjs.
 - Deployed on Josh's go (26 Dec). main fast-forwarded ba8cc280 to 7a7e43a8; Publish site run 51850738960 passed first try; sw mns-e5929655 on reeldinner.com.
 - Still open: the keyboard's Done key guesses the top film in the list, so "the" then Done costs a take. Claude suggested counting Done only on a clear match; not built. Next up: Mystery night, from the mock ups.
+
+## 26 Dec: Mystery night rebuilt (branch feat/mystery-night off main 7a7e43a8, on beta only, NOT deployed, held for Josh's go)
+
+- Built from the locked mock ups ("Reel Dinner game mock ups"). mystery.js is the whole game; the old openMystery and its styles are gone from app.js and index.html.
+- The 50 Name that film films (Josh's pick over all 1,000). Sealed menus are written by hand in data/mystery-src.txt and checked into data/mystery.json by scripts/build-mystery.cjs (runs inside build-data). The checker reads every menu line, cooking step and ingredient, in every diet version, for the title, the blacked out word and names. In-jokes in recipe steps are swapped only for the sealed copy (! + * lines); the real recipes are untouched.
+- Two ways in: Surprise us all (cook is blind) and I'm hosting (host picks). Names on place cards, up to 8, late guests can be added on the night.
+- Cook's copy: shopping (scaled to the table, ticks kept, sends as text) and every method under its sealed name.
+- Clues: close-up, then wider plus the quote, then the whole scene plus a last line. 3, 2, 1 points; each peek (three at most) takes one off later guesses, never under 1.
+- Guest link: ?mystery=XXXX, four letters, never the film's name, carries the host's diet settings. It counts on the order of films in mystery-src.txt: only add at the bottom.
+- Name that film: Done on the keyboard now counts only a clear match (whole title, or the only film left in the list).
+- Ripple: 1 box office button, cinema red and gold. 2 guest and member the same; kids mode deals 19 kid safe films. 3 vegetarian and no alcohol change menu, shopping, methods and link; films with no fitting main sit out (Clueless and Airplane! vegetarian, Airplane! and Gladiator no alcohol). 4 checked in Safari's engine at four phone sizes, Chrome phone and desktop; not a real iPhone. 5 saves on the device only (rd-mystery, rd-mystery-seen), privacy.html updated. 6 no email. 7 data kept offline; the clue picture needs a connection and says so. 8 stamps rebuilt. 9 plain words. 10 not needed for every film. 11 GoatCounter counts mystery/ taps, never a film. 12 tests/mystery.test.cjs.
