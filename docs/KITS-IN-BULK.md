@@ -10,6 +10,8 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - scripts/check-kits.cjs drives every generated kit on a phone sized screen: seven names, colour, low ink, vegetarian with no alcohol, six invites, and the real Save PDF button. MNS_SITE=https://beta.reeldinner.com runs it on beta. SHOTS=<folder> keeps pictures.
 
 ## Rules
+- Game cards: leave at least 540 wide (page units) for the dish names, so DISH w is 540 or more and nothing else is drawn there (Josh, 28 Dec, after Fight Club, Happy Gilmore and Reservoir Dogs cut names off).
+- Keep the alcohol on game cards (Josh, 28 Dec). Don't reorder ORDER to skip drinks.
 - Josh passed the trial (27 Dec) but noticed the kits are similar. The likeness is in the bones: place cards with the photo on one side and the name on the other, a colour band across the top of every game card, the same two food lines at the foot. Vary those in the next batch. Never go more alike than the trial five.
 - The showpiece is drawn from scratch every time and never shared. Each film's place card front is its own design too.
 - Games so far: tick list (Office Space, Transformers), call it before it happens (Lebowski), bingo with six different cards (Jaws), yes or no bets with answers upside down (Dumb and Dumber), mind reading (Ghostbusters), guess the count (Groundhog Day). Don't use the same one twice in a row in a batch, and reword nothing: new moments every time.

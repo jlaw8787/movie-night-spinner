@@ -2923,7 +2923,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Next: The Fellowship of the Ring, The Silence of the Lambs, Psycho (1960), Men in Black (1997), Independence Day (1996), Dirty Dancing (1987), Clueless (1995), Kill Bill: Vol. 1 (2003). Then beta, docs, update; then batch five on wip/kits-batch5.
 - Fellowship stills already sorted: frames 0, 10, 24, 27, 36, 39, 44, 51, 52, 55, 58, 60, 61, 71, 73, 77, 82, 83, 86 are real frames. Do not use 1, 2, 6, 7, 13, 14, 20, 21, 25, 26, 29, 31, 32, 41, 45 to 50, 53, 65, 67, 68, 74, 75, 79 to 81, 87 to 96 (posters, art, map, logos).
 
-## 28 Dec: batch four, nine kits (branch wip/kits-batch4, on beta, NOT on live)
+## 28 Dec: batch four, nine kits (branch wip/kits-batch4). Now live, see below.
 
 - Harry Potter and the Philosopher's Stone (shopping list), The Fellowship of the Ring (birthday party notice), The Silence of the Lambs (rules for visitors), Psycho (motel register), Men in Black (tabloid front page), Independence Day (evacuation notice), Dirty Dancing (resort activities board), Clueless (outfit planner), Kill Bill: Vol. 1 (the list with two names crossed off, and tonight's dinner list). About 1.6 to 2.6 MB a kit.
 - Built while Josh was out, no check-ins, as he asked. Games, place cards, scores, invites and stills to avoid are in docs/KITS-IN-BULK.md.
@@ -2939,7 +2939,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Watch out: TMDB's small previews (w300, w780) can be framed differently from the original file. Goodfellas still 51 (Karen) sits at 0.33 to 0.62 across in the full file, not where the preview shows. Always check crops on the drawn page.
 - Forrest Gump stills to avoid: 0, 1, 4 to 13, 18, 55, 57 to 71 (posters and art). Goodfellas: 1 to 3, 8, 10, 14, 15, 18, 19, 21, 29, 32 to 36, 60 to 78 (posters and posed line-ups), 38 and 56 (Scorsese on set).
 
-## 28 Dec: batch five, nine kits (branch wip/kits-batch5, on beta, NOT on live). All 50 bulk kits built.
+## 28 Dec: batch five, nine kits (branch wip/kits-batch5). All 50 bulk kits built. Now live, see below.
 
 - Forrest Gump (bus timetable), Goodfellas (prison dinner recipe card), Fight Club (furniture catalogue page), Reservoir Dogs (breakfast bill, tip in dispute), Speed (bus fare notice), Happy Gilmore (Happy's scorecard), Airplane! (in-flight meal card), Napoleon Dynamite (Vote for Pedro poster), Christmas Vacation (lights plan and power bill). About 1.8 to 2.3 MB a kit.
 - Built while Josh was out, no check-ins, as he asked. Games, place cards, scores, invites and stills to avoid are in docs/KITS-IN-BULK.md.
@@ -2948,3 +2948,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - 40 of 41 tests and check-ripple pass. dialogs.test and check-kits still need a Playwright browser, which this cloud setup cannot download. Checked by eye, colour and black only.
 - Not test printed. No paper kit has been. Print one before any deploy.
 - Next: Josh's look at batches three to five on beta, a test print, then deploy when he says so.
+
+## 28 Dec, late: all 50 bulk kits are LIVE
+
+- Josh deployed. Main is 05f0e304. The trial five and batches one to five are all live, 50 bulk kits plus the four hand-made ones. None has been test printed. No paper kit has been.
+- Start any new work from main, not from wip/kits-batch5 or any other wip branch.
+- Keep the alcohol on game cards (Josh, 28 Dec). Pretty Woman keeps "Strawberries and champagne". wip/pretty-woman-fix is not to be used.
+- Fight Club, Happy Gilmore and Reservoir Dogs had dish names cut off on the game card. Fixed on main in the kit files and film scripts, and copied to beta (reel-dinner-beta 6b1f5d0).
+- Rule for new game cards: leave at least 540 wide (page units, 300 to the inch) for the dish names. DISH w of 540 or more, with nothing drawn in that space.
+- The batch five sample pictures (scripts/kits/films/samples/*) are on wip/kits-batch5 (6bf02c03) only, not on main.
