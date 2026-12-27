@@ -28,7 +28,7 @@ CAST=[dict(n='Mr White',st='white',crop=(0.24,0.0,0.72,1),g=1.0,job='You look af
 stock=lambda k:(248,246,240)
 NAME=dict(x=430,y=330,w=650,s=110)
 GSTOCK=[CREAM,(240,240,236)]
-DISH=dict(x=1010,y=(1900,2010),w=300,s=36)
+DISH=dict(x=1010,y=(1900,2010),w=540,s=36)
 FIELDS=dict(guest=dict(x=540,y=1210,w=640,s=104,f='felt',rot=-1,col=[22,22,24],a='m'),host=dict(x=330,y=1440,w=560,s=78),day=dict(x=330,y=1550,w=330,s=78),time=dict(x=780,y=1550,w=200,s=78))
 def door(low):
     p=Page(2480,3508,(150,154,152) if not low else (250,250,250),391,low,tex='Paper001',amt=.5);p.CREDIT=CREDIT

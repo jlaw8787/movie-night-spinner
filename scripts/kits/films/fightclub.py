@@ -26,7 +26,7 @@ CAST=[dict(n='The Narrator',st='jack',crop=(0.18,0.0,0.8,1),g=1.05,job='You have
 stock=lambda k:(200,176,138)
 NAME=dict(x=430,y=420,w=640,s=110)
 GSTOCK=[CAT,(244,246,240)]
-DISH=dict(x=1000,y=(250,350),w=330,s=34)
+DISH=dict(x=980,y=(286,386),w=570,s=34)
 FIELDS=dict(guest=dict(x=540,y=1240,w=680,s=104,f='felt',rot=-1,col=[28,30,30],a='m'),host=dict(x=330,y=1470,w=560,s=78),day=dict(x=330,y=1580,w=330,s=78),time=dict(x=780,y=1580,w=200,s=78))
 def door(low):
     p=Page(2480,3508,(86,104,92) if not low else (250,250,250),381,low,tex='Paper001',amt=.45);p.CREDIT=CREDIT
@@ -127,7 +127,7 @@ def card(p,n):
     p.text(980,200,'SOAP BARS FOR THE FOOD','BarlowCondensed-Bold',34,c1,'ls',580)
     for i in(0,1):
         for q in range(5):
-            x=1360+q*44;y=DISH['y'][i]-16
+            x=1360+q*44;y=DISH['y'][i]-52
             if p.low:p.draw(lambda d,x=x,y=y:d.rounded_rectangle((x-18,y-14,x+18,y+14),6,outline=255,width=4),TONER)
             else:p.draw(lambda d,x=x,y=y:d.rounded_rectangle((x-18,y-14,x+18,y+14),6,fill=255),SOAP)
     p.text(90,240,'HIDDEN','ArchivoBlack',150,c1,'ls',820)

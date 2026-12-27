@@ -28,7 +28,7 @@ CAST=[dict(n='Happy Gilmore',st='happy',crop=(0.12,0.0,0.62,1),g=1.0,job='You we
 stock=lambda k:CARD
 NAME=dict(x=520,y=360,w=600,s=110)
 GSTOCK=[CARD,(242,246,236)]
-DISH=dict(x=860,y=(2190,2290),w=300,s=34)
+DISH=dict(x=700,y=(2190,2290),w=540,s=36)
 FIELDS=dict(guest=dict(x=540,y=1260,w=640,s=104,f='felt',rot=-1,col=[24,30,24],a='m'),host=dict(x=330,y=1480,w=560,s=78),day=dict(x=330,y=1590,w=330,s=78),time=dict(x=780,y=1590,w=200,s=78))
 def door(low):
     p=Page(2480,3508,(214,232,206),411,low,tex='Paper001',amt=.45);p.CREDIT=CREDIT
