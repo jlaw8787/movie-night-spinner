@@ -12,10 +12,11 @@ def printed(M,t,x,y,size,font='Oswald',anchor='la',sp=0):
         for c in t:d.text((x,y),c,font=f,fill=255,anchor='la');x+=f.getlength(c)+sp
     else:d.text((x,y),t,font=f,fill=255,anchor=anchor)
     return np.asarray(im).copy()
-def docket(k,stock,no):
+def docket(k,stock,no,colour=True):
     """the blank off the pad"""
     P=rd(T+'Paper001/Paper001_2K-JPG_Color.jpg').astype(np.float32);P=1+(P/P.mean()-1)*.5;P=np.rot90(P,1)[20+k*23:,k*41:];P=np.tile(P,(2,2,1))[:DH,:DW]
     p=P*np.array(STOCK[stock],np.float32)*(1+.008*noise(DH,DW,240,k+7))[...,None]
+    if not colour:p=np.full((DH,DW,3),255,np.float32)
     M=np.zeros((DH,DW),np.uint8);r=lambda x0,y0,x1,y1:cv2.rectangle(M,(x0,y0),(x1,y1),255,-1)
     M=printed(M,'GUEST CHECK',38,62,74,'LeagueGothic',sp=7)
     for i,(t,x0,x1) in enumerate((('DATE',38,210),('TABLE',210,400),('GUESTS',400,540),('SERVER',540,704))):
@@ -29,8 +30,8 @@ def docket(k,stock,no):
     M=printed(M,'KEEP THIS COPY' if stock!='green' else 'KITCHEN COPY',38,1206,18,sp=1)
     # cheap offset print: thin in places and never quite square
     m=blur(M.astype(np.float32)/255,.75);m*=np.clip(.93+.12*noise(DH,DW,3,k+20)+.08*noise(DH,DW,120,k+21),.35,1);A=cv2.getRotationMatrix2D((DW/2,DH/2),(-.35,.25,-.2,.4,-.3,.15)[k],1);m=cv2.warpAffine(m,A,(DW,DH))
-    col=dict(green=(38,104,74),yellow=(52,84,70),pink=(70,72,96),white=(38,104,74))[stock];ink(p,m,col,.86)
-    n=np.zeros((DH,DW),np.uint8);n=printed(n,no,704,74,58,'CourierPrime-Regular',anchor='ra');n=blur(n.astype(np.float32)/255,1.0)*np.clip(1+.25*noise(DH,DW,4,k+30),.3,1);ink(p,cv2.warpAffine(n,cv2.getRotationMatrix2D((600,100),(1.2,-.8,.6,-1.4,.9,-.5)[k],1),(DW,DH)),(196,40,34),.88)
+    col=dict(green=(38,104,74),yellow=(52,84,70),pink=(70,72,96),white=(38,104,74))[stock];ink(p,m,col if colour else (40,40,40),.86)
+    n=np.zeros((DH,DW),np.uint8);n=printed(n,no,704,74,58,'CourierPrime-Regular',anchor='ra');n=blur(n.astype(np.float32)/255,1.0)*np.clip(1+.25*noise(DH,DW,4,k+30),.3,1);ink(p,cv2.warpAffine(n,cv2.getRotationMatrix2D((600,100),(1.2,-.8,.6,-1.4,.9,-.5)[k],1),(DW,DH)),(196,40,34) if colour else (40,40,40),.88)
     # torn off along the perforation
     x=np.arange(DW);ph=(x%19)/19;edge=9+5*np.abs(ph-.5)*2+1.6*noise(1,DW,3,k+40)[0]+3*noise(1,DW,60,k+41)[0];yy=np.arange(DH)[:,None];a=np.clip(yy-edge,0,1).astype(np.float32)
     p*=(1-.10*np.exp(-np.clip(yy-edge,0,None)/3))[...,None]

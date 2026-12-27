@@ -40,7 +40,7 @@ def art(doors='7pm'):
     lay(word('POINT',500,2120,5),1240,500,.5);lay(word('BREAK',500,2120,8),1236,1055,-.35)
     
     lay(typ(['Dinner first. Then the film.','Subs come in twos.','Masks off at the table.','You jump, you land it.','No feds. We can always tell.'],52,12),690,2745,-.8,clear=.8)
-    lay(brush('Doors '+doors if doors else 'Doors',250 if len(doors or '')<5 else 190,31),1790,2640,2.4)
+    if doors is not False:lay(brush('Doors '+doors if doors else 'Doors',250 if len(doors or '')<5 else 190,31),1790,2640,2.4)
     lay(typ(['Out the back. Come on in.','Bring a towel.'],48,33),1790,2850,.9)
     lay(brush("Surf's up. Fear stays outside.",176,3),1235,2432,.8)
     # the strip of tabs along the foot

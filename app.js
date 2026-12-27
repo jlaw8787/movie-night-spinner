@@ -5920,13 +5920,14 @@ function kitPages(f,names,count){
    pictures and phone invite, loaded only when its kit is opened. Every other film's pieces are the door sign, place cards and intermission card.
    What the bar counts and what Save PDF and Print make come from the same page list, in the order the pieces are shown */
 const sigKey=f=>slug(String(f.title))+"-"+f.year;
-const SIG_WAIT={};
+const SIG_WAIT={},SIG_CSS={};
 function sigLoad(f){const k=sigKey(f),v=(window.KIT_VER||{})[k];if(!v)return Promise.resolve(null);if(window.SIGKITS&&window.SIGKITS[k])return Promise.resolve(window.SIGKITS[k]);
   return SIG_WAIT[k]||(SIG_WAIT[k]=new Promise(ok=>{const s=document.createElement("script");s.src=`kits/${k}.js?v=${v}`;s.async=true;
     s.onload=()=>ok((window.SIGKITS||{})[k]||null);s.onerror=()=>{delete SIG_WAIT[k];s.remove();ok(null)};document.head.appendChild(s)}))}
 function sigFonts(kit){if(!kit||!kit.fonts)return Promise.resolve();const id="sigFonts-"+kit.key;
-  if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href=rdFontHref(kit.fonts);document.head.appendChild(l)}
-  return Promise.all(kit.fontNames.flatMap(n=>[`32px "${n}"`,`600 32px "${n}"`,`700 32px "${n}"`]).map(s=>document.fonts.load(s).catch(()=>{}))).then(()=>document.fonts.ready)}
+  /* the fonts can only be asked for once their stylesheet is in: without the wait the first drawing came out in Times */
+  if(!SIG_CSS[id])SIG_CSS[id]=new Promise(ok=>{const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.onload=l.onerror=ok;setTimeout(ok,6000);l.href=rdFontHref(kit.fonts);document.head.appendChild(l)});
+  return SIG_CSS[id].then(()=>Promise.all(kit.fontNames.flatMap(n=>[`32px "${n}"`,`600 32px "${n}"`,`700 32px "${n}"`]).map(s=>document.fonts.load(s).catch(()=>{})))).then(()=>document.fonts.ready)}
 /* ticks are kept per film on this phone. Private browsing can refuse storage: the starting ticks are used and nothing is said */
 const KT_KEY="mns-kit-ticks";
 function ktGet(id){try{const a=JSON.parse(localStorage.getItem(KT_KEY)||"{}");return a&&a[id]||null}catch(e){return null}}

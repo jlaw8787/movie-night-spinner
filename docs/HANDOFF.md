@@ -2805,3 +2805,18 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Phone invite (invite.py, approved 27 Dec): 1080 x 1920, screen only, so no A4 page and no black only version. One for each of the six characters, a tape still of the character the guest is playing. The date and time are stamped on the tape. Day, time, guest name, host name and the Pappas or Harp note are live text drawn on a canvas over invite-bg-0 to 5 (invite.py makes these). VT323, Courier Prime, Covered By Your Grace, Reenie Beanie and Nothing You Could Do are the fonts. Long host and guest names shrink to fit.
 - Order of the scripts: sheet, place, flyer, envelopes, then slips, skydive and drinks (the last three import envelopes.py). Each writes a colour page and a black only page. The PDFs sent to Josh are those pages saved at 300 dpi.
 - Nothing left to make. All 13 pieces approved 27 Dec, so it can go on beta. Next: rebuild kits/point-break-1991.js around these pages and put it on beta, replacing the 3D version.
+
+## 27 Dec, Point Break case file kit built into the site (branch wip/point-break-kit, beta only until Josh says deploy)
+
+- kits/point-break-1991.js is rewritten: 12 ticks on the list (beer mats and bottle wraps share one, waiver and parachute share one) plus the phone invite. The 3D version and its pictures are gone from the branch and from beta.
+- The approved pages are pictures in assets/kits/point-break-1991/ at 200 dpi, packed by web.py with the live words left off. A name ending in -k is the black only version, which is what Low ink prints. thumbs.py makes the tick list pictures and the photo at the top, laid out from the pages.
+- Live words are drawn letter by letter in the browser (the pens section of the kit file) at the same positions the scripts use, 300 to the inch, then dropped in as pictures by fit(). Checked side by side with the approved samples. Change a position in the script and the kit file together.
+- Order now: the real/ scripts, then web.py <repo>, thumbs.py <repo>, build-data.
+- web.py also makes four black only pages that had not been shown to Josh: camera stills, place cards, dockets, envelope photos. Same art, paper dropped out to white.
+- Guest numbers drive the page count: a name card, waiver and parachute each, a game card each, beer mats in sixes. An empty seat on the place card page prints white. More than six guests go round the cast again.
+- Run sheet: rows for unticked pieces and dishes drop out and the rest closes up. Vegetarian and no alcohol names follow on dockets, wrap, game card and run sheet. If the snapper is being cooked it has its own docket (note: whole crew, one fish), which Josh has not seen.
+- Invite: "Saturday, 7pm" is stamped as SAT 9 JAN, 7.00PM when the night is locked in for that date. No guest name prints "You".
+- app.js: sigFonts now waits for the font stylesheet before asking for the fonts. Without it the first drawing came out in Times.
+- Fonts added: VT323 and Waiting for the Sunrise, put into fonts.js by hand. Do NOT run fetch-fonts.cjs without a look at the result: Google has changed several other families since, and a full run swaps them on every menu.
+- Checks: 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Office Space and Pulp Fiction kit pages are unchanged.
+- Not test printed. The parachute has not been dropped.
