@@ -6144,10 +6144,12 @@ $("histClear").addEventListener("click",()=>{clearStubs();$("status").textConten
 $("wallBtn").addEventListener("click",openWall);
 $("setClearStubs").addEventListener("click",()=>{clearStubs();$("setMsg").textContent="Ticket stubs cleared."});
 $("setClearSaved").addEventListener("click",()=>{FAV=[];favSave();renderFav();$("setMsg").textContent="Saved menus cleared."});
+const RESET_KEEP=new Set(["mns-welcome","rd-auth"]);
 {let armed=0;$("setReset").addEventListener("click",()=>{const b=$("setReset");
   if(!armed){armed=setTimeout(()=>{armed=0;b.classList.remove("arm");b.textContent="Reset everything"},5000);b.classList.add("arm");b.textContent=tapWord("Tap again to reset");$("setMsg").textContent="This clears everything saved on this device. Tap again to confirm.";return}
-  clearTimeout(armed);try{Object.keys(localStorage).filter(k=>k.startsWith("mns-")&&k!=="mns-welcome").forEach(k=>localStorage.removeItem(k))}catch(e){}
-  try{sessionStorage.removeItem("mns-last-err")}catch(e){}location.replace(location.pathname)})}
+  /* everything this device keeps goes (picks, scores, Mystery night, Match night shortlist), as privacy.html says; only the welcome card and a sign-in stay */
+  clearTimeout(armed);try{Object.keys(localStorage).filter(k=>/^(mns-|rd-)/.test(k)&&!RESET_KEEP.has(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  try{Object.keys(sessionStorage).filter(k=>k==="mns-last-err"||k.startsWith("rd-")).forEach(k=>sessionStorage.removeItem(k))}catch(e){}location.replace(location.pathname)})}
 renderFav();setSync();
 
 /* problem report: start. Settings, Something not right? Built on the device from what is on screen; copied, or put in an email, only when the person taps. tests/problem-report.test.cjs runs this part */
