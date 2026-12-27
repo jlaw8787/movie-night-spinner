@@ -14,7 +14,10 @@ function imgRatio(im){const a=+im.getAttribute("width"),b=+im.getAttribute("heig
 function imgPh(im){if(im.classList.contains("img-ph")&&/^data:/.test(im.src))return;const r=imgRatio(im);
   im.removeAttribute("srcset");im.removeAttribute("sizes");if(im.parentElement&&im.parentElement.tagName==="PICTURE")im.parentElement.querySelectorAll("source").forEach(x=>x.remove());
   im.classList.add("img-ph");if(!im.style.objectFit)im.style.objectFit="cover";im.src=imgPhSrc(r)}
-document.addEventListener("error",e=>{const t=e.target;if(t&&t.tagName==="IMG"&&(t.getAttribute("src")||"").length)imgPh(t)},true);
+/* a picture with a stand-in of its own (a signature kit's film still) takes that instead of the grey frame, and drops the film credit with it */
+document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!(t.getAttribute("src")||"").length)return;
+  const fb=t.dataset&&t.dataset.fb;if(fb&&t.getAttribute("src")!==fb){t.removeAttribute("crossorigin");t.src=fb;const c=t.parentElement&&t.parentElement.querySelector(".sk-credit");if(c)c.remove();return}
+  imgPh(t)},true);
 document.querySelectorAll("img").forEach(im=>{if(im.complete&&!im.naturalWidth&&(im.getAttribute("src")||"").length)imgPh(im)});
 
 /* a note cut short never ends on a joining word ("with yellow mustard and."): those come off, and a lone word left after a comma goes with them */
@@ -5913,33 +5916,139 @@ function kitPages(f,names,count){
   try{if(dryNow(f))pages.forEach(p=>kidsDryDom(p,f))}catch(e){}
   return pages;
 }
+/* the table kit tick list. One list for every film: a film with a signature kit (kits/<film>-<year>.js, listed in KIT_VER) brings its own pieces,
+   pictures and phone invite, loaded only when its kit is opened. Every other film's pieces are the door sign, place cards and intermission card.
+   What the bar counts and what Save PDF and Print make come from the same page list, in the order the pieces are shown */
+const sigKey=f=>slug(String(f.title))+"-"+f.year;
+const SIG_WAIT={};
+function sigLoad(f){const k=sigKey(f),v=(window.KIT_VER||{})[k];if(!v)return Promise.resolve(null);if(window.SIGKITS&&window.SIGKITS[k])return Promise.resolve(window.SIGKITS[k]);
+  return SIG_WAIT[k]||(SIG_WAIT[k]=new Promise(ok=>{const s=document.createElement("script");s.src=`kits/${k}.js?v=${v}`;s.async=true;
+    s.onload=()=>ok((window.SIGKITS||{})[k]||null);s.onerror=()=>{delete SIG_WAIT[k];s.remove();ok(null)};document.head.appendChild(s)}))}
+function sigFonts(kit){if(!kit||!kit.fonts)return Promise.resolve();const id="sigFonts-"+kit.key;
+  if(!document.getElementById(id)){const l=document.createElement("link");l.id=id;l.rel="stylesheet";l.href=rdFontHref(kit.fonts);document.head.appendChild(l)}
+  return Promise.all(kit.fontNames.flatMap(n=>[`32px "${n}"`,`600 32px "${n}"`,`700 32px "${n}"`]).map(s=>document.fonts.load(s).catch(()=>{}))).then(()=>document.fonts.ready)}
+/* ticks are kept per film on this phone. Private browsing can refuse storage: the starting ticks are used and nothing is said */
+const KT_KEY="mns-kit-ticks";
+function ktGet(id){try{const a=JSON.parse(localStorage.getItem(KT_KEY)||"{}");return a&&a[id]||null}catch(e){return null}}
+function ktPut(id,v){try{const a=JSON.parse(localStorage.getItem(KT_KEY)||"{}")||{};a[id]=v;localStorage.setItem(KT_KEY,JSON.stringify(a))}catch(e){}}
+/* tonight's dishes for a signature kit: the name after the diet swaps, the price, and whether the dish is still ticked */
+function sigDishes(f){const m=current&&current.id===f.id&&current.menu||{},off=current&&current.id===f.id&&PLAN.off||{};
+  const all=Array.isArray(m.all)?m.all:[...(m.s||[]),...(m.m||[]),...(m.w||[]),...(m.d||[])];
+  return all.filter(Boolean).map(it=>{const p=it.p!=null?it.p:it.price;
+    return {raw:[it.orig,it.k,it.n,it.label].filter(Boolean).join(" | "),name:dietText(f,String(it.label||it.n||"")),price:p==null||p===""?"":(typeof p==="number"?p.toFixed(2):String(p).replace(/^\$/,"")),
+      kept:![it.n,it.orig,it.label,it.k].some(k=>k&&off[k])}})}
+function sigWhen(f){if(typeof week==="undefined"||!week||week.id!==f.id)return "";const t=kitTime(week.time);let d="";
+  try{if(week.date){const x=new Date(week.date+"T12:00:00");if(!isNaN(x))d=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][x.getDay()]}}catch(e){}
+  return [d,t].filter(Boolean).join(", ")}
+/* a page spec ({w,h,html}) becomes a page the PDF renderer can draw */
+function sigPage(kit,s){const el=document.createElement("div");el.className="kit-page sk-page sk-"+kit.key;el.dataset.w=s.w;el.dataset.h=s.h;
+  el.style.cssText=`width:${s.w}px;height:${s.h}px;position:relative;overflow:hidden;background:#fff`;el.innerHTML=s.html;return el}
+/* the pieces of a film's kit, each with the pages it makes for these ticks */
+function kitPlan(f,kit,st,names,count){
+  if(kit){const ctx={names,count,ticked:st.t.slice(),low:!!st.low,time:typeof week!=="undefined"&&week&&week.id===f.id?kitTime(week.time):"",
+      veg:!!DIET.veg,dry:(()=>{try{return !!dryNow(f)}catch(e){return false}})(),dishes:sigDishes(f)};
+    return kit.pieces.map(p=>{const specs=(st.low&&p.lowPages?p.lowPages:p.pages)(ctx)||[];return {p,on:st.t.includes(p.id),n:specs.length,make:()=>specs.map(s=>sigPage(kit,s))}})}
+  const all=kitPages(f,names,count),by=c=>all.filter(p=>p.classList.contains(c));
+  return KIT_BASIC.map(p=>{const pg=by(p.cls);return {p,on:st.t.includes(p.id),n:pg.length,make:()=>by(p.cls).length?kitPages(f,names,count).filter(x=>x.classList.contains(p.cls)):[]}})}
+const KIT_BASIC=[{id:"door",name:"Door sign",cls:"kit-door"},{id:"place",name:"Place cards",cls:"kit-place"},{id:"inter",name:"Intermission card",cls:"kit-inter"}];
+/* signature pages fit their own lettering, and a real still that won't load swaps to its prop close-up with no film credit */
+async function sigReady(kit,pages){const done=await kitReady(pages);await sigFonts(kit);
+  await Promise.all(pages.flatMap(p=>[...p.querySelectorAll("img[data-fb]")]).map(async im=>{await im.decode().catch(()=>{});if(im.naturalWidth&&!/^data:/.test(im.src))return;if(im.getAttribute("src")===im.dataset.fb)return;
+    im.removeAttribute("crossorigin");im.src=im.dataset.fb;const c=im.parentElement&&im.parentElement.querySelector(".sk-credit");if(c)c.remove();await im.decode().catch(()=>{})}));
+  pages.forEach(p=>{try{kit.fit&&kit.fit(p)}catch(e){}});return done}
+const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
 function openKit(){
   const f=current;if(!f||document.body.classList.contains("staged"))return;
-  let names=[];const count=()=>names.length||Math.min(60,PLAN.guests||USUAL||4);
+  let names=[],kit=null,st=null,plan=[];const count=()=>names.length||Math.min(60,PLAN.guests||USUAL||4);
   const o=document.createElement("dialog");o.className="counter kit";o.setAttribute("aria-label","Table kit: "+f.title);
-  o.innerHTML=`<div class="kit-box"><p class="rate-k">Table kit</p><h3>${ESC(f.title)}</h3><p class="kit-say">A door sign, place cards and an intermission card, made like they came from the film. All A4.</p>
-   <div class="kit-thumbs" aria-hidden="true"></div>
+  o.innerHTML=`<div class="kit-box"><p class="rate-k">Table kit</p><h3>${ESC(f.title)}</h3><div class="kit-top"></div>
    <label class="kit-names">Guest names for the place cards <small>(one per line, or leave blank to write them in)</small><textarea rows="4" placeholder="Sam&#10;Jordan&#10;Alex"></textarea></label>
+   <div class="kit-short" role="group" aria-label="Shortcuts"></div><div class="kit-list"></div><p class="kit-tip" role="status" aria-live="polite"></p><div class="kit-inv"></div>
    <p class="kit-msg" role="status"></p>
-   <div class="acts"><button type="button" class="go" data-a="pdf">Save PDF</button><button type="button" data-a="print">Print</button></div></div>`;
-  const thumbs=o.querySelector(".kit-thumbs"),msg=o.querySelector(".kit-msg");
-  const draw=()=>{thumbs.innerHTML="";const pg=kitPages(f,names,count());pg.forEach(p=>{const w=document.createElement("div");w.className="kit-thumb";p.style.transform="scale(.16)";p.style.transformOrigin="0 0";w.appendChild(p);thumbs.appendChild(w)});pg.forEach(kitFit);const cards=Math.ceil(count()/6)*6,spare=cards-names.length;msg.textContent=`${pg.length} pages: the door sign, ${cards} place cards${!names.length?" to write names on,":spare?`, ${spare} left blank to write in,`:""} and the intermission card.`};
-  o.querySelector("textarea").addEventListener("input",e=>{names=e.target.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,60);draw()});
-  /* Save PDF and Print both build the same finished PDF; Print sends it to the printer like the menus do, so no browser adds edges or prints before the photos load */
-  o.addEventListener("click",async e=>{if(e.target===o)return dismissModal(o);const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const toPrint=b.dataset.a==="print";
+   <div class="kit-bar"><p class="kit-count" aria-live="polite"></p><div class="acts"><button type="button" class="go" data-a="pdf">Save PDF</button><button type="button" data-a="print">Print</button></div></div></div>`;
+  const $o=s=>o.querySelector(s),msg=$o(".kit-msg"),list=$o(".kit-list"),bar=$o(".kit-count"),tip=$o(".kit-tip"),short=$o(".kit-short");
+  const pieces=()=>kit?kit.pieces:KIT_BASIC,start=()=>({t:kit?(kit.quick||kit.pieces.map(p=>p.id)).slice():KIT_BASIC.map(p=>p.id),low:false});
+  const save=()=>ktPut(f.id,{t:st.t,low:st.low});
+  const thumbOf=p=>kit?`<img alt="" src="${kit.url(p.thumb)}" loading="lazy" decoding="async">`:`<span class="kit-mini" data-cls="${p.cls}"></span>`;
+  const draw=()=>{
+    plan=kitPlan(f,kit,st,names,count());
+    const groups=kit?kit.groups:[""];
+    list.innerHTML=groups.map(g=>{const ps=plan.filter(x=>(x.p.group||"")===g);if(!ps.length)return "";
+      return `${g?`<h4 class="kit-g">${ESC(g)}</h4>`:""}<div class="kit-cards">${ps.map(x=>`<div class="kit-card" role="checkbox" tabindex="0" aria-checked="${x.on}" data-id="${x.p.id}" aria-label="${ESC(x.p.name)}, ${plural(x.n,"page","pages")}">
+        <span class="kc-pic">${thumbOf(x.p)}</span><span class="kc-txt"><b>${ESC(x.p.name)}</b><small>${plural(x.n,"page","pages")}</small></span><span class="kc-box" aria-hidden="true"></span></div>`).join("")}</div>`}).join("");
+    if(!kit){const all=kitPages(f,names,count());list.querySelectorAll(".kit-mini").forEach(m=>{const pg=all.find(p=>p.classList.contains(m.dataset.cls));if(!pg)return;
+      pg.style.transform=`scale(${56/794})`;pg.style.transformOrigin="0 0";m.appendChild(pg)});all.forEach(kitFit)}
+    count1()};
+  const count1=()=>{const on=plan.filter(x=>x.on),pg=on.reduce((a,x)=>a+x.n,0);
+    list.querySelectorAll(".kit-card").forEach(c=>{const x=plan.find(y=>y.p.id===c.dataset.id);if(!x)return;c.setAttribute("aria-checked",x.on);c.querySelector("small").textContent=plural(x.n,"page","pages");c.setAttribute("aria-label",`${x.p.name}, ${plural(x.n,"page","pages")}`)});
+    bar.textContent=on.length?`${plural(on.length,"piece","pieces")}, ${plural(pg,"page","pages")}`:"Tick at least one piece";
+    o.querySelectorAll(".kit-bar [data-a]").forEach(b=>{b.disabled=!on.length});
+    short.querySelectorAll("[data-s]").forEach(b=>{const s=b.dataset.s,ids=s==="quick"?kit&&kit.quick||[]:s==="full"?pieces().map(p=>p.id):[];
+      b.setAttribute("aria-pressed",String(s==="clear"?!st.t.length:ids.length===st.t.length&&ids.every(i=>st.t.includes(i))))});
+    const lw=short.querySelector("[data-low]");if(lw)lw.setAttribute("aria-checked",String(!!st.low));
+    /* gentle tips: a piece that leans on another one that isn't ticked. Never ticks it for them */
+    const t=kit&&(kit.tips||[]).find(x=>st.t.includes(x.when)&&!st.t.includes(x.missing));
+    tip.innerHTML=t?`${ESC(t.text)} <button type="button" data-add="${t.missing}">Add</button>`:""};
+  const toggle=id=>{const i=st.t.indexOf(id);if(i<0){const order=pieces().map(p=>p.id);st.t.push(id);st.t.sort((a,b)=>order.indexOf(a)-order.indexOf(b))}else st.t.splice(i,1);save();plan.forEach(x=>x.on=st.t.includes(x.p.id));count1()};
+  const shortcuts=()=>{short.innerHTML=`${kit&&kit.quick?`<button type="button" data-s="quick">Quick kit</button>`:""}<button type="button" data-s="full">Full kit</button><button type="button" data-s="clear">Clear all</button>
+    ${kit&&kit.lowInk?`<span class="kit-low" role="switch" tabindex="0" data-low aria-checked="false" aria-label="Low ink">Low ink<i aria-hidden="true"></i></span>`:""}`};
+  o.addEventListener("keydown",e=>{const c=e.target.closest&&e.target.closest(".kit-card,[data-low]");if(!c||(e.key!==" "&&e.key!=="Enter"))return;e.preventDefault();c.click()});
+  o.querySelector("textarea").addEventListener("input",e=>{names=e.target.value.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,60);
+    if(!st)return;plan=kitPlan(f,kit,st,names,count());if(kit)count1();else draw();inviteNames()});
+  /* the phone invite is not printed: it has its own Share button and no tick */
+  let inv=null;
+  const inviteNames=()=>{if(!inv)return;const sel=inv.querySelector("select"),was=sel.value,cast=kit.cast||[];
+    const n=names.length?names:[];sel.innerHTML=(n.length?n:cast.map(()=>"")).map((g,i)=>`<option value="${i}">${ESC(g||"Guest "+(i+1))}: ${ESC(cast[i%cast.length])}</option>`).join("");
+    if(was&&+was<sel.options.length)sel.value=was;paintInvite()};
+  const paintInvite=async lit=>{if(!inv)return;const cv=inv.querySelector("canvas"),i=+inv.querySelector("select").value||0;await sigFonts(kit);
+    await kit.invite.draw(cv,{host:inv.querySelector("[name=host]").value.trim(),guest:names[i]||"",seat:i,when:inv.querySelector("[name=when]").value.trim(),lit:lit===true})};
+  const inviteUI=()=>{if(!kit||!kit.invite)return;const box=$o(".kit-inv");let host="";try{host=localStorage.getItem("mns-kit-host")||""}catch(e){}
+    box.innerHTML=`<h4 class="kit-g">Phone invite</h4><p class="kit-say">One for each guest, sent as a picture. Not printed.</p>
+     <div class="ki-form"><label>Guest<select></select></label><label>From<input name="host" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${ESC(host)}"></label><label>When<input name="when" maxlength="32" value="${ESC(sigWhen(f))}" placeholder="Saturday, 7pm"></label></div>
+     <div class="ki-phone"><canvas width="1080" height="1920" role="img" aria-label="Phone invite"></canvas><span class="ki-bulbs" aria-hidden="true">${[436,1149].map(y=>[87,143,200,257,314,370,427,484,541,598,654,711,768,825,881,938,995].map((x,j)=>`<i class="${j%2?"b1":"b0"}" style="left:${(x/10.8).toFixed(2)}%;top:${(y/19.2).toFixed(2)}%"></i>`).join("")).join("")}</span></div>
+     <div class="acts"><button type="button" class="go" data-a="invite">Share invite</button></div>`;
+    inv=box;inviteNames();
+    box.addEventListener("input",e=>{if(e.target.name==="host")try{localStorage.setItem("mns-kit-host",e.target.value.trim())}catch(x){}paintInvite()});
+    box.addEventListener("change",()=>paintInvite())};
+  const shareInvite=async b=>{const cv=inv.querySelector("canvas"),i=+inv.querySelector("select").value||0,t=b.textContent;b.disabled=true;b.textContent="Getting it ready...";
+    try{await paintInvite(true);const blob=await new Promise(ok=>cv.toBlob(ok,"image/png"));const who=slug(names[i]||kit.cast[i%kit.cast.length]||"guest");
+      const file=new File([blob],`${slug(f.title)}-invite-${who}.png`,{type:"image/png"});
+      let nat=null;try{nat=typeof REEL!=="undefined"&&await REEL.share({title:`${f.title} invite`,files:[{blob,name:file.name}]})}catch(e){}
+      if(nat==="cancel"){}else if(!nat&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:`${f.title} invite`});msg.textContent="Invite shared."}catch(e){if(!(e&&e.name==="AbortError"))throw e}}
+      else if(!nat){if(downloads)await downloads.save({filename:file.name,data:blob});else plainDownload(blob,file.name);msg.textContent=`Saved ${file.name}.`}
+      else msg.textContent="Invite shared."}
+    catch(e){msg.textContent="Couldn't make the invite. Try again."}
+    finally{b.disabled=false;b.textContent=t;paintInvite()}};
+  o.addEventListener("click",async e=>{if(e.target===o)return dismissModal(o);
+    const card=e.target.closest(".kit-card");if(card){toggle(card.dataset.id);return}
+    const s=e.target.closest("[data-s]");if(s){const k=s.dataset.s;st.t=k==="quick"?kit.quick.slice():k==="full"?pieces().map(p=>p.id):[];save();plan.forEach(x=>x.on=st.t.includes(x.p.id));count1();return}
+    if(e.target.closest("[data-low]")){st.low=!st.low;save();plan=kitPlan(f,kit,st,names,count());count1();return}
+    const ad=e.target.closest("[data-add]");if(ad){toggle(ad.dataset.add);return}
+    const b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+    if(b.dataset.a==="invite")return shareInvite(b);
+    const toPrint=b.dataset.a==="print";
     let win=null;if(toPrint&&coarse()){try{win=window.open("","_blank");if(win)win.document.write('<title>Getting your table kit ready</title><body style="font:18px system-ui;padding:40px;color:#333;background:#fff">Getting your table kit ready to print...</body>')}catch(x){win=null}}
-    const btns=[...o.querySelectorAll("[data-a]")],t=b.textContent;btns.forEach(x=>x.disabled=true);b.textContent=toPrint?"Getting it ready...":"Making your PDF...";
-    const pages=kitPages(f,names,count()),done=await kitReady(pages);
-    try{if(!await loadExportTools(true))throw new Error("tools");const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
-      for(let i=0;i<pages.length;i++){msg.textContent=`Making your PDF: page ${i+1} of ${pages.length}`;const cv=await renderCanvas(pages[i],true);if(i)pdf.addPage("a4","portrait");pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,210,297)}
+    const btns=[...o.querySelectorAll(".kit-bar [data-a]")],t=b.textContent;btns.forEach(x=>x.disabled=true);b.textContent=toPrint?"Getting it ready...":"Making your PDF...";
+    /* the same list the bar counted: ticked pieces, in the order shown */
+    const pages=kitPlan(f,kit,st,names,count()).filter(x=>x.on).flatMap(x=>x.make()),done=kit?await sigReady(kit,pages):await kitReady(pages);
+    try{if(!pages.length)throw new Error("none");if(!await loadExportTools(true))throw new Error("tools");const {jsPDF}=window.jspdf;
+      const land=p=>+p.dataset.w>+p.dataset.h,pdf=new jsPDF({unit:"mm",format:"a4",orientation:land(pages[0])?"landscape":"portrait"});
+      for(let i=0;i<pages.length;i++){msg.textContent=`Making your PDF: page ${i+1} of ${pages.length}`;const cv=await renderCanvas(pages[i],true),L=land(pages[i]);
+        if(i)pdf.addPage("a4",L?"landscape":"portrait");pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",0,0,L?297:210,L?210:297)}
       /* actual size, one-sided: place cards are cut out, so nothing prints on the back */
       try{pdf.viewerPreferences({PrintScaling:"None",Duplex:"Simplex"})}catch(x){}
       const data=pdf.output("blob"),filename=`${slug(f.title)}-${f.year}-table-kit.pdf`;
       if(toPrint){printPdf(data,win);msg.textContent="Table kit ready to print. Print at A4, actual size."}
       else{if(downloads)await downloads.save({filename,data});else plainDownload(data,filename);msg.textContent=`Saved ${filename}. Print it at A4, actual size.`}}
     catch(err){try{win&&win.close()}catch(x){}msg.textContent="Couldn't make the PDF. Check your connection and try again."}
-    finally{done();btns.forEach(x=>x.disabled=false);b.textContent=t}});
-  mountModal(o,"textarea",document.activeElement);kitFonts().then(draw);
+    finally{done();btns.forEach(x=>x.disabled=false);b.textContent=t;count1()}});
+  mountModal(o,"textarea",document.activeElement);
+  bar.textContent="Getting the kit ready...";o.querySelectorAll(".kit-bar [data-a]").forEach(b=>b.disabled=true);
+  sigLoad(f).then(async k=>{kit=k;const top=$o(".kit-top");
+    if(kit){top.innerHTML=`<figure class="kit-photo"><img alt="${ESC(kit.photoAlt||"")}" src="${kit.photo}" decoding="async"></figure><details class="kit-inside"><summary>What's inside</summary><ul>${kit.inside.map(x=>`<li>${ESC(x)}</li>`).join("")}</ul></details>`;await sigFonts(kit)}
+    else{top.innerHTML=`<p class="kit-say">A door sign, place cards and an intermission card, made like they came from the film. All A4.</p>`;await kitFonts()}
+    const was=ktGet(f.id),ids=pieces().map(p=>p.id);st=was&&Array.isArray(was.t)?{t:was.t.filter(i=>ids.includes(i)),low:!!(was.low&&kit&&kit.lowInk)}:start();
+    shortcuts();draw();inviteUI()});
 }
 
 /* rate the night: popcorns out of five, kept per film with the date, shown on the stubs and on the stub wall */

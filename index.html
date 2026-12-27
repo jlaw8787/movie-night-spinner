@@ -4012,6 +4012,52 @@ dialog.kit .kit-box .acts .go:hover:not(:disabled),dialog.trolley[aria-label$=" 
 dialog.kit .kit-box .acts button:disabled{opacity:.5}
 dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button:last-child:nth-child(even),dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button:only-child{grid-column:1/-1}
 dialog.kit .kit-box .acts button:focus-visible,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button:focus-visible,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .df-g button:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+/* the table kit tick list: a card per piece, tap anywhere on it to tick. The bar stays at the bottom of the box, clear of the iPhone home bar */
+dialog.kit .kit-box{padding-bottom:0;scroll-padding-bottom:120px}
+dialog.kit .kit-photo{margin:4px 0 10px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px rgba(244,237,227,.12),0 14px 30px rgba(0,0,0,.6);aspect-ratio:4/5;max-height:46vh;margin-inline:auto;background:#2a1a12}
+dialog.kit .kit-photo img{display:block;width:100%;height:100%;object-fit:cover}
+dialog.kit .kit-inside{text-align:left;margin:0 0 14px;font:400 15px/1.5 var(--f-body);color:#c4b3a4}
+dialog.kit .kit-inside summary{cursor:pointer;font:500 11px/1.4 "Oswald",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#d9a441;padding:8px 0;min-height:24px}
+dialog.kit .kit-inside ul{margin:4px 0 0;padding-left:20px}
+dialog.kit .kit-short{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 6px}
+dialog.kit .kit-short button,dialog.kit .kit-low{min-height:44px;padding:0 16px;border:0;border-radius:24px;background:rgba(244,237,227,.04);box-shadow:inset 0 0 0 1px rgba(217,164,65,.5);color:#f4ede3;font:600 13px/1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+dialog.kit .kit-short button[aria-pressed="true"]{background:#d9a441;color:#1d1404;box-shadow:none}
+dialog.kit .kit-low i{width:34px;height:20px;border-radius:10px;background:rgba(244,237,227,.18);position:relative;flex:none;transition:background .2s}
+dialog.kit .kit-low i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#f4ede3;transition:transform .2s}
+dialog.kit .kit-low[aria-checked="true"] i{background:#d9a441}
+dialog.kit .kit-low[aria-checked="true"] i::after{transform:translateX(14px)}
+dialog.kit .kit-g{font:500 11px/1.2 "Oswald",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d9a441;margin:18px 0 8px;text-align:left}
+dialog.kit .kit-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+dialog.kit .kit-card{display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 12px 8px 8px;border-radius:14px;background:rgba(244,237,227,.04);box-shadow:inset 0 0 0 1px rgba(217,164,65,.2);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+dialog.kit .kit-card[aria-checked="true"]{background:rgba(217,164,65,.12);box-shadow:inset 0 0 0 1.5px rgba(217,164,65,.85)}
+dialog.kit .kit-card:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px}
+dialog.kit .kc-pic{width:56px;height:60px;flex:none;border-radius:6px;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+dialog.kit .kc-pic img{width:100%;height:100%;object-fit:cover;display:block}
+dialog.kit .kit-mini{display:block;width:56px;height:79px;position:relative;overflow:hidden;align-self:flex-start}
+dialog.kit .kit-mini .kit-page{position:absolute;left:0;top:0}
+dialog.kit .kc-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+dialog.kit .kc-txt b{font:600 15px/1.25 var(--f-body);color:#f4ede3}
+dialog.kit .kc-txt small{font:400 13px/1.3 var(--f-body);color:#c4b3a4}
+dialog.kit .kc-box{width:30px;height:30px;flex:none;border-radius:9px;box-shadow:inset 0 0 0 2px rgba(217,164,65,.7);background:rgba(244,237,227,.04)}
+dialog.kit .kit-card[aria-checked="true"] .kc-box{background:#d9a441 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231d1404' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:none}
+dialog.kit .kit-tip{margin:10px 0 0;color:#ffe3a1;font:400 14px/1.5 var(--f-body)}
+dialog.kit .kit-tip:empty{display:none}
+dialog.kit .kit-tip button{margin-left:6px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:#d9a441;color:#1d1404;font:600 12px/1 "Oswald",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+dialog.kit .kit-inv:empty{display:none}
+dialog.kit .ki-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px;text-align:left}
+dialog.kit .ki-form label{display:flex;flex-direction:column;gap:6px;font:500 11px/1.3 "Oswald",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#d9a441}
+dialog.kit .ki-form select,dialog.kit .ki-form input{min-height:44px;border:0;border-radius:12px;padding:0 12px;background:rgba(244,237,227,.05);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.35);font:400 16px/1.2 var(--f-body);letter-spacing:0;text-transform:none}
+dialog.kit .ki-phone{position:relative;width:min(240px,64vw);aspect-ratio:9/16;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 0 0 6px #0b0507,0 0 0 7px rgba(244,237,227,.15),0 18px 40px rgba(0,0,0,.6)}
+dialog.kit .ki-phone canvas{display:block;width:100%;height:100%}
+dialog.kit .ki-bulbs i{position:absolute;width:4.4%;aspect-ratio:1;margin:-2.2% 0 0 -2.2%;border-radius:50%;background:radial-gradient(circle,rgba(255,250,220,.95),rgba(255,214,90,.45) 45%,rgba(255,200,60,0) 70%);mix-blend-mode:screen;pointer-events:none}
+dialog.kit .ki-bulbs .b0{animation:kib 1s steps(1) infinite}
+dialog.kit .ki-bulbs .b1{animation:kib 1s steps(1) .5s infinite}
+@keyframes kib{0%{opacity:.15}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){dialog.kit .ki-bulbs i{animation:none;opacity:1}}
+dialog.kit .kit-bar{position:sticky;bottom:0;z-index:2;margin:18px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(20,10,13,.92),#140a0d 30%);box-shadow:0 -1px 0 rgba(217,164,65,.3),0 -14px 24px rgba(0,0,0,.45);border-radius:0 0 18px 18px}
+dialog.kit .kit-bar .kit-count{margin:0 0 8px;font:500 12px/1.3 "Oswald",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d9a441}
+dialog.kit .kit-bar .acts{margin-top:0}
+dialog.kit .kit-inv .acts{grid-template-columns:1fr;max-width:320px;margin:14px auto 0}
 @media (max-width:420px){dialog.kit .kit-box .acts button,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button{letter-spacing:.06em;padding:0 10px}}
 @media (prefers-reduced-motion:reduce){dialog.wall .wstub,dialog.kit .kit-box .acts button,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .acts button,dialog.trolley[aria-label$=" marathon"]:not([aria-label^="Shopping list"]) .df .df-g button{transition:none}}
 /* ===== Cinematic upgrade, step 16: the Galaxy Video pop-ups (rental slip, return chute, card sync, member card sign-up, friend note, invite,
@@ -4297,12 +4343,12 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="ratings.js?v=05d32e10" defer></script>
 <script src="aisles.js?v=9681ee44" defer></script>
 <script src="providers.js?v=ecbdcca9" defer></script>
-<script src="films.js?v=0795a63d" defer></script>
+<script src="films.js?v=a171cedb" defer></script>
 <script src="assets/fonts/fonts.js?v=d8909e45" defer></script>
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=054ff8f5" defer></script>
+<script src="app.js?v=cbd1d91a" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=58058f05" defer></script>
