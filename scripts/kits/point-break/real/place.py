@@ -20,8 +20,8 @@ def tprint(b,seed,crease=None):
     return np.clip(np.dstack([P*.90,P*.968,P]),0,1)*255,np.ones_like(P)
 def marker(C,text,x,y,wmax,seed,rot=-2,size=150):
     """black felt pen, a bit dry at the ends"""
-    r=np.random.default_rng(seed);f=fnt('../../pbk/fonts/covered-by-your-grace',size)
-    while f.getlength(text)*1.04>wmax and size>40:size-=3;f=fnt('../../pbk/fonts/covered-by-your-grace',size)
+    r=np.random.default_rng(seed);f=fnt('covered-by-your-grace',size)
+    while f.getlength(text)*1.04>wmax and size>40:size-=3;f=fnt('covered-by-your-grace',size)
     M=np.zeros((int(size*1.9),wmax+160),np.float32);xx=40
     for c in text:
         im=Image.new('L',(int(size*1.5),int(size*1.8)),0);ImageDraw.Draw(im).text((size*.3,size*.25),c,font=f,fill=255);g=np.asarray(im,np.float32)/255;g=cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(max(2,size//34),)*2))
