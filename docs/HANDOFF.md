@@ -2907,10 +2907,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 
 - LIVE now: the five trial kits, batch one and batch two (Josh deployed; main 2cc3f4c5, which carries the Titanic game card with two photos beside the drawing box). None test printed. No paper kit has been.
 - Main is merged into wip/kits-batch3. Rule from Josh: run node scripts/build-data.cjs after ANY picture change, even when kits/<key>.js did not change, so the version stamps move.
-- Pretty Woman fix: its game card picked "Strawberries and champagne", which still shows with No alcohol on. ORDER now starts with chocolate-dipped strawberries. On beta (bcb932e, with fresh stamps), on wip/kits-batch3, and alone on wip/pretty-woman-fix off main 2cc3f4c5 (one commit, stamps rebuilt) ready for Josh to deploy.
+- Pretty Woman fix (DROPPED later on 28 Dec: Josh keeps the alcohol, the card stays on strawberries and champagne): its game card picked "Strawberries and champagne", which still shows with No alcohol on. ORDER now starts with chocolate-dipped strawberries. On beta (bcb932e, with fresh stamps), on wip/kits-batch3, and alone on wip/pretty-woman-fix off main 2cc3f4c5 (one commit, stamps rebuilt) ready for Josh to deploy.
 - Titanic's game card uses Josh's own frame of Rose in the suite (scripts/kits/films/extra/titanic-suite.jpg, not in the TMDB set, credit without TMDB). titanic.py copies it into full/ when it is missing.
 
-## 28 Dec: batch three, nine kits (branch wip/kits-batch3, main merged in, on beta, NOT on live)
+## 28 Dec: batch three, nine kits (branch wip/kits-batch3, main merged in). Now live, see below.
 
 - Raiders of the Lost Ark (museum loan form), Star Wars 1977 (used droid receipt), The Godfather (wedding seating plan), Mean Girls (cafeteria map), Elf (letter to Santa, marked), Gremlins (pet care sheet), Terminator 2 (repair estimate), Rocky (fight night bill for the Spectrum), Willy Wonka (contract with shrinking print). About 2.0 to 2.5 MB a kit.
 - Built while Josh was out, with no check-ins, as he asked. Calls made on my own are listed in the batch three update and in docs/KITS-IN-BULK.md.
