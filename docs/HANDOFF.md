@@ -2750,3 +2750,13 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Guest link: ?mystery=XXXX, four letters, never the film's name, carries the host's diet settings. It counts on the order of films in mystery-src.txt: only add at the bottom.
 - Name that film: Done on the keyboard now counts only a clear match (whole title, or the only film left in the list).
 - Ripple: 1 box office button, cinema red and gold. 2 guest and member the same; kids mode deals 19 kid safe films. 3 vegetarian and no alcohol change menu, shopping, methods and link; films with no fitting main sit out (Clueless and Airplane! vegetarian, Airplane! and Gladiator no alcohol). 4 checked in Safari's engine at four phone sizes, Chrome phone and desktop; not a real iPhone. 5 saves on the device only (rd-mystery, rd-mystery-seen), privacy.html updated. 6 no email. 7 data kept offline; the clue picture needs a connection and says so. 8 stamps rebuilt. 9 plain words. 10 not needed for every film. 11 GoatCounter counts mystery/ taps, never a film. 12 tests/mystery.test.cjs.
+
+## 27 Dec, signature table kits (branch wip/pulp-kit, beta only)
+
+- Pulp Fiction has a hand-built kit: kits/pulp-fiction-1994.js, pictures in assets/kits/pulp-fiction-1994/. Built from the design "Pulp Fiction table kit", page "Relit props". Never build from its "Backup, before" page.
+- The kit file loads only when that film's kit is opened. build-data writes window.KIT_VER (a hash of the kit file and its pictures); the pictures carry ?v= so a changed picture reaches phones.
+- openKit is one tick list for every film. A signature kit brings pieces, groups, quick list, low ink, tips and invite. Every other film gets door sign, place cards and intermission card, all ticked to start. Their PDF is pixel identical to before (checked on 5 films).
+- The bar's page count and the PDF come from the same list (kitPlan). Ticks are kept per film in localStorage mns-kit-ticks; refused storage falls back to the starting ticks with no message.
+- Lobby stills: three from TMDB, The Wolf from FILMGRAB (TMDB has none of that scene), bundled as still-wolf.webp. Each real still has the tiny credit. A still that fails swaps to the design's prop close-up and drops its credit (data-fb, handled in the global image error listener).
+- The PDF copy hides inline SVG (iPhone canvas rule), so drawn art on kit pages must be pictures (li-*.webp for the low-ink briefcase).
+- To add the next film (Office Space, then Point Break): one file in kits/, its pictures in assets/kits/<film>-<year>/, then run build-data.
