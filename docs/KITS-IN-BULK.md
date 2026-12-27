@@ -20,6 +20,9 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Made-up lines never in quote marks. No official logos drawn (one that is in a still is fine).
 - Low ink: kit.py turns blocks into outlines and all ink to black by itself. Lettering on a block uses p.on().
 
+## Stills from the 28 Dec redo (posters and promo art, do not use)
+- Back to the Future 0, 1, 39, 41, 50 to 52, 57 to 62, 69, 70, 73, 74, 98, 100, 106, 121, 122, 129, 131 to 147. Die Hard 64 to 74. Ferris 3, 8, 16, 26, 29, 32, 93 to 100. Grease 0, 1, 3, 6, 8, 10 to 13, 15 to 17, 42 to 50. Princess Bride 0, 1, 10, 13, 14, 29, 52, 77 to 83. The Shining 1, 5, 7, 16, 21 to 26, 28, 30, 32, 34, 36, 55, 58.
+
 ## Size
 About 2.6 MB a film (Jaws 3.1, for the extra bingo cards). Hosting is about 1 GB, the site about 420 MB, so 100 more kits fit. Stop and think again at 100.
 

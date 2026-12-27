@@ -2885,3 +2885,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - TO DEPLOY on Josh's word: this branch sits straight on main f8a5f7c9 plus the five trial kits and notes, so deploying it puts all fourteen live, and Point Break as film of the week for 18 January. Josh picked that on 28 December; it is in WEEK_PICK here and on beta, not on live. Nothing is set after it. Suggested: Groundhog Day 1 February, and 25 January is open.
 - Not test printed. No paper kit has been.
 - 36 films to go in the plan, in batches of nine, a new chat for each.
+
+## 28 Dec: real stills with faces on the batch one kits (branch wip/kits-photos off wip/kits-batch1, on beta, NOT on live)
+
+- Josh's photo rule replaces "no actor's face": real TMDB frames, cast in character, crop only, tiny credit. Faces allowed (Josh, 28 Dec). See docs/KITS-IN-BULK.md.
+- Back to the Future passed by Josh. Jurassic Park, Home Alone, The Goonies, Die Hard, Ferris, The Shining, Grease and The Princess Bride redone the same way. Only STILLS, cast photos, crops and invite photos changed. Layouts, jokes and games as before.
+- Grease's yearbook page names its stills inside show(); it now uses danny, sandy, kenickie and soda.
+- 40 of 41 tests and check-ripple pass. tests/dialogs.test.cjs and check-kits.cjs need a Playwright browser, which the 28 Dec cloud setup could not download. Run both in the next session that has one, on local and on beta.
+- The work setup also needs these sites allowed: image.tmdb.org, ambientcg.com, acg-download.struffelproductions.com, raw.githubusercontent.com.
+- Not test printed. No paper kit has been.
