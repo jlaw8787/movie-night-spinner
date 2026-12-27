@@ -311,7 +311,7 @@ const PIECES=[
   {id:"awards",name:"Trophy, awards and stubs",group:"Extras",thumb:"s-awards.webp",pages:()=>[awards()]},
   {id:"hangers",name:"Toilet door hangers",group:"Extras",thumb:"s-hangers.webp",pages:()=>[hangers()]},
   {id:"contest",name:"Contest numbers",group:"Extras",thumb:"s-contest.webp",pages:()=>[contest()]},
-  {id:"jobs",name:"The Wolf's job sheet",group:"Host",thumb:"s-paper-sheet.webp",pages:ctx=>[jobs(ctx)]}];
+  {id:"jobs",name:"The Wolf's job sheet",group:"Host",thumb:"s-jobs.webp",pages:ctx=>[jobs(ctx)]}];
 
 /* a long name shrinks to its box, never under 40%: run on the page in the document, fonts loaded */
 function fit(page){
