@@ -11,6 +11,12 @@ def ft(n,size,wt=None):
     f=ImageFont.truetype(f'fonts/{n}.ttf',size)
     if wt:f.set_variation_by_axes([wt])
     return f
+def mach(size):          # the robots and the film's title: heavy machined letters
+    f=ImageFont.truetype('fonts/Tektur.ttf',size);f.set_variation_by_axes([900 if a['maximum']>=900 else a['default'] for a in f.get_variation_axes()]);return f
+def sten(size):return ImageFont.truetype('fonts/BlackOpsOne.ttf',size)   # Sector 7
+def machfit(t,w,size):
+    while mach(size).getlength(t)>w:size-=2
+    return mach(size)
 class Plate:
     """one plate of offset ink"""
     def __init__(p):p.im=Image.new('L',(W,H),0);p.d=ImageDraw.Draw(p.im)
@@ -56,6 +62,7 @@ def main(colour=True):
         yy=top+k*rh;P.d.line((L,yy,Rt,yy),fill=255,width=3);P.t(L+28,yy+22,a,ft('Oswald',44,600))
         for cx in(Rt-205,Rt-72):P.box(cx-27,yy+21,cx+27,yy+75,4)
     e=top+len(FAULTS)*rh;P.box(L,y0,Rt,e);P.d.line((L+330,top,L+330,e),fill=255,width=3);P.d.line((Rt-275,y0+86,Rt-275,e),fill=255,width=3)
+    P.d.rectangle((-5,-5,62,H+5),fill=255);P.d.rectangle((88,-5,110,H+5),fill=255)     # the car's own stripes, down the edge
     P.go(C,FORM,11)
     N=Plate();N.t(Rt,352,'No. 04000',ft('CourierPrime-Bold',72),'ra');N.go(C,RED,15,.88)
     # what the yard wrote

@@ -2851,11 +2851,17 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - DEPLOYED on Josh's go (27 Dec, 8pm). main fast-forwarded 9e5a6f7b to 3396fbeb; Publish site run 52091891161 passed; live check done: sw mns-f5aae644 on reeldinner.com, Office Space saves 8 pages for seven names in colour and low ink, no errors, no missing files. The game card and invite went live on that go, so nothing in this kit is waiting on him.
 - Office Space is film of the week from 4 January 2027 (WEEK_PICK in app.js). Nothing is set after that. tests/season-front.test.cjs checks the picks by date, so update it whenever a week is added. Beta's app.js still lists Point Break for 11 January; live does not.
 
-## 27 Dec, late: Transformers paper kit started (branch wip/transformers-kit off wip/office-paper-kit, nothing on beta or live)
+## 27 Dec, late: Transformers paper kit started (branch wip/transformers-kit off wip/office-paper-kit, on beta, NOT on live)
 
 - Film of the week for 11 January 2027: Josh had the wheel spun rather than pick Point Break. First spin Avatar (he said spin again), second spin Transformers (2007), LOCKED by Josh. In WEEK_PICK on this branch only, with the date test updated. Point Break keeps its live kit and waits for a later week.
 - Idea: the paperwork for a second hand car that is hiding something. Five pieces: showpiece (bill of sale), door sign, place cards, game card, phone invite.
-- Showpiece drawn: scripts/kits/transformers/real/sale.py, samples in samples/ there (colour and black only). WAITING ON JOSH. Show him one piece at a time.
-- Hands: the car yard in blue biro (Reenie Beanie), Sam on the pink note (Waiting for the Sunrise). Form print is Alfa Slab One and Oswald.
+- Bill of sale PASSED by Josh. He then said stop asking and do the whole kit, so the other four pieces and the kit file were made without him seeing them first. He also asked for the right fonts and branding, to make it go hard.
+- Look: film title and robot names in Tektur Black, Sector 7 in Black Ops One stencil, car yard in Alfa Slab One and Oswald. Racing stripes and each robot's own paint colours. No official logo, wordmark or faction badge. The stripes on the bill were added after he passed it.
+- Pieces: sale.py (bill of sale), cards.py (six window cards: Bumblebee, Optimus Prime, Ratchet, Bonecrusher, Megatron, the AllSpark), door.py (keep off the lawn, Prime's red and blue), game.py (Sector 7 roadworthy inspection, two to a page), invite.py (car yard docket). setup.sh <repo> makes a work folder, then run those, then web.py <repo>, then build-data.
+- kits/transformers-2007.js: four ticks plus the invite. Live writing: guest names, the two dishes on the game card, everything on the invite except the robot's name, which is printed on the background. 3.2 MB of pictures.
+- Low ink door sign is black letters on white, no solid blocks.
+- Tested in a phone sized Chrome: seven names, colour, low ink, vegetarian with no alcohol. 8 A4 pages each, no errors, no missing files, seven invites draw. All tests, check-ripple and check-browser pass. Not test printed.
+- TO DEPLOY on Josh's word: this branch sits on wip/office-paper-kit, which is main 3396fbeb plus notes. Fast-forward main to it. WEEK_PICK is already in.
+- Hands: the car yard in blue biro (Reenie Beanie), Sam in pencil (Waiting for the Sunrise).
 - Film facts used: yard name Bolivia's Finest Quality Used Cars and Petting Zoo, $5,000 asked and $4,000 paid, custom faded paint, nobody at the yard had seen the car before, its door dented the car beside it, every other window on the lot blew out.
 - Stills: 63 the car, 22 Bumblebee, 54 the Autobots. Kept to stills with no actor's face. Also usable that way: 10, 11, 12, 17, 21, 43, 48, 49, 50, 55, 58, 61, 70. Not the film (promo art or drawings), do not use: 0, 5 to 9, 13 to 15, 18 to 20, 23, 24, 27 to 29, 31 to 33, 35 to 37, 39 to 42, 44, 46, 47, 62, 64 to 67, 71 to 82.
