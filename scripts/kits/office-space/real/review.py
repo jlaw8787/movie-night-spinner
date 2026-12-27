@@ -30,13 +30,13 @@ def printout(colour=True):
     f=(np.arange(H)-1754)[:,None]+.8*noise(H,W,200,12);C*=(1-.045*np.exp(-((f-4)/5)**2)+.03*np.exp(-((f+5)/5)**2))[...,None]
     return C
 
-def matrix(C,x,y,text,cw=32,col=(40,38,56),bold=False,seed=1,op=.90):
+def matrix(C,x,y,text,cw=32,col=(40,38,56),bold=False,seed=1,op=.90,edge=140):
     """dot matrix, letter quality: Courier broken into pins, each pin one soft dot of ribbon. cw is the width of a letter"""
     f=ImageFont.truetype(f'fonts/CourierPrime-{"Bold" if bold else "Regular"}.ttf',25);n=int(15*len(text))+10;im=Image.new('L',(n,34),0);ImageDraw.Draw(im).text((3,3),text,font=f,fill=255);a=np.asarray(im)>(95 if bold else 80)
     k=cw/15;r=np.random.default_rng(seed);hh=int(34*k)+20;ww=int(n*k)+20;m=np.zeros((hh,ww),np.float32);row=r.normal(0,.10*k,34)
     for yy,xx in zip(*np.nonzero(a)):cv2.circle(m,(int((10+xx*k+row[yy])*16),int((10+yy*k)*16)),int(k*.58*16),float(r.uniform(.70,1)),-1,cv2.LINE_AA,4)
     m=blur(m,.7);m*=np.clip(1+.14*noise(hh,ww,9,seed+3),.4,1.1);X,Y=int(x),int(y);M=np.zeros((H,W),np.float32);q=M[Y:Y+hh,X:X+ww];q[:]=m[:q.shape[0],:q.shape[1]];ink(C,M,col,op)
-    assert X+ww<W-140,(text,X+ww)
+    assert X+ww<W-edge,(text,X+ww)
 
 def print_(i,crop,w,h,seed,crease=None,gain=1.):
     """a one hour lab print: matte, a touch green under the strip lights, soft grain"""
@@ -54,8 +54,8 @@ def print_(i,crop,w,h,seed,crease=None,gain=1.):
     if crease:
         x0,y0,x1,y1=crease;nx,ny=-(y1-y0),(x1-x0);L=np.hypot(nx,ny);dd=((xx-x0)*nx+(yy-y0)*ny)/L+2*noise(hh,ww,60,seed+8);cr=(np.exp(-(dd/1.4)**2)*(noise(hh,ww,9,seed+10)>-.5))[...,None];P=P*(1-.08*np.exp(-((dd-7)/7)**2))[...,None];P=P*(1-cr*.7)+.92*cr*.7
     d=np.minimum.reduce([xx,yy,ww-1-xx,hh-1-yy]);P=P-(.06*np.exp(-d/5)*(1+.6*noise(hh,ww,40,seed+11)))[...,None]
-    im=Image.new('L',(w,30),0);ImageDraw.Draw(im).text((w-10,4),CREDIT,font=fnt('CourierPrime-Regular',17 if w>900 else 13),fill=255,anchor='ra');q=np.asarray(im,np.float32)[...,None]/255*.7
-    z=P[bd+h-32:bd+h-2,bd:bd+w];z[:]=z*(1-q)+.95*q
+    im=Image.new('L',(w,30),0);ImageDraw.Draw(im).text((w-10,4),CREDIT,font=fnt('CourierPrime-Regular',17 if w>900 else 13),fill=255,anchor='ra');q=np.asarray(im,np.float32)/255
+    z=P[bd+h-32:bd+h-2,bd:bd+w];z[:]=z*(1-.62*np.clip(blur(q,5)*2.4,0,1))[...,None];q=q[...,None]*.85;z[:]=z*(1-q)+.95*q   # a soft shade under the credit so it reads over anything
     return np.clip(P,0,1)*255,np.ones((hh,ww),np.float32)
 
 def sticky(C,lines,cx,cy,rot,seed,size=88,w=470,h=430,font='ReenieBeanie',col=BIRO,colour=(255,236,120)):
@@ -89,7 +89,7 @@ def main(colour=True):
     for k,l in enumerate(('GIBBONS, PETER','','ARRIVED   LATE','SHOES     CASUAL','ANSWERS   HONEST','BOSSES    8','REAL WORK 15 MIN')):matrix(C,x,540+k*75,l,35,seed=10+k)
     matrix(C,x,540+7*75,'A WEEK',35,seed=18)
     stamp(C,'PROMOTE',1995,1300,-5,118,31)
-    pen(C,['all week?'],1960,1040,104,'ReenieBeanie',BIRO,-3,91)
+    pen(C,['all week?'],1925,1052,88,'ReenieBeanie',BIRO,-3,91)
     # three desks
     X=(626,1386,2006);WW=(780,490,490)
     pic=((31,(.16,0,.94,1),1.08),(0,(.32,0,.86,1),1.0),(19,(.24,.0,.80,1),1.15))
@@ -98,9 +98,9 @@ def main(colour=True):
         i,crop,gn=pic[k];I,A=print_(i,crop,WW[k],560,41+k*9,gain=gn);put(C,I,A,X[k],1830+(0,16,-8)[k],(1.0,-1.5,.9)[k],.36,6)
         x=X[k]-WW[k]//2-20;matrix(C,x,2185,N[k][0],36,bold=True,seed=50+k)
         for j,l in enumerate(N[k][1]):matrix(C,x,2270+j*75,l,34 if k else 35,seed=60+k*5+j)
-    stamp(C,'LET GO',965,2425,-7,82,33)
+    stamp(C,'LET GO',935,2432,-6,68,33)
     pen(C,['payroll has been told'],175,2468,100,'ReenieBeanie',BIRO,1,93)
-    pen(C,['but what does he do'],1560,2478,66,'NothingYouCouldDo',BLACK,-2,95,op=.85)
+    pen(C,['but what does he do'],1722,2482,54,'NothingYouCouldDo',BLACK,-2,95,op=.85)
     # last row: the cake
     I,A=print_(14,(0,.02,1,.98),1010,570,77,gain=1.05);put(C,I,A,750,3010,.8,.36,6)
     matrix(C,1390,2725,'BIRTHDAY, ONE CAKE',44,bold=True,seed=80)

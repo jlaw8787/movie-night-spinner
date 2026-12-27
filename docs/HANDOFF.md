@@ -2837,3 +2837,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Stills: 4, 6, 10, 12, 16, 17, 20 and 21 are promo art or drawings, not the film. Do not use them.
 - docs/KITS-IN-BULK.md is the draft plan for doing kits in bulk.
 
+- 27 Dec, later: Josh PASSED page 1 with four small fixes (all done: note off the tear line, LET GO stamp clear of Lumbergh, credit readable over the mug, the Tom note under Tom). The line above saying it is waiting on him is out of date.
+- Place cards (cards.py, shown, WAITING ON JOSH): staff cards on six colours of copy paper. The guest replaces the crossed out character. Stills 8, 2, 26, 5, 3, 23. Guest names must become live text in the kit. Black only version done.
+- Stills 38 to 43 are promo art too. Do not use them.
+- Josh asked (27 Dec) for lighter kits: about half the pieces, still cool, and films upgraded one by one when they become film of the week. The exact six pieces are proposed to him, not yet agreed. Do not start the bulk kit maker in KITS-IN-BULK.md until he has answered.
