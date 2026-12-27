@@ -2,6 +2,8 @@
 Showpiece: the last dinner menu, water stained. Door: third class, dinner below. Place: luggage tags. Game: draw them like one of your French girls. Invite: a wireless telegram."""
 import sys;sys.path.insert(0,'.')
 from kit import *
+import os,shutil
+if os.path.isdir('full') and not os.path.exists('full/titanic-suite.jpg'):shutil.copy(os.path.join(os.path.dirname(os.path.realpath(__file__)),'extra','titanic-suite.jpg'),'full/titanic-suite.jpg')  # Josh's own frame of Rose in the suite, not in the TMDB set
 SRC='Titanic (1997)';KEY='titanic-1997';PRE='titanic'
 STILLS={
  'sketch':(77,),
@@ -90,8 +92,10 @@ def card(p,n):
     p.para(90,360,'Draw the guest opposite you, as nicely as you can. Each time one of these happens, add the thing to your drawing. Pencils only.','IMFell',42,1480)
     if not p.low:p.block(90,520,1110,1260,(250,247,238),6,low=0)
     p.box(90,520,1110,1260,SEPIA,4,6);p.text(1090,1240,'sketched aboard, April 1912','IMFell',30,SEPIA,'rs')
+    keep=p.CREDIT;p.CREDIT='Titanic (1997). Paramount, Fox. Still via TMDB.'
     p.photo(S('sketch'),(.0,.0,1,1),430,300,1350,690,2.5,1.1,border=18,tapes=((0,-1,80),))
-    p.photo(S('sketchtable'),(.45,.0,1,1),430,300,1350,1050,-2,1.25,border=18)
+    p.CREDIT='Titanic (1997). Paramount, Fox.'
+    p.photo('titanic-suite',(.2,.0,1,1),430,300,1350,1050,-2,1.05,border=18);p.CREDIT=keep
     for i,(a,b) in enumerate(MO):
         x=90+i//5*760;y=1340+i%5*104;p.box(x,y-30,x+44,y+14,INK,4);p.text(x+64,y-8,a,'IMFell',38,INK,'ls',660);p.text(x+64,y+34,'add '+b,'IMFell',32,c1,'ls',660)
     p.text(90,1910,'At the end, everybody votes. Best drawing picks the next film.','IMFell',46,c1,'ls',1480);p.text(90,1966,'Worst drawing has to keep it. Framed.','IMFell',40,INK,'ls',1480)
