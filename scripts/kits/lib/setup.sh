@@ -65,4 +65,7 @@ FugazOne ofl/fugazone/FugazOne-Regular.ttf
 UncialAntiqua ofl/uncialantiqua/UncialAntiqua-Regular.ttf
 CinzelDecorative ofl/cinzeldecorative/CinzelDecorative-Bold.ttf
 Tangerine ofl/tangerine/Tangerine-Bold.ttf
+Bangers ofl/bangers/Bangers-Regular.ttf
+Rye ofl/rye/Rye-Regular.ttf
+Bungee ofl/bungee/Bungee-Regular.ttf
 L

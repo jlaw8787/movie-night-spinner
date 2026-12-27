@@ -2957,3 +2957,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Fight Club, Happy Gilmore and Reservoir Dogs had dish names cut off on the game card. Fixed on main in the kit files and film scripts, and copied to beta (reel-dinner-beta 6b1f5d0).
 - Rule for new game cards: leave at least 540 wide (page units, 300 to the inch) for the dish names. DISH w of 540 or more, with nothing drawn in that space.
 - The batch five sample pictures (scripts/kits/films/samples/*) are on wip/kits-batch5 (6bf02c03) only, not on main.
+
+## 28 Dec: the next 50 bulk kits, batch six (branch wip/kits-batch6 off main 05f0e304 plus wip/notes-live, on beta, NOT on live)
+
+- Josh said "Next 50 kits". The 50 films, showpieces and planned games, cards, scores and invites are in docs/KITS-IN-BULK.md under "The next 50". Batches six to ten are nine kits, batch eleven is five.
+- Batch six: Coming to America (McDowell's handbook page), Beverly Hills Cop (police complaint form), The Blues Brothers (Bob's Country Bunker bar tab), Ace Ventura (missing dolphin poster), Big (Zoltar fortune card), Wayne's World (show running sheet), Stand by Me (the trip list and $2.37), Planes, Trains and Automobiles (car rental agreement), Anchorman (news running order). About 1.8 to 2.4 MB a kit.
+- Built by helper sessions from /home/claude/tools/BRIEF.md style rules, each film checked by eye in colour and black only. Contact sheet: kit-checks/batch-six-nine-kits.jpg in the project folder.
+- setup.sh gained Bangers, Rye and Bungee.
+- 40 of 41 tests and check-ripple pass. dialogs.test and check-kits still need a Playwright browser, which this cloud setup cannot download.
+- Not test printed. No paper kit has been.
