@@ -2821,9 +2821,19 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Checks: 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Office Space and Pulp Fiction kit pages are unchanged.
 - Not test printed. The parachute has not been dropped.
 
-## 27 Dec, evening: Point Break release branch (release/point-break-kit, NOT deployed, held for Josh's go)
+## 27 Dec, evening: Point Break release branch (release/point-break-kit, deployed on Josh's go)
 
 - wip/point-break-kit sits on top of wip/office-kit, so deploying it would put the held Office Space kit live. release/point-break-kit is the same work with kits/office-space-1999.js and its pictures taken out. Deploy this one. On live, Office Space keeps the plain door sign, place cards and intermission card.
 - The Office Space kit is still on wip/office-kit and wip/point-break-kit, and on beta.
 - Tested by driving beta as an iPhone 13 sized Chrome: full kit for six names saved as a PDF in colour, Low ink, and vegetarian plus no alcohol. 25 A4 pages each, no page errors, no missing files. All six phone invites draw.
 - Not test printed. The parachute has not been dropped.
+- Deployed on Josh's go (27 Dec, 7:15pm). main fast-forwarded 8b490078 to 9e5a6f7b; Publish site run 52086665328 passed; live check done: sw mns-1d8b91b9 on reeldinner.com, Point Break saves 25 pages, Pulp Fiction 17, Office Space keeps its plain 3.
+
+## 27 Dec, night: Office Space paper kit started (branch wip/office-paper-kit off main 9e5a6f7b, nothing on beta)
+
+- Idea: the consultants' review file on everyone at the office. All flat paperwork, real stills, no 3D. Replaces the held 3D kit.
+- Page 1, the staff review, is drawn: scripts/kits/office-space/real/review.py, finished pages in samples/ there (colour and black only). WAITING ON JOSH. Do not build the rest until he passes it. Show him one piece at a time.
+- Hands: one Bob in blue biro (Reenie Beanie), the other in thin black pen (Nothing You Could Do), Milton in grey pencil (Waiting for the Sunrise). Printed text is Courier Prime broken into dots by matrix(). VT323 was tried and its M reads as N.
+- Stills: 4, 6, 10, 12, 16, 17, 20 and 21 are promo art or drawings, not the film. Do not use them.
+- docs/KITS-IN-BULK.md is the draft plan for doing kits in bulk.
+
