@@ -2771,3 +2771,14 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Food flags: the app only passes the dishes being cooked, so they close up and spare notes print an office joke.
 - Checks: all 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Back to the Future and Pulp Fiction kit PDFs are pixel identical to main.
 - Not test printed yet.
+
+## 27 Dec, Point Break signature table kit (branch wip/point-break-kit off wip/office-kit, beta only until Josh says deploy)
+
+- kits/point-break-1991.js, pictures in assets/kits/point-break-1991/. 14 pieces, 18 pages for six named guests: door sign, four surfboards (decks and undersides), a working paper parachute with a drop zone, place cards, evidence bags, a mask, surf report game cards, flags with wraps and board wax coasters, 15 campaign buttons, lobby stills, plaque with awards and skydive passes, door hangers, the take (eight ninety second dares), run sheet. Plus the phone invite.
+- Only the locked fonts are used. No extras.
+- The mask is a made-up ex-president of nobody in particular, on purpose. The real presidents are names on buttons only, and the film's own masks show in the lobby stills. Its eye holes are 60mm apart at A4 actual size: if the mask picture is resized, measure them again.
+- The "wax" is our own Board wax, not a real brand. No FBI badge or seal is drawn.
+- Drink wrap: the drink's name is live text over a blank wrap, so the no alcohol swap follows. Snapper and ahi have no vegetarian version, so they drop off on a vegetarian night.
+- Scripts in scripts/kits/point-break/: tex.py (printed art), scenes.py (props), low.py (line art), pack.py, thumbs.py. They reuse bl.py from office-space. Order: serve the repo on :4199, tex.py, low.py, scenes.py, pack.py, thumbs.py shots, scenes.py whole, thumbs.py pics, build-data. Work folder is KITWORK, default /home/claude/pbk/ (needs tex, out, pg, and fonts as .ttf made from assets/fonts/files). New shapes to reuse: board, bow, ripcord, sub, puck, lantern, fire, planks, sand, wood, putface.
+- Checks: all 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Office Space and Pulp Fiction kit PDFs are pixel identical to before. Low ink door sign about 9% ink, boards about 8%.
+- Not test printed yet. The parachute has not been dropped for real.
