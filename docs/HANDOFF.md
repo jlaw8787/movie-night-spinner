@@ -2865,3 +2865,4 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Hands: the car yard in blue biro (Reenie Beanie), Sam in pencil (Waiting for the Sunrise).
 - Film facts used: yard name Bolivia's Finest Quality Used Cars and Petting Zoo, $5,000 asked and $4,000 paid, custom faded paint, nobody at the yard had seen the car before, its door dented the car beside it, every other window on the lot blew out.
 - Stills: 63 the car, 22 Bumblebee, 54 the Autobots. Kept to stills with no actor's face. Also usable that way: 10, 11, 12, 17, 21, 43, 48, 49, 50, 55, 58, 61, 70. Not the film (promo art or drawings), do not use: 0, 5 to 9, 13 to 15, 18 to 20, 23, 24, 27 to 29, 31 to 33, 35 to 37, 39 to 42, 44, 46, 47, 62, 64 to 67, 71 to 82.
+- On beta (reel-dinner-beta a752da1), same phone test run against beta.reeldinner.com and passed. Beta film of the week for 11 January is Transformers now, not Point Break.
