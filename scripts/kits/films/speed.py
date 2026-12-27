@@ -74,9 +74,8 @@ def dial(p,cx,cy,r,needle=50):
 def front(p,k,c):
     p.box(40,40,CW-40,F-40,NAVY,4,10)
     cx,cy,r=270,272,232;dial(p,cx,cy,r)
-    p.cut(S(c['st']),c['crop'],210,210,cx,cy+40,lambda d,w,h:d.ellipse((0,0,w,h),fill=255),0,c['g'])
-    a=np.radians(135+270*.5);p.lines([(cx,cy,cx+np.cos(a)*(r-40),cy+np.sin(a)*(r-40))],RED,10)
-    p.draw(lambda d:d.ellipse((cx-16,cy-16,cx+16,cy+16),fill=255),RED)
+    p.cut(S(c['st']),c['crop'],196,196,cx,cy+6,lambda d,w,h:d.ellipse((0,0,w,h),fill=255),0,c['g'])
+    a=np.radians(135+270*.5);p.lines([(cx+np.cos(a)*104,cy+np.sin(a)*104,cx+np.cos(a)*(r-40),cy+np.sin(a)*(r-40))],RED,10)
     p.text(cx,cy+r-20,'MPH','BarlowCondensed-Bold',30,p.on(WHITE,TONER),'ms')
     p.lines([(560,380,CW-90,380)],INK,3)
     p.text(560,450,'ABOARD: '+c['n'].upper(),'BarlowCondensed-Bold',36,NAVY,'ls',560)
