@@ -134,9 +134,12 @@ function tent(ctx,name,i){
   /* the card's own surface laid back over the lettering at low strength: paper fibre, wear and scuffs show through, so the name reads printed in */
   const wear=name||extra?img(pic,"",`position:absolute;left:0;top:0;width:313px;height:156px;opacity:${k===0||k===3?.22:.3}`):"";
   return `<div style="border:2px dashed #8a8a8a;margin:-1px;height:337px;box-sizing:border-box">
-   <div style="height:158px;box-sizing:border-box;border-top:2px dotted #8a8a8a;transform:rotate(180deg);padding:10px 26px;display:flex;flex-direction:column;justify-content:center;text-align:center">
-    <div style="font-family:'Alfa Slab One',serif;font-size:18px;color:#b81c50">Tonight you're ${E(c.full)}</div>
-    <div style="margin-top:7px;font-family:'Special Elite',monospace;font-size:17px;line-height:1.3">${E(c.job)}</div></div>
+   <div style="height:158px;box-sizing:border-box;border-top:2px dotted #8a8a8a;transform:rotate(180deg);position:relative;overflow:hidden;padding:18px 26px 8px;display:flex;flex-direction:column;justify-content:center;text-align:center">
+    ${img("paper-sheet.webp","","position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:"+(20+k*12)+"% "+(15+k*13)+"%;opacity:.55")}
+    <div style="position:absolute;left:0;right:0;top:0;height:9px;overflow:hidden">${img("li-checker.webp","","position:absolute;left:0;top:0;width:219px;height:9px")}${img("li-checker.webp","","position:absolute;left:219px;top:0;width:219px;height:9px")}</div>
+    <div style="position:absolute;left:0;right:0;bottom:5px;font-family:'Yellowtail',cursive;font-size:15px;line-height:1;color:#b81c50;opacity:.8">Jack Rabbit Slim's</div>
+    <div style="position:relative;font-family:'Alfa Slab One',serif;font-size:18px;color:#b81c50">Tonight you're ${E(c.full)}</div>
+    <div style="position:relative;margin-top:7px;font-family:'Special Elite',monospace;font-size:17px;line-height:1.3">${E(c.job)}</div></div>
    <div style="height:175px;display:flex;align-items:center;justify-content:center"><div style="width:313px;height:156px;position:relative">${img(pic,"","width:313px;height:156px;display:block")}${extra}${nm}${wear}</div></div></div>`;
 }
 function place(ctx){
@@ -161,20 +164,44 @@ function matchbooks(){
 }
 const fight=()=>up(full("fight.webp","Fight poster. Main event, one night only. Battle of the Titans. Coolidge vs Wilson. Also on the card: Vossler vs Martinez. Stamped: He won. Big problem.",794,1123));
 
-/* ---------- game cards: two to a page, one per guest. The bottom line scores a dish that's on tonight ---------- */
+/* ---------- game cards: two to a page, one per guest. Each is a Jack Rabbit Slim's menu card: aged card stock in a chrome frame,
+   the sign's red header, a checker strip, a five dollar shake badge, and the 50s floor show along the foot. The score line rates a dish that's on tonight ---------- */
 function game(ctx){
-  const n=guests(ctx),pages=Math.ceil(n/2),hand="font-family:'Covered By Your Grace',cursive;font-size:25px;line-height:50px;color:#1b2f7a;white-space:nowrap";
+  const n=guests(ctx),pages=Math.ceil(n/2);
   /* the design scores the burger and asks if the shake was worth five dollars. An unticked dish gives way to the next one still on */
   const order=["burger","steak","chicken","fries","eggs","stack"],firstKept=order.find(k=>kept(ctx,k));
   const short={burger:"Burger",steak:ctx.veg?"Cauli":"Steak",chicken:ctx.veg?"Halloumi":"Chicken",fries:"Fries",eggs:"Eggs",stack:"Pancakes"};
   const left=firstKept?short[firstKept]:"Dinner",right=kept(ctx,"shake")?null:"Dinner";
-  const same=left==="Burger"&&!right;
-  const line=x=>same?"":`<div style="position:absolute;left:${x}px;top:697.5px;width:480px;height:50px;overflow:hidden">${img(x<500?"game-line-a.webp":"game-line-b.webp","","position:absolute;left:0;top:0;width:480px;height:50px")}
-    <div style="position:absolute;left:5px;top:-4px;${hand}">${left} ___ / 10</div>
-    <div style="position:absolute;right:8px;top:-4px;${hand}">${right?`${right} ___ / 10`:"Shake worth $5? Yes / No"}</div>${img(x<500?"game-line-a.webp":"game-line-b.webp","","position:absolute;left:0;top:0;width:480px;height:50px;opacity:.2")}</div>`;
+  const hand="font-family:'Covered By Your Grace',cursive;font-size:24px;line-height:30px;color:#1b2f7a;white-space:nowrap";
+  const scenes=["Two robbers stand up in a coffee shop","Jules and Vincent collect a briefcase","Mia and Vincent hit the dance floor","A captain hands a boy a gold watch","Butch and Fabienne leave by chopper","The Wolf turns up in a dinner suit"];
+  const spot=["The glow","Red Apple smokes","Big Kahuna bag","A square drawn in the air","The gold watch","Samurai sword","Banana Slugs tee","Bare feet","A toilet door closing"];
+  const chrome="linear-gradient(135deg,#fbfbfa 0%,#a3a6a9 18%,#eef0f0 34%,#7f8387 52%,#e4e6e6 70%,#9b9ea1 86%,#f4f5f5 100%)";
+  const ring=(sz,inner)=>`<div style="width:${sz}px;height:${sz}px;border-radius:50%;background:${chrome};padding:3px;box-sizing:border-box;flex:none">${inner}</div>`;
+  const card=x=>`<div style="position:absolute;left:${x}px;top:30px;width:520px;height:734px;border:1.5px dashed #9a9a9a;box-sizing:border-box;padding:7px">
+   <div style="width:100%;height:100%;border-radius:22px;background:${chrome};padding:8px;box-sizing:border-box;box-shadow:0 0 0 1.5px #55585b">
+    <div style="position:relative;width:100%;height:100%;border-radius:15px;overflow:hidden;box-shadow:0 0 0 1.5px #55585b">
+     ${img("paper-sheet.webp","","position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%")}
+     <div style="position:absolute;left:0;top:0;right:0;bottom:0;background:radial-gradient(ellipse 90% 70% at 15% 0%,rgba(255,250,235,.55),rgba(255,250,235,0) 70%)"></div>
+     <div style="position:relative;height:96px;background:linear-gradient(180deg,#ef4a7b 0%,#d42a5c 55%,#b51f4d 100%);box-shadow:0 2px 0 #7d1335;text-align:center">
+      <div style="position:absolute;left:0;right:0;top:1px;height:2px;background:rgba(255,210,225,.7)"></div>
+      <div style="padding-top:6px;font-family:'Yellowtail',cursive;font-size:54px;line-height:58px;color:#ffffff;white-space:nowrap;text-shadow:-1px -1px 0 #ffc2d4,2px 2px 0 #7d1335,3px 3px 0 #7d1335">Jack Rabbit Slim's</div>
+      <div style="font-family:'Anton',sans-serif;font-size:13px;letter-spacing:.22em;line-height:20px;color:#ffe9a8;white-space:nowrap">GUEST CHECK &#183; NO. 1994 &#183; EVERY BOOTH'S A CAR</div></div>
+     <div style="position:relative;height:14px;overflow:hidden;border-bottom:1.5px solid #151515">${img("li-checker.webp","","position:absolute;left:0;top:0;width:341px;height:14px")}${img("li-checker.webp","","position:absolute;left:341px;top:0;width:341px;height:14px")}</div>
+     <div style="position:relative;padding:12px 20px 0">
+      <div style="position:absolute;right:16px;top:8px;transform:rotate(9deg)">${ring(70,`<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#5fd3cc,#1aa7a1 55%,#0e7d79);text-align:center;color:#ffffff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)"><div style="font-family:'Anton',sans-serif;font-size:28px;line-height:34px;padding-top:6px;text-shadow:1px 1px 0 #0b5c59">$5</div><div style="font-family:'Anton',sans-serif;font-size:10px;letter-spacing:.14em;line-height:10px">SHAKE</div></div>`)}</div>
+      <div style="font-family:'Alfa Slab One',serif;font-size:24px;line-height:28px;color:#2c2423">What really happened first?</div>
+      <div style="font-size:14px;line-height:19px;color:#3a302c;margin-top:2px">The film's out of order. Number these 1 to 6.</div>
+      <div style="margin-top:6px">${scenes.map(t=>`<div style="display:flex;align-items:center;gap:11px;height:36px;border-bottom:1.5px dotted #8b7a62">${ring(25,`<div style="width:100%;height:100%;border-radius:50%;background:#fffdf6"></div>`)}<span style="font-size:16px;line-height:18px;color:#211a17;padding-top:3px">${t}</span></div>`).join("")}</div>
+      <div style="display:flex;align-items:baseline;gap:10px;margin-top:16px"><span style="font-family:'Alfa Slab One',serif;font-size:22px;line-height:26px;color:#2c2423">Spot it, cross it off</span><span style="font-size:14px;color:#3a302c">Three in a row wins a refill.</span></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px">${spot.map((t,i)=>`<div style="height:52px;border-radius:7px;border:2px solid #2c2423;background:${["rgba(255,253,246,.8)","rgba(255,239,184,.75)","rgba(255,226,236,.75)"][(i+Math.floor(i/3))%3]};display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;line-height:16px;padding:3px 6px 0;box-sizing:border-box;color:#211a17">${t}</div>`).join("")}</div>
+      <div style="display:flex;justify-content:space-between;margin-top:14px;padding:0 2px;border-bottom:1.5px solid #8b7a62">
+       <div style="${hand}">${left} ___ / 10</div><div style="${hand}">${right?`${right} ___ / 10`:"Shake worth $5? Yes / No"}</div></div>
+     </div>
+     <div style="position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(180deg,#1aa7a1,#13857f);border-top:1.5px solid #0b5c59;display:flex;align-items:center;justify-content:center;font-family:'Special Elite',monospace;font-size:12px;color:#fff7df;white-space:nowrap">Ed Sullivan hosts. Ricky Nelson sings. Buddy Holly waits tables.</div>
+    </div></div></div>`;
   const out=[];for(let p=0;p<pages;p++){
     const solo=p===pages-1&&n%2===1;
-    out.push(side(full("game.webp","Two guest check game cards: put the scenes in order, and a spotting grid",1123,794)+line(55)+(solo?`<div style="position:absolute;left:562px;top:0;width:561px;height:794px;background:#ffffff"></div>`:line(590))));
+    out.push(side(card(30)+(solo?"":card(573))+`<div style="position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:12px;color:#555">One card per guest. Pencils down when the credits roll.${has(ctx,"jobs")?" The real order is on the host's job sheet.":" The real order: the watch, the briefcase, the Wolf, the coffee shop, the twist, the chopper."}</div>`));
   }
   return out;
 }
@@ -207,7 +234,10 @@ function flags(ctx){
   if(ctx.dry)html+=`<div style="position:absolute;left:520px;top:${575+dy}px;width:127.5px;height:122.5px">${img("coaster-blank.webp","","position:absolute;left:0;top:0;width:127.5px;height:122.5px")}<div style="position:absolute;left:0;right:0;top:69px;text-align:center;font-weight:700;font-size:13px;line-height:15px;color:#151515">Mia's<br>order</div>${img("coaster-blank.webp","","position:absolute;left:0;top:0;width:127.5px;height:122.5px;opacity:.25")}</div>`;
   return side(html);
 }
-const stickers=()=>up(full("stickers.webp","Nine glossy stickers: the briefcase, five dollar shake, the gold watch, Royale with cheese, twist trophy, Vincent is in here, one song, round five, pancakes",794,1123));
+/* the sticker sheet, finished with the sign's checker strip and the floor show along the foot */
+const stickers=()=>up(full("stickers.webp","Nine glossy stickers: the briefcase, five dollar shake, the gold watch, Royale with cheese, twist trophy, Vincent is in here, one song, round five, pancakes",794,1123)+
+  `<div style="position:absolute;left:60px;right:60px;top:1010px;height:12px;overflow:hidden;border-top:1.5px solid #151515;border-bottom:1.5px solid #151515">${img("li-checker.webp","","position:absolute;left:0;top:0;width:292px;height:12px")}${img("li-checker.webp","","position:absolute;left:292px;top:0;width:292px;height:12px")}${img("li-checker.webp","","position:absolute;left:584px;top:0;width:292px;height:12px")}</div>
+   <div style="position:absolute;left:60px;right:60px;top:1032px;text-align:center;font-family:'Special Elite',monospace;font-size:16px;line-height:1.35;color:#2c2423">Marilyn and Mamie Van Doren work the floor. Jayne Mansfield has the night off.</div>`);
 
 /* ---------- lobby stills: real film stills, each with a tiny credit. A still that won't load falls back to the design's prop close-up ---------- */
 const TMDB="https://image.tmdb.org/t/p/w1280";
