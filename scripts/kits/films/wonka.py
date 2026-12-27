@@ -57,9 +57,9 @@ def show(low):
     p=Page(2480,3508,(252,248,236),263,low,tex='Paper001',amt=.5);p.CREDIT=CREDIT
     p.box(150,150,2330,3358,GOLD,6);p.box(176,176,2304,3332,GOLD,2)
     p.text(1240,360,'Contract','PinyonScript',180,PUR,'ms',2000);p.text(1240,460,'FOR THE TOUR OF THE FACTORY. PLEASE READ CAREFULLY.','Oswald',52,INK,'ms',2000,500,4)
-    y=600;sz=62
+    y=620;sz=66
     for i,c in enumerate(CL):
-        p.text(260,y,str(i+1)+'.','IMFell',sz,PUR,'ls');h=p.para(360,y-sz*.8,c,'IMFell',sz,1860,INK,1.18);y+=int(sz*1.3*(2 if width(c,'IMFell',sz)>1860 else 1))+30;sz=max(14,int(sz*.8))
+        p.text(260,y,str(i+1)+'.','IMFell',sz,PUR,'ls');p.para(360,y-sz*.8,c,'IMFell',sz,1860,INK,1.18);y+=max(140,int(sz*1.18*len(wrap(c,'IMFell',sz,1860)))+40);sz=max(16,int(sz*.88))
     p.hand(1300,2450,'the print got smaller. did you notice?',size=88,col=BIRO,rot=-2,seed=6,w=950)
     p.photo(S('pen'),(.2,.0,1,1),760,440,720,2760,-3,1.1,border=22,tapes=((0,-1,80),))
     p.text(1250,3000,'SIGNED','Oswald',44,INK,'ls',wt=500);p.lines([(1430,3010,2200,3010)],INK,3)
@@ -78,7 +78,7 @@ LAD=[('GUM','HAT'),('GOLD','BOAT'),('MILK','MALT'),('NUTS','BEDS'),('CAKE','BALL
 def card(p,n):
     c1=(PUR,BRN)[n]
     p.text(90,190,'Up and Down','AbrilFatface',130,c1,'ls',1480);p.text(90,260,'FOR TWO OR MORE. PLAY IT OVER DINNER, BEFORE THE FILM','Oswald',38,INK,'ls',1480,500,3)
-    p.para(90,320,'Like the lift, these go anywhere. Change one letter at a time to climb from the top word to the bottom word, making a real word on every rung. Start together. First to finish all five picks the film. Any real words count.','IMFell',42,1480,INK)
+    p.para(90,320,'Like the lift, these go anywhere. Change one letter at a time to get from the top word to the bottom word, making a real word on every rung. Use as few rungs as you can. Start together. First to finish all five picks the film.','IMFell',42,1480,INK)
     for i,(a,b) in enumerate(LAD):
         x=110+i*300;p.text(x+120,700,a,'AbrilFatface',54,c1,'ms');p.text(x+120,1640,b,'AbrilFatface',54,c1,'ms')
         for r in range(3):y=860+r*230;p.lines([(x+20,y,x+220,y)],INK,3)
@@ -97,8 +97,8 @@ INT=['wear your best hat','do not fall in the river','dress for a sweet shop','b
 def invite(k):
     p=Page(IW,IH,(60,30,24),320+k);p.CREDIT=SHORT
     p.block(80,120,IW-80,IH-120,PUR,16)
-    p.draw(lambda d:d.polygon([(IW-80,120),(IW-80,420),(IW-380,120)],fill=255),(214,214,220))
-    p.text(500,250,'Whipple-Scrumptious','PinyonScript',90,(246,220,140),'ms',820);p.text(500,330,'FUDGEMALLOW DELIGHT, INVITATION FLAVOUR','Oswald',32,(246,220,140),'ms',820,500,3)
+    p.draw(lambda d:d.polygon([(IW-80,120),(IW-80,300),(IW-260,120)],fill=255),(214,214,220))
+    p.text(480,250,'Whipple-Scrumptious','PinyonScript',84,(246,220,140),'ms',700);p.text(500,330,'FUDGEMALLOW DELIGHT, INVITATION FLAVOUR','Oswald',32,(246,220,140),'ms',820,500,3)
     p.photo(S(IST[k]),ICR[k],760,430,540,630,(1.2,-1.4,1,-1.2,1.4,-1)[k],IG[k],border=16)
     p.block(160,940,920,1240,CREAM,10)
     p.text(540,1010,'ONE BAR. ONE DINNER. ONE FILM. FOR','Oswald',34,INK,'ms',720,500,3)

@@ -18,6 +18,9 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Batch two games (28 Dec): who said it first, real lines (Matrix), draw the guest opposite and add things (Titanic), collect six phone parts (E.T.), radar: pick three targets (Top Gun), two truths and a lie (Breakfast Club), get others to say your secret word three times (Beetlejuice), number the crew in order with a fold under answer strip (Alien), label the place setting (Pretty Woman), Kansas or Oz (Wizard of Oz).
 - Batch two place cards: capsule photo (Matrix), luggage tag (Titanic), trick or treat bag (E.T.), call sign with leather patch (Top Gun), pink detention slip (Breakfast Club), headstone (Beetlejuice), hypersleep pod window (Alien), brass room key (Pretty Woman), signpost arrow (Oz). Food scores: pills, lifebuoys, glowing fingers, Gs, Saturdays, stripes, power cells, pearls, hearts.
 - Batch two invites: greenbar printout, wireless telegram, pizza order, transfer orders, lunch bag, mourning card, signal received, opera ticket, fortune teller card.
+- Batch three games (28 Dec): two player dig grid, hide the Ark and snakes (Raiders), drop a coin on the trench target eyes shut (Star Wars), sealed offers for six prizes with 20 favours (Godfather), maths quiz where each card holds the other's answers (Mean Girls), three banned words for your partner (Elf), dots and boxes (Gremlins), count down to day 29 taking one to three (Terminator 2), score all 15 rounds like a judge (Rocky), five word ladders (Willy Wonka).
+- Batch three place cards: map card with red travel line (Raiders), passage ticket with stub (Star Wars), wedding envelope with wax seal (Godfather), pink nice book page (Mean Girls), candy stripe nice list (Elf), pet carrier box with bars (Gremlins), red target found scan with corner brackets (Terminator 2), round card one to six (Rocky), golden ticket (Wonka). Food scores: golden idols, lightsabers, oranges, candy canes, syrup bottles, popcorn buckets, sunglasses, gloves, gobstoppers.
+- Batch three invites: museum opening, hologram recording, wedding invitation, candy cane gram, snow globe, Christmas card, cassette tape, gym membership card, chocolate bar wrapper.
 - Invites so far: lane booking, postcard, black tie, small ad, calendar page, time circuit dial, tour ticket, delivery docket, map scrap, memo, note from a parent, hotel registration, drive-in ticket, sealed letter.
 - Look at every still full size and check WHO is in it before naming anyone. Ghostbusters 25 is Ray, not Egon.
 - Made-up lines never in quote marks. No official logos drawn (one that is in a still is fine).
@@ -29,6 +32,18 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 ## Stills from batch two (posters, promo art, behind the scenes: do not use)
 - The Matrix 3, 4, 8 to 12, 17, 19, 20, 24, 28, 29, 44 to 47, 104 to 113. Titanic 0, 4, 8, 31, 32, 34, 61, 64 (behind the scenes), 106, 107, 112, 114, 115, 151 to 164. E.T. 0, 3, 4, 6, 7, 10, 11, 14 to 19, 45 to 54, 56 to 78. Top Gun 0 to 2, 5, 6, 9 to 11, 14, 22, 46 to 53, 56 to 62, 85 to 123. The Breakfast Club 0 to 3, 5, 28, 31, 36 (behind the scenes), 41 to 49. Beetlejuice 1, 2, 4, 5, 10, 11, 21, 22, 34 to 36, 38, 40, 85 to 95. Alien 6, 25, 30, 41, 151, 155 to 166. Pretty Woman 0, 1, 4, 8 to 10, 18, 21, 23, 51 to 61. The Wizard of Oz 0 to 5, 7 to 12, 15 to 22, 24, 26 to 28, 33, 34, 36 to 39, 41, 42, 46 to 48, 51 to 59 (many are colourised publicity, not frames).
 - Who is who: Top Gun 16 is Goose (left) and Maverick, 73 is Stinger at the desk. Alien 126 is Brett, 153 is Dallas, 134 is Parker. Oz 50 has all four at the gate, the best faces for Scarecrow, Tin Man and Lion. Titanic 46 is Cal, 74 has Ruth on the left.
+
+## Stills from batch three (posters, promo art, behind the scenes: do not use)
+
+- Raiders: 1 to 3, 5, 10 to 12, 14, 22, 27, 37, 38, 64, 66, 75 (Spielberg on set), 85 to 93. Belloq is still 6 right, Sallah still 24 left.
+- Star Wars (1977): 0, 2, 3, 5 to 9, 11, 13 to 15, 17, 19 to 23, 25, 28, 31, 39, 40, 46, 47, 49, 66, 67, 73, 101 (on set), 102, 128 (lightsaber publicity), 129, 130 to 146. Han is still 121, crop 0.29 to 0.57.
+- The Godfather: 0, 2, 5, 7, 8, 10, 11, 13, 16, 17, 19, 21, 22, 34 (on set), 63 to 81 (graphic portraits), 84, 112 to 140. Tom Hagen 85; Paulie and Mickey not used.
+- Mean Girls: 0, 1, 3, 7, 9, 10, 15, 16, 21 to 26, 33, 35, 36, 70, 71, 73, 75, 77, 78, 102 to 118. 18 and 27 look posed, not used. Damian is 31 (hood and sunglasses).
+- Elf: 0, 1, 2, 6, 9 to 11, 13, 14, 23 to 26, 30 to 32, 55 to 69. Still 34 is Santa, not Papa Elf.
+- Gremlins: 10 to 12, 19, 23, 24, 29, 30, 33 to 36, 38, 40, 41, 45 to 48, 72, 84 to 107; 17, 42 and 81 look like publicity. Rand and Mr Wing are both from still 20.
+- Terminator 2: 1 to 8, 11, 12, 14 (posed), 15 to 27, 30, 31, 38, 41, 42, 45, 46, 54 (James Cameron on set), 56, 57, 61 to 69.
+- Rocky: 1, 2, 4 to 6, 11, 12, 18, 19, 56 to 66; 57 looks like publicity. Paulie left and Mickey right in still 28. Still 8 is not Paulie, not used.
+- Willy Wonka: 2 to 8, 10, 12, 13, 17 and 36 (posed groups), 21, 22, 24, 26 (posed), 52 to 57. Grandparents named only as a group (still 28).
 
 ## Size
 About 2.6 MB a film (Jaws 3.1, for the extra bingo cards). Hosting is about 1 GB, the site about 420 MB, so 100 more kits fit. Stop and think again at 100.
