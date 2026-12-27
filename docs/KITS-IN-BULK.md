@@ -26,10 +26,16 @@ About 2.6 MB a film (Jaws 3.1, for the extra bingo cards). Hosting is about 1 GB
 ## Stills that are not the film (do not use)
 Lebowski 1, 2, 4, 9, 14, 21, 28 to 30, 50, 77 to 83. Jaws 0 to 5, 9, 10, 12, 14 to 19, 23, 25, 41, 42, 70, 71. Dumb and Dumber 1 to 3, 11, 23, 24, 27 to 40. Ghostbusters: logos and cut out group shots (0 to 3, 5, 14, 15, 17 to 20, 24, 34, 44, 51 to 57, 60 to 62, 66 to 79 except 73 and 74, 92, 94, 96 to 105). Groundhog Day 0, 3, 4, 10, 30, 32, 36 to 38.
 
-## Stills from batch one on: no actor's face (27 Dec 2026)
-- Claude can't download photos of real actors and put them in the pieces. Kits from batch one use places, cars, props, creatures, signs, backs and hands. The five trial kits are as they were.
-- Each new film script has a STILLS list near the top: name, still number, and the part of the frame that is used. setup.sh saves only that part. Crops in the script are then a share of that part, not of the whole frame. Older scripts with S(number) still work.
-- setup.sh takes film names, so only those stills are fetched: sh setup.sh <repo> bttf jurassic.
-- A character without a still that is certainly theirs gets an object or a place, or the seat goes to a thing (The Clock, The Maze, The Dance Floor). If it isn't certain who is in it, don't name them.
+## Stills: Josh's photo rule (28 Dec 2026, replaces the old "no actor's face" note)
+- Use real film stills from TMDB, listed in data/film-stills.json. The number in a script is the still's position in that film's list, counting from 0.
+- Show the cast in character where it suits: place cards show that character, and invites and showpieces use the famous scenes.
+- Use places, props, cars and creatures where they are the stronger picture.
+- Look at every still full size before using it. Be certain who is in it before naming them. If not certain, pick another.
+- Only frames from the film. No posters, promo art, fan art, logos on their own, behind the scenes shots or red carpet photos.
+- Never alter a face, swap a face or use AI to make one. Crop only.
+- Tiny credit at the bottom right of each still: film, year, studio, "Still via TMDB."
+- Each film script has a STILLS list near the top: name, still number, and the part of the frame that is used. setup.sh saves only that part. Crops in the script are then a share of that part, not of the whole frame. Older scripts with S(number) still work.
+- setup.sh takes film names, so only those stills are fetched: sh setup.sh <repo> bttf jurassic. It needs image.tmdb.org, ambientcg.com and raw.githubusercontent.com.
+- A character without a still that is certainly theirs gets an object or a place, or the seat goes to a thing (The Clock, The Maze, The Dance Floor).
 - No song lyrics anywhere, musicals included.
 - Not what they look like: Princess Bride 57 is Buttercup on a balcony, not Miracle Max's hut. Back to the Future 93 has the Doc on the clock. Grease 5, 9 and 20: not certain who is in the white dress.
