@@ -6,9 +6,9 @@ const all=fs.readdirSync(path.join(REPO,'kits')).filter(f=>f.endsWith('.js')).ma
 const srv=process.env.MNS_SITE?null:spawn('python3',['-m','http.server',String(PORT),'--bind','127.0.0.1'],{cwd:REPO,stdio:'ignore'});process.on('exit',()=>srv&&srv.kill());
 const NAMES=['Josh','Priya','Alexandra','Jordan','Sam','Leo','Bartholomew'];let bad=0;
 (async()=>{await new Promise(r=>setTimeout(r,900));
- const b=await chromium.launch({executablePath:process.env.MNS_BROWSER,args:['--no-sandbox']});
+ const b=await chromium.launch({executablePath:process.env.MNS_BROWSER,args:['--no-sandbox'],...(process.env.MNS_SITE&&process.env.HTTPS_PROXY?{proxy:{server:process.env.HTTPS_PROXY}}:{})});
  for(const key of keys){
-  const cx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',acceptDownloads:true,ignoreHTTPSErrors:true}),p=await cx.newPage(),err=[];p.setDefaultTimeout(60000);
+  const cx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block',acceptDownloads:true}),p=await cx.newPage(),err=[];p.setDefaultTimeout(60000);
   await cx.addInitScript(()=>{localStorage.setItem('mns-welcome','1');localStorage.setItem('mns-view','wheel');localStorage.setItem('mns-sound','0')});
   p.on('pageerror',e=>err.push('error '+e.message));p.on('response',r=>{if(r.url().startsWith(SITE)&&r.status()>=400)err.push(r.status()+' '+r.url().slice(SITE.length))});
   await p.goto(SITE+'/',{waitUntil:'domcontentloaded'});await p.waitForFunction(()=>typeof FILMS!=='undefined'&&typeof openKit==='function');
