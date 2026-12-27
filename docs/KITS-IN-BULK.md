@@ -15,6 +15,9 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Games so far: tick list (Office Space, Transformers), call it before it happens (Lebowski), bingo with six different cards (Jaws), yes or no bets with answers upside down (Dumb and Dumber), mind reading (Ghostbusters), guess the count (Groundhog Day). Don't use the same one twice in a row in a batch, and reword nothing: new moments every time.
 - Batch one games (28 Dec): number the moments in order (Back to the Future), who gets home or gets eaten (Jurassic Park), which burglar gets which trap (Home Alone), coins worth 1 to 3 (Goonies), climb a tower (Die Hard), fill in a sick note and read it out (Ferris), a real maze (Shining), vote for people at the table (Grease), two cups and a coin (Princess Bride).
 - Batch one place cards: time circuit rows, photo strip on top, round photo, full picture with a torn slip, visitor pass, tilted print, arch, pennant, shield. Food scores: speeds, eggs, pizza slices, coins, signal bars, school grades, hexagons, records, shields.
+- Batch two games (28 Dec): who said it first, real lines (Matrix), draw the guest opposite and add things (Titanic), collect six phone parts (E.T.), radar: pick three targets (Top Gun), two truths and a lie (Breakfast Club), get others to say your secret word three times (Beetlejuice), number the crew in order with a fold under answer strip (Alien), label the place setting (Pretty Woman), Kansas or Oz (Wizard of Oz).
+- Batch two place cards: capsule photo (Matrix), luggage tag (Titanic), trick or treat bag (E.T.), call sign with leather patch (Top Gun), pink detention slip (Breakfast Club), headstone (Beetlejuice), hypersleep pod window (Alien), brass room key (Pretty Woman), signpost arrow (Oz). Food scores: pills, lifebuoys, glowing fingers, Gs, Saturdays, stripes, power cells, pearls, hearts.
+- Batch two invites: greenbar printout, wireless telegram, pizza order, transfer orders, lunch bag, mourning card, signal received, opera ticket, fortune teller card.
 - Invites so far: lane booking, postcard, black tie, small ad, calendar page, time circuit dial, tour ticket, delivery docket, map scrap, memo, note from a parent, hotel registration, drive-in ticket, sealed letter.
 - Look at every still full size and check WHO is in it before naming anyone. Ghostbusters 25 is Ray, not Egon.
 - Made-up lines never in quote marks. No official logos drawn (one that is in a still is fine).
@@ -22,6 +25,10 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 
 ## Stills from the 28 Dec redo (posters and promo art, do not use)
 - Back to the Future 0, 1, 39, 41, 50 to 52, 57 to 62, 69, 70, 73, 74, 98, 100, 106, 121, 122, 129, 131 to 147. Die Hard 64 to 74. Ferris 3, 8, 16, 26, 29, 32, 93 to 100. Grease 0, 1, 3, 6, 8, 10 to 13, 15 to 17, 42 to 50. Princess Bride 0, 1, 10, 13, 14, 29, 52, 77 to 83. The Shining 1, 5, 7, 16, 21 to 26, 28, 30, 32, 34, 36, 55, 58.
+
+## Stills from batch two (posters, promo art, behind the scenes: do not use)
+- The Matrix 3, 4, 8 to 12, 17, 19, 20, 24, 28, 29, 44 to 47, 104 to 113. Titanic 0, 4, 8, 31, 32, 34, 61, 64 (behind the scenes), 106, 107, 112, 114, 115, 151 to 164. E.T. 0, 3, 4, 6, 7, 10, 11, 14 to 19, 45 to 54, 56 to 78. Top Gun 0 to 2, 5, 6, 9 to 11, 14, 22, 46 to 53, 56 to 62, 85 to 123. The Breakfast Club 0 to 3, 5, 28, 31, 36 (behind the scenes), 41 to 49. Beetlejuice 1, 2, 4, 5, 10, 11, 21, 22, 34 to 36, 38, 40, 85 to 95. Alien 6, 25, 30, 41, 151, 155 to 166. Pretty Woman 0, 1, 4, 8 to 10, 18, 21, 23, 51 to 61. The Wizard of Oz 0 to 5, 7 to 12, 15 to 22, 24, 26 to 28, 33, 34, 36 to 39, 41, 42, 46 to 48, 51 to 59 (many are colourised publicity, not frames).
+- Who is who: Top Gun 16 is Goose (left) and Maverick, 73 is Stinger at the desk. Alien 126 is Brett, 153 is Dallas, 134 is Parker. Oz 50 has all four at the gate, the best faces for Scarecrow, Tin Man and Lion. Titanic 46 is Cal, 74 has Ruth on the left.
 
 ## Size
 About 2.6 MB a film (Jaws 3.1, for the extra bingo cards). Hosting is about 1 GB, the site about 420 MB, so 100 more kits fit. Stop and think again at 100.

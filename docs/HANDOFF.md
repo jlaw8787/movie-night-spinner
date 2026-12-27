@@ -2894,3 +2894,11 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - 40 of 41 tests and check-ripple pass. tests/dialogs.test.cjs and check-kits.cjs need a Playwright browser, which the 28 Dec cloud setup could not download. Run both in the next session that has one, on local and on beta.
 - The work setup also needs these sites allowed: image.tmdb.org, ambientcg.com, acg-download.struffelproductions.com, raw.githubusercontent.com.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch two, nine kits (branch wip/kits-batch2 off wip/kits-photos, on beta, NOT on live)
+
+- The Matrix (phone bill), Titanic (last dinner menu, water stained), E.T. (crayon missing notice), Top Gun (flight conduct report), The Breakfast Club (detention essay), Beetlejuice (afterlife ticket and intake form), Alien (crew meal roster), Pretty Woman (hotel bill), The Wizard of Oz (yellow brick road brochure). Five pieces each, about 1.7 to 2.4 MB a kit.
+- Built with Josh's photo rule: real frames, cast in character, crop only, tiny credit. Games, cards, scores and invites listed in docs/KITS-IN-BULK.md.
+- 40 of 41 tests and check-ripple pass. tests/dialogs.test.cjs and check-kits.cjs still need a Playwright browser; this cloud setup turns browser downloads off (PLAYWRIGHT_DOWNLOAD_HOST is a dead address). Checked by eye, colour and black only, and on beta in a cloud browser.
+- Batch one deploy is Josh's, from another chat. Nothing here touches main.
+- Not test printed. No paper kit has been.
