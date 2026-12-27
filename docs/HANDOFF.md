@@ -2782,3 +2782,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Scripts in scripts/kits/point-break/: tex.py (printed art), scenes.py (props), low.py (line art), pack.py, thumbs.py. They reuse bl.py from office-space. Order: serve the repo on :4199, tex.py, low.py, scenes.py, pack.py, thumbs.py shots, scenes.py whole, thumbs.py pics, build-data. Work folder is KITWORK, default /home/claude/pbk/ (needs tex, out, pg, and fonts as .ttf made from assets/fonts/files). New shapes to reuse: board, bow, ripcord, sub, puck, lantern, fire, planks, sand, wood, tuxedo.
 - Checks: all 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Office Space and Pulp Fiction kit PDFs are pixel identical to before. Low ink door sign about 9% ink, boards about 8%, and the dinner suit has a line art version too.
 - Not test printed yet. The parachute has not been dropped for real.
+
+## 27 Dec, Point Break kit rejected, new direction on trial
+
+- Josh rejected the whole 3D rendered look (boards, dinner suit, buttons, plaques): too shiny, looks AI made. Do not build more kits that way. Office Space was made the same way and is held.
+- On trial: one page only, camera stills, in scripts/kits/point-break/real/sheet.py. Real TMDB stills treated as 1991 bank tape, on scanned card with scanned masking tape and paper (ambientCG 2K JPG sets, CC0: Paper001, Paper006, Tape005, Scratches003, Fingerprints006). Nothing is modelled. Only make things that are flat paper in real life.
+- The script needs src/ (stills 19, 25, 36, 80 from data/film-stills.json order), tex/ and fonts/ (Courier Prime, VT323, Reenie Beanie, Nothing You Could Do from google/fonts).
+- Wait for Josh's yes before making any other piece. Not on beta.
