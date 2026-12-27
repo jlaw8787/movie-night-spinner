@@ -2902,3 +2902,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - 40 of 41 tests and check-ripple pass. tests/dialogs.test.cjs and check-kits.cjs still need a Playwright browser; this cloud setup turns browser downloads off (PLAYWRIGHT_DOWNLOAD_HOST is a dead address). Checked by eye, colour and black only, and on beta in a cloud browser.
 - Batch one deploy is Josh's, from another chat. Nothing here touches main.
 - Not test printed. No paper kit has been.
+
+## 28 Dec, evening: live status and fixes
+
+- LIVE now: the five trial kits, batch one and batch two (Josh deployed; main 2cc3f4c5, which carries the Titanic game card with two photos beside the drawing box). None test printed. No paper kit has been.
+- Main is merged into wip/kits-batch3. Rule from Josh: run node scripts/build-data.cjs after ANY picture change, even when kits/<key>.js did not change, so the version stamps move.
+- Pretty Woman fix: its game card picked "Strawberries and champagne", which still shows with No alcohol on. ORDER now starts with chocolate-dipped strawberries. On beta (bcb932e, with fresh stamps), on wip/kits-batch3, and alone on wip/pretty-woman-fix off main 2cc3f4c5 (one commit, stamps rebuilt) ready for Josh to deploy.
+- Titanic's game card uses Josh's own frame of Rose in the suite (scripts/kits/films/extra/titanic-suite.jpg, not in the TMDB set, credit without TMDB). titanic.py copies it into full/ when it is missing.
