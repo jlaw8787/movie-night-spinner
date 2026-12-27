@@ -2872,7 +2872,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 
 - Read docs/KITS-IN-BULK.md first: it says how the maker works and the rules.
 - The Big Lebowski (missing rug notice), Jaws (beach notice), Dumb and Dumber (briefcase of IOUs), Ghostbusters (hotel invoice), Groundhog Day (calendar of 2nds). Five pieces each, 8 A4 pages for seven guests.
-- WAITING ON JOSH: do they feel like five different kits, or one kit with the names swapped? If yes to different, 45 more in batches of nine. Suggested first batch: Back to the Future, Jurassic Park, Home Alone, The Goonies, Die Hard, Ferris Bueller's Day Off, The Shining, Grease, The Princess Bride.
+- PASSED by Josh (27 Dec, 9:18pm): they are similar, but changed enough. That is the line to stay on the right side of. 45 more in batches of nine, a new chat for each batch, beta first. Not yet told to deploy the five. Suggested first batch: Back to the Future, Jurassic Park, Home Alone, The Goonies, Die Hard, Ferris Bueller's Day Off, The Shining, Grease, The Princess Bride.
 - 41 tests and check-ripple pass. check-kits passes on beta (reel-dinner-beta 1e3a0c1). Beta's noindex and empty sw.js left as they were. Live is still main f8a5f7c9.
 - TO DEPLOY on Josh's word: this branch sits straight on main plus notes. Fast-forward main to it, then Publish site. WEEK_PICK is not changed: nothing after 11 January. Suggested: Point Break 18 January, Groundhog Day 1 February.
 - Not test printed. No paper kit has been.
