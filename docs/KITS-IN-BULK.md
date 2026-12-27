@@ -24,6 +24,7 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Batch four games (28 Dec): guess your partner's sorting hat answers (Harry Potter), a ring hidden at the table, spot the bearer by their tells (Fellowship), eight anagrams with clues, answers upside down (Silence of the Lambs), Mother says, with twelve cabins to shade (Psycho), explain yourself: pick who to stop and argue it, the table votes (Men in Black), first clean shot: lowest number nobody else picked (Independence Day), count round the table, mambo on every three (Dirty Dancing), whatever, as if, totally: a hand game for two (Clueless), the stare down (Kill Bill).
 - Batch four place cards: collectable wizard card (Harry Potter), elven leaf brooch with the photo cut in a leaf (Fellowship), case file with a paperclip (Lambs), mounted specimen with a brass plate (Psycho), black sunglasses with the photo in one lens (Men in Black), dog tag (Independence Day), dance card with its pencil (Dirty Dancing), teen magazine cover (Clueless), wooden sushi bar menu slat (Kill Bill). Food scores: snitches, mushrooms, fava beans, stuffed birds, worms, jets, watermelon slices, shopping bags, sushi.
 - Batch four invites: owl post parcel tag, firework wrapper, meal tray card, do not disturb door hanger, plain white card on black, Fourth of July barbecue flyer, resort matchbook, school report card, boarding pass.
+- Calls on batch five made without Josh: Reservoir Dogs' diner is not named (not confirmed), and Pedro's speech is not quoted.
 - Invites so far: lane booking, postcard, black tie, small ad, calendar page, time circuit dial, tour ticket, delivery docket, map scrap, memo, note from a parent, hotel registration, drive-in ticket, sealed letter.
 - Look at every still full size and check WHO is in it before naming anyone. Ghostbusters 25 is Ray, not Egon.
 - Made-up lines never in quote marks. No official logos drawn (one that is in a still is fine).
@@ -47,6 +48,22 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Terminator 2: 1 to 8, 11, 12, 14 (posed), 15 to 27, 30, 31, 38, 41, 42, 45, 46, 54 (James Cameron on set), 56, 57, 61 to 69.
 - Rocky: 1, 2, 4 to 6, 11, 12, 18, 19, 56 to 66; 57 looks like publicity. Paulie left and Mickey right in still 28. Still 8 is not Paulie, not used.
 - Willy Wonka: 2 to 8, 10, 12, 13, 17 and 36 (posed groups), 21, 22, 24, 26 (posed), 52 to 57. Grandparents named only as a group (still 28).
+
+- Batch five games (28 Dec): the shrimp list, name a way to cook shrimp or you are out (Forrest Gump), the cut, take a share of 100 but the greediest gets nothing if it goes over (Goodfellas), a word search race (Fight Club), hide three details in a story, your partner names them (Reservoir Dogs), talk for fifty seconds without stopping or repeating (Speed), flick golf, nine holes round the table (Happy Gilmore), take it literally, answer with a straight face (Airplane!), ligers, name both animals in a real hybrid, then draw your own (Napoleon Dynamite), the tangle, trace which plug lights which bulb (Christmas Vacation).
+- Batch five place cards: running race bib (Forrest), cash envelope (Goodfellas), HELLO my name is sticker (Fight Club), paint chip in your colour (Reservoir Dogs), speedometer with the photo in the dial (Speed), hockey jersey (Happy Gilmore), airline sick bag (Airplane!), student ID card (Napoleon), big Christmas bulb with the photo inside (Christmas Vacation). Food scores: shrimp, meatballs, soap bars, coffee cups, steering wheels, golf balls, fish, tater tots, light bulbs.
+- Batch five invites: chocolate box lid, reserved table card, business card, diner napkin, bus transfer slip, tee time card, captain's announcement card, homemade flyer with tear-off tabs, Jelly of the Month Club certificate.
+- Batch five food scores no longer always sit along the foot: Fight Club has them in a box at the top right, Reservoir Dogs in a box at the right, Speed on a dark panel.
+
+## Stills from batch five (posters, promo art, behind the scenes, gore: do not use)
+
+- Forrest Gump: 0, 1, 4 to 13, 18, 55, 57 to 71. Goodfellas: 1 to 3, 8, 10, 14, 15, 18, 19, 21, 29, 32 to 36, 60 to 78, 38 and 56 (Scorsese on set).
+- Fight Club: 3, 12 to 15, 17 and 22 (on set), 20, 24, 26, 29, 34, 39, 49, 80 to 90. Fight and blood frames 9, 16, 33, 53 left out on purpose. Angel Face is still 19 right.
+- Reservoir Dogs: 2, 6, 8, 17, 18, 20, 23, 25, 82 to 88 (posters and art). Blood left out on purpose: 9, 12 to 14, 22, 28, 31, 33, 35 to 38, 42, 44, 46, 56, 58, 64, 66, 77, 81. Not certain who 41 is. Mr Pink is 67 left, Joe Cabot 52 standing.
+- Speed: 0, 2 to 4, 6, 7, 9 to 11, 14, 16, 32, 37, 59 to 69 (posters and publicity). Harry is 25 middle, Mac 22 left.
+- Happy Gilmore: 0, 1, 6, 15, 46 to 54 (posters), 30 (looks like the director on set). Bob Barker is 4 left, Otto 22.
+- Airplane!: 1, 3, 4, 9, 30, 40 to 50 (posters and titles). 13, 28 and 33 not used, not certain they are in the film. 35 has adult magazines on the rack.
+- Napoleon Dynamite: 0, 1, 2, 4, 8, 74 to 82 (posed and posters), 56 (credits), 77. Not certain 20 is Uncle Rico, so he has no seat.
+- Christmas Vacation: 0, 1, 4 to 6, 10, 11, 20, 21 (fan art), 35, 36 (animated titles), 75 to 83. 61 and 73 look posed. Aunt Bethany not used, not certain which still.
 
 ## Size
 About 2.6 MB a film (Jaws 3.1, for the extra bingo cards). Hosting is about 1 GB, the site about 420 MB, so 100 more kits fit. Stop and think again at 100.

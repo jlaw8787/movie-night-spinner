@@ -2938,3 +2938,13 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Next: Fight Club (furniture catalogue page), Reservoir Dogs (breakfast bill, tip in dispute), Speed (bus fare notice), Happy Gilmore (golf scorecard), Airplane! (in-flight meal card), Napoleon Dynamite (class election poster), Christmas Vacation (lights plan and power bill). Then beta, both docs, contact sheet kit-checks/batch-five-nine-kits.jpg.
 - Watch out: TMDB's small previews (w300, w780) can be framed differently from the original file. Goodfellas still 51 (Karen) sits at 0.33 to 0.62 across in the full file, not where the preview shows. Always check crops on the drawn page.
 - Forrest Gump stills to avoid: 0, 1, 4 to 13, 18, 55, 57 to 71 (posters and art). Goodfellas: 1 to 3, 8, 10, 14, 15, 18, 19, 21, 29, 32 to 36, 60 to 78 (posters and posed line-ups), 38 and 56 (Scorsese on set).
+
+## 28 Dec: batch five, nine kits (branch wip/kits-batch5, on beta, NOT on live). All 50 bulk kits built.
+
+- Forrest Gump (bus timetable), Goodfellas (prison dinner recipe card), Fight Club (furniture catalogue page), Reservoir Dogs (breakfast bill, tip in dispute), Speed (bus fare notice), Happy Gilmore (Happy's scorecard), Airplane! (in-flight meal card), Napoleon Dynamite (Vote for Pedro poster), Christmas Vacation (lights plan and power bill). About 1.8 to 2.3 MB a kit.
+- Built while Josh was out, no check-ins, as he asked. Games, place cards, scores, invites and stills to avoid are in docs/KITS-IN-BULK.md.
+- Beta reel-dinner-beta 065dc0b (noindex kept on line 5, sw.js left empty). Code on wip/kits-batch5.
+- Status of everything: trial five, batch one and batch two are LIVE (main 2cc3f4c5). Batches three, four and five are on beta only. The four hand-made kits are live.
+- 40 of 41 tests and check-ripple pass. dialogs.test and check-kits still need a Playwright browser, which this cloud setup cannot download. Checked by eye, colour and black only.
+- Not test printed. No paper kit has been. Print one before any deploy.
+- Next: Josh's look at batches three to five on beta, a test print, then deploy when he says so.
