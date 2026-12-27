@@ -110,6 +110,6 @@ def invite(k):
     p.text(540,1270,'IN THE BOX AS','Oswald',40,INK,'ms',860,500,3);p.text(540,1380,CAST[k]['n'],'PlayfairSC-Black',80,RED,'ms',860)
     for y,s in((1560,'FROM'),(1680,'WHEN')):p.text(150,y,s,'Oswald',44,INK,'ls',wt=500);p.lines([(320,y+20,930,y+20)],INK,3)
     p.hand(540,1810,INT[k],'WaitingfortheSunrise',60,PENCIL,.5,k,820,'m');return p
-TABLE=(70,30,40);ORDER='chocolate-dipped|escargot|snail|club sandwich|salmon|filet'
+TABLE=(70,30,40);ORDER='strawberr|escargot|snail|pancake|salad|steak'
 META={'host':'the hotel manager','door':('Door sign: do not disturb, bath in progress','Do not disturb. Bath in progress. Strawberries yes, champagne also yes. Pretty Woman tonight.'),'show':('The hotel bill','The penthouse bill for one week: strawberries, a very long bath, a fork lesson, a necklace on loan and an opera by private jet, paid in full'),'place':('Brass room key place cards with a secret job','Six penthouse key tags to cut and fold, a round photo on the front and a secret job on the back'),'game':('Which fork?','Number the place setting from the manager\'s lesson, check it during the film, then pearls for the food'),'whole':'The Pretty Woman kit laid out flat: the do not disturb sign, the hotel bill, brass key tags, a which fork card and an opera ticket invite','inside':['A do not disturb sign for the door','The penthouse hotel bill, paid in full','A room key tag and a secret job for each guest','A which fork card each','An opera ticket invite for each guest\'s phone']}
 if __name__=='__main__':run(sys.modules[__name__])
