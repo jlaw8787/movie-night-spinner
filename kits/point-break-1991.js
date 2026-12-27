@@ -78,12 +78,14 @@ const zone=()=>up(`<div style="display:flex;justify-content:space-between;align-
   <div style="margin-top:16px;display:grid;grid-template-columns:330px 1fr;gap:30px"><div style="font-size:17px;line-height:1.36"><b>Three jumps each.</b> Score where the lolly lands, not the chute.<br><br><b>The Utah.</b> Drop yours without a parachute. If somebody catches it before it hits the floor, you both score 100.</div>
    <div style="${TYPE}font-size:16px;line-height:33px">${[1,2,3,4,5].map(()=>`<div style="display:flex;gap:10px"><span style="flex:1;border-bottom:1.5px solid ${INK};height:27px"></span><span>1 ___ 2 ___ 3 ___</span></div>`).join("")}</div></div>`,40);
 
-/* ---------- the mask ---------- */
-const mask=()=>up(`${img("mask.webp","Rubber mask of a grinning ex-president of nowhere in particular, with a bow tie","position:absolute;left:17px;top:6px;width:760px;height:894px;display:block")}
-  <div style="position:absolute;left:40px;right:40px;top:904px">${H1("The other ex-president")}
-  <div style="font-size:16px;margin-top:2px">Four of them did the banks. Nobody remembers this one, which is why he got away with it.</div>
-  <div style="margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:5px 32px;font-size:15.5px;line-height:1.28"><div><b>1.</b> Glue to thin card. Cut round the face and cut out the eyes. Keep the tie for your shirt.</div><div><b>2.</b> Punch the ears. Thread elastic through, or tape a skewer to the chin and hold it up.</div><div><b>3.</b> Whoever gets the last serve of anything has to wear it.</div><div><b>4.</b> While it's on, they speak only in campaign promises.</div></div>
-  <div style="margin-top:9px;font-size:14.5px;border-top:3px solid ${INK};padding-top:7px">Party prop. Take it off before you leave the house, and definitely before you go near a bank.</div></div>`);
+/* ---------- the dinner suit: a shirtfront to wear at the table ---------- */
+const suitPage=(f,alt)=>up(`${img(f,alt,"position:absolute;left:40px;top:14px;width:714px;height:800px;display:block")}
+  <div style="position:absolute;left:40px;right:40px;top:836px">${H1("The Ex-Presidents' dinner suit")}
+  <div style="font-size:17px;margin-top:4px">They dressed up for the bank. You can dress up for dinner. Print one each.</div>
+  <div style="margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:9px 32px;font-size:16.5px;line-height:1.34"><div><b>1.</b> Glue to thin card and cut round the suit, following the collar at the neck.</div><div><b>2.</b> Punch the two shoulder holes. Thread ribbon through and tie it loosely behind your neck.</div><div><b>3.</b> Take the last serve of anything and you have to stand up and thank the voters.</div><div><b>4.</b> When the robbers walk into a bank, anyone in a suit stays silent until they leave.</div></div>
+  <div style="margin-top:14px;font-size:15px;border-top:3px solid ${INK};padding-top:9px">Works as a bib. The subs have a lot of sauce.</div></div>`);
+const suit=()=>suitPage("tux.webp","Black dinner suit shirtfront to cut out and wear, with satin lapels, a bow tie, an orange pocket square and a Bodhi for president button");
+const suitLow=()=>suitPage("li-tux.webp","Line drawing of a dinner suit shirtfront to cut out and wear");
 
 /* ---------- place cards: the prop faces the table, the secret job faces the guest ---------- */
 function tent(ctx,name,i){
@@ -160,7 +162,7 @@ function flags(ctx){
    <div style="position:absolute;left:32px;top:503px;font-size:16px"><b>Board wax coasters.</b> Glue onto card. For glasses. Don't rub them on anything.</div>`;
   return side(html);
 }
-const buttons=()=>up(`<div style="text-align:center;${ANT}font-size:46px;line-height:1.1;letter-spacing:1px;color:${RED};padding-top:12px">Campaign buttons</div><div style="text-align:center;font-size:16px;margin-top:3px">Vote early. Vote for whoever has the best mask.</div>${img("buttons.webp","Fifteen glossy campaign buttons","position:absolute;left:0;top:92px;width:794px;height:1000px;display:block")}<div style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px">Sticker paper, or plain paper and double-sided tape. Shirts, hats, foreheads.</div>`);
+const buttons=()=>up(`<div style="text-align:center;${ANT}font-size:46px;line-height:1.1;letter-spacing:1px;color:${RED};padding-top:12px">Campaign buttons</div><div style="text-align:center;font-size:16px;margin-top:3px">Vote early. Vote for whoever has the best bow tie.</div>${img("buttons.webp","Fifteen glossy campaign buttons","position:absolute;left:0;top:92px;width:794px;height:1000px;display:block")}<div style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:14px">Sticker paper, or plain paper and double-sided tape. Shirts, hats, foreheads.</div>`);
 
 /* ---------- lobby stills: real film stills, each with a tiny credit. A still that won't load falls back to a prop close-up ---------- */
 const TMDB="https://image.tmdb.org/t/p/w1280";
@@ -194,7 +196,7 @@ function jobs(ctx){
   row(r2,"Surfing in the dark",K("snapper")?"Lights right down. Snapper on the table.":"Lights right down. Nobody talks.");
   row(r2,"Pappas wants lunch",(T("bags")?"Lunch bag. ":"")+(K("subs")?"Subs out, two at a time.":"Second helpings."));
   row(r2,"The skydive",T("chute")?"Pause it. Three jumps each.":"Arms out, everybody.");
-  row(r3,"The masks come on",T("bags")?"Mask bag. Start the timer.":T("mask")?"Pass the mask to whoever is last.":"Everyone sits very still.");
+  row(r3,"The masks come on",T("bags")?"Mask bag. Start the timer.":T("suit")?"Suits on. Nobody says a word.":"Everyone sits very still.");
   row(r3,"Johnny shoots the sky",T("bags")?"Sky bag. Warn the neighbours.":"Yell at the ceiling.");
   row(r3,"Any quiet bit",T("take")?"Someone pulls a note from the pile.":"Ask Johnny what he does for work.");
   row(r3,"No parachute",T("bags")?"Jump bag. Arms out.":"Hold on to the person next to you.");
@@ -207,7 +209,7 @@ function jobs(ctx){
     <div style="font-size:18.5px;margin-top:6px;line-height:1.35;width:640px">Watch the set, pick your moment, go. Nobody ever caught a wave by reading the whole page first.</div>
     ${H("Before they arrive")}${r1.map(R).join("")}${H("Once the film's on")}${r2.map(R).join("")}${H("When you see it")}${r3.map(R).join("")}
     <div style="margin-top:18px;display:grid;grid-template-columns:300px 1fr;gap:24px;font-size:16px;line-height:1.42"><div><div style="${SLAB}font-size:20px">The real order</div>1. The pool<br>2. The rescue<br>3. The raid<br>4. Lunch<br>5. The skydive<br>6. No parachute</div>
-     <div style="width:330px"><div style="${SLAB}font-size:20px">Keep an eye on</div>Johnny. He's asking a lot of questions.${T("mask")?" Whoever has the mask.":""}<div style="${HAND}font-size:34px;line-height:36px;color:${NAVY};transform:rotate(-3deg);margin-top:14px">"Vaya con Dios."</div></div></div></div>`,36);
+     <div style="width:330px"><div style="${SLAB}font-size:20px">Keep an eye on</div>Johnny. He's asking a lot of questions.${T("suit")?" Anyone in a suit.":""}<div style="${HAND}font-size:34px;line-height:36px;color:${NAVY};transform:rotate(-3deg);margin-top:14px">"Vaya con Dios."</div></div></div></div>`,36);
 }
 
 /* ---------- the phone invite: a board on the sand by the bonfire ---------- */
@@ -236,7 +238,7 @@ const PIECES=[
   {id:"chute",name:"The parachute and drop zone",group:"Main props",thumb:"s-chute.webp",pages:()=>[chute(),zone()]},
   {id:"place",name:"Place cards",group:"Main props",thumb:"s-place.webp",per:6,pages:place},
   {id:"bags",name:"Evidence bags",group:"Main props",thumb:"s-bags.webp",pages:c=>[bags(c)]},
-  {id:"mask",name:"The other ex-president mask",group:"Main props",thumb:"s-mask.webp",pages:()=>[mask()]},
+  {id:"suit",name:"The Ex-Presidents' dinner suit",group:"Main props",thumb:"s-tux.webp",pages:()=>[suit()],lowPages:()=>[suitLow()]},
   {id:"game",name:"Surf report game cards",group:"Extras",thumb:"s-game.webp",per:2,pages:game},
   {id:"flags",name:"Food flags, bottle wraps and wax coasters",group:"Extras",thumb:"s-flags.webp",pages:c=>[flags(c)]},
   {id:"buttons",name:"Fifteen campaign buttons",group:"Extras",thumb:"s-buttons.webp",pages:()=>[buttons()]},
@@ -258,13 +260,13 @@ window.SIGKITS[KEY]={
   key:KEY,base:A,url:U,
   fonts:"family=Alfa+Slab+One&family=Yellowtail&family=Special+Elite&family=Anton&family=Josefin+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Covered+By+Your+Grace",
   fontNames:["Alfa Slab One","Yellowtail","Special Elite","Anton","Josefin Sans","Covered By Your Grace"],
-  photo:U("whole-kit.webp"),photoAlt:"The whole Point Break kit laid out on the sand: beach shack door sign, four surfboards, a parachute, a rubber mask, place cards, evidence bags, board wax and campaign buttons",
-  inside:["A beach shack door sign","Four surfboards for the middle of the table","A parachute that works, and a drop zone to land it on","Place cards with a secret job each","Evidence bags to open when it happens","A mask of the other ex-president","Surf report game cards, food flags and board wax coasters","Fifteen campaign buttons","Lobby stills, awards, skydive passes and door hangers","The take: eight ninety second dares","The host's run sheet","A phone invite for each guest"],
+  photo:U("whole-kit.webp"),photoAlt:"The whole Point Break kit laid out on the sand: beach shack door sign, four surfboards, a parachute, a black tie shirtfront, place cards, evidence bags, board wax and campaign buttons",
+  inside:["A beach shack door sign","Four surfboards for the middle of the table","A parachute that works, and a drop zone to land it on","Place cards with a secret job each","Evidence bags to open when it happens","An Ex-Presidents' dinner suit to wear at the table","Surf report game cards, food flags and board wax coasters","Fifteen campaign buttons","Lobby stills, awards, skydive passes and door hangers","The take: eight ninety second dares","The host's run sheet","A phone invite for each guest"],
   groups:["Main props","Extras","Host"],quick:["place","game"],lowInk:true,
   pieces:PIECES,
   tips:[{when:"place",missing:"chute",text:"Roach packs the parachutes. Add them?"},
         {when:"game",missing:"buttons",text:"The surf reports win you a button. Add the buttons?"},
-        {when:"mask",missing:"bags",text:"The mask bag starts the ninety second swap. Add the evidence bags?"}],
+        {when:"suit",missing:"bags",text:"The mask bag starts the ninety second swap. Add the evidence bags?"}],
   cast:CAST.map(c=>c.full),
   invite:{draw:inviteDraw,w:1080,h:1920,bulbs:false},
   fit};

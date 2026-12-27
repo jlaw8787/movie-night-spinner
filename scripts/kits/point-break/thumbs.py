@@ -16,7 +16,7 @@ def sq(i,box=None,n='',s=320):
     if box:i=i.crop(box)
     k=s/max(i.size);i=i.resize((round(i.width*k),round(i.height*k)),Image.LANCZOS);i.save(D+f's-{n}.webp',quality=82,method=6)
 O=lambda f:Image.open(f'pg/t-{f}.png')
-sq(O('door0'),(16,14,778,776),'door');sq(O('boards0'),(170,0,960,790),'boards');sq(O('chute0'),(30,90,764,824),'chute');sq(O('mask0'),(62,60,732,730),'mask');sq(O('bags0'),(36,74,756,742),'bags')
+sq(O('door0'),(16,14,778,776),'door');sq(O('boards0'),(170,0,960,790),'boards');sq(O('chute0'),(30,90,764,824),'chute');sq(O('suit0'),(40,30,754,744),'tux');sq(O('bags0'),(36,74,756,742),'bags')
 c=Image.new('RGB',(646,646),'#d9b983')
 for k,(x,y) in enumerate(((8,40),(325,40),(8,245),(325,245),(8,450),(325,450))):c.paste(Image.open(f'pg/w-card{k}.png').convert('RGB').resize((313,156),Image.LANCZOS),(x,y))
 sq(c,None,'place');sq(O('game0'),(30,30,550,550),'game');sq(O('flags0'),(30,270,560,790),'flags');sq(O('buttons0'),(50,90,520,560),'buttons')

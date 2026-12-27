@@ -256,52 +256,50 @@ def evidence():
         sheet(wx,wy,ww,wh,.36,P,th=0,lift=lambda u,v:-.33*(max(abs(u-.5),abs(v-.5))*2)**6+.02*math.sin(u*9+v*5))
         rimframe(wx-3,wy-3,ww+6,wh+6,4,5,.0,.03,mat('#e4ddcb',.6),1)
     render('evidence')
-def face(w=560,h=760):
-    """a rubber ex-president of nobody in particular: height map and paint on one grid"""
-    nx,ny=561,761;X,Y=np.meshgrid(np.linspace(-1,1,nx),np.linspace(-1.36,1.36,ny))   # y down
-    G=lambda cx,cy,sx,sy,r=0:np.exp(-((((X-cx)*np.cos(r)+(Y-cy)*np.sin(r))/sx)**2+((-(X-cx)*np.sin(r)+(Y-cy)*np.cos(r))/sy)**2))
-    S=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1));A=np.abs(X)
-    M=lambda cx,cy,sx,sy,r=0:G(cx,cy,sx,sy,r)+G(-cx,cy,sx,sy,-r)
-    wid=.86-.13*S(.35,1.25,Y)-.10*S(-.6,-1.3,Y);q=(A/wid)**2.5+(np.abs(Y+.02)/1.27)**3.0
-    base=1.75*np.clip(1-q,0,1)**.46
-    z=base+.40*M(.345,-.36,.28,.10,.12)-.20*M(.37,-.17,.17,.10)+.13*M(.37,-.17,.13,.055)          # brow, socket, lid
-    z+=.42*G(0,.05,.075,.30)+.62*G(0,.29,.12,.115)+.30*M(.135,.335,.065,.06)-.10*M(.075,.405,.03,.018)                        # nose
-    z+=.32*M(.50,.24,.20,.20)+.14*M(.62,.62,.16,.22)                                             # cheeks, jowls
-    fold=M(.335,.46,.035,.22,.42);z-=.11*fold                                                     # smile lines
-    z-=.07*sum(np.exp(-((Y+.62+k*.085+.03*np.cos(X*5))/.014)**2)*S(.50,.2,A) for k in range(3))  # forehead lines
-    z-=.10*M(.64,-.15,.09,.016,-.5)+.10*M(.64,-.10,.09,.016,.1)+.09*M(.64,-.05,.08,.016,.6)      # crow's feet
-    my=.665-.42*X**2;mouth=np.clip(1-((X/.335)**2+((Y-my)/.105)**2),0,1);lip=np.exp(-((np.sqrt((X/.36)**2+((Y-my)/.135)**2)-1)/.15)**2)
-    z+=.15*lip;teeth=S(0,.22,mouth);z=z*(1-teeth)+teeth*(z-.10)
-    tx=(X/.092+.5)%1;ga=np.exp(-((np.minimum(tx,1-tx))/.07)**2)+np.exp(-((Y-my-.01)/.012)**2);z-=.055*np.clip(ga,0,1)*teeth
-    z+=.30*G(0,1.0,.20,.13)-.06*G(0,1.0,.018,.10)                                                 # chin
-    # hair: a high side-parted sweep
-    line=-.86+.16*X**2+.05*np.exp(-((X-.05)/.35)**2)-.11*np.exp(-((X-.36)/.05)**2);side=S(.66,.72,A+.10*np.sin(Y*3))*S(.10,-.05,Y);H=np.clip(S(line+.03,line-.03,Y)+side,0,1)*(q<1)
-    TH=np.arctan2(Y+.55,X-.36);comb=np.sin(TH*34+2.2*np.sin(Y*4+X*3))*.5+.38*np.sin(TH*83+3*np.sin(X*5));z+=H*(.24+.03*comb)+.24*G(-.22,-.92,.45,.17)*H-.10*np.exp(-((X-.36)/.022)**2)*H*(Y<-.7)
-    brow=np.clip(M(.35,-.385,.22,.042,.14)*1.7-.45,0,1);z+=brow*(.06+.02*np.sin((X*np.sign(X)*.8+Y)*150))
-    eye=(((A-.372)/.135)**2+((Y+.165)/.06)**2)<1   # about 60mm apart, 21mm wide at print size
-    col=lambda h:np.array(srgb(h)[:3]);C=np.ones((ny,nx,3))*col('#e3a37c')
-    mix=lambda C,c,a:C*(1-a[...,None])+col(c)*a[...,None]
-    C=mix(C,'#d4694f',.45*np.clip(M(.52,.27,.20,.17)+.6*G(0,.29,.10,.09),0,1));C=mix(C,'#a85f42',np.clip(.35*fold+.35*M(.37,-.17,.17,.09)+.8*M(.075,.405,.032,.02),0,.8));C=mix(C,'#b4483c',.85*np.clip(lip,0,1)*S(.62,.4,A));C=mix(C,'#f4efdf',teeth);C=mix(C,'#5b1a14',np.clip(ga*.8,0,.75)*teeth)
-    C=mix(C,'#4a2f1d',H);C=mix(C,'#7a5433',H*np.clip(comb*.6,0,.7));C=mix(C,'#3c2616',brow)
-    return X,Y,z,C,eye,q,w,h
-def putface(cx,cy,sc=1,z0=0,rot=0,step=2):
-    X,Y,z,C,eye,q,w,h=face();s=slice(None,None,step);X,Y,z,C,eye,q=X[s,s],Y[s,s],z[s,s],C[s,s],eye[s,s],q[s,s];ny,nx=X.shape
-    ok=(q<.995)&~eye;idx=-np.ones((ny,nx),int);idx[ok]=np.arange(ok.sum());k=2.8*sc
-    v=np.stack([X[ok]*k,-Y[ok]*k,z[ok]*sc],1);a=idx[:-1,:-1];b=idx[1:,:-1];c=idx[1:,1:];d=idx[:-1,1:];g=(a>=0)&(b>=0)&(c>=0)&(d>=0);fs=np.stack([a[g],b[g],c[g],d[g]],1)
-    me=bpy.data.meshes.new('f');me.from_pydata(v.tolist(),[],fs.tolist());at=me.color_attributes.new('Col','FLOAT_COLOR','POINT');cc=np.concatenate([C[ok],np.ones((ok.sum(),1))],1);at.data.foreach_set('color',cc.ravel())
-    m=mat('#e3a37c',.42,0,.25,bump=.18,bscale=20,bdist=.012,spec=.4);n=m.node_tree.nodes;b_=n['Principled BSDF'];va=n.new('ShaderNodeVertexColor');va.layer_name='Col';m.node_tree.links.new(va.outputs[0],b_.inputs['Base Color']);b_.inputs['Subsurface Weight'].default_value=.08
-    o=link(bpy.data.objects.new('f',me));o.location=(cx/100,-cy/100,z0);o.rotation_euler[2]=math.radians(-rot);finish(o,m)
-    e=cyl(0,0,1,0,.01,mat('#0b0a0a',.9),0);bpy.data.objects.remove(e);return o
-def mask():
-    reset(714,840,SM,SC*1.1)
-    putface(357,404,1.02,.0,0,1 if SC>1 else 2)
-    for s in(-1,1):   # ears with the elastic holes in them
-        x=357+s*262
-        def ear(u,v,s=s):
-            a=u*2*math.pi;r=v;return s*(r*30*math.cos(a)+6*math.sin(a)*r),r*66*math.sin(a),.34+.16*r**3-.16*r**8*1.2
-        grid(x,372,ear,40,16,mat('#dc9a74',.42,0,.25,spec=.4))
-        cyl(x+s*8,372,7,.40,.46,mat('#0b0a0a',.9),0);lathe([(7,.47),(9,.50),(12,.48),(12.5,.40)],x+s*8,372,CHROME(),40)
-    bow(357,800,150,.1);render('mask')
+def tuxedo(cx,cy,sc=1,z=0,rot=0):
+    """a dinner suit shirtfront, 714 x 840 about its middle: wool, satin lapels, pleated shirt, bow tie"""
+    def build():
+        C=lambda P,n=8:[(x/100,-y/100) for x,y in smooth(P,n)]
+        flip=lambda P:[(-x,y) for x,y in reversed(P)]
+        neck=lambda x:-318+58*(1-min(1,abs(x)/112)**2)**.5 if abs(x)<112 else -318+.55*(abs(x)-112)
+        wool=mat('#2a2d36',.85,0,0,bump=.55,bscale=34,bdist=.012,spec=.22,var=.12,varscale=2);sat=mat('#0b0c0f',.24,0,.5,bump=.10,bscale=2.4,bdist=.03,stretch=(1,4,1),spec=.5)
+        cot=mat('#f7f5ee',.8,0,bump=.18,bscale=40,bdist=.006,spec=.2);ED=mat('#ffffff',.62,bump=.1,bscale=40,bdist=.006)
+        # shirt: a flat placket with knife pleats running down each side
+        def shirt(u,v):
+            x=(u*2-1)*176;y0=neck(x)+6;y=y0+(330-y0)*v;a=abs(x)
+            zz=.13 if a<17 else .06+.055*(((a-17)/17.5)%1)**.6 if a<150 else .06
+            return x,y,zz
+        grid(0,0,shirt,352,40,cot)
+        for y in(-150,-62,26,114):
+            lathe([(0,.235),(5.5,.23),(8,.20),(8.6,.15),(8.6,.12)],0,y,mat('#0d0e10',.12,0,1),40);lathe([(8.4,.15),(10,.19),(11.4,.17),(11.8,.12)],0,y,mat('#d9b04a',.25,.8,.3),40)
+        # jacket, one side then the other, wearer's left over right
+        half=[(-118,-316),(-190,-292),(-272,-256),(-318,-206),(-330,-120),(-318,40),(-322,220),(-332,392),(-170,408),(22,412),(24,300),(4,214),(-52,40),(-104,-150),(-126,-262)]
+        lap=[(-108,-318),(-150,-306),(-176,-262),(-190,-196),(-172,-178),(-252,-196),(-236,-120),(-190,10),(-112,130),(-2,216),(-50,40),(-98,-150),(-116,-262)]
+        sh=lambda P:[(x/100,-y/100) for x,y in P]
+        def corner(P,sharp,n=7):   # smooth, but keep the tailored points sharp
+            out=[];N=len(P)
+            for k in range(N):
+                a,b,c,d=P[k-1],P[k],P[(k+1)%N],P[(k+2)%N]
+                if k in sharp:a=b
+                if (k+1)%N in sharp:d=c
+                for q in range(n):
+                    t=q/n;out.append(tuple(.5*(2*b[m]+(-a[m]+c[m])*t+(2*a[m]-5*b[m]+4*c[m]-d[m])*t*t+(-a[m]+3*b[m]-3*c[m]+d[m])*t**3) for m in(0,1)))
+            return out
+        for side,z0 in((1,0),(-1,.07)):
+            f=(lambda P:P) if side==1 else flip
+            hole=[(side*(-236+7*math.cos(a*math.pi/12))/100,(250-0+7*math.sin(a*math.pi/12))/100) for a in range(24)]
+            outline(sh(f(corner(half,{0,7,9,10}))),.0,.19+z0,wool,4,holes=(hole,))
+            outline(sh(f(corner(lap,{0,4,5,9,}))),.17+z0,.30+z0,sat,6)
+            lathe([(7,.21+z0),(9,.25+z0),(12,.23+z0),(12.5,.15+z0)],side*-236,-250,CHROME('#d9b04a'),40)
+        # wing collar, tie, breast pocket and front button
+        for q in(1,-1):outline(sh([(q*x,y) for x,y in((4,-258),(58,-272),(108,-318),(116,-262),(66,-176),(34,-214),(4,-222))][::q]),.20,.31,ED,4)
+        lathe([(0,.40),(13,.39),(16,.36),(17,.27)],14,262,mat('#0d0e10',.2,0,.8),48)
+        for k,(a,b,h) in enumerate(((232,34,40),(254,38,54),(276,34,42))):outline(sh([(a-20,16),(a-2,16-h),(a+24,14)]),.27+.02*k,.31+.02*k,mat(('#ff7a26','#e8590f','#ff8a3a')[k],.4,0,.2,bump=.15,bscale=5),2)
+        box(204,8,104,22,.26,.35,wool,4,rot=-5)
+    os_=newobjs(build);t=bow(0,-240,186,.31);b=button(-172,-66,37,'b0',.31,-8);e=group([o for o in os_ if o.parent is None]+[t,b])
+    e.scale=(sc,sc,sc);e.location=(cx/100,-cy/100,z);e.rotation_euler[2]=math.radians(-rot);return e
+def tux():
+    reset(714,800,SM,SC*1.1);tuxedo(357,376);render('tux')
 def buttons():
     reset(794,1000,SM,SC)
     for i in range(15):button(157+(i%3)*240,102+(i//3)*199,92,'b%d'%i,.1)
@@ -403,14 +401,14 @@ def whole():
     sheet(24,280,500,707,.13,G('w-door0.png'),rot=-3.5,curl=.05)
     sheet(590,130,560,560,.02,mat('#fff',.65,img=bl.O+'out/chute.png',alpha=True,bump=.2,bscale=20,bdist=.01),rot=9,th=0,lift=lambda u,v:.42*max(0,1-((u-.5)**2+(v-.5)**2)*4)**.6)
     sheet(780,1010,392,554,.03,G('w-game0.png'),rot=5,curl=.07);sheet(130,-150,370,523,.01,G('w-jobs0.png'),rot=5,curl=.02)
-    putface(985,880,.60,.10,8,2);bow(955,1078,130,.25,rot=6)
+    tuxedo(975,900,.60,.12,7)
     for i,(x,y,r) in enumerate(((150,1130,-20),(330,1110,-7),(505,1120,7))):board(x,y,150,520,f'bd{(0,1,3)[i]}',r,.20+.02*i)
     for i,(x,y,r) in enumerate(((560,690,5),(640,1120,-4),(610,1255,5),(20,1370,-5),(270,1385,4),(530,1390,-4))):sheet(x,y,240,120,.14+.01*i,mat('#fff',.5,0,.2,img=P+f'w-card{i}.png'),rot=r,th=.02)
     for x,y,rr,f in((600,850,-7,'w-bag0.png'),):sheet(x,y,205,191,.12,mat('#fff',.85,img=P+f,bump=.3,bscale=8,bdist=.012),rot=rr,curl=.05)
     for x,y,a,r in((1125,690,'wx2',10),(600,60,'wx1',-12),(1130,1150,'wx3',8)):puck(x,y,56,a,.06,r)
     for x,y,r,b,ro in((565,330,40,'b0',-8),(1130,190,42,'b3',10),(860,725,40,'b9',-6),(60,60,40,'b2',8),(780,60,38,'b7',-10),(960,1440,40,'b5',-6),(590,1075,36,'b14',9),(1000,60,38,'b6',6)):button(x,y,r,b,.1,ro)
     render('whole')
-ALL=dict(door=door,boards=boards,under=lambda:boards(True),chute=chute,zone=zone,cards=cards,evidence=evidence,mask=mask,buttons=buttons,flags=flags,awards=awards,hangers=hangers,take=take,papers=papers,invite=invite,closeups=closeups)   # whole() runs after thumbs.py shots
+ALL=dict(door=door,boards=boards,under=lambda:boards(True),chute=chute,zone=zone,cards=cards,evidence=evidence,tux=tux,buttons=buttons,flags=flags,awards=awards,hangers=hangers,take=take,papers=papers,invite=invite,closeups=closeups)   # whole() runs after thumbs.py shots
 if __name__=='__main__':
     for k in (sys.argv[1:] or ALL):
         try:dict(ALL,whole=whole)[k]()

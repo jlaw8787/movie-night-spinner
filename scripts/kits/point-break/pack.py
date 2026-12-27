@@ -7,7 +7,7 @@ D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../assets/kits/
 def flat(n):
     i=Image.open(f'out/{n}.png').convert('RGBA');b=Image.new('RGBA',i.size,'white');b.alpha_composite(i);return b.convert('RGB')
 def sv(i,n,q=86):i.save(D+n+'.webp',quality=q,method=6)
-SZ={'door':(1588,2246),'awards':(1588,2246),'hangers':(1588,2246),'boards':(2246,1588),'boards-under':(2246,1588),'flags':(2246,1588),'chute':(1571,1571),'zone':(1571,1571),'mask':(1571,1848),'evidence':(1643,1537),'take':(1571,2121),'buttons':(1588,2000),'report':(1040,1468)}
+SZ={'door':(1588,2246),'awards':(1588,2246),'hangers':(1588,2246),'boards':(2246,1588),'boards-under':(2246,1588),'flags':(2246,1588),'chute':(1571,1571),'zone':(1571,1571),'tux':(1571,1760),'evidence':(1643,1537),'take':(1571,2121),'buttons':(1588,2000),'report':(1040,1468)}
 if __name__=='__main__':
     for n,s in SZ.items():i=flat(n);sv(i.resize(s,Image.LANCZOS) if i.size!=s else i,n)
     # plain paper: even out the lamp so it prints clean
@@ -19,5 +19,5 @@ if __name__=='__main__':
         x,y=(j%2)*333,(j//2)*176;sv(c.crop((round(x*k)+1,round(y*k)+1,round((x+313)*k)-1,round((y+156)*k)-1)).resize((1252,624),Image.LANCZOS),f'card-{j}')
     sv(flat('invite').resize((1080,1920),Image.LANCZOS),'invite-bg',84)
     for n in('board','fire','buttons','wax'):sv(flat('close-'+n).resize((876,990),Image.LANCZOS),'close-'+n,84)
-    sv(Image.open('tex/li-boards.png').convert('RGB'),'li-boards',84)
+    sv(Image.open('tex/li-boards.png').convert('RGB'),'li-boards',84);sv(Image.open('tex/li-tux.png').convert('RGB'),'li-tux',84)
     print(sum(os.path.getsize(D+f) for f in os.listdir(D))//1024,'KB')
