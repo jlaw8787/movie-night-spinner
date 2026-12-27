@@ -21,6 +21,9 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Batch three games (28 Dec): two player dig grid, hide the Ark and snakes (Raiders), drop a coin on the trench target eyes shut (Star Wars), sealed offers for six prizes with 20 favours (Godfather), maths quiz where each card holds the other's answers (Mean Girls), three banned words for your partner (Elf), dots and boxes (Gremlins), count down to day 29 taking one to three (Terminator 2), score all 15 rounds like a judge (Rocky), five word ladders (Willy Wonka).
 - Batch three place cards: map card with red travel line (Raiders), passage ticket with stub (Star Wars), wedding envelope with wax seal (Godfather), pink nice book page (Mean Girls), candy stripe nice list (Elf), pet carrier box with bars (Gremlins), red target found scan with corner brackets (Terminator 2), round card one to six (Rocky), golden ticket (Wonka). Food scores: golden idols, lightsabers, oranges, candy canes, syrup bottles, popcorn buckets, sunglasses, gloves, gobstoppers.
 - Batch three invites: museum opening, hologram recording, wedding invitation, candy cane gram, snow globe, Christmas card, cassette tape, gym membership card, chocolate bar wrapper.
+- Batch four games (28 Dec): guess your partner's sorting hat answers (Harry Potter), a ring hidden at the table, spot the bearer by their tells (Fellowship), eight anagrams with clues, answers upside down (Silence of the Lambs), Mother says, with twelve cabins to shade (Psycho), explain yourself: pick who to stop and argue it, the table votes (Men in Black), first clean shot: lowest number nobody else picked (Independence Day), count round the table, mambo on every three (Dirty Dancing), whatever, as if, totally: a hand game for two (Clueless), the stare down (Kill Bill).
+- Batch four place cards: collectable wizard card (Harry Potter), elven leaf brooch with the photo cut in a leaf (Fellowship), case file with a paperclip (Lambs), mounted specimen with a brass plate (Psycho), black sunglasses with the photo in one lens (Men in Black), dog tag (Independence Day), dance card with its pencil (Dirty Dancing), teen magazine cover (Clueless), wooden sushi bar menu slat (Kill Bill). Food scores: snitches, mushrooms, fava beans, stuffed birds, worms, jets, watermelon slices, shopping bags, sushi.
+- Batch four invites: owl post parcel tag, firework wrapper, meal tray card, do not disturb door hanger, plain white card on black, Fourth of July barbecue flyer, resort matchbook, school report card, boarding pass.
 - Invites so far: lane booking, postcard, black tie, small ad, calendar page, time circuit dial, tour ticket, delivery docket, map scrap, memo, note from a parent, hotel registration, drive-in ticket, sealed letter.
 - Look at every still full size and check WHO is in it before naming anyone. Ghostbusters 25 is Ray, not Egon.
 - Made-up lines never in quote marks. No official logos drawn (one that is in a still is fine).
@@ -64,3 +67,14 @@ Lebowski 1, 2, 4, 9, 14, 21, 28 to 30, 50, 77 to 83. Jaws 0 to 5, 9, 10, 12, 14 
 - A character without a still that is certainly theirs gets an object or a place, or the seat goes to a thing (The Clock, The Maze, The Dance Floor).
 - No song lyrics anywhere, musicals included.
 - Not what they look like: Princess Bride 57 is Buttercup on a balcony, not Miracle Max's hut. Back to the Future 93 has the Doc on the clock. Grease 5, 9 and 20: not certain who is in the white dress.
+
+## Stills from batch four (posters, promo art, posed or behind the scenes: do not use)
+
+- Fellowship: 0 and 44 (posed hobbits), 83 and 84 (Bag End, painted look), and the list in docs/HANDOFF.md. Boromir and Gimli are both in still 24.
+- The Silence of the Lambs: 0, 4, 7, 12, 20, 21, 40, 42 to 46, 52 to 54, 80, 89, 91 to 99 (posters and art), 41, 68 to 72, 79 (publicity). Gore and nudity left out on purpose: 6, 10, 29 to 31, 58, 60, 61.
+- Psycho: 4, 8, 9, 12, 13, 112, 132 to 139 (posters), 21, 101, 102 (Hitchcock), 14, 16, 24 to 28, 38 (publicity), 23 (retouched). Shower and death frames left out on purpose.
+- Men in Black: 0, 1, 6, 9, 10, 12, 13, 15 to 18, 21 to 25, 27, 28, 66, 69, 71 to 85 (posters and publicity), 7, 14, 56, 63 (posed). Not certain who the man in white is in 58.
+- Independence Day: 0 to 5, 7, 8, 13, 22, 53, 54, 58, 63 to 72 (posters and art). 47 is not Julius; Julius is 41.
+- Dirty Dancing: 2, 4, 27, 54 to 66 (posters), 0, 63, 64 (promo). 7, 15, 25, 34, 43, 49 left out on purpose. Not certain 30 is Stan.
+- Clueless: 1, 2, 11, 30, 41, 42, 44 to 47, 54 to 72 (posters), 10, 14, 35, 64 (posed). 19 and 23 are Christian, not Elton.
+- Kill Bill: Vol. 1: 4, 6, 9, 13, 16, 18, 19, 26, 29, 33, 61, 132, 133, 140 to 146 (posters), 24 (art). Gore left out on purpose: 36, 38, 60, 111. Sofie Fatale is still 23 right.
