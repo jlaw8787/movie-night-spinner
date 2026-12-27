@@ -67,6 +67,72 @@ Josh lifted the hold on 27 Dec and asked for the layout set and five trial kits,
 - Napoleon Dynamite: 0, 1, 2, 4, 8, 74 to 82 (posed and posters), 56 (credits), 77. Not certain 20 is Uncle Rico, so he has no seat.
 - Christmas Vacation: 0, 1, 4 to 6, 10, 11, 20, 21 (fan art), 35, 36 (animated titles), 75 to 83. 61 and 73 look posed. Aunt Bethany not used, not certain which still.
 
+## The next 50 (picked 28 Dec 2026, Josh said "Next 50 kits"). Beta only until Josh says deploy.
+
+Picked from the 1,000 for crowd-pleasers, 70s to 2000s, comedy, action and family, with enough real stills. Each line: script name, showpiece, then the planned game, place card, food score and invite. A planned idea can change if a fact in it turns out wrong; the doc is updated after each batch with what was built.
+
+Batch six (wip/kits-batch6)
+- coming, Coming to America (1988): McDowell's new staff handbook page. Barbershop debate, pick a side, score with the majority. Crown place card. Crowns. Royal proclamation invite.
+- bhc, Beverly Hills Cop (1984): a Beverly Hills police complaint form about Axel Foley. Spot the difference, Detroit and Beverly Hills. Badge wallet place card. Bananas. Parking ticket invite.
+- blues, The Blues Brothers (1980): Bob's Country Bunker bar tab. The order: add a dish and repeat the whole order. Licence plate place card. Slices of dry white toast. Church bulletin invite.
+- ace, Ace Ventura: Pet Detective (1994): missing dolphin poster for Snowflake. Logic grid: whose pet is whose. Bone shaped pet tag. Paw prints. Landlord's no pets notice invite.
+- big, Big (1988): the Zoltar fortune card. Wishes: everyone writes a wish, guess who wrote it. Toy shop price tag. Baby corn. Carnival prize tag invite.
+- wayne, Wayne's World (1992): the cable access show running sheet. Categories with one letter. VHS tape spine. Donuts. TV guide listing invite.
+- stand, Stand by Me (1986): the boys' supply list and pooled coins. Would you rather, campfire edition. Treehouse sign. Pine trees. Treehouse password slip invite.
+- ptaa, Planes, Trains and Automobiles (1987): the car rental agreement. Quick draw, travel words. Motel room door. Shower curtain rings. Car hire key tag invite.
+- anchor, Anchorman (2004): the evening news running order. Fill in the blank headlines. Teleprompter screen. Microphones. Weather report card invite.
+
+Batch seven (wip/kits-batch7)
+- toystory, Toy Story (1995): Pizza Planet kids' placemat. Moving day: study the toys, fold, list them. Boot sole with the name written on it. Little green aliens. Birthday party invite.
+- shrek, Shrek (2001): Lord Farquaad's eviction notice to fairy tale creatures. Twenty questions, fairy tale characters. Onion cut in half. Onions. Scroll invite.
+- nemo, Finding Nemo (2003): the Tank Gang's escape plan. Speak whale: guess the stretched out word. Seashell. Sea turtles. Dentist's appointment reminder for 42 Wallaby Way, Sydney.
+- monsters, Monsters, Inc. (2001): the scare floor leaderboard. Push your luck dice, fill the scream canister. Closet door. Scream canisters. Sushi restaurant booking invite.
+- lionking, The Lion King (1994): Timon and Pumbaa's bug menu. Knockout quiz, last one standing. Rock ledge. Grubs. Birth announcement invite.
+- doubtfire, Mrs. Doubtfire (1993): the nanny job ad and her application. Describe it without saying it. Apron. Teacups. Tea party card invite.
+- sandlot, The Sandlot (1993): the plan to get the ball back from the Beast. Dice baseball, nine innings. Baseball glove. S'mores. Ticket stub invite.
+- jumanji, Jumanji (1995): Brantford missing boy notice for Alan Parrish, 1969. A jungle board game with dice. Game token. Jungle drums. Parrish Shoes pay slip invite.
+- ratatouille, Ratatouille (2007): Anton Ego's review. Anyone can cook: build a dish from three random ingredients. Chef's hat. Cheese wedges. Gusteau's reservation card invite.
+
+Batch eight (wip/kits-batch8)
+- crusade, Indiana Jones and the Last Crusade (1989): Henry Jones's grail diary page. The stepping stones: spell the word, step only on its letters. Library card. Grails. Zeppelin ticket invite.
+- pirates, Pirates of the Caribbean (2003): the Port Royal harbourmaster's mooring notice. Bluff with coins hidden in hands. Compass. Compasses. Message in a bottle invite.
+- gladiator, Gladiator (2000): the games programme for the Colosseum. Food bracket, pick the winners. Wax tablet. Laurel wreaths. Entry token invite.
+- lethal, Lethal Weapon (1987): Riggs's police psych evaluation. Guess the year. Birthday cake. Police badges. Murtaugh's 50th birthday invite.
+- oceans, Ocean's Eleven (2001): the crew's job sheet. Higher or lower. Casino chip. Poker chips. Comp voucher invite.
+- wick, John Wick (2014): the Continental's house rules card. Wink murder. Gold coin. Dog bones. Tailor's fitting card invite.
+- spidey, Spider-Man (2002): Peter Parker's photo invoice to the Daily Bugle. Caption contest. Press pass. Webs. Photo assignment slip invite.
+- batman, Batman (1989): the Smilex warning label. Bad jokes: if anyone smiles you score. Utility belt pouch. Bats. Gotham 200th anniversary parade notice invite.
+- fifth, The Fifth Element (1997): the Fhloston Paradise prize letter. Rock, paper, scissors with four elements. Multipass. Stones. Flying noodle boat menu invite.
+
+Batch nine (wip/kits-batch9)
+- stepbros, Step Brothers (2008): the Prestige Worldwide business plan. Six things in common in two minutes. Drum kit. Bunk beds. Catalina Wine Mixer invite.
+- superbad, Superbad (2007): the party shopping list. Hangman, party words. Locker door. Red cups. Note in a locker invite.
+- hangover, The Hangover (2009): the morning after checklist. Twenty-one against the house. Hotel wristband. Tigers. Wedding chapel card invite.
+- zoolander, Zoolander (2001): the brochure for the Center for Kids Who Can't Read Good. Pull a face, the table names it. Model's comp card. Orange mocha frappuccinos. Day spa voucher invite.
+- sor, School of Rock (2003): the band roles chart on the blackboard. Clap it back, the pattern grows. Gold star. Guitar picks. Field trip permission slip invite.
+- dodgeball, Dodgeball (2004): the tournament entry form. The hot seat, dodge three questions. Dodgeball. Wrenches. Tournament ticket invite.
+- hotfuzz, Hot Fuzz (2007): Sandford's Village of the Year entry form. Incident report: fill in a crime, the table names the culprit. Police notebook page. Swans. Village fete programme invite.
+- shaun, Shaun of the Dead (2004): The Winchester's bar tab. Pub quiz. Beer mat. Cricket bats. Note on the fridge invite.
+- mtp, Meet the Parents (2000): the lie detector report. Dream job: guess your partner's in three tries. Cat collar tag. Cats. Wedding RSVP invite.
+
+Batch ten (wip/kits-batch10)
+- whms, When Harry Met Sally (1989): the deli order docket. Rank ten foods, compare with your partner. Deli ticket number. Pecan pies. New Year's Eve party invite.
+- notting, Notting Hill (1999): the travel bookshop receipt. The last brownie: saddest story wins it. Blue door. Brownies. Press junket schedule invite.
+- legally, Legally Blonde (2001): Elle's Harvard application on pink paper. Objection: argue, object, the judge rules. Pink business card. Chihuahuas. Sorority invitation.
+- prada, The Devil Wears Prada (2006): Miranda's errands list. Real paint colour name or made up. Coffee cup sleeve. Stilettos. Garment rack tag invite.
+- karate, The Karate Kid (1984): Mr Miyagi's chores list. Crane stance: answer questions on one leg. Headband. Bonsai trees. Tournament entry slip invite.
+- footloose, Footloose (1984): the town ordinance on dancing. Six steps: link two films through their actors. Tractor. Dancing shoes. Prom ticket invite.
+- shawshank, The Shawshank Redemption (1994): Andy's letters asking for library money. Contraband: a trading game. Prison number card. Rock hammers. Prison library card invite.
+- croc, Crocodile Dundee (1986): the Walkabout Creek pub tab. Bush fact or bluff. Hat band with crocodile teeth. Crocodiles. Newspaper clipping invite.
+- xmasstory, A Christmas Story (1983): Ralphie's theme, marked. Dare ladder. Leg lamp. Leg lamps. Secret decoder message invite.
+
+Batch eleven, five kits (wip/kits-batch11)
+- spaceballs, Spaceballs (1987): the canned air label. Guess the combination, five digits. Helmet. Cans of air. Merchandise price tag invite.
+- galaxy, Galaxy Quest (1999): the fan convention schedule. Find someone who. Fan club badge. Ray guns. Fan club newsletter invite.
+- billted, Bill and Ted's Excellent Adventure (1989): the history report marking sheet. Excellent or bogus: history true or false. Phone booth. Air guitars. Phone booth dial card invite.
+- tmnt, Teenage Mutant Ninja Turtles (1990): the pizza order docket for the sewer. Sneak up: grandmother's footsteps. Mask strip. Throwing stars. Pizza box lid invite.
+- chef, Chef (2014): the El Jefe food truck menu. Twelve word review, guess the dish. Knife roll. Cuban sandwiches. Food truck order ticket invite.
+
 ## Size
 About 2.6 MB a film (Jaws 3.1, for the extra bingo cards). Hosting is about 1 GB, the site about 420 MB, so 100 more kits fit. Stop and think again at 100.
 
