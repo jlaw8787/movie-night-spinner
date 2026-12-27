@@ -101,6 +101,14 @@ class Page:
         s.place(np.clip(P,0,1)*255,np.ones((hh,ww),np.float32),cx,cy,rot)
         for k,(u,v,r) in enumerate(tapes):
             an=np.radians(-rot);dx,dy=u*ww/2,v*hh/2;s.tape(cx+dx*np.cos(an)-dy*np.sin(an),cy+dx*np.sin(an)+dy*np.cos(an),r,seed+k)
+    def cut(s,i,crop,w,h,cx,cy,mask,rot=0,gain=1.,sat=.9,credit=False,shadow=0):
+        """a still in any shape. mask(d,w,h) draws the shape in white"""
+        m=Image.new('L',(w*2,h*2),0);mask(ImageDraw.Draw(m),w*2,h*2);A=np.asarray(m.resize((w,h),Image.LANCZOS),np.float32)/255;s.place(s.still(i,crop,w,h,gain,int(cx+cy)%991+3,sat,credit),A,cx,cy,rot,shadow)
+    def cut_dot(s,x,y,r,fill,edge=TONER,w=6):
+        """a round spot with an outline, for scores"""
+        if not s.low:s.draw(lambda d:d.ellipse((x-r,y-r,x+r,y+r),fill=255),fill,1.)
+        else:q=s.C[int(y-r):int(y+r),int(x-r):int(x+r)];yy,xx=np.mgrid[0:q.shape[0],0:q.shape[1]];q[np.hypot(xx-r,yy-r)<r]=250
+        s.draw(lambda d:d.ellipse((x-r,y-r,x+r,y+r),outline=255,width=w),edge)
     def bleed(s,i,crop,x,y,w,h,gain=1.,sat=.95,credit=True):
         """a still printed straight onto the sheet"""
         a=s.still(i,crop,int(w),int(h),gain,int(x+y)%997+7,sat,credit,.035);s.C[int(y):int(y+h),int(x):int(x+w)]=a*(1+s.g[int(y):int(y+h),int(x):int(x+w)]*.3)[...,None]

@@ -2876,3 +2876,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - 41 tests and check-ripple pass. check-kits passes on beta (reel-dinner-beta 1e3a0c1). Beta's noindex and empty sw.js left as they were. Live is still main f8a5f7c9.
 - TO DEPLOY on Josh's word: this branch sits straight on main plus notes. Fast-forward main to it, then Publish site. WEEK_PICK is not changed: nothing after 11 January. Suggested: Point Break 18 January, Groundhog Day 1 February.
 - Not test printed. No paper kit has been.
+
+## 27 Dec, late night: batch one, nine kits (branch wip/kits-batch1 off wip/kits-trial, on beta, NOT on live)
+
+- Back to the Future (front page), Jurassic Park (clawed visitor map), Home Alone (crayon dinner plan), The Goonies (map to the fridge), Die Hard (vault blueprint), Ferris Bueller (attendance printout), The Shining (typed page), Grease (yearbook page), The Princess Bride (storybook page). Five pieces each, 8 A4 pages for seven guests, about 2.5 MB each.
+- WAITING ON JOSH. Not deployed. Built with no actor's face in any still: see the end of docs/KITS-IN-BULK.md. He was told at the start of the batch.
+- 41 tests and check-ripple pass. check-kits passes on all nine.
+- TO DEPLOY on Josh's word: this branch sits straight on main f8a5f7c9 plus the five trial kits and notes, so deploying it puts all fourteen live. WEEK_PICK is not changed: nothing after 11 January. Suggested: Point Break 18 January, Groundhog Day 1 February.
+- Not test printed. No paper kit has been.
+- 36 films to go in the plan, in batches of nine, a new chat for each.

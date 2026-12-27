@@ -68,7 +68,7 @@ function place(ctx,k){
     out.push(up(h))}
   return out}
 /* the two dishes to score: the film's mains first, then whatever else is being cooked, by the name they have after the diet swaps */
-function scored(ctx){const d=(ctx.dishes||[]).filter(x=>x.kept),q=SPEC.order.map(s=>new RegExp(s,"i")),on=[...new Set([...q.map(r=>d.find(x=>r.test(x.raw))).filter(Boolean),...d])].map(x=>x.name.split(",")[0]);
+function scored(ctx){const d=(ctx.dishes||[]).filter(x=>x.kept),q=SPEC.order.map(s=>new RegExp(s,"i")),on=[...new Set([...q.map(r=>d.find(x=>r.test(x.raw))).filter(Boolean),...d])].map(x=>x.name.split(/,| \(/)[0]);
   return [on[0]||"Dinner",on[1]||"Company"]}
 const game=(ctx,k)=>{const t=scored(ctx),D=SPEC.dish;return Array.from({length:Math.ceil(guests(ctx)/2)},(_,n)=>{const v=n%SPEC.games;
   return side(pic("game"+(v?v+1:"")+k,SPEC.alt.game,1123,794)+[0,1].map(i=>live("rate",{t,i},GX[i]+D.x-10,GY+D.y[0]-60,D.w+30,D.y[1]-D.y[0]+90,t.join(". "))).join(""))})};
