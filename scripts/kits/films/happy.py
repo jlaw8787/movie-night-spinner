@@ -49,7 +49,7 @@ def show(low):
         q.text(1050,150,'TOUR CHAMPIONSHIP','Graduate',110,q.on(WHITE,TONER),'ms',1900);q.text(1050,225,'OFFICIAL SCORECARD. PLAYER: H. GILMORE. CADDY: OTTO','BarlowCondensed-Bold',48,q.on(GOLD,TONER),'ms',1900)
         P=[4,4,3,5,4,4,3,5,4,4,4,3,5,4,4,3,5,4];Y=[410,380,170,540,400,420,190,560,390,410,380,160,530,400,420,180,560,450]
         H=[2,3,6,4,3,7,2,3,5,3,9,2,4,5,6,1,3,2]
-        N={1:'drove the green',3:'six putts. had words with the ball',6:'seven. had words with a fan',8:'eagle. the crowd went nuts',11:'nine. do not ask',12:'gallery chanting my name',14:'got hit by a car. kept going',16:'happy place. one putt',18:'tv tower fell over. used it'}
+        N={1:'drove the green',3:'six putts. had words with the ball',6:'seven. had words with a fan',8:'eagle. the crowd went nuts',11:'nine. do not ask',12:'gallery chanting my name',14:'got hit by a car. kept going',16:'went to my happy place. ace',18:'tv tower fell over. used it'}
         x0=60;cw=[130,150,130,170,1460];hd=['HOLE','YARDS','PAR','SCORE','NOTES']
         X=[x0];[X.append(X[-1]+w) for w in cw]
         y=320
