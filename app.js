@@ -5962,7 +5962,7 @@ function openKit(){
   let names=[],kit=null,st=null,plan=[];const count=()=>names.length||Math.min(60,PLAN.guests||USUAL||4);
   const o=document.createElement("dialog");o.className="counter kit";o.setAttribute("aria-label","Table kit: "+f.title);
   o.innerHTML=`<div class="kit-box"><p class="rate-k">Table kit</p><h3>${ESC(f.title)}</h3><div class="kit-top"></div>
-   <label class="kit-names">Guest names for the place cards <small>(one per line, or leave blank to write them in)</small><textarea rows="4" placeholder="Sam&#10;Jordan&#10;Alex"></textarea></label>
+   <label class="kit-names">Guest names for the place cards <small>(one per line, or leave blank to write them in)</small><textarea rows="3" placeholder="Sam&#10;Jordan&#10;Alex"></textarea></label>
    <div class="kit-short" role="group" aria-label="Shortcuts"></div><div class="kit-list"></div><p class="kit-tip" role="status" aria-live="polite"></p><div class="kit-inv"></div>
    <p class="kit-msg" role="status"></p>
    <div class="kit-bar"><p class="kit-count" aria-live="polite"></p><div class="acts"><button type="button" class="go" data-a="pdf">Save PDF</button><button type="button" data-a="print">Print</button></div></div></div>`;

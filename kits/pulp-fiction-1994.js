@@ -53,7 +53,7 @@ function door(ctx){
 function doorLow(ctx){
   const bulb=`<div style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffffff 0 18%,#fff3b8 34%,#ffd75a 62%,#e7a51c);border:2px solid #151515;box-shadow:0 0 0 4px rgba(255,214,90,.22),0 0 9px 5px rgba(255,214,90,.28)"></div>`;
   const row=`<div style="display:flex;justify-content:space-between;width:640px">${bulb.repeat(17)}</div>`;
-  const chk=`<div style="width:100%;height:30px;flex:none;background:repeating-conic-gradient(#151515 0% 25%,#ffffff 0% 50%) 0 0/30px 30px"></div>`;
+  const chk=img("li-checker.webp","","width:706px;height:30px;flex:none;display:block;object-fit:cover;object-position:left top");
   const t=ctx.time;
   const doors=t?`<div class="sk-fitw" style="width:300px;font-family:'Alfa Slab One',serif;font-size:40px;line-height:1;color:#151515;white-space:nowrap">Doors ${E(t)}</div>`
     :`<div style="width:300px;display:flex;align-items:flex-end;gap:10px;font-family:'Alfa Slab One',serif;font-size:40px;line-height:1"><span>Doors</span><span style="flex:1;border-bottom:3px solid #151515;margin-bottom:5px"></span></div>`;
@@ -62,6 +62,7 @@ function doorLow(ctx){
     <div style="position:absolute;right:10px;top:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#d5d5d2 60%,#9b9b97);border:1.5px solid #151515"></div>
     <div style="position:absolute;left:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#d5d5d2 60%,#9b9b97);border:1.5px solid #151515"></div>
     <div style="position:absolute;right:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#d5d5d2 60%,#9b9b97);border:1.5px solid #151515"></div>
+    <div style="position:absolute;left:30px;top:44px;right:30px;bottom:44px;border:2px solid #b9bab6;border-radius:20px;box-shadow:1px 1px 0 #ffffff"></div>
     <div style="display:flex;flex-direction:column;align-items:center;height:100%;position:relative">${chk}
     <div style="font-family:'Yellowtail',cursive;font-size:98px;line-height:1.05;color:#e8336d;text-shadow:-1px -1px 0 #ffd0de,2px 2px 0 #b3204f;white-space:nowrap;margin-top:26px;transform:rotate(-4deg)">Jack Rabbit Slim's</div>
     <div style="font-family:'Special Elite',monospace;font-size:23px;margin-top:14px;background:linear-gradient(160deg,#fffbef,#fff3d6);padding:9px 18px 5px;border:3px solid #151515;box-shadow:3px 3px 0 #d9d2c0">Tonight. One table. Every booth's a car.</div>
@@ -75,7 +76,8 @@ function doorLow(ctx){
       <div style="font-family:'Alfa Slab One',serif;font-size:80px;line-height:1;color:#ffd23a;-webkit-text-stroke:1.9px #151515;text-shadow:-1px -1px 0 #fff4c2,1px 1px 0 #151515,2px 2px 0 #151515,3px 3px 0 #151515,4px 4px 0 #151515,5px 5px 0 #151515,6px 6px 0 #151515,7px 7px 0 #151515,8px 8px 0 #151515;white-space:nowrap">PULP FICTION</div></div>
     <div style="margin-top:24px;width:610px;display:flex;justify-content:space-between;align-items:center">${doors}
       <div style="font-family:'Special Elite',monospace;font-size:21px;background:linear-gradient(160deg,#fffbef,#fff3d6);border:3px solid #151515;box-shadow:3px 3px 0 #d9d2c0;padding:12px 14px 6px">Hands off the briefcase.</div></div>
-    <div style="margin-top:auto;width:100%">${chk}</div></div></div>`,32);
+    <div style="margin-top:auto;width:100%">${chk}</div></div>
+    ${img("li-grain.webp","","position:absolute;left:0;top:0;width:706px;height:1035px;pointer-events:none")}</div>`,32);
 }
 
 /* ---------- the briefcase ---------- */
@@ -129,11 +131,13 @@ function tent(ctx,name,i){
   /* on a vegetarian night Vincent's check reads cauli, like the menu */
   if(k===0&&ctx.veg){pic="card-vincent-blank1.webp";extra=`<div style="position:absolute;left:12px;top:23px;font-family:'Covered By Your Grace',cursive;font-size:25px;line-height:27px;color:#1b2f7a;white-space:nowrap">Cauli, charred</div>`}
   const nm=name?`<div class="sk-name" style="position:absolute;${NAMEBOX[k].css};text-align:center;white-space:nowrap;overflow:hidden">${E(name)}</div>`:"";
+  /* the card's own surface laid back over the lettering at low strength: paper fibre, wear and scuffs show through, so the name reads printed in */
+  const wear=name||extra?img(pic,"",`position:absolute;left:0;top:0;width:313px;height:156px;opacity:${k===0||k===3?.22:.3}`):"";
   return `<div style="border:2px dashed #8a8a8a;margin:-1px;height:337px;box-sizing:border-box">
    <div style="height:158px;box-sizing:border-box;border-top:2px dotted #8a8a8a;transform:rotate(180deg);padding:10px 26px;display:flex;flex-direction:column;justify-content:center;text-align:center">
     <div style="font-family:'Alfa Slab One',serif;font-size:18px;color:#b81c50">Tonight you're ${E(c.full)}</div>
     <div style="margin-top:7px;font-family:'Special Elite',monospace;font-size:17px;line-height:1.3">${E(c.job)}</div></div>
-   <div style="height:175px;display:flex;align-items:center;justify-content:center"><div style="width:313px;height:156px;position:relative">${img(pic,"","width:313px;height:156px;display:block")}${extra}${nm}</div></div></div>`;
+   <div style="height:175px;display:flex;align-items:center;justify-content:center"><div style="width:313px;height:156px;position:relative">${img(pic,"","width:313px;height:156px;display:block")}${extra}${nm}${wear}</div></div></div>`;
 }
 function place(ctx){
   const list=ctx.names.length?ctx.names.slice():Array.from({length:ctx.count},()=>"");while(list.length%6)list.push(null);
@@ -167,7 +171,7 @@ function game(ctx){
   const same=left==="Burger"&&!right;
   const line=x=>same?"":`<div style="position:absolute;left:${x}px;top:697.5px;width:480px;height:50px;overflow:hidden">${img(x<500?"game-line-a.webp":"game-line-b.webp","","position:absolute;left:0;top:0;width:480px;height:50px")}
     <div style="position:absolute;left:5px;top:-4px;${hand}">${left} ___ / 10</div>
-    <div style="position:absolute;right:8px;top:-4px;${hand}">${right?`${right} ___ / 10`:"Shake worth $5? Yes / No"}</div></div>`;
+    <div style="position:absolute;right:8px;top:-4px;${hand}">${right?`${right} ___ / 10`:"Shake worth $5? Yes / No"}</div>${img(x<500?"game-line-a.webp":"game-line-b.webp","","position:absolute;left:0;top:0;width:480px;height:50px;opacity:.2")}</div>`;
   const out=[];for(let p=0;p<pages;p++){
     const solo=p===pages-1&&n%2===1;
     out.push(side(full("game.webp","Two guest check game cards: put the scenes in order, and a spotting grid",1123,794)+line(55)+(solo?`<div style="position:absolute;left:562px;top:0;width:561px;height:794px;background:#ffffff"></div>`:line(590))));
@@ -188,8 +192,9 @@ function flags(ctx){
     if(same)continue;
     for(const c of [c0,c0+1]){const x=CELLX[c],y=ROWY[r],w=CELLW[c],h=ROWH[r];
       html+=it?`<div style="position:absolute;left:${x}px;top:${y}px;width:${w}px;height:${h}px;overflow:hidden">${img(`flag-${r}${c}.webp`,"",`position:absolute;left:0;top:0;width:${w}px;height:${h}px`)}
-        <div class="sk-flag" style="position:absolute;left:8px;right:8px;top:17px;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Alfa Slab One',serif;font-size:17.5px;line-height:19px;color:#2c2423;text-shadow:0 1px 0 rgba(255,255,255,.28)">${E(name)}</div>
-        <div style="position:absolute;left:0;right:0;top:63px;text-align:center;font-weight:700;font-size:13.5px;color:#2c2423">${E(price)}</div></div>`
+        <div class="sk-flag" style="position:absolute;left:8px;right:8px;top:17px;height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'Alfa Slab One',serif;font-size:17.5px;line-height:19px;color:#2c2423;text-shadow:0 1px 0 rgba(255,255,255,.35),0 -1px 0 rgba(0,0,0,.18)">${E(name)}</div>
+        <div style="position:absolute;left:0;right:0;top:63px;text-align:center;font-weight:700;font-size:13.5px;color:#2c2423;text-shadow:0 1px 0 rgba(255,255,255,.3)">${E(price)}</div>
+        ${img(`flag-${r}${c}.webp`,"",`position:absolute;left:0;top:0;width:${w}px;height:${h}px;opacity:.2`)}</div>`
         :""}
     /* an empty pair goes white, dashes and fold strip with it */
     if(!it){const x=CELLX[c0]-6,w=CELLX[c0+1]+CELLW[c0+1]-CELLX[c0]+14;html+=`<div style="position:absolute;left:${x}px;top:${ROWY[r]-6}px;width:${w}px;height:${ROWH[r]+12}px;background:#ffffff"></div>`}
@@ -199,7 +204,7 @@ function flags(ctx){
   const coke=dish(ctx,"coke"),noCoke=coke&&!coke.kept,dy=noCoke?-268:0;
   if(noCoke)html+=`<div style="position:absolute;left:0;top:258px;width:1123px;height:536px;background:#ffffff"></div><div style="position:absolute;left:0;top:${545+dy}px;width:1123px;height:220px;overflow:hidden">${img("flags.webp","","position:absolute;left:0;top:-545px;width:1123px;height:794px")}</div>`;
   /* kids and no-alcohol nights: the teal coaster loses its bourbon */
-  if(ctx.dry)html+=`<div style="position:absolute;left:520px;top:${575+dy}px;width:127.5px;height:122.5px">${img("coaster-blank.webp","","position:absolute;left:0;top:0;width:127.5px;height:122.5px")}<div style="position:absolute;left:0;right:0;top:69px;text-align:center;font-weight:700;font-size:13px;line-height:15px;color:#151515">Mia's<br>order</div></div>`;
+  if(ctx.dry)html+=`<div style="position:absolute;left:520px;top:${575+dy}px;width:127.5px;height:122.5px">${img("coaster-blank.webp","","position:absolute;left:0;top:0;width:127.5px;height:122.5px")}<div style="position:absolute;left:0;right:0;top:69px;text-align:center;font-weight:700;font-size:13px;line-height:15px;color:#151515">Mia's<br>order</div>${img("coaster-blank.webp","","position:absolute;left:0;top:0;width:127.5px;height:122.5px;opacity:.25")}</div>`;
   return side(html);
 }
 const stickers=()=>up(full("stickers.webp","Nine glossy stickers: the briefcase, five dollar shake, the gold watch, Royale with cheese, twist trophy, Vincent is in here, one song, round five, pancakes",794,1123));
@@ -258,7 +263,7 @@ function jobs(ctx){
 }
 
 /* ---------- the phone invite: drawn on a canvas over the lit tin sign, so Share sends one picture ---------- */
-const INV={label:[126,113,828,77],footer:[104,1654,873,141],panel:[67,478,947,629],teal:[1417,1654],bulbs:[436,1149],bulbX:[87,143,200,257,314,370,427,484,541,598,654,711,768,825,881,938,995],bulbR:21};
+const INV={label:[126,113,828,77],footer:[104,1654,873,141],panel:[67,478,947,614],teal:[1417,1654],bulbs:[436,1149],bulbX:[87,143,200,257,314,370,427,484,541,598,654,711,768,825,881,938,995],bulbR:21};
 function raised(x,t,cx,y,size,o){
   /* raised enamel lettering, lit from the top left: a dark extrusion, a light edge, then the face */
   x.save();x.font=`${size}px "Alfa Slab One"`;x.textAlign="center";x.textBaseline="alphabetic";
