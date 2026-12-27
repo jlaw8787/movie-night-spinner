@@ -1,0 +1,203 @@
+"""The shared kit maker: flat paper, real stills, ink, tape and pens. Each film is one script (../films/<film>.py) that draws its own pages with this.
+Measures are 300 to the inch, so A4 is 2480 x 3508. Run from a work folder made by setup.sh (full/ stills, tex/ scans, fonts/).
+low=True is the black only version: paper drops out to white, solid blocks become outlines, every colour prints as toner."""
+import cv2,numpy as np,json,os,sys
+from functools import lru_cache
+from PIL import Image,ImageDraw,ImageFont
+T='tex/';TONER=(32,32,36);BIRO=(26,48,142);PENCIL=(74,74,80);RED=(182,30,34);FELT=(26,25,30);WHITE=(252,250,244)
+rd=lambda f:cv2.imread(f,cv2.IMREAD_COLOR)
+blur=lambda a,s:cv2.GaussianBlur(a,(0,0),s)
+def noise(h,w,s,seed):
+    n=np.random.default_rng(seed).normal(0,1,(max(2,int(h/s)+2),max(2,int(w/s)+2))).astype(np.float32);n=cv2.resize(n,(w,h),interpolation=cv2.INTER_CUBIC);return (n-n.mean())/n.std()
+@lru_cache(None)
+def speck(s,seed=1):return noise(4300,4300,s,seed)
+@lru_cache(None)
+def grain(name):
+    c=rd(f'{T}{name}/{name}_2K-JPG_Color.jpg').astype(np.float32);g=(c/blur(c,60)-1).mean(2);g=np.vstack([g,g[::-1]]);g=np.hstack([g,g[:,::-1]]);return g
+@lru_cache(None)
+def ft(n,size,wt=None):
+    f=ImageFont.truetype(f'fonts/{n}.ttf',int(size))
+    if wt:f.set_variation_by_axes([wt])
+    return f
+def width(t,n,size,wt=None,sp=0):return ft(n,size,wt).getlength(t)+sp*max(0,len(t)-1)
+def shrink(t,n,size,w,wt=None,sp=0):
+    while size>14 and width(t,n,size,wt,sp)>w:size-=2 if size<90 else 4
+    return int(size)
+def wrap(t,n,size,w,wt=None):
+    out=['']
+    for a in t.split():
+        b=(out[-1]+' '+a).strip()
+        if width(b,n,size,wt)<=w:out[-1]=b
+        else:out.append(a)
+    return out
+class Page:
+    def __init__(s,w,h,paper=(250,248,240),seed=1,low=False,tex='Paper001',amt=.55,folds=(),mono=False):
+        s.W,s.H,s.low,s.seed=w,h,low,seed;s.n=0
+        G=grain(tex);y,x=seed*37%300,seed*91%300;s.g=np.tile(G,(h//G.shape[0]+2,w//G.shape[1]+2))[y:y+h,x:x+w]
+        s.C=np.array(((250,250,250) if low else paper)[::-1],np.float32)*(1+s.g*amt)[...,None]
+        if not low:s.C*=(1+.007*noise(h,w,700,seed+3))[...,None]
+        for k,y in enumerate(folds):
+            f=(np.arange(h)-y)[:,None]+.9*noise(h,w,190,seed+k);s.C*=(1-.05*np.exp(-((f-5)/5)**2)+.03*np.exp(-((f+5)/6)**2))[...,None]
+    def c(s,col):return TONER if s.low else col
+    def paint(s,m,col,op=.95,x=0,y=0,wear=True):
+        """m: ink where 1, put down at x,y. Ink sits in the paper, so the grain shows through"""
+        x,y=int(x),int(y);x0,y0,x1,y1=max(x,0),max(y,0),min(x+m.shape[1],s.W),min(y+m.shape[0],s.H)
+        if x1<=x0 or y1<=y0:return
+        s.n+=1;m=m[y0-y:y1-y,x0-x:x1-x]
+        if wear:
+            o=s.n*53%700;k=np.s_[o:o+y1-y0,o:o+x1-x0];m=m*np.clip(1+.045*speck(3)[k]-.10*(speck(2.2,2)[k]>2.2),.5,1)
+        m=(np.clip(m,0,1)*op)[...,None];q=np.s_[y0:y1,x0:x1];s.C[q]=s.C[q]*(1-m)+m*np.array(col[::-1],np.float32)*(1+s.g[q]*.35)[...,None]
+    def draw(s,fn,col,op=.95,soft=.8):
+        im=Image.new('L',(s.W,s.H),0);fn(ImageDraw.Draw(im));b=im.getbbox()
+        if not b:return
+        b=(max(b[0]-6,0),max(b[1]-6,0),min(b[2]+6,s.W),min(b[3]+6,s.H));s.paint(blur(np.asarray(im.crop(b),np.float32)/255,soft),s.c(col),op,b[0],b[1])
+    def text(s,x,y,t,font,size,col=TONER,a='la',w=None,wt=None,sp=0,rot=0,op=.95):
+        """returns the size used. w shrinks it to fit"""
+        if w:size=shrink(t,font,size,w,wt,sp)
+        f=ft(font,size,wt);W=int(width(t,font,size,wt,sp)+size);H=int(size*3.2);im=Image.new('L',(W,H),0);d=ImageDraw.Draw(im);xx=size*.5;b=size*1.5
+        v={'a':'a','m':'m','s':'s','d':'d'}[a[1]]
+        if sp:
+            for c in t:d.text((xx,b),c,font=f,fill=255,anchor='l'+v);xx+=f.getlength(c)+sp
+        else:d.text((xx,b),t,font=f,fill=255,anchor='l'+v)
+        m=blur(np.asarray(im,np.float32)/255,.8 if size>30 else .55);tw=width(t,font,size,wt,sp);ax=size*.5+{'l':0,'m':tw/2,'r':tw}[a[0]]
+        if rot:
+            D=int(np.hypot(W,H))+8;M=cv2.getRotationMatrix2D((ax,b),rot,1);M[:,2]+=(D-ax,D-b);m=cv2.warpAffine(m,M,(2*D,2*D));s.paint(m,s.c(col),op,x-D,y-D)
+        else:s.paint(m,s.c(col),op,x-ax,y-b)
+        return size
+    def para(s,x,y,t,font,size,w,col=TONER,lead=1.3,a='l',wt=None):
+        L=t if isinstance(t,list) else wrap(t,font,size,w,wt)
+        for i,l in enumerate(L):s.text(x,y+i*size*lead,l,font,size,col,a+'a',wt=wt)
+        return y+len(L)*size*lead
+    def block(s,x0,y0,x1,y1,col,r=0,op=.95,low=7):
+        """a solid block of colour. On the black only version just its outline prints (low=0: nothing)"""
+        x0,y0,x1,y1=map(int,(x0,y0,x1,y1))
+        if s.low:
+            if low:s.draw(lambda d:d.rounded_rectangle((x0,y0,x1,y1),r,outline=255,width=low),TONER)
+        else:s.draw(lambda d:d.rounded_rectangle((x0,y0,x1,y1),r,fill=255),col,op)
+    def box(s,x0,y0,x1,y1,col=TONER,w=5,r=0):s.draw(lambda d:d.rounded_rectangle((x0,y0,x1,y1),r,outline=255,width=w),col)
+    def lines(s,L,col=TONER,w=4):s.draw(lambda d:[d.line(tuple(map(int,l)),fill=255,width=w) for l in L],col)
+    def on(s,light,dark=TONER):return dark if s.low else light          # lettering that sits on a block
+    def place(s,I,A,cx,cy,rot=0,shadow=.36,sp=6):
+        h,w=I.shape[:2];D=int(np.hypot(w,h)/2)+30;M=cv2.getRotationMatrix2D((w/2,h/2),rot,1);M[0,2]+=D-w/2;M[1,2]+=D-h/2
+        f=lambda a:cv2.warpAffine(a,M,(2*D,2*D),flags=cv2.INTER_CUBIC);a=np.clip(f(A.astype(np.float32)),0,1);i=f((I*A[...,None]).astype(np.float32));x,y=int(cx-D),int(cy-D)
+        x0,y0,x1,y1=max(x,0),max(y,0),min(x+2*D,s.W),min(y+2*D,s.H);k=np.s_[y0-y:y1-y,x0-x:x1-x];q=np.s_[y0:y1,x0:x1];C=s.C[q]
+        if shadow:sh=np.maximum(blur(np.roll(a,(3,3),(0,1)),sp)*shadow,blur(a,1.6)*.32);C=C*(1-sh*(1-a))[k][...,None]
+        s.C[q]=C*(1-a[k])[...,None]+i[k]
+    def still(s,i,crop,w,h,gain=1.,seed=1,sat=.9,credit=True,fade=.05):
+        g=rd(f'full/{i}.jpg');x0,y0,x1,y1=[int(v*k) for v,k in zip(crop,(g.shape[1],g.shape[0])*2)];g=g[y0:y1,x0:x1];ch,cw=g.shape[:2]
+        if cw/ch>w/h:n=int(ch*w/h);o=(cw-n)//2;g=g[:,o:o+n]
+        else:n=int(cw*h/w);o=(ch-n)//2;g=g[o:o+n]
+        a=cv2.resize(g,(w,h),interpolation=cv2.INTER_AREA if g.shape[1]>w else cv2.INTER_CUBIC).astype(np.float32)/255;a=np.clip(a*gain,0,1);l=a.mean(2,keepdims=True);a=l+(a-l)*sat;a=fade+(.94-fade)*a**.96
+        a+=(.55*noise(h,w,1.8,seed)+.45*noise(h,w,3.4,seed+1))[...,None]*.02
+        if credit:
+            z=20 if w>1500 else 17 if w>900 else 13;t=s.CREDIT if width(s.CREDIT,'CourierPrime-Regular',z)<w-24 else s.CREDIT.split('.')[0]+'. TMDB.'
+            im=Image.new('L',(w,34),0);ImageDraw.Draw(im).text((w-12,16),t,font=ft('CourierPrime-Regular',z),fill=255,anchor='rm');q=np.asarray(im,np.float32)/255;b=a[h-36:h-2];b[:]=b*(1-.6*np.clip(blur(q,5)*2.4,0,1))[...,None];q=q[...,None]*.85;b[:]=b*(1-q)+.95*q
+        return np.clip(a,0,1)*255
+    def photo(s,i,crop,w,h,cx,cy,rot=0,gain=1.,border=40,seed=None,tapes=(),credit=True,sat=.88):
+        """a matte photo print with a white border, taped down. tapes: (corner x, corner y, turn) from the middle, -1 to 1"""
+        seed=seed or int(cx+cy)%997;a=s.still(i,crop,w,h,gain,seed,sat,credit)/255;bd=border;P=np.ones((h+2*bd,w+2*bd,3),np.float32)*np.array([.93,.95,.955],np.float32);P+=.006*noise(*P.shape[:2],2.2,seed+5)[...,None];P[bd:bd+h,bd:bd+w]=a
+        q=lambda f,k:cv2.resize(cv2.cvtColor(rd(T+f),cv2.COLOR_BGR2GRAY),(P.shape[1],P.shape[0]),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255*k
+        P=P+q('Scratches003/Scratches003_2K-JPG_Opacity.jpg',.045)*(P<.8);hh,ww=P.shape[:2];yy,xx=np.mgrid[0:hh,0:ww].astype(np.float32);d=np.minimum.reduce([xx,yy,ww-1-xx,hh-1-yy]);P=P-(.06*np.exp(-d/5))[...,None]
+        s.place(np.clip(P,0,1)*255,np.ones((hh,ww),np.float32),cx,cy,rot)
+        for k,(u,v,r) in enumerate(tapes):
+            an=np.radians(-rot);dx,dy=u*ww/2,v*hh/2;s.tape(cx+dx*np.cos(an)-dy*np.sin(an),cy+dx*np.sin(an)+dy*np.cos(an),r,seed+k)
+    def bleed(s,i,crop,x,y,w,h,gain=1.,sat=.95,credit=True):
+        """a still printed straight onto the sheet"""
+        a=s.still(i,crop,int(w),int(h),gain,int(x+y)%997+7,sat,credit,.035);s.C[int(y):int(y+h),int(x):int(x+w)]=a*(1+s.g[int(y):int(y+h),int(x):int(x+w)]*.3)[...,None]
+    def tape(s,cx,cy,rot,k=0,L=270,wd=124):
+        i,a=TAPE[k%len(TAPE)];z=wd/i.shape[1];i=cv2.resize(i,None,fx=z,fy=z,interpolation=cv2.INTER_CUBIC);a=cv2.resize(a,(i.shape[1],i.shape[0]))
+        if L<i.shape[0]:q=L//2;i=np.vstack([i[:q],i[-(L-q):]]);a=np.vstack([a[:q],a[-(L-q):]])
+        m=i.mean((0,1));g=(i/np.maximum(m,1)).mean(2,keepdims=True);j=np.clip(.55*i/m+.45*g,0,1.25)*np.array([143,186,212],np.float32);s.place(np.clip(j,0,255),a*.9,cx,cy,rot,.3,4)
+    def hand(s,x,y,t,font='ReenieBeanie',size=100,col=BIRO,rot=0,seed=0,w=None,a='l',op=.93,bold=0):
+        """pen on paper. y is the line the writing sits on"""
+        if w:size=shrink(t,font,size,w/1.05)
+        r=np.random.default_rng(seed+len(t)*7+int(x));f=ft(font,size);tw=f.getlength(t)*1.03;W=int(tw+size*2);H=int(size*2.6);M=np.zeros((H,W),np.float32);xx=size*.6;yw=0;b=size*1.55
+        for c in t:
+            im=Image.new('L',(int(size*2),int(size*2.6)),0);ImageDraw.Draw(im).text((size*.5,b),c,font=f,fill=255,anchor='ls');g=np.asarray(im,np.float32)/255
+            if bold:g=cv2.dilate(g,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(bold,bold)))
+            q=cv2.getRotationMatrix2D((size*.8,b-size*.3),r.normal(0,2.2),r.uniform(.95,1.07));g=cv2.warpAffine(g,q,(g.shape[1],g.shape[0]));yw=yw*.7+r.normal(0,size*.018);X=int(xx-size*.5);Y=int(yw)
+            z=M[max(Y,0):max(Y,0)+g.shape[0],max(X,0):X+g.shape[1]];np.maximum(z,g[:z.shape[0],max(-X,0):max(-X,0)+z.shape[1]]*r.uniform(.86,1),out=z);xx+=f.getlength(c)*r.uniform(.97,1.06)
+        m=np.clip(blur(M,1.)*1.5-.18,0,1);ax=size*.6+{'l':0,'m':tw/2,'r':tw}[a]
+        D=int(np.hypot(W,H))+8;A=cv2.getRotationMatrix2D((ax,b),rot,1);A[:,2]+=(D-ax,D-b);m=cv2.warpAffine(m,A,(2*D,2*D));c=(PENCIL if col==PENCIL else TONER) if s.low else col;s.paint(m,c,op,x-D,y-D);return size
+    def strike(s,P,col=BIRO,wd=9):
+        P=np.array(P,np.float32);t=np.linspace(0,len(P)-1,200);q=np.stack([np.interp(t,range(len(P)),P[:,i]) for i in(0,1)],1);q=np.stack([blur(q[:,i:i+1].copy(),6)[:,0] for i in(0,1)],1);s.draw(lambda d:d.line([tuple(v) for v in q],fill=255,width=wd),col,.92,1.1)
+    def stamp(s,t,cx,cy,rot=-4,size=100,col=RED,font='Oswald',wt=600,op=.82,frame=True):
+        f=ft(font,size,wt);w=int(f.getlength(t))+90;h=int(size*1.42);im=Image.new('L',(w+20,h+20),0);d=ImageDraw.Draw(im)
+        if frame:d.rounded_rectangle((10,10,w+8,h+8),12,outline=255,width=max(6,size//13))
+        d.text((w/2+10,h/2+10),t,font=f,fill=255,anchor='mm');m=np.asarray(im,np.float32)/255;hh,ww=m.shape;k=s.n+31
+        m=np.clip(blur(m,1.2)*1.3-.1,0,1)*np.clip(1.+.22*noise(hh,ww,5,k)+.28*noise(hh,ww,60,k+1)-.22*(noise(hh,ww,2.4,k+2)>1.2),.12,1);D=int(np.hypot(ww,hh)/2)+6;A=cv2.getRotationMatrix2D((ww/2,hh/2),rot,1);A[:,2]+=(D-ww/2,D-hh/2);s.paint(cv2.warpAffine(m,A,(2*D,2*D)),s.c(col),op,cx-D,cy-D,False)
+    def slip(s,cx,cy,w,h,rot,paper,fn,seed=5,torn=False):
+        """a smaller bit of paper laid on this one. fn(p) writes on it"""
+        p=Page(w,h,paper,seed,s.low);p.CREDIT=s.CREDIT;fn(p);A=np.ones((h,w),np.float32)
+        if torn:e=10+7*noise(1,w,34,seed)[0]+3*noise(1,w,6,seed+1)[0];A=np.clip(np.arange(h)[:,None]-e[None],0,1).astype(np.float32)
+        s.place(np.clip(p.C,0,255),A,cx,cy,rot,.34,6)
+        if s.low:                                        # white paper on white paper: give it an edge
+            q=np.array([(-w/2,-h/2),(w/2,-h/2),(w/2,h/2),(-w/2,h/2)]);an=np.radians(-rot);R=np.array([[np.cos(an),-np.sin(an)],[np.sin(an),np.cos(an)]]);z=[tuple(v+(cx,cy)) for v in q@R.T];s.draw(lambda d:d.line(z+z[:1],fill=255,width=3),(90,90,90),.6)
+    def out(s,name):
+        C=s.C+1.3*np.random.default_rng(5).normal(0,1,(s.H,s.W,1)).astype(np.float32)
+        if s.low:g=C.mean(2);g=np.clip((g-20)/(228-20),0,1)*255;C=np.dstack([g]*3)
+        os.makedirs('out',exist_ok=True);o=np.clip(C,0,255).astype(np.uint8);cv2.imwrite(f'out/{name}.png',o,[cv2.IMWRITE_PNG_COMPRESSION,1]);return o
+def _tapes():
+    C=rd(T+'Tape005/Tape005_2K-JPG_Color.jpg').astype(np.float32);O=cv2.cvtColor(rd(T+'Tape005/Tape005_2K-JPG_Opacity.jpg'),cv2.COLOR_BGR2GRAY).astype(np.float32)/255;n,_,st,_=cv2.connectedComponentsWithStats((O>.5).astype(np.uint8))
+    return [(C[y-3:y+h+3,x-3:x+w+3],O[y-3:y+h+3,x-3:x+w+3]) for x,y,w,h,a in st[1:n] if a>20000][4:7]
+TAPE=_tapes()
+# ---------- the parts every kit has, whatever it looks like ----------
+CW,CH=1180,1090;F=CH//2;X0,Y0=60,70
+NAMES=['Josh','Priya','Alexandra','Jordan','Sam','Leo']
+def star(d,x,y,r,n=8,k=.16,fill=255,rot=0):
+    """an atomic star, the sort on a bowling alley wall"""
+    P=[]
+    for i in range(2*n):a=np.pi*i/n+rot;q=r*(1 if i%4==0 else .56 if i%2==0 else k);P.append((x+q*np.sin(a),y-q*np.cos(a)))
+    d.polygon(P,fill=fill)
+def hazard(d,x0,y0,x1,y1,s=60):
+    im=Image.new('L',(int(x1-x0),int(y1-y0)),0);q=ImageDraw.Draw(im);h=y1-y0
+    for x in range(-int(h)-2*s,int(x1-x0)+2*s,2*s):q.polygon([(x,h),(x+h,0),(x+h+s,0),(x+s,h)],fill=255)
+    d.bitmap((x0,y0),im,fill=255)
+def place_page(film,front,back,low,live=True):
+    """six fold over cards to an A4. front(p,k,c) and back(p,k,c) draw one face each. film.NAME says where the live name goes"""
+    pg=Page(2480,3508,(255,255,255),3,True);pg.C[:]=255
+    for k,c in enumerate(film.CAST):
+        a=Page(CW,F,film.stock(k),20+k,low);a.CREDIT=film.SHORT;front(a,k,c)
+        if live:name(a,film.NAME,NAMES[k],k)
+        b=Page(CW,F,film.stock(k),20+k,low);b.CREDIT=film.SHORT;back(b,k,c);x,y=X0+k%2*CW,Y0+k//2*CH;pg.C[y:y+F,x:x+CW]=b.C[::-1,::-1];pg.C[y+F:y+CH,x:x+CW]=a.C
+    g=(120,120,120);L=[]
+    for x in(X0,X0+CW,X0+2*CW-1):L+=[(x,y,x,y+17) for y in range(Y0,Y0+3*CH,34)]
+    for q in range(4):L+=[(x,Y0+q*CH,x+17,Y0+q*CH) for x in range(X0,X0+2*CW,34)]
+    for q in range(3):L+=[(x,Y0+q*CH+F,x+4,Y0+q*CH+F) for x in range(X0,X0+2*CW,16)]
+    pg.low=False;pg.lines(L,g,2);pg.text(1240,Y0+3*CH+50,'Cut the dashes, fold the dots. The photo faces the table, the secret job faces the guest.','CourierPrime-Regular',28,(90,90,90),'ma');pg.low=low;pg.out('place-black' if low else 'place')
+def name(p,n,t,k):p.hand(n['x'],n['y'],t,'covered-by-your-grace',n.get('s',124),FELT,n.get('rot',(-2,1,-1.5,-2,1.5,-2)[k]),500+k,n['w'],n.get('a','l'),bold=4)
+def job(p,c,x,y,w,size=54,font='CourierPrime-Regular',col=TONER,lead=1.34,rows=4):
+    while len(wrap(c['job'],font,size,w))>rows:size-=1
+    p.para(x,y,c['job'],font,size,w,col,lead)
+GW,GH=1660,2380;GX=(62,1786)
+def game_page(film,card,low,live=True,v=0):
+    """a game card each, two to a landscape A4. card(p,n) draws one. film.DISH says where the two dishes go"""
+    pg=Page(3508,2480,(255,255,255),3,True);pg.C[:]=255
+    for n in(0,1):
+        p=Page(GW,GH,film.GSTOCK[n],40+n,low);p.CREDIT=film.CREDIT;card(p,n+2*v)
+        if live:
+            for i in(0,1):d=film.DISH;p.text(d['x'],d['y'][i],('Dish number one','Dish number two')[i],'CourierPrime-Bold',d['s'],a='ls',w=d['w'])
+        pg.C[50:50+GH,GX[n]:GX[n]+GW]=p.C
+    pg.low=False;pg.lines([(1754,y,1754,y+17) for y in range(0,2480,34)],(150,150,150),2);pg.low=low;pg.out('game'+(str(v+1) if v else '')+('-black' if low else ''))
+def rate(p,film,x1,step,size=54,font='Oswald',col=TONER):
+    d=film.DISH
+    for i in(0,1):
+        for q in range(5):p.text(x1-(4-q)*step,d['y'][i]-size*.3,str(q+1),font,size,col,'mm')
+IW,IH=1080,1920
+def invites(film,draw):
+    """six phone invites. draw(k) gives the page with nothing written on it, film.FIELDS says where the kit writes"""
+    S=Image.new('RGB',(3*560+40,2*990+40),'white')
+    for k in range(6):
+        p=draw(k);o=np.clip(p.C,0,255).astype(np.uint8);cv2.imwrite(f'out/invite-bg-{k}.png',o)
+        for n,t in(('guest',NAMES[k]),('host','Josh'),('day','Sat 16 Jan'),('time','7pm')):
+            f=film.FIELDS[n];p.hand(f['x'],f['y'],t,{'felt':'covered-by-your-grace','bob':'ReenieBeanie'}[f.get('f','bob')],f['s'],tuple(f.get('col',BIRO)),f.get('rot',.6),30+k,f['w'],f.get('a','l'),bold=4 if f.get('f')=='felt' else 0)
+        S.paste(Image.fromarray(np.clip(p.C,0,255).astype(np.uint8)[...,::-1]).resize((540,960),Image.LANCZOS),(30+k%3*560,30+k//3*990))
+    S.save('out/invites.png')
+def run(M):
+    """python3 <film>.py, or name the pieces: door show place game invite"""
+    for a in sys.argv[1:] or ['door','show','place','game','invite']:
+        if a=='invite':invites(M,M.invite);continue
+        for low in(False,True):
+            if a=='place':place_page(M,M.front,M.back,low)
+            elif a=='game':[game_page(M,M.card,low,v=v) for v in range(getattr(M,'GAMES',1))]
+            else:getattr(M,a)(low)
