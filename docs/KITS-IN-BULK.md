@@ -28,7 +28,7 @@ Lebowski 1, 2, 4, 9, 14, 21, 28 to 30, 50, 77 to 83. Jaws 0 to 5, 9, 10, 12, 14 
 
 ## Stills: Josh's photo rule (28 Dec 2026, replaces the old "no actor's face" note)
 - Use real film stills from TMDB, listed in data/film-stills.json. The number in a script is the still's position in that film's list, counting from 0.
-- Show the cast in character where it suits: place cards show that character, and invites and showpieces use the famous scenes.
+- Actors' faces are allowed (Josh, 28 Dec 2026). Show the cast in character where it suits: place cards show that character, and invites and showpieces use the famous scenes.
 - Use places, props, cars and creatures where they are the stronger picture.
 - Look at every still full size before using it. Be certain who is in it before naming them. If not certain, pick another.
 - Only frames from the film. No posters, promo art, fan art, logos on their own, behind the scenes shots or red carpet photos.

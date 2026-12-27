@@ -6,21 +6,23 @@ SRC='Home Alone (1990)';KEY='home-alone-1990';PRE='homealone'
 STILLS={
  'house':(26,),
  'plan':(43, 0, 0, 0.9, 1),
- 'foot':(62,),
- 'torch':(60, 0.58, 0, 1, 0.75),
  'tree':(51, 0, 0.2, 0.6, 0.87),
  'fan':(7, 0, 0.32, 0.42, 0.79),
- 'church':(63, 0.3, 0.12, 0.65, 0.51),
- 'candle':(44, 0, 0, 0.42, 0.75)
+ 'kevin':(69,),
+ 'harry':(49,),
+ 'harryfire':(60,),
+ 'marv':(56,),
+ 'marley':(70,),
+ 'mum':(65,)
 }
 CREDIT='Home Alone (1990), 20th Century Fox. Still via TMDB.';SHORT='Home Alone (1990). Still via TMDB.'
 RD=(188,30,36);GR=(24,92,58);CREAM=(250,243,226);INK=(34,28,28);GOLD=(232,178,64);SNOW=(238,243,247)
 S=lambda i:f'homealone-{i}'
-CAST=[dict(n='Kevin',st='plan',crop=(.1,.0,.72,1),g=1.15,job='You made your family disappear. Take the best seat, eat the dessert first and say sorry to nobody.'),
- dict(n='Harry',st='torch',crop=(.0,.0,1,1),g=1.1,job='You are the brains. Look around the room and quietly tell someone what you would take first.'),
- dict(n='Marv',st='foot',crop=(.18,.0,.75,1),g=1.3,job='You always leave a calling card. Leave a tap running, or a light on, everywhere you go tonight.'),
- dict(n='Old Man Marley',st='church',crop=(.15,.0,.85,1),g=1.3,job='Everyone has heard something terrible about you. Say very little. Then do one very kind thing.'),
- dict(n='Mum',st='house',crop=(.2,.1,.85,1),g=1.05,job='You have forgotten something. Stop dead halfway through dinner, work out what it is and shout it.'),
+CAST=[dict(n='Kevin',st='kevin',crop=(0.25,0.15,0.7,0.95),g=1.0,job='You made your family disappear. Take the best seat, eat the dessert first and say sorry to nobody.'),
+ dict(n='Harry',st='harry',crop=(0.15,0.0,0.68,0.95),g=1.0,job='You are the brains. Look around the room and quietly tell someone what you would take first.'),
+ dict(n='Marv',st='marv',crop=(0.25,0.0,0.78,0.95),g=1.0,job='You always leave a calling card. Leave a tap running, or a light on, everywhere you go tonight.'),
+ dict(n='Old Man Marley',st='marley',crop=(0.3,0.05,0.6,0.6),g=1.1,job='Everyone has heard something terrible about you. Say very little. Then do one very kind thing.'),
+ dict(n='Mum',st='mum',crop=(0.22,0.1,0.78,1.0),g=1.0,job='You have forgotten something. Stop dead halfway through dinner, work out what it is and shout it.'),
  dict(n='The Tree',st='tree',crop=(.05,.0,.6,.95),g=1.2,job='You were here first. Wear something shiny all night. If anyone bumps you, make the ornament noise.')]
 stock=lambda k:(CREAM,SNOW)[k%2]
 NAME=dict(x=560,y=300,w=540,s=132)
@@ -94,7 +96,7 @@ def card(p,n):
         for q in range(5):x=950+q*132;yy=DISH['y'][i]-14;p.draw(lambda d:slice_(d,x,yy,46),INK);p.text(x,yy-6,str(q+1),'Oswald',36,INK,'mm',wt=600)
     p.lines([(120,2176,1540,2176)],INK,3);p.text(120,2222,'NO PEEKING UNTIL THEY ARE IN THE POLICE CAR','Oswald',34,INK,'ls',wt=500)
     p.text(1540,2256,'Harry: 1, 3, 5, 10.   Marv: 2, 4, 7, 9.   Both: 6, 8.','CourierPrime-Bold',42,INK,'ls',rot=180)
-IST=['plan','torch','foot','candle','house','fan'];IG=[1.1,1.1,1.35,1.2,1.05,1.];ICR=[(.0,.0,1,1),(.0,.2,1,.9),(.0,.0,1,1),(.0,.3,1,.95),(.0,.05,1,1),(.0,.0,1,1)]
+IST=['kevin', 'harryfire', 'marv', 'marley', 'mum', 'fan'];IG=[1.0, 1.0, 1.0, 1.1, 1.0, 1.0];ICR=[(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,0.85),(0,0.05,1,0.95),(0,0,1,1)]
 INT=['bring your own aftershave','knock. do not try the handle','keep your shoes on','you are not scary, come in','count everyone before you leave','come as you are, plus tinsel']
 def invite(k):
     p=Page(IW,IH,(GR,RD)[k%2],100+k);p.CREDIT=SHORT;p.draw(lambda d:[d.rectangle((x+(y//60%2)*60,y,x+(y//60%2)*60+60,y+60),fill=255) for y in range(0,1920,60) for x in range(0,1080,120)],(255,255,255),.10)

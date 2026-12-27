@@ -5,19 +5,18 @@ from kit import *
 SRC='Jurassic Park (1993)';KEY='jurassic-park-1993';PRE='jurassic'
 STILLS={
  'gate':(36,),
- 'gate2':(25,),
  'rex':(118,),
  'rex2':(91,),
  'raptor':(94,),
  'kitchen':(119,),
  'dilo':(116,),
  'brachio':(139,),
- 'lunch':(88,),
  'cars':(76,),
- 'screens':(103,),
- 'dock':(157,),
  'jeep':(92,),
- 'valley':(140,)
+ 'valley':(140,),
+ 'nedry':(77,),
+ 'hammond':(150,),
+ 'hatch':(154,)
 }
 CREDIT='Jurassic Park (1993), Universal Pictures. Still via TMDB.';SHORT='Jurassic Park (1993). Still via TMDB.'
 JG=(28,62,44);SAND=(238,226,196);RD=(190,38,28);YE=(244,190,52);INK=(26,30,26);MOSS=(120,146,84);SEA=(176,208,212)
@@ -26,8 +25,8 @@ CAST=[dict(n='T. rex',st='rex',crop=(.05,.05,1,.95),g=1.05,job='You only see thi
  dict(n='Velociraptor',st='raptor',crop=(.0,.0,1,.8),g=1.1,job='You work out doors. Open every lid, box and cupboard you can get to. Say clever girl about yourself.'),
  dict(n='Dilophosaurus',st='dilo',crop=(.0,.0,1,1),g=1.1,job='You look sweet until dessert. Be lovely to one person all night, then take something off their plate.'),
  dict(n='Brachiosaurus',st='brachio',crop=(.0,.0,1,.85),g=1.,job='You only eat plants and you do it slowly. Finish last. Hum at one person until they notice.'),
- dict(n='Dennis Nedry',st='screens',crop=(.0,.3,1,1),g=1.1,job='You are back in fifteen minutes. Leave the table twice without saying why. Wag a finger at anyone who asks.'),
- dict(n='John Hammond',st='lunch',crop=(.0,.05,1,.95),g=1.05,job='No expense was spared. Say so about three cheap things on the table. The ice cream especially.')]
+ dict(n='Dennis Nedry',st='nedry',crop=(0.3,0.14,1.0,0.5),g=1.15,job='You are back in fifteen minutes. Leave the table twice without saying why. Wag a finger at anyone who asks.'),
+ dict(n='John Hammond',st='hammond',crop=(0.3,0.16,1.0,0.47),g=1.05,job='No expense was spared. Say so about three cheap things on the table. The ice cream especially.')]
 stock=lambda k:SAND
 NAME=dict(x=56,y=502,w=560,s=108)
 GSTOCK=[(240,232,206),(222,232,206)]
@@ -101,7 +100,7 @@ def card(p,n):
     p.text(340,2196,'DO NOT READ THIS UNTIL THE HELICOPTER','BarlowCondensed-Bold',40,INK,'ls',sp=1);p.text(1564,2232,'Lunch: Gennaro, Nedry, Arnold and Muldoon. Everyone else gets a lift home.','CourierPrime-Bold',40,INK,'ls',1224,rot=180)
     p.text(340,2320,'Life finds a way. So will the leftovers.','CourierPrime-Regular',38,INK,'ls')
 low_=lambda p:p.low
-IST=['jeep','kitchen','dilo','valley','dock','gate2'];IG=[1.05,1.05,1.1,1.05,1.3,1.1]
+IST=['jeep','kitchen','dilo','valley','nedry','hatch'];IG=[1.05,1.05,1.1,1.05,1.3,1.1]
 INT=['please sit still','please use the front door','no spitting','veggies are on','do not take a short cut','spare no expense. bring dessert']
 def invite(k):
     p=Page(IW,IH,JG,90+k);p.CREDIT=SHORT;q=Page(960,1800,SAND,60+k);q.CREDIT=SHORT

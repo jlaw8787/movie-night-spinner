@@ -6,23 +6,22 @@ SRC='The Princess Bride (1987)';KEY='the-princess-bride-1987';PRE='bride'
 STILLS={
  'castle':(46,),
  'castle2':(67, 0, 0, 0.56, 1),
- 'cliffs':(64,),
- 'forest':(71,),
- 'field':(18,),
- 'sword':(75, 0.58, 0.43, 1, 0.89),
- 'hilt':(38, 0.65, 0, 1, 0.62),
- 'fezzik':(26, 0, 0.22, 0.45, 1),
- 'gate':(8, 0, 0.36, 0.5, 0.91)
+ 'mask':(44,),
+ 'buttercup':(21,),
+ 'inigo':(27,),
+ 'vizzini':(28,),
+ 'trio':(15,),
+ 'max':(24,)
 }
 CREDIT='The Princess Bride (1987), 20th Century Fox. Still via TMDB.';SHORT='The Princess Bride (1987). Still via TMDB.'
 INK=(44,30,26);RD=(150,28,36);GOLD=(186,136,48);PAPER=(248,238,214);VEL=(238,222,190);GRN=(48,84,58);BLUE=(40,62,104);PUR=(92,48,92)
 S=lambda i:f'bride-{i}'
-CAST=[dict(n='Westley',st='gate',crop=(.0,.0,.92,1),g=1.0,job='Answer every request tonight with as you wish. Mean something else entirely by it. Let one person work it out.'),
- dict(n='Buttercup',st='castle2',crop=(.1,.0,1,.7),g=1.05,job='Ask for things that are already within your reach. A jug, a fork, the salt. Look like you are testing somebody.'),
- dict(n='Inigo',st='sword',crop=(.0,.0,1,1),g=1.6,job='Introduce yourself properly to three people. Name, family, what you are after. Very good manners.'),
- dict(n='Fezzik',st='fezzik',crop=(.0,.0,1,1),g=1.15,job='You like a rhyme. End four sentences with one tonight. Carry something heavy for somebody.'),
- dict(n='Vizzini',st='cliffs',crop=(.1,.1,.9,1),g=1.5,job='You are the smartest one here and you will say so. Call three ordinary things inconceivable.'),
- dict(n='Miracle Max',st='forest',crop=(.0,.0,.8,1),g=1.1,job='Everyone is only mostly full. Get one person to have another serve. Chocolate makes it go down easier.')]
+CAST=[dict(n='Westley',st='mask',crop=(0.3,0.0,0.76,0.8),g=1.0,job='Answer every request tonight with as you wish. Mean something else entirely by it. Let one person work it out.'),
+ dict(n='Buttercup',st='buttercup',crop=(0.28,0.05,0.76,0.95),g=1.0,job='Ask for things that are already within your reach. A jug, a fork, the salt. Look like you are testing somebody.'),
+ dict(n='Inigo',st='inigo',crop=(0.22,0.0,0.72,0.85),g=1.0,job='Introduce yourself properly to three people. Name, family, what you are after. Very good manners.'),
+ dict(n='Fezzik',st='trio',crop=(0.55,0.0,0.95,0.6),g=1.05,job='You like a rhyme. End four sentences with one tonight. Carry something heavy for somebody.'),
+ dict(n='Vizzini',st='vizzini',crop=(0.36,0.05,0.82,0.9),g=1.0,job='You are the smartest one here and you will say so. Call three ordinary things inconceivable.'),
+ dict(n='Miracle Max',st='max',crop=(0.52,0.05,0.96,0.8),g=1.05,job='Everyone is only mostly full. Get one person to have another serve. Chocolate makes it go down easier.')]
 stock=lambda k:PAPER
 NAME=dict(x=56,y=262,w=480,s=122)
 GSTOCK=[PAPER,(232,236,220)]
@@ -91,7 +90,7 @@ def card(p,n):
             x=870+q*156;yy=DISH['y'][i]-14;p.draw(lambda d:SHO(d,x-46,yy-52,92,104),INK);p.text(x,yy-6,str(q+1),'UncialAntiqua',54,INK,'mm')
     p.text(GW/2,2210,'The food, in shields. Five is true love. Three is mostly alive.','IMFell',56,INK,'ms',1420)
 def SHO(d,x,y,w,h):b=[(0,0),(w,0),(w,h*.52),(w*.93,h*.70),(w*.76,h*.87),(w*.5,h),(w*.24,h*.87),(w*.07,h*.70),(0,h*.52),(0,0),(w*.1,0)];d.line([(x+u,y+v) for u,v in b],fill=255,width=6,joint='curve')
-IST=['field','castle2','hilt','fezzik','cliffs','forest'];ICR=[(.0,.0,1,1),(.0,.0,1,.75),(.0,.1,1,.95),(.0,.0,1,1),(.0,.05,1,1),(.0,.0,1,1)];IG=[1.05,1.05,1.7,1.15,1.35,1.1]
+IST=['mask', 'buttercup', 'inigo', 'trio', 'vizzini', 'max'];ICR=[(0,0,1,0.8),(0,0.05,1,0.9),(0,0,1,0.8),(0,0,1,0.7),(0,0.05,1,0.85),(0,0.05,1,0.85)];IG=[1.0, 1.0, 1.0, 1.05, 1.0, 1.05]
 INT=['wear the black mask','bring your own horse','bring your left hand','bring a rhyme, if you have the time','bring a clean cup. two','bring a chocolate coating']
 def invite(k):
     p=Page(IW,IH,VEL,160+k,amt=1.);p.CREDIT=SHORT;frame(p,34);p.bleed(S(IST[k]),ICR[k],90,90,900,560,IG[k]);p.box(90,90,990,650,GOLD,8)

@@ -5,23 +5,23 @@ from kit import *
 SRC='Grease (1978)';KEY='grease-1978';PRE='grease'
 STILLS={
  'car':(23, 0, 0.44, 0.5, 1),
- 'wreck':(32, 0, 0.53, 0.42, 1),
  'stands':(36, 0, 0.44, 0.5, 1),
- 'track':(33, 0, 0.33, 0.6, 1),
- 'soda':(26, 0.65, 0.61, 1, 1),
  'floor':(20, 0, 0.36, 0.5, 0.91),
- 'garage':(21, 0.53, 0.53, 0.95, 1),
- 'jacket':(40, 0.26, 0.53, 0.68, 1),
- 'sea':(39, 0, 0, 0.35, 0.39)
+ 'danny':(28,),
+ 'sandy':(29,),
+ 'beach':(39,),
+ 'kenickie':(40,),
+ 'coach':(33,),
+ 'soda':(26, 0.65, 0.61, 1, 1)
 }
 CREDIT='Grease (1978), Paramount Pictures. Still via TMDB.';SHORT='Grease (1978). Still via TMDB.'
 INK=(28,26,34);PINK=(238,96,146);PALE=(252,222,230);TURQ=(62,176,178);RD=(204,36,44);CREAM=(252,246,232);YE=(250,206,78);BLUE=(36,64,128);PUR=(120,64,140)
 S=lambda i:f'grease-{i}'
-CAST=[dict(n='Danny',st='jacket',crop=(.05,.0,1,1),g=1.1,job='You are very cool in front of your friends and very sweet when they are not looking. Get caught once.'),
- dict(n='Sandy',st='sea',crop=(.0,.0,1,1),g=1.0,job='Be polite to everyone until dessert. Then come back to the table a completely different person.'),
- dict(n='Kenickie',st='wreck',crop=(.0,.0,1,1),g=1.15,job='You see potential in things. Pick the worst thing in the room and tell everyone what you could do with it.'),
+CAST=[dict(n='Danny',st='danny',crop=(0.0,0.05,0.6,0.75),g=1.0,job='You are very cool in front of your friends and very sweet when they are not looking. Get caught once.'),
+ dict(n='Sandy',st='sandy',crop=(0.0,0.08,0.55,0.8),g=1.0,job='Be polite to everyone until dessert. Then come back to the table a completely different person.'),
+ dict(n='Kenickie',st='kenickie',crop=(0.05,0.02,0.52,0.6),g=1.0,job='You see potential in things. Pick the worst thing in the room and tell everyone what you could do with it.'),
  dict(n='The Dance Floor',st='floor',crop=(.1,.0,1,1),g=1.05,job='Everyone ends up on you. Get three people dancing before dessert. Ten seconds in a doorway counts.'),
- dict(n='Coach Calhoun',st='track',crop=(.0,.0,.9,1),g=1.05,job='This table needs a sport. Suggest four. Blow an imaginary whistle whenever somebody sits down.'),
+ dict(n='Coach Calhoun',st='coach',crop=(0.48,0.08,0.95,0.65),g=1.0,job='This table needs a sport. Suggest four. Blow an imaginary whistle whenever somebody sits down.'),
  dict(n="Greased Lightnin'",st='car',crop=(.2,.0,1,1),g=1.05,job='You used to be a wreck. Accept compliments all night. Make an engine noise when you get up.')]
 stock=lambda k:(PALE,CREAM)[k%2]
 NAME=dict(x=60,y=276,w=560,s=130)
@@ -45,7 +45,7 @@ def door(low):
 def show(low):
     p=Page(2480,3508,CREAM,103,low,folds=());p.CREDIT=CREDIT
     p.text(190,310,'Rydell High','Pacifico',240,RD,'ls',1300);p.text(2290,240,'SENIORS','Graduate',110,INK,'rs');p.text(2290,340,'CLASS OF 1959','Graduate',74,INK,'rs');p.lines([(190,440,2290,440),(190,456,2290,456)],INK,6)
-    B=[('jacket',(.0,.0,1,1),'DANNY ZUKO','Track, briefly. Cars, mostly.','see you round, stud',BLUE),('sea',(.0,.0,1,1),'SANDY OLSSON','New this year. Voted nicest. Then came the last day.','how was your summer?',RD),('soda',(.0,.0,1,1),'FROSTY PALACE','Where everybody is when they say they are studying.','get the malt',PUR),('wreck',(.0,.0,1,1),'KENICKIE','Shop class. Asked us to print the before picture.','it runs now I swear',BLUE)]
+    B=[('danny',(.15,.0,.85,.9),'DANNY ZUKO','Track, briefly. Cars, mostly.','see you round, stud',BLUE),('sandy',(.1,.0,.75,.95),'SANDY OLSSON','New this year. Voted nicest. Then came the last day.','how was your summer?',RD),('soda',(.0,.0,1,1),'FROSTY PALACE','Where everybody is when they say they are studying.','get the malt',PUR),('kenickie',(.2,.0,.75,.8),'KENICKIE','Shop class. Asked us to print the before picture.','it runs now I swear',BLUE)]
     for i,(s_,cr,n,t,h,c) in enumerate(B):
         x=190+i%2*1080;y=500+i//2*980;p.bleed(S(s_),cr,x,y,1020,640,1.12);p.box(x,y,x+1020,y+640,INK,6);p.text(x,y+720,n,'Graduate',68,INK,'ls',1020);p.para(x,y+742,t,'CourierPrime-Regular',44,1020)
         p.hand(x+1010,y+708,h,'covered-by-your-grace',84,c,2,i+3,490,'r',bold=2)
@@ -78,7 +78,7 @@ def card(p,n):
         for q in range(5):
             x=860+q*160;yy=DISH['y'][i]-14;p.cut_dot(x,yy,50,INK,INK);p.cut_dot(x,yy,27,(PINK,YE)[n],INK,3);p.text(x,yy+2,str(q+1),'FugazOne',38,INK,'mm')
     p.text(110,2240,'The food. Five records is a hit.','FugazOne',46,INK,'ls')
-IST=['jacket','sea','garage','floor','track','car'];ICR=[(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1)];IG=[1.1,1.05,1.05,1.0,1.05,1.05]
+IST=['danny', 'beach', 'kenickie', 'floor', 'coach', 'car'];ICR=[(0.1,0,0.9,0.85),(0,0,1,1),(0.1,0,0.85,0.8),(0,0,1,1),(0.35,0,1,0.8),(0,0,1,1)];IG=[1.0, 1.0, 1.0, 1.0, 1.0, 1.05]
 INT=['leave the comb at home','bring a cardigan','bring a spanner','bring the other shoes','bring a whistle','fuel is on us']
 def invite(k):
     C_=(INK,PINK,BLUE,PUR,RD,TURQ)[k];p=Page(IW,IH,C_,150+k);p.CREDIT=SHORT;check(p,0,0,IW,90,45,WHITE);check(p,0,1830,IW,1920,45,WHITE)

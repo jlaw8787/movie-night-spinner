@@ -6,23 +6,23 @@ SRC="Ferris Bueller's Day Off (1986)";KEY='ferris-bueller-s-day-off-1986';PRE='f
 STILLS={
  'tower':(17,),
  'jump':(37,),
- 'dog':(79,),
  'car':(24, 0, 0, 0.54, 1),
- 'jersey':(10, 0.53, 0.53, 0.95, 1),
- 'fringe':(15, 0, 0.61, 0.35, 1),
- 'float':(27, 0.25, 0.33, 0.85, 1),
  'howe':(60, 0, 0.36, 0.5, 0.91),
  'screen':(92, 0.32, 0, 0.88, 1),
- 'city':(63, 0.2, 0, 0.76, 1),
- 'vest':(25, 0.32, 0.44, 0.82, 1)
+ 'ferris2':(77,),
+ 'cameron':(74,),
+ 'sloane':(69,),
+ 'rooney':(46,),
+ 'sing':(19,),
+ 'sloane2':(61,)
 }
 CREDIT="Ferris Bueller's Day Off (1986), Paramount Pictures. Still via TMDB.";SHORT="Ferris Bueller's Day Off (1986). Still via TMDB."
 INK=(30,30,36);RD=(204,36,36);SKY=(94,160,212);YE=(250,208,70);PINK=(246,196,196);BARG=(216,236,214);BLUE=(30,66,130);PAPER=(252,250,242)
 S=lambda i:f'ferris-{i}'
-CAST=[dict(n='Ferris',st='vest',crop=(.1,.0,.85,1),g=1.05,job='You are extremely unwell. Cough whenever anyone looks at you. Have the best night of anybody here.'),
- dict(n='Cameron',st='jersey',crop=(.0,.0,1,1),g=1.0,job='You did not want to come. Stare at one thing on the wall until somebody asks. Loosen up by dessert.'),
- dict(n='Sloane',st='fringe',crop=(.0,.0,1,1),g=1.0,job='Your lift is outside. Leave the table looking terribly sad, then come straight back in and carry on.'),
- dict(n='Ed Rooney',st='dog',crop=(.12,.0,.8,1),g=1.7,job='You know they are up to something. Peer around corners. Check on one person all night. Get it wrong.'),
+CAST=[dict(n='Ferris',st='ferris2',crop=(0.08,0.0,0.52,0.8),g=1.05,job='You are extremely unwell. Cough whenever anyone looks at you. Have the best night of anybody here.'),
+ dict(n='Cameron',st='cameron',crop=(0.33,0.05,0.77,0.85),g=1.0,job='You did not want to come. Stare at one thing on the wall until somebody asks. Loosen up by dessert.'),
+ dict(n='Sloane',st='sloane',crop=(0.33,0.02,0.77,0.75),g=1.05,job='Your lift is outside. Leave the table looking terribly sad, then come straight back in and carry on.'),
+ dict(n='Ed Rooney',st='rooney',crop=(0.48,0.02,0.88,0.75),g=1.0,job='You know they are up to something. Peer around corners. Check on one person all night. Get it wrong.'),
  dict(n='The Ferrari',st='car',crop=(.0,.2,1,1),g=1.05,job='Nobody is allowed to touch you. Remind them. If somebody does, count your miles out loud.'),
  dict(n='The Garage Attendants',st='jump',crop=(.1,.0,.9,1),g=1.05,job='You are a professional. Offer to look after something valuable. Come back with it a little warmer.')]
 stock=lambda k:(PINK,YE,(190,220,240),BARG,(250,214,170),(224,210,238))[k]
@@ -87,7 +87,7 @@ def card(p,n):
             x=880+q*160;yy=DISH['y'][i]-16;p.box(x-50,yy-40,x+50,yy+40,INK,5,8);p.text(x,yy+2,('F','D','C','B','A')[q],'AlfaSlabOne',58,INK,'mm')
     p.text(230,2096,'THE FOOD, GRADED','Graduate',46,INK,'ls')
     p.text(230,2200,'It is over. You can stop reading.','SpecialElite',62,INK,'ls');p.text(230,2290,'Go home.','SpecialElite',62,INK,'ls')
-IST=['tower','howe','float','city','car','jump'];ICR=[(.12,.0,.98,1),(.0,.05,1,.95),(.0,.0,1,1),(.0,.2,1,.85),(.0,.25,1,1),(.0,.0,1,1)];IG=[1.,1.35,1.05,1.15,1.05,1.05]
+IST=['sing', 'howe', 'sloane2', 'rooney', 'car', 'jump'];ICR=[(0.15,0.0,0.85,0.75),(0,0.05,1,0.95),(0,0.05,1,0.85),(0,0,1,0.85),(0,0.25,1,1),(0,0,1,1)];IG=[1.1, 1.35, 1.15, 1.0, 1.05, 1.05]
 INT=['bring a clarinet','bring a jumper, you run cold','sunglasses, please','do not wear good shoes','keep off the kerb','full tank, both ways']
 def invite(k):
     p=Page(IW,IH,(255,250,226),130+k);p.CREDIT=SHORT;p.lines([(0,y,IW,y) for y in range(740,1920,80)],(176,204,226),3);p.lines([(130,560,130,IH)],(222,110,110),4)

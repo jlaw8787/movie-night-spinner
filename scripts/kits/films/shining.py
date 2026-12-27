@@ -6,22 +6,22 @@ SRC='The Shining (1980)';KEY='the-shining-1980';PRE='shining'
 STILLS={
  'lifts':(13,),
  'type':(106,),
- 'snow':(39,),
- 'road':(53,),
- 'toys':(69, 0.2, 0.45, 0.95, 1),
- 'slide':(87,),
  'bath':(96,),
  'maze':(108,),
  'rug':(35, 0.55, 0, 1, 1),
- 'lake':(127,)
+ 'lake':(127,),
+ 'johnny':(54,),
+ 'axe':(74,),
+ 'kitchen':(59,),
+ 'trike':(73,)
 }
 CREDIT='The Shining (1980), Warner Bros. Still via TMDB.';SHORT='The Shining (1980). Still via TMDB.'
 INK=(30,26,26);RD=(176,30,30);OR=(214,92,34);BRN=(78,40,24);CREAM=(246,238,220);GRN=(60,122,92);GOLD=(204,158,76);SNOW=(226,234,240)
 S=lambda i:f'shining-{i}'
-CAST=[dict(n='Jack',st='type',crop=(.2,.1,.85,1),g=1.4,rm='THE LOUNGE',job='You are working. Tell anyone who talks to you that they are breaking your concentration. Then ask what is for dinner.'),
- dict(n='Wendy',st='slide',crop=(.2,.1,.8,1),g=2.0,rm='CARETAKER',job='You are keeping everybody cheerful. Say something nice about the weather every time it goes quiet.'),
- dict(n='Danny',st='toys',crop=(.1,.0,.85,1),g=1.1,rm='THE HALLWAY',job='You know what happens next. Whisper one prediction about dinner to somebody. Use your finger to talk.'),
- dict(n='Dick Hallorann',st='road',crop=(.2,.15,.8,1),g=1.9,rm='THE KITCHEN',job='You know somebody needs something before they ask. Look into the distance, then pass it to them.'),
+CAST=[dict(n='Jack',st='johnny',crop=(0.33,0.0,0.73,1.0),g=1.0,rm='THE LOUNGE',job='You are working. Tell anyone who talks to you that they are breaking your concentration. Then ask what is for dinner.'),
+ dict(n='Wendy',st='axe',crop=(0.52,0.08,0.92,0.95),g=1.0,rm='CARETAKER',job='You are keeping everybody cheerful. Say something nice about the weather every time it goes quiet.'),
+ dict(n='Danny',st='kitchen',crop=(0.64,0.15,0.98,0.85),g=1.0,rm='THE HALLWAY',job='You know what happens next. Whisper one prediction about dinner to somebody. Use your finger to talk.'),
+ dict(n='Dick Hallorann',st='kitchen',crop=(0.06,0.02,0.46,0.8),g=1.0,rm='THE KITCHEN',job='You know somebody needs something before they ask. Look into the distance, then pass it to them.'),
  dict(n='The Woman in 237',st='bath',crop=(.12,.0,.88,1),g=1.1,rm='237',job='Leave the table for a while. When you come back, sit a little closer to someone than they expect.'),
  dict(n='The Maze',st='maze',crop=(.1,.0,.9,1),g=1.7,rm='OUTSIDE',job='Nobody gets a straight answer out of you. If you are asked where anything is, give very long directions.')]
 stock=lambda k:CREAM
@@ -99,7 +99,7 @@ def card(p,n):
         for q in range(5):
             x=850+q*166;yy=DISH['y'][i]-14;r=43;p.draw(lambda d:d.line([(x+r*np.sin(a),yy-r*np.cos(a)) for a in np.arange(0,6.9,np.pi/3)],fill=255,width=6,joint='curve'),INK);p.text(x,yy+4,str(q+1),'JosefinSans',50,INK,'mm',wt=700)
     p.text(110,2290,"The food, out of five. Here's to it.",'JosefinSans',44,INK,'ls',wt=600)
-IST=['type','slide','toys','snow','bath','lake'];ICR=[(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1)];IG=[1.45,1.9,1.1,1.1,1.1,1.05]
+IST=['johnny', 'axe', 'trike', 'kitchen', 'bath', 'lake'];ICR=[(0.1,0,0.9,0.9),(0.15,0.1,1,0.95),(0,0.25,1,1),(0,0.05,1,0.85),(0,0,1,1),(0,0,1,1)];IG=[1.0, 1.0, 1.0, 1.0, 1.1, 1.05]
 INT=['bring your typewriter','bring snow boots','ride round the back','bring chocolate ice cream','one key per room','allow extra time to leave']
 def invite(k):
     p=Page(IW,IH,(RD,BRN)[k%2],140+k);p.CREDIT=SHORT;p.block(36,36,IW-36,IH-36,CREAM,low=0);p.box(56,56,IW-56,IH-56,BRN,4);p.text(540,190,'The Overlook','Limelight',130,RD,'ms',900);p.text(540,264,'GUEST REGISTRATION','JosefinSans',52,BRN,'ms',900,700,10)

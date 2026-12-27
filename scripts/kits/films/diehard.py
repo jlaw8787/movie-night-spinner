@@ -4,23 +4,27 @@ import sys;sys.path.insert(0,'.')
 from kit import *
 SRC='Die Hard (1988)';KEY='die-hard-1988';PRE='diehard'
 STILLS={
- 'lapd':(13,),
  'sparks':(22,),
- 'shirt':(25,),
  'tower':(15, 0.16, 0, 0.72, 1),
  'dock':(27, 0, 0, 0.56, 1),
- 'shaft':(43, 0, 0, 0.5, 0.89),
- 'city':(6, 0.5, 0, 1, 0.89)
+ 'vent':(44,),
+ 'hans':(57,),
+ 'hans2':(55,),
+ 'holly':(59,),
+ 'hostage':(60,),
+ 'powell':(14,),
+ 'argyle':(58,),
+ 'tony':(46,)
 }
 CREDIT='Die Hard (1988), 20th Century Fox. Still via TMDB.';SHORT='Die Hard (1988). Still via TMDB.'
 INK=(24,26,30);RD=(196,28,30);CON=(206,208,206);BP=(24,62,112);LINE=(214,230,244);GRN=(26,92,66);PAPER=(244,243,238);DUSK=(240,150,70)
 S=lambda i:f'diehard-{i}'
-CAST=[dict(n='John McClane',st='shaft',crop=(.0,.0,1,1),g=1.7,fl='VENTS',job='You are not meant to be here. Take your shoes off at some point tonight and complain about it for an hour.'),
- dict(n='Hans Gruber',st='sparks',crop=(.0,.0,.9,1),g=1.05,fl='30',job='You are very well dressed and slightly disappointed in everybody. Make one calm announcement to the room.'),
- dict(n='Holly Gennaro',st='city',crop=(.0,.35,.72,1),g=1.7,fl='30',job='You run this place. Quietly fix three things at dinner before anyone notices they were wrong.'),
- dict(n='Al Powell',st='lapd',crop=(.0,.0,.9,1),g=1.5,fl='STREET',job='You are the only one who believes them. Back up whatever the person on your left says. Bring snack cakes.'),
- dict(n='Argyle',st='tower',crop=(.0,.55,1,1),g=1.05,fl='P3',job='You have no idea anything has happened. Choose the music. Be surprised by everything after dessert.'),
- dict(n='Tony',st='shirt',crop=(.0,.0,1,1),g=1.05,fl='LIFT 2',job='You went first. Say nothing until somebody asks if you are all right. Then hold up a sign.')]
+CAST=[dict(n='John McClane',st='vent',crop=(0.25,0.1,0.8,0.75),g=1.15,fl='VENTS',job='You are not meant to be here. Take your shoes off at some point tonight and complain about it for an hour.'),
+ dict(n='Hans Gruber',st='hans',crop=(0.38,0.0,0.92,0.55),g=1.1,fl='30',job='You are very well dressed and slightly disappointed in everybody. Make one calm announcement to the room.'),
+ dict(n='Holly Gennaro',st='holly',crop=(0.32,0.3,0.75,0.75),g=1.15,fl='30',job='You run this place. Quietly fix three things at dinner before anyone notices they were wrong.'),
+ dict(n='Al Powell',st='powell',crop=(0.74,0.03,1.0,0.6),g=1.15,fl='STREET',job='You are the only one who believes them. Back up whatever the person on your left says. Bring snack cakes.'),
+ dict(n='Argyle',st='argyle',crop=(0.0,0.55,0.26,1.0),g=1.45,fl='P3',job='You have no idea anything has happened. Choose the music. Be surprised by everything after dessert.'),
+ dict(n='Tony',st='tony',crop=(0.05,0.05,0.5,0.55),g=1.05,fl='LIFT 2',job='You went first. Say nothing until somebody asks if you are all right. Then hold up a sign.')]
 stock=lambda k:PAPER
 NAME=dict(x=52,y=262,w=640,s=138)
 GSTOCK=[PAPER,(226,232,226)]
@@ -89,7 +93,7 @@ def card(p,n):
     for i in(0,1):
         for q in range(5):x=700+q*88;b=DISH['y'][i]+10;t=28+q*11;p.box(x,b-t,x+62,b,INK,5);p.text(x+31,b-t/2 if q>1 else b-t/2,str(q+1),'ArchivoBlack',24+q*2,INK,'mm')
     p.text(90,2286,'HOW IS THE FOOD COMING THROUGH?','Michroma',36,INK,'ls',1050);p.text(GW-90,2330,'Out here by the fax machine, over.','CourierPrime-Regular',36,INK,'rs')
-IST=['shaft','sparks','city','lapd','tower','shirt'];ICR=[(.0,.1,1,.9),(.0,.0,1,1),(.0,.3,1,1),(.0,.0,1,1),(.0,.3,1,1),(.0,.0,1,1)];IG=[1.7,1.05,1.6,1.4,1.05,1.05]
+IST=['vent', 'hans2', 'hostage', 'powell', 'argyle', 'tony'];ICR=[(0,0.1,1,0.9),(0,0,1,0.8),(0,0.1,1,0.75),(0,0,1,0.8),(0,0.15,1,0.95),(0,0,1,0.8)];IG=[1.15, 1.15, 1.15, 1.2, 1.1, 1.05]
 INT=['bring slippers','a nice suit, please','bring the good watch','bring snack cakes, all of them','park downstairs and wait','festive jumpers welcome']
 def invite(k):
     p=Page(IW,IH,PAPER,120+k);p.CREDIT=SHORT

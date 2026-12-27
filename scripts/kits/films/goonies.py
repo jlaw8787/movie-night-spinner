@@ -6,25 +6,22 @@ SRC='The Goonies (1985)';KEY='the-goonies-1985';PRE='goonies'
 STILLS={
  'ship':(23, 0, 0, 0.5, 0.56),
  'sea':(14,),
- 'town':(18,),
- 'map':(5, 0, 0.53, 0.42, 1),
- 'lantern':(22, 0.58, 0, 1, 0.75),
- 'falls':(10, 0, 0, 0.5, 0.89),
- 'gear':(35, 0, 0.44, 0.5, 1),
- 'shoes':(26, 0.41, 0.61, 0.76, 1),
- 'bell':(31, 0, 0, 0.35, 0.39),
- 'chunk':(32, 0, 0.43, 0.42, 0.89),
- 'mouth':(16, 0.32, 0.44, 0.82, 1),
- 'brand':(33, 0.53, 0.53, 0.95, 1)
+ 'mikey':(30,),
+ 'chunk2':(29,),
+ 'mouth2':(16,),
+ 'data':(35,),
+ 'brand2':(34,),
+ 'porch':(31,),
+ 'ship2':(23,)
 }
 CREDIT='The Goonies (1985), Warner Bros. Still via TMDB.';SHORT='The Goonies (1985). Still via TMDB.'
 PAR=(226,190,132);PALE=(244,226,186);INK=(58,34,20);RD=(168,38,26);GOLD=(226,164,44);SEA=(52,86,92);NIGHT=(34,30,30)
 S=lambda i:f'goonies-{i}'
-CAST=[dict(n='Mikey',st='map',crop=(.0,.1,1,1),g=1.05,job='This is our time. Give a short, brave speech before anyone is allowed to start eating. Mean every word.'),
- dict(n='Chunk',st='chunk',crop=(.0,.0,1,1),g=1.5,job='You have to tell everything. Confess to three things tonight that nobody asked about. Start in primary school.'),
- dict(n='Mouth',st='mouth',crop=(.1,.0,1,1),g=1.05,job='You translate. Whenever someone says something polite, tell the table what they really meant.'),
- dict(n='Data',st='gear',crop=(.1,.0,1,1),g=1.05,job='You have a gadget for this. Solve one problem at dinner with things already in your pockets. Name it first.'),
- dict(n='Brand',st='brand',crop=(.0,.0,1,1),g=1.3,job='You are meant to be minding this lot. Do one stretch every time somebody else gets up.'),
+CAST=[dict(n='Mikey',st='mikey',crop=(0.4,0.05,1.0,0.54),g=1.0,job='This is our time. Give a short, brave speech before anyone is allowed to start eating. Mean every word.'),
+ dict(n='Chunk',st='porch',crop=(0.33,0.5,0.78,0.87),g=1.0,job='You have to tell everything. Confess to three things tonight that nobody asked about. Start in primary school.'),
+ dict(n='Mouth',st='mouth2',crop=(0.53,0,0.99,0.38),g=1.0,job='You translate. Whenever someone says something polite, tell the table what they really meant.'),
+ dict(n='Data',st='data',crop=(0.4,0,1.0,0.49),g=1.0,job='You have a gadget for this. Solve one problem at dinner with things already in your pockets. Name it first.'),
+ dict(n='Brand',st='brand2',crop=(0.38,0.05,0.98,0.54),g=1.0,job='You are meant to be minding this lot. Do one stretch every time somebody else gets up.'),
  dict(n='One-Eyed Willy',st='ship',crop=(.05,.05,.95,1),g=2.1,job='You have been keeping your treasure for centuries. Hide something small from the table. Give it back at dessert.')]
 stock=lambda k:NIGHT
 NAME=dict(x=575,y=332,w=460,s=120)
@@ -102,7 +99,7 @@ def card(p,n):
         for q in range(5):x=880+q*156;p.text(x,DISH['y'][i]-16,str(q+1),'PirataOne',72,INK,'mm');coin(p,x,DISH['y'][i]-16,50)
     p.lines([(130,1856,1530,1856)],INK,6);p.text(130,2150,'That is the food, out of five gold pieces.','IMFell',52,INK,'ls')
     p.text(GW/2,2256,'Good enough? Then it is good enough for you.','IMFellSC',52,INK,'ms',1400)
-IST=['town','shoes','bell','gear','falls','lantern'];IG=[1.05,1.3,1.4,1.05,1.05,1.0];ICR=[(.0,.0,1,1),(.0,.1,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,.8),(.0,.0,1,.8)]
+IST=['mikey', 'chunk2', 'mouth2', 'data', 'porch', 'ship2'];IG=[1.0, 1.0, 1.0, 1.0, 1.0, 1.8];ICR=[(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1)]
 INT=['bring your inhaler','bring a spare Hawaiian shirt','bring your Spanish','bring batteries','borrow a bike, any size','bring the good eye']
 def invite(k):
     p=Page(IW,IH,NIGHT,110+k,tex='Paper006');p.CREDIT=SHORT;p.photo(S(IST[k]),ICR[k],940,600,540,360,(1,-1.2,.8,-1,1.3,-.8)[k],IG[k],border=26)
