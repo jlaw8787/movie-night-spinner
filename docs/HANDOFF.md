@@ -2760,3 +2760,14 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Lobby stills: three from TMDB, The Wolf from FILMGRAB (TMDB has none of that scene), bundled as still-wolf.webp. Each real still has the tiny credit. A still that fails swaps to the design's prop close-up and drops its credit (data-fb, handled in the global image error listener).
 - The PDF copy hides inline SVG (iPhone canvas rule), so drawn art on kit pages must be pictures (li-*.webp for the low-ink briefcase).
 - To add the next film (Office Space, then Point Break): one file in kits/, its pictures in assets/kits/<film>-<year>/, then run build-data.
+
+## 27 Dec, Office Space signature table kit (branch wip/office-kit, beta only until Josh says deploy)
+
+- kits/office-space-1999.js, pictures in assets/kits/office-space-1999/. 14 pieces, 17 pages for six named guests: door sign, printer front and side, red stapler, place cards, open when envelopes, Jump to Conclusions mat, TPS report game cards, flags, wraps and floppy coasters, 15 pieces of flair, lobby stills, awards and time cards, door hangers, desk moves, run sheet. Plus the phone invite.
+- The props are 3D renders (Blender, one lamp top left), not flat drawings. Their scripts are in scripts/kits/office-space/: tex.py and tex2.py draw the printed art, bl.py is the shared materials and shapes, scenes.py renders, pack.py and thumbs.py make the web pictures. bl.py is meant to be reused for the next films.
+- Stationery needs an office face, so this kit adds Arimo, plus Press Start 2P for the printer display. Everything else is the locked set.
+- kit.invite.bulbs:false in a kit leaves out the Pulp Fiction bulb row over the invite.
+- Any picture bigger than its box on a kit page needs max-width:none, or the site's own img rule shrinks it (set once in the kit's img helper).
+- Food flags: the app only passes the dishes being cooked, so they close up and spare notes print an office joke.
+- Checks: all 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Back to the Future and Pulp Fiction kit PDFs are pixel identical to main.
+- Not test printed yet.

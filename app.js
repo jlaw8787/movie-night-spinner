@@ -6005,7 +6005,7 @@ function openKit(){
   const inviteUI=()=>{if(!kit||!kit.invite)return;const box=$o(".kit-inv");let host="";try{host=localStorage.getItem("mns-kit-host")||""}catch(e){}
     box.innerHTML=`<h4 class="kit-g">Phone invite</h4><p class="kit-say">One for each guest, sent as a picture. Not printed.</p>
      <div class="ki-form"><label>Guest<select></select></label><label>From<input name="host" maxlength="24" autocomplete="given-name" placeholder="Your name" value="${ESC(host)}"></label><label>When<input name="when" maxlength="32" value="${ESC(sigWhen(f))}" placeholder="Saturday, 7pm"></label></div>
-     <div class="ki-phone"><canvas width="1080" height="1920" role="img" aria-label="Phone invite"></canvas><span class="ki-bulbs" aria-hidden="true">${[436,1149].map(y=>[87,143,200,257,314,370,427,484,541,598,654,711,768,825,881,938,995].map((x,j)=>`<i class="${j%2?"b1":"b0"}" style="left:${(x/10.8).toFixed(2)}%;top:${(y/19.2).toFixed(2)}%"></i>`).join("")).join("")}</span></div>
+     <div class="ki-phone"><canvas width="1080" height="1920" role="img" aria-label="Phone invite"></canvas>${kit.invite.bulbs===false?"":`<span class="ki-bulbs" aria-hidden="true">${[436,1149].map(y=>[87,143,200,257,314,370,427,484,541,598,654,711,768,825,881,938,995].map((x,j)=>`<i class="${j%2?"b1":"b0"}" style="left:${(x/10.8).toFixed(2)}%;top:${(y/19.2).toFixed(2)}%"></i>`).join("")).join("")}</span>`}</div>
      <div class="acts"><button type="button" class="go" data-a="invite">Share invite</button></div>`;
     inv=box;inviteNames();
     box.addEventListener("input",e=>{if(e.target.name==="host")try{localStorage.setItem("mns-kit-host",e.target.value.trim())}catch(x){}paintInvite()});
