@@ -2916,3 +2916,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Built while Josh was out, with no check-ins, as he asked. Calls made on my own are listed in the batch three update and in docs/KITS-IN-BULK.md.
 - 40 of 41 tests and check-ripple pass. dialogs.test and check-kits still need a Playwright browser. Checked by eye, colour and black, and on beta in a cloud browser.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch four started (branch wip/kits-batch4 off wip/kits-batch3, NOT on beta yet)
+
+- Done: Harry Potter and the Philosopher's Stone (shopping list, platform door, wizard cards, sorting hat game, owl post invite). Committed, not copied to beta yet.
+- Next: The Fellowship of the Ring, The Silence of the Lambs, Psycho (1960), Men in Black (1997), Independence Day (1996), Dirty Dancing (1987), Clueless (1995), Kill Bill: Vol. 1 (2003). Then beta, docs, update; then batch five on wip/kits-batch5.
+- Fellowship stills already sorted: frames 0, 10, 24, 27, 36, 39, 44, 51, 52, 55, 58, 60, 61, 71, 73, 77, 82, 83, 86 are real frames. Do not use 1, 2, 6, 7, 13, 14, 20, 21, 25, 26, 29, 31, 32, 41, 45 to 50, 53, 65, 67, 68, 74, 75, 79 to 81, 87 to 96 (posters, art, map, logos).
