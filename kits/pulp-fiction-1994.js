@@ -255,7 +255,14 @@ function lobby(){
    <div style="position:relative;display:flex;flex-direction:column;align-items:center"><div style="font-family:'Yellowtail',cursive;font-size:66px;line-height:1.1;color:#b81c50">Caught at Slim's</div>
    <div style="display:grid;grid-template-columns:repeat(2,322px);gap:34px 30px;margin-top:20px">${STILLS.map(pol).join("")}</div></div>`,34);
 }
-const awards=()=>up(full("awards.webp","Twist champions trophy wrap, four awards and six ticket stubs",794,1123));
+/* the awards sheet: each award pinned with its sticker from the kit, and a film nod after each caption */
+const awards=()=>{
+  const seal=(f,x,y,r)=>img(f,"",`position:absolute;left:${x}px;top:${y}px;width:46px;height:46px;transform:rotate(${r}deg)`);
+  const note=(x,y,t)=>`<div style="position:absolute;left:${x}px;top:${y}px;font-size:15px;line-height:18px;color:#3a302c;white-space:nowrap;font-style:italic">${t}</div>`;
+  return up(full("awards.webp","Twist champions trophy wrap, four awards and six ticket stubs",794,1123)+
+   seal("seal-burger.webp",332,354,-8)+seal("seal-briefcase.webp",690,354,7)+seal("seal-watch.webp",332,512,6)+seal("seal-door.webp",690,512,-7)+
+   note(378,236,"Vincent and Mia took theirs home.")+note(268,585,"Read them out the way Ed Sullivan calls the twist.")+note(325,1056,"Every booth's a car, so park yours on the fridge."));
+};
 const hangers=()=>up(full("hangers.webp","Two door hangers. Vincent is in here. Take 15.",794,1123));
 const contest=()=>up(full("contest.webp","Twist contest numbers 1 to 4",794,1123));
 
