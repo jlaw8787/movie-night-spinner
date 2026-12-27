@@ -2820,3 +2820,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Fonts added: VT323 and Waiting for the Sunrise, put into fonts.js by hand. Do NOT run fetch-fonts.cjs without a look at the result: Google has changed several other families since, and a full run swaps them on every menu.
 - Checks: 41 tests, check-ripple and check-browser pass. Home Alone, Lebowski, Jaws, Grease, Office Space and Pulp Fiction kit pages are unchanged.
 - Not test printed. The parachute has not been dropped.
+
+## 27 Dec, evening: Point Break release branch (release/point-break-kit, NOT deployed, held for Josh's go)
+
+- wip/point-break-kit sits on top of wip/office-kit, so deploying it would put the held Office Space kit live. release/point-break-kit is the same work with kits/office-space-1999.js and its pictures taken out. Deploy this one. On live, Office Space keeps the plain door sign, place cards and intermission card.
+- The Office Space kit is still on wip/office-kit and wip/point-break-kit, and on beta.
+- Tested by driving beta as an iPhone 13 sized Chrome: full kit for six names saved as a PDF in colour, Low ink, and vegetarian plus no alcohol. 25 A4 pages each, no page errors, no missing files. All six phone invites draw.
+- Not test printed. The parachute has not been dropped.
