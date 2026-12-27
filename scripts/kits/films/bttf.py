@@ -4,27 +4,25 @@ import sys;sys.path.insert(0,'.')
 from kit import *
 SRC='Back to the Future (1985)';KEY='back-to-the-future-1985';PRE='bttf'
 STILLS={
- 'court':(94, 0, 0, 0.6, 1),
- 'speed':(91,),
- 'fire':(66, 0, 0.22, 0.7, 1),
- 'flash':(67,),
+ 'court':(94,),
  'street':(86,),
- 'car':(13, 0, 0, 0.5, 1),
- 'guitar':(139, 0, 0.44, 0.5, 1),
- 'malt':(46, 0, 0.61, 0.35, 1),
- 'dance':(124, 0, 0.44, 0.5, 1),
- 'remote':(49, 0, 0.53, 0.42, 1),
- 'table':(115, 0.35, 0.61, 0.7, 1)
+ 'tower':(93,),
+ 'flyer':(90,),
+ 'guitar':(128,),
+ 'remote':(101,),
+ 'tree':(77,),
+ 'lorraine':(43,),
+ 'car':(67,)
 }
 CREDIT='Back to the Future (1985), Universal Pictures. Still via TMDB.';SHORT='Back to the Future (1985). Still via TMDB.'
 INK=(28,28,34);BLUE=(30,58,112);FIRE=(214,84,28);STEEL=(196,200,204);DARK=(34,36,42);RDL=(255,92,70);GRL=(120,240,140);AML=(255,196,70)
 S=lambda i:f'bttf-{i}'
-CAST=[dict(n='Marty',st='guitar',crop=(.0,.0,1,1),g=1.,job='You are from thirty years ahead. Mention one thing nobody here should know about yet. Then look worried.'),
- dict(n='Doc',st='remote',crop=(.25,.0,1,1),g=1.05,job='Everything is urgent. Get two people to check the time, then tell them it is worse than you thought.'),
- dict(n='George',st='malt',crop=(.42,.0,1,1),g=1.,job='You have written a line down to say to someone. Read it out from your phone. Get one word wrong.'),
- dict(n='Lorraine',st='dance',crop=(.0,.05,.62,1),g=1.25,job='You think someone at this table is a dream. Make sure they get the best serve. Tell nobody why.'),
- dict(n='The DeLorean',st='car',crop=(.0,.25,1,.95),g=1.,job='You only start when you feel like it. The first time you are asked for something, stall. Then go very fast.'),
- dict(n='The Clock',st='court',crop=(.25,.02,.85,.6),g=1.1,job='You stopped at four minutes past ten. Whenever anyone asks the time tonight, that is the time.')]
+CAST=[dict(n='Marty',st='guitar',crop=(.3,.12,.68,.95),g=1.,job='You are from thirty years ahead. Mention one thing nobody here should know about yet. Then look worried.'),
+ dict(n='Doc',st='remote',crop=(.1,.12,.52,.95),g=1.,job='Everything is urgent. Get two people to check the time, then tell them it is worse than you thought.'),
+ dict(n='George',st='tree',crop=(.3,.0,.66,.85),g=1.,job='You have written a line down to say to someone. Read it out from your phone. Get one word wrong.'),
+ dict(n='Lorraine',st='lorraine',crop=(.0,.0,.43,1),g=1.05,job='You think someone at this table is a dream. Make sure they get the best serve. Tell nobody why.'),
+ dict(n='The DeLorean',st='car',crop=(.42,.1,.9,.8),g=1.25,job='You only start when you feel like it. The first time you are asked for something, stall. Then go very fast.'),
+ dict(n='The Clock',st='tower',crop=(.33,.12,.62,.62),g=1.05,job='You stopped at four minutes past ten. Whenever anyone asks the time tonight, that is the time.')]
 stock=lambda k:STEEL
 NAME=dict(x=70,y=330,w=600,s=112)
 GSTOCK=[(244,240,226),(222,232,240)]
@@ -34,7 +32,7 @@ def door(low):
     p=Page(2480,3508,(186,208,226),31,low);p.CREDIT=CREDIT
     p.text(1240,430,'SAVE US','PlayfairSC-Black',430,INK,'ms',2200);p.text(1240,800,'A SEAT','PlayfairSC-Black',430,INK,'ms',2200)
     p.lines([(150,880,2330,880),(150,900,2330,900)],INK,8)
-    p.bleed(S('court'),(.0,.05,1,.67),150,950,2180,1250,.95,.0);p.box(150,950,2330,2200,INK,10)
+    p.bleed(S('court'),(.0,.0,1,1),150,950,2180,1250,.95,.0);p.box(150,950,2330,2200,INK,10)
     p.lines([(150,2260,2330,2260)],INK,8)
     p.text(1240,2470,'LIGHTNING STRIKES AT 10:04','PlayfairSC-Black',190,INK,'ms',2180);p.text(1240,2620,'Dinner is a good deal earlier than that.','DMSerifDisplay',112,INK,'ms',2100)
     for i,t in enumerate(('Give generously. We take chips, dips and dessert.','Park anywhere you can get a decent run up.','If you meet yourself at the door, do not let them in.')):p.text(330,2810+i*118,t,'DMSerifDisplay',84,INK,'ls',1900);p.block(200,2752+i*118,260,2812+i*118,INK,30)
@@ -49,7 +47,7 @@ def show(low):
     p.text(1240,300,'Hill Valley Telegraph','UnifrakturCook',250,INK,'ms',2200);p.lines([(140,360,2340,360),(140,450,2340,450)],INK,6)
     p.text(150,407,'SUNDAY, NOVEMBER 13, 1955','PlayfairSC-Black',44,INK,'lm');p.text(1240,407,'LATE EDITION','PlayfairSC-Black',44,INK,'mm');p.text(2330,407,'FIVE CENTS','PlayfairSC-Black',44,INK,'rm')
     p.text(1240,690,'CLOCK TOWER HIT','PlayfairSC-Black',300,INK,'ms',2200);p.text(1240,880,'Town now right twice a day','DMSerifDisplay',150,INK,'ms',2100)
-    p.bleed(S('court'),(.0,.05,1,.8),140,960,1440,1000,.95,.0);p.text(140,2016,'The clock in better days. It is fine up there now, if you like four minutes past ten.','DMSerifDisplay',42,INK,'ls',1440)
+    p.bleed(S('court'),(.0,.05,.6,.8),140,960,1440,1000,.95,.0);p.text(140,2016,'The clock in better days. It is fine up there now, if you like four minutes past ten.','DMSerifDisplay',42,INK,'ls',1440)
     y=col(p,1660,960,COL1,680);p.lines([(1660,y+24,2340,y+24)],INK,4);p.text(1660,y+110,'Fire on Main','PlayfairSC-Black',76,INK,'ls',680);y=col(p,1660,y+140,COL2,680)
     p.lines([(140,2070,2340,2070)],INK,6);p.bleed(S('street'),(.0,.05,.8,1),140,2110,1060,740,1.7,.0);p.text(140,2900,'Main Street, a minute after. The Town was showing a western.','DMSerifDisplay',42,INK,'ls',1060)
     p.text(1260,2200,'Stranger plays loud','PlayfairSC-Black',92,INK,'ls',1080);col(p,1260,2230,COL3,1080)
@@ -86,7 +84,7 @@ def card(p,n):
         for q,v in enumerate((25,40,55,70,88)):x=880+q*160;p.cut_dot(x,yy,50,(FIRE if q==4 else (250,248,240)),INK);p.text(x,yy+2,str(v),'Orbitron',40,p.on(WHITE) if q==4 else INK,'mm',wt=700)
     p.text(1564,2230,'Upside down on purpose. Turn it over after the lightning.','CourierPrime-Regular',36,INK,'rs')
     p.text(1564,2262,'  '.join(f'{t}' for t in ('Top to bottom:',*map(str,ANS))),'CourierPrime-Bold',44,INK,'ls',rot=180)
-IST=['flash','speed','table','fire','car','court'];IG=[1.1,1.4,1.1,1.3,1.,1.1];ICR=[(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,.62),(.0,.0,1,1),(.0,.25,1,.9),(.0,.05,1,.62)]
+IST=['flyer','remote','tree','lorraine','car','tower'];IG=[1.,1.,1.,1.05,1.1,1.1];ICR=[(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.0,.0,1,1),(.2,.05,.78,.65)]
 INT=['no sugar in yours','bring the trout. or any fish','bring a pen','bring a coat, it gets cold in the car','fill up on the way','you know what time']
 def invite(k):
     p=Page(IW,IH,STEEL,80+k,tex='Paper006');p.CREDIT=SHORT;p.bleed(S(IST[k]),ICR[k],0,0,IW,640,IG[k]);p.lines([(0,644,IW,644)],INK,10)
