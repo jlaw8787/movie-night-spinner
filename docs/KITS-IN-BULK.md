@@ -1,6 +1,6 @@
 # Table kits in bulk: the plan (27 Dec 2026, draft, nothing built yet)
 
-ON HOLD (27 Dec): Josh wants lighter kits, about half the pieces, done one film at a time as each becomes film of the week. See the end of HANDOFF.md.
+ON HOLD (27 Dec): kits are now five pieces per film, done one at a time as each becomes film of the week. See the end of HANDOFF.md.
 
 ## Why it can't be done the way Point Break was
 - Point Break's finished pages are pictures: 9.1 MB for one film. The live site is 416 MB and GitHub Pages allows about 1 GB, so roughly 60 more kits like that would fill it.
