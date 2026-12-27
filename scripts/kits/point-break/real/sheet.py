@@ -149,4 +149,4 @@ def main():
     # one pass over the lot, as if it went through a flatbed
     C+=1.6*R.normal(0,1,(H,W,1)).astype(np.float32);C=C*.985+blur(C,2)*.015
     cv2.imwrite('out/page.png',np.clip(C,0,255).astype(np.uint8));print('ok')
-main()
+if __name__=="__main__":main()

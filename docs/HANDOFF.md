@@ -2788,4 +2788,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Josh rejected the whole 3D rendered look (boards, dinner suit, buttons, plaques): too shiny, looks AI made. Do not build more kits that way. Office Space was made the same way and is held.
 - On trial: one page only, camera stills, in scripts/kits/point-break/real/sheet.py. Real TMDB stills treated as 1991 bank tape, on scanned card with scanned masking tape and paper (ambientCG 2K JPG sets, CC0: Paper001, Paper006, Tape005, Scratches003, Fingerprints006). Nothing is modelled. Only make things that are flat paper in real life.
 - The script needs src/ (stills 19, 25, 36, 80 from data/film-stills.json order), tex/ and fonts/ (Courier Prime, VT323, Reenie Beanie, Nothing You Could Do from google/fonts).
-- Wait for Josh's yes before making any other piece. Not on beta.
+- Josh approved the camera stills page and locked the new kit (27 Dec): the whole kit is the case file on the Ex-Presidents. Show him one piece at a time. Nothing goes on beta until he says so.
+- Pieces: folder cover, camera stills (approved), place cards (place.py, shown, waiting on him), sub shop docket food flags, beer mat coasters and evidence label bottle wraps, undercover report game card, brown evidence envelopes, dares on bank withdrawal slips, skydive waiver with the paper parachute, door sign as a photocopied surf comp flyer, a next window please sign for the toilet door, typed run sheet, phone invite as a camera still.
+- Dropped: surfboards, dinner suit, glossy buttons, plaques.
+- Place cards: there is no usable still of Roach, so the sixth card is An Ex-President (still 76). Guest names must become live text when it goes in the kit.
