@@ -4,7 +4,7 @@
    794 x 1123 upright, 1123 x 794 on its side. Pictures live in assets/kits/pulp-fiction-1994/. */
 (function(){
 "use strict";
-const KEY="pulp-fiction-1994",A="assets/kits/"+KEY+"/",V=(window.KIT_VER||{})[KEY]||"";
+const KEY="pulp-fiction-1994",A=(window.KIT_BASE||"")+"assets/kits/"+KEY+"/",V=(window.KIT_VER||{})[KEY]||"";
 /* every picture carries the kit's version, so a changed picture is fetched again rather than served from the phone's store */
 const U=f=>A+f+(V?"?v="+V:"");
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -317,7 +317,7 @@ function raised(x,t,cx,y,size,o){
 function wrapLines(x,t,max){const w=t.split(/\s+/),out=[];let l="";for(const s of w){const n=l?l+" "+s:s;if(x.measureText(n).width>max&&l){out.push(l);l=s}else l=n}if(l)out.push(l);return out}
 async function inviteDraw(cv,o){
   const x=cv.getContext("2d");cv.width=1080;cv.height=1920;
-  const bg=await new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=U("invite-bg.webp")});
+  const bg=await new Promise(ok=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=U("invite-bg.webp")});
   x.clearRect(0,0,1080,1920);if(bg)x.drawImage(bg,0,0,1080,1920);
   const c=CAST[(o.seat||0)%6];
   /* top label */

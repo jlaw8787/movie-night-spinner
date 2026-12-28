@@ -2948,3 +2948,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - 40 of 41 tests and check-ripple pass. dialogs.test and check-kits still need a Playwright browser, which this cloud setup cannot download. Checked by eye, colour and black only.
 - Not test printed. No paper kit has been. Print one before any deploy.
 - Next: Josh's look at batches three to five on beta, a test print, then deploy when he says so.
+
+## 28 Dec: kits move to kits.reeldinner.com (branch wip/kits-site off main 05f0e304, NOT on beta, NOT live)
+
+- Read docs/KITS-SITE.md. Kit pictures move to the repo jlaw8787/reel-dinner-kits (GitHub Pages at kits.reeldinner.com, its own 1 GB). Kit files stay here.
+- On this branch: the KIT_SITE setting at the top of app.js, all 54 kit files and the bulk kit template pointed at window.KIT_BASE (node scripts/kits-site.cjs stamp), the sw.js route, build-data stamps that also read the kits repo checkout (data/kit-stamps.json), tests/kits-site.test.cjs.
+- reel-dinner-kits holds the 54 live kits' pictures (128 MB), CNAME, robots.txt. It is private until Josh makes it public and turns Pages on. DNS (CNAME kits to jlaw8787.github.io) is his.
+- Waits for the next 50 kits to finish: then merge main in, stamp, sync, test on beta, deploy on Josh's word. Pictures stay in main until the kits site has served for a while.

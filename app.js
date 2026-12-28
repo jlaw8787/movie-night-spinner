@@ -1,3 +1,8 @@
+/* table kit pictures live on their own site, kits.reeldinner.com, because GitHub Pages caps one site at 1 GB (docs/KITS-SITE.md).
+   This is the one setting: "" serves them from this site again. A local test server (an address with a port number) always uses its own copy.
+   Kit files build their picture addresses from window.KIT_BASE */
+var KIT_SITE="https://kits.reeldinner.com/";
+window.KIT_BASE=location.port?"":KIT_SITE;
 /* offline: a photo that isn't saved on this device shows a plain tinted frame in its slot, never a broken image icon.
    The frame is a real picture drawn here, so Save PDF and Print show the same frame. Grey at low strength suits dark and light cards alike */
 const IMG_PH={};
@@ -16,6 +21,8 @@ function imgPh(im){if(im.classList.contains("img-ph")&&/^data:/.test(im.src))ret
   im.classList.add("img-ph");if(!im.style.objectFit)im.style.objectFit="cover";im.src=imgPhSrc(r)}
 /* a picture with a stand-in of its own (a signature kit's film still) takes that instead of the grey frame, and drops the film credit with it */
 document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||!(t.getAttribute("src")||"").length)return;
+  /* a kit picture the kits site can't give tries this site's own copy once, then carries on as below */
+  const ks=window.KIT_BASE,src0=t.getAttribute("src");if(ks&&src0.startsWith(ks)&&!t.dataset.kitHome){t.dataset.kitHome="1";t.src=src0.slice(ks.length);return}
   const fb=t.dataset&&t.dataset.fb;if(fb&&t.getAttribute("src")!==fb){t.removeAttribute("crossorigin");t.src=fb;const c=t.parentElement&&t.parentElement.querySelector(".sk-credit");if(c)c.remove();return}
   imgPh(t)},true);
 document.querySelectorAll("img").forEach(im=>{if(im.complete&&!im.naturalWidth&&(im.getAttribute("src")||"").length)imgPh(im)});
