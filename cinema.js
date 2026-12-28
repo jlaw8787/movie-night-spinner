@@ -273,7 +273,7 @@
 
   function init(){
     const palace=doc.querySelector(".palace");if(!palace||$("cine"))return;
-    palace.after(cine);doc.body.classList.add("cine-on");wire();wireReveal();
+    palace.after(cine);const hold=$("cineHold");if(hold)hold.remove();doc.body.classList.add("cine-on");wire();wireReveal();
     /* the hero has its own spin button, so the floating spin bar waits until the hero scrolls away */
     new IntersectionObserver(es=>es.forEach(e=>doc.body.classList.toggle("cine-in",e.isIntersecting)),{threshold:.35}).observe(cine);
     fetch("data/cine.json").then(r=>r.ok?r.json():null).catch(()=>null).then(p=>{palette=p||{};build();watchFilm()});

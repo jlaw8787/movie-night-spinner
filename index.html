@@ -9,6 +9,9 @@
 (function(){var W=window,c=W.Capacitor,n=!!(c&&typeof c.isNativePlatform==="function"&&c.isNativePlatform()),f=false;
 try{var q=location.search.match(/[?&]app=([01])(?:&|$)/);if(q)sessionStorage.setItem("reel-app",q[1]);f=sessionStorage.getItem("reel-app")==="1"}catch(e){}
 if(n||f||W.REEL_APP_BUILD)document.write('<script src="app-art.js?v=d308a24c"><\/script><script src="app-mode.js?v=c60ea5a0"><\/script>');else{W.REEL_APP=false;W.REEL_NATIVE=false;if(/^(www\.)?reeldinner\.com$/.test(location.hostname)){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://reeldinner.goatcounter.com/count");document.head.appendChild(g)}}})();</script>
+<script>/* the old palace hero stays hidden from the very first paint, so it never flashes before the cinema landing (cinema.js) takes its place.
+   If the landing never arrives, the hero comes back once the page has loaded */
+(function(){var D=document.documentElement;D.classList.add("cine-boot");addEventListener("load",function(){if(!document.getElementById("cine"))D.classList.remove("cine-boot")})})();</script>
 <script>/* problem reports: keep the last error of this visit (this tab only, sessionStorage mns-last-err) so Settings can put it in a report. Never sent anywhere */
 (function(){function keep(m,src,ln){try{var e={m:String(m||"Unknown error").replace(/https?:\/\/[^\s)]+/g,function(u){return u.split(/[?#]/)[0].split("/").pop()||"link"}).slice(0,200),f:src?String(src).split(/[?#]/)[0].split("/").pop():"",l:ln||0,t:Date.now()};window.__lastErr=e;sessionStorage.setItem("mns-last-err",JSON.stringify(e))}catch(x){}}
 addEventListener("error",function(e){keep(e.message,e.filename,e.lineno)});addEventListener("unhandledrejection",function(e){var r=e.reason;keep(r&&r.message?r.message:r)})})();</script>
@@ -16,7 +19,6 @@ addEventListener("error",function(e){keep(e.message,e.filename,e.lineno)});addEv
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reel Dinner">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preload" as="image" fetchpriority="high" href="assets/hero/palace-1000.webp" imagesrcset="assets/hero/palace-1000.webp 1000w, assets/hero/palace-1400.webp 1400w, assets/hero/palace.webp 1774w" imagesizes="(max-width:640px) 460px, 1240px" fetchpriority="high">
 <link rel="prefetch" href="trailers.js?v=9f2a236d">
 <link rel="icon" href="assets/app/favicon-48.png" sizes="48x48">
 <link rel="icon" href="assets/app/icon-192.png" sizes="192x192">
@@ -3280,7 +3282,10 @@ button.acct-stat:focus-visible{outline:3px solid var(--gv-teal);outline-offset:2
 
 /* ===== Cinematic upgrade, step 1: cinema landing (cinema.js). Dark stage, one glow per film, giant title behind a floating poster. ===== */
 @font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/files/anton-b9beea0804.woff2) format('woff2')}
-body.cine-on .palace{display:none}
+body.cine-on .palace,html.cine-boot .palace{display:none}
+/* a dark stage holds the landing's place until cinema.js builds it, so nothing jumps and the old hero never shows */
+.cine-hold{display:none}
+html.cine-boot body:not(.cine-on):not(.in-shop) .cine-hold{display:block;margin:0 calc(50% - 50vw);height:clamp(560px,86svh,860px);background:radial-gradient(60% 46% at 50% 38%,rgba(232,176,74,.4),rgba(232,176,74,.08) 55%,transparent 80%),rgb(13,5,8)}
 .cine{--cg:232,176,74;--cbase:13,5,8;position:relative;margin:0 calc(50% - 50vw);height:clamp(560px,86svh,860px);overflow:hidden;background:rgb(var(--cbase));color:#f4ede3;isolation:isolate}
 body.in-shop .cine{display:none!important}
 .cine-glow{position:absolute;inset:0;background:radial-gradient(60% 46% at 50% 38%,rgba(var(--cg),.55),rgba(var(--cg),.12) 55%,transparent 80%);transition:background 1s ease;z-index:0}
@@ -4148,7 +4153,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
   <header class="palace" aria-label="Reel Dinner">
     <img class="palace-badge" src="assets/app/reel-dinner-logo.webp" alt="" width="64" height="64" aria-hidden="true">
     <div class="palace-stage">
-      <img class="palace-img" src="assets/hero/palace-1000.webp" srcset="assets/hero/palace-1000.webp 1000w, assets/hero/palace-1400.webp 1400w, assets/hero/palace.webp 1774w" sizes="(max-width:640px) 460px, 1240px" alt="" fetchpriority="high">
+      <img class="palace-img" src="assets/hero/palace-1000.webp" srcset="assets/hero/palace-1000.webp 1000w, assets/hero/palace-1400.webp 1400w, assets/hero/palace.webp 1774w" sizes="(max-width:640px) 460px, 1240px" alt="" loading="lazy">
       <h1 class="blade" aria-label="Reel Dinner"><span aria-hidden="true"><i>R</i><i>E</i><i>E</i><i>L</i></span><span aria-hidden="true"><i>D</i><i>I</i><i>N</i><i>N</i><i>E</i><i>R</i></span></h1>
       <div class="mq"><span class="mq-k">Now showing</span><span class="mq-t" id="now">Spin the wheel</span></div>
       <img class="lbox lb1" alt="" hidden><img class="lbox lb2" alt="" hidden><img class="lbox lb3" alt="" hidden><img class="lbox lb4" alt="" hidden>
@@ -4156,6 +4161,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
     </div>
     <button type="button" class="quick-mute" id="quickMute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="qm-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="qm-off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
   </header>
+  <div class="cine-hold" id="cineHold" aria-hidden="true"></div>
   <div class="walkin" id="walkin" role="dialog" aria-modal="true" aria-label="Galaxy Video" hidden>
   <div class="wi-scene" id="wiScene">
     <img src="assets/hero/galaxy-front-1400.webp" srcset="assets/hero/galaxy-front-1000.webp 1000w, assets/hero/galaxy-front-1400.webp 1400w, assets/hero/galaxy-front.webp 1774w" sizes="(max-width:640px) 900px, 1100px" width="1774" height="1057" loading="lazy" alt="Galaxy Video at night: an old lit sign cabinet on the shop fascia, posters in the windows, wet car park out front">
@@ -4355,7 +4361,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="quiz.js?v=58058f05" defer></script>
 <script src="namefilm.js?v=c27d5b45" defer></script>
 <script src="mystery.js?v=d44c67d8" defer></script>
-<script src="cinema.js?v=e30a94b7" defer></script>
+<script src="cinema.js?v=ec3bdfe7" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
 <script src="candy-cine.js?v=c145fcd9" defer></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
