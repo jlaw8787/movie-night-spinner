@@ -1,0 +1,745 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Chilled shrimp cocktail",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 35,
+   "make_ahead": "Poach the prawns and make the sauce up to a day ahead; keep cold and build the glasses to serve",
+   "ingredients": [
+    {
+     "q": 600,
+     "u": "g",
+     "item": "raw king prawns, peeled and deveined, tails on",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, half juiced, half in wedges",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bay leaf",
+     "aisle": "Spices"
+    },
+    {
+     "q": 125,
+     "u": "ml",
+     "item": "tomato sauce",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "horseradish cream",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "Worcestershire sauce",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "drops Tabasco",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 0.25,
+     "u": "",
+     "item": "iceberg lettuce, finely shredded",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Bring a pot of salted water to the boil with the bay leaf and the squeezed lemon half.",
+     "min": 8
+    },
+    {
+     "text": "Drop in the prawns, take off the heat and leave until just pink, then lift into iced water.",
+     "min": 4
+    },
+    {
+     "text": "Drain and chill the prawns well.",
+     "min": 30
+    },
+    {
+     "text": "Stir the tomato sauce, horseradish, Worcestershire, Tabasco and lemon juice together.",
+     "min": 3
+    },
+    {
+     "text": "Pile lettuce into 4 coupe glasses, hang the prawns round the rims with the sauce in the middle and a lemon wedge.",
+     "min": 6
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Chilled avocado cocktail (vegetarian)",
+     "course": "s",
+     "prep_min": 15,
+     "cook_min": 0,
+     "make_ahead": "Make the sauce up to 2 days ahead; cut the avocado just before serving",
+     "ingredients": [
+      {
+       "q": 2,
+       "u": "",
+       "item": "ripe avocados, diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "x 400g tin hearts of palm, drained and sliced",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon, half juiced, half in wedges",
+       "aisle": "Produce"
+      },
+      {
+       "q": 125,
+       "u": "ml",
+       "item": "tomato sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "horseradish cream",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "drops Tabasco",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 0.25,
+       "u": "",
+       "item": "iceberg lettuce, finely shredded",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Stir the tomato sauce, horseradish, Tabasco and half the lemon juice together.",
+       "min": 3
+      },
+      {
+       "text": "Toss the avocado and hearts of palm with the rest of the lemon juice and a pinch of salt.",
+       "min": 5
+      },
+      {
+       "text": "Pile lettuce into 4 coupe glasses, top with the avocado mix and sauce, and add a lemon wedge.",
+       "min": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Green chile corn chowder",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 40,
+   "make_ahead": "Make the chowder up to 2 days ahead and reheat gently without boiling",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "long green chillies (Anaheim or poblano style)",
+     "aisle": "Produce"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "garlic cloves, crushed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "item": "waxy potatoes, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "corn cobs, kernels cut off",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "item": "vegetable stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "ground cumin",
+     "aisle": "Spices"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "spring onions, sliced",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Char the chillies over a gas flame or under the grill until black, then cover in a bowl for 10 minutes, peel, seed and chop.",
+     "min": 15
+    },
+    {
+     "text": "Soften the onion and garlic in the butter.",
+     "min": 8
+    },
+    {
+     "text": "Add the potatoes, corn, cumin and stock and simmer until the potatoes are tender.",
+     "min": 25
+    },
+    {
+     "text": "Blend a third of the soup and stir it back in with the cream and chillies, and season.",
+     "min": 5
+    },
+    {
+     "text": "Heat through and serve topped with spring onions.",
+     "min": 7
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Kansas City strip steak",
+   "course": "m",
+   "prep_min": 15,
+   "cook_min": 85,
+   "make_ahead": "Bake the potatoes up to an hour ahead and keep warm; take the steaks out of the fridge an hour before",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "thick sirloin (New York strip) steaks, about 280g each",
+     "aisle": "Meat"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "large floury potatoes",
+     "aisle": "Produce"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "item": "button mushrooms, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "garlic cloves, crushed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "sour cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch chives, snipped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Prick the potatoes, rub with oil and salt and bake at 200°C until the skins are crisp and the middles soft.",
+     "min": 60
+    },
+    {
+     "text": "Fry the mushrooms in half the butter with the garlic until golden.",
+     "min": 8
+    },
+    {
+     "text": "Season the steaks and sear in a very hot frying pan, 3 to 4 minutes a side for medium rare, adding the rest of the butter at the end to baste.",
+     "min": 9
+    },
+    {
+     "text": "Rest the steaks on a warm plate.",
+     "min": 5
+    },
+    {
+     "text": "Split the potatoes, fill with sour cream and chives, and serve with the steaks and mushrooms.",
+     "min": 4
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Portobello steak with baked potato (vegetarian)",
+     "course": "m",
+     "prep_min": 15,
+     "cook_min": 75,
+     "make_ahead": "Bake the potatoes up to an hour ahead and keep warm; sear the mushrooms to serve",
+     "ingredients": [
+      {
+       "q": 4,
+       "u": "",
+       "item": "large portobello mushrooms",
+       "aisle": "Produce"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "large floury potatoes",
+       "aisle": "Produce"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "garlic cloves, crushed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "dried thyme",
+       "aisle": "Spices"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "sour cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch chives, snipped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Bake the oiled, salted potatoes at 200°C until crisp outside and soft inside.",
+       "min": 60
+      },
+      {
+       "text": "Melt the butter with the garlic and thyme and brush it over the mushrooms.",
+       "min": 3
+      },
+      {
+       "text": "Sear the mushrooms in a hot frying pan, gill side up first, until tender and browned.",
+       "min": 10
+      },
+      {
+       "text": "Split the potatoes, fill with sour cream and chives, and serve with the mushrooms and pan butter.",
+       "min": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Mountain trout amandine",
+   "course": "m",
+   "prep_min": 15,
+   "cook_min": 25,
+   "make_ahead": "Trim the beans and toast the almonds up to a day ahead; fry the trout to serve",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "small whole rainbow trout, cleaned",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "flaked almonds",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, juiced, plus wedges",
+     "aisle": "Produce"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "item": "green beans, trimmed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "chopped parsley",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Boil the beans for 4 minutes, drain and toss with a knob of the butter.",
+     "min": 6
+    },
+    {
+     "text": "Pat the trout dry, season inside and out, and dust with flour.",
+     "min": 4
+    },
+    {
+     "text": "Fry the trout in the oil and a little butter, two at a time, 4 to 5 minutes a side until golden and cooked through, and keep warm.",
+     "min": 18
+    },
+    {
+     "text": "Melt the rest of the butter in the pan with the almonds until nutty brown, then add the lemon juice and parsley.",
+     "min": 4
+    },
+    {
+     "text": "Spoon the almond butter over the trout and serve with the beans and lemon wedges.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Eggplant amandine (vegetarian)",
+     "course": "m",
+     "prep_min": 20,
+     "cook_min": 25,
+     "make_ahead": "Salt and dry the eggplant up to 2 hours ahead; fry to serve",
+     "ingredients": [
+      {
+       "q": 2,
+       "u": "",
+       "item": "medium eggplants, in 2cm slices",
+       "aisle": "Produce"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "eggs, beaten",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 100,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 4,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "flaked almonds",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon, juiced, plus wedges",
+       "aisle": "Produce"
+      },
+      {
+       "q": 400,
+       "u": "g",
+       "item": "green beans, trimmed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped parsley",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Salt the eggplant slices, leave 15 minutes, then pat dry.",
+       "min": 15
+      },
+      {
+       "text": "Boil the beans for 4 minutes and drain.",
+       "min": 6
+      },
+      {
+       "text": "Dip the eggplant in flour then egg and fry in the oil until golden and soft.",
+       "min": 15
+      },
+      {
+       "text": "Brown the butter with the almonds, add lemon juice and parsley, and spoon over the eggplant with the beans.",
+       "min": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Apple pie a la mode",
+   "course": "w",
+   "prep_min": 40,
+   "cook_min": 100,
+   "make_ahead": "Bake the pie up to a day ahead and keep it at room temperature; warm it to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "Granny Smith apples, peeled and sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "brown sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "ground cinnamon",
+     "aisle": "Spices"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "cornflour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, juiced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "cold butter, diced",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 100,
+     "u": "ml",
+     "item": "iced water",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "egg, beaten",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "item": "vanilla ice cream",
+     "aisle": "Frozen"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Rub the butter into the flour with a pinch of salt, bring together with the iced water, wrap and chill.",
+     "min": 40
+    },
+    {
+     "text": "Toss the apples with the sugar, cinnamon, cornflour and lemon juice.",
+     "min": 5
+    },
+    {
+     "text": "Line a deep 23cm pie dish with two thirds of the pastry, fill with the apples and cover with the rest, crimping the edge.",
+     "min": 15
+    },
+    {
+     "text": "Brush with egg, cut vents and bake at 200°C until golden and bubbling.",
+     "min": 55
+    },
+    {
+     "text": "Cool 20 minutes and serve warm in wedges with a scoop of ice cream.",
+     "min": 25
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Champagne cocktail",
+   "course": "d",
+   "prep_min": 5,
+   "cook_min": 0,
+   "make_ahead": "Chill the champagne and glasses for at least 3 hours; pour to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "",
+     "item": "bottle brut champagne or sparkling wine, chilled",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "sugar cubes",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bottle Angostura bitters",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Drop a sugar cube into each chilled flute and shake 3 dashes of bitters onto it.",
+     "min": 2
+    },
+    {
+     "text": "Fill slowly with champagne and finish with a twist of lemon peel.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "Champagne cocktail (alcohol-free)",
+     "course": "d",
+     "prep_min": 5,
+     "cook_min": 0,
+     "make_ahead": "Chill the sparkling juice and glasses for at least 3 hours; pour to serve",
+     "ingredients": [
+      {
+       "q": 750,
+       "u": "ml",
+       "item": "sparkling white grape juice, chilled",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "sugar cubes",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Drop a sugar cube into each chilled flute with a squeeze of lemon juice.",
+       "min": 2
+      },
+      {
+       "text": "Fill slowly with the sparkling grape juice and finish with a twist of lemon peel.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -75,7 +75,7 @@ python3 wip/next120/mk.py wip/next120/src/<slug>.py
 python3 wip/newfilms/checkpack.py wip/next120/packs/<slug>.json      # fix every ERROR
 python3 wip/next120/put.py wip/next120/packs/<slug>.json             # into the data of YOUR worktree only
 python3 scripts/build-aisles.py && node scripts/build-data.cjs
-for t in tests/*.test.cjs; do case $t in *dialogs*) continue;; esac; node $t >/tmp/$(basename $t).log 2>&1 || echo FAIL $t; done
+L=/tmp/logs-$(basename $PWD); mkdir -p $L; for t in tests/*.test.cjs; do case $t in *dialogs*) continue;; esac; node $t >$L/$(basename $t).log 2>&1 || echo FAIL $t; done
 ```
 Fix every test failure your films cause. Two known gaps are expected for new films and are not yours to fix: "printed menu
 preview picture" and "menu preview out of date" (the previews are rendered later by a browser run). There is no browser in
@@ -85,3 +85,13 @@ Then write wip/next120/notes/<slug>.md: venue and why, layout, sources opened, e
 
 ## Reply
 One line per film: film, layout and venue, anything unsure. Nothing else.
+
+## Lessons from batch 1
+- put.py already drops the stale Kicking & Screaming rollout row and filters horror-only streaming services off non-horror
+  films. Do not hand edit menu-artwork-rollout.json or providers.js.
+- The seven Musicals are already in scripts/build-aisles.py. If a film's built aisle differs from list.txt, say so in your reply;
+  do not edit the script.
+- Expected failures for new films: ripple ("printed menu preview picture") and pages-match ("no printed list in
+  data/card-print.json"). Everything else must pass.
+- When no page says what the characters eat at the venue, say so in the notes file, keep every dish true to the place and time,
+  and claim no scene for a dish that the film does not show.

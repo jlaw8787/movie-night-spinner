@@ -7,7 +7,12 @@ TH={f"{f['title']} ({f['year']})":f['theme'] for f in json.load(open(os.path.joi
 OVERRIDE={'22 Jump Street (2014)':'Action and cops','48 Hrs. (1982)':'Action and cops','Hot Fuzz (2007)':'Action and cops',
   'Kingsman: The Secret Service (2014)':'Action and cops','Rumble in the Bronx (1995)':'Action and cops',
   'Ace Ventura: When Nature Calls (1995)':'Comedy and teen',
-  "Guess Who's Coming to Dinner (1967)":'Drama'}
+  "Guess Who's Coming to Dinner (1967)":'Drama',
+  'The Poseidon Adventure (1972)':'Drama',
+  'Heaven Can Wait (1978)':'Comedy and teen',
+  'Silver Streak (1976)':'Comedy and teen',
+  'Westworld (1973)':'Sci-fi',
+  'Midnight Run (1988)':'Action and cops'}
 # films where the songs carry the story, live action (animated musicals stay in Family where kids look for them) (Josh, 4 Nov 2026)
 MUSICALS={'Annie (1982)','Chicago (2002)','Chitty Chitty Bang Bang (1968)','Dreamgirls (2006)','Easter Parade (1948)','Enchanted (2007)',
   'Fiddler on the Roof (1971)','Grease (1978)','Hairspray (2007)','Into the Woods (2014)','La La Land (2016)','Les Misérables (2012)',

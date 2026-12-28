@@ -1,0 +1,867 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Devilled eggs with cress",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 25,
+   "make_ahead": "Boil and fill the eggs up to a day ahead and keep them covered in the fridge; add the cress to serve",
+   "ingredients": [
+    {
+     "q": 8,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 80,
+     "u": "ml",
+     "item": "whole-egg mayonnaise",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "English mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "white wine vinegar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "punnet mustard cress",
+     "aisle": "Produce"
+    },
+    {
+     "q": 0.5,
+     "u": "tsp",
+     "item": "sweet paprika",
+     "aisle": "Spices"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Lower the eggs into boiling water and cook for 10 minutes.",
+     "min": 12
+    },
+    {
+     "text": "Cool them in iced water, then peel and halve them.",
+     "min": 10
+    },
+    {
+     "text": "Mash the yolks with the mayonnaise, mustard, vinegar, salt and pepper until smooth.",
+     "min": 5
+    },
+    {
+     "text": "Pipe or spoon the yolk back into the whites.",
+     "min": 10
+    },
+    {
+     "text": "Top with snipped cress and a pinch of paprika and set out on a platter.",
+     "min": 4
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Sausage rolls with English mustard",
+   "course": "s",
+   "prep_min": 25,
+   "cook_min": 30,
+   "make_ahead": "Roll and cut the sausage rolls up to a day ahead and chill, or freeze; bake to serve",
+   "ingredients": [
+    {
+     "q": 500,
+     "u": "g",
+     "item": "pork sausage meat",
+     "aisle": "Meat"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "small brown onion, grated",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "dried sage",
+     "aisle": "Spices"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "fresh breadcrumbs",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "sheets frozen puff pastry, thawed",
+     "aisle": "Frozen"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "egg, beaten",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "jar English mustard",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Mix the sausage meat, onion, sage, breadcrumbs, salt and pepper.",
+     "min": 5
+    },
+    {
+     "text": "Halve each pastry sheet, lay a log of filling along each strip, roll it up and seal the edge with egg.",
+     "min": 12
+    },
+    {
+     "text": "Cut into short lengths, brush with egg, snip the tops and set on lined trays.",
+     "min": 8
+    },
+    {
+     "text": "Bake at 200C until puffed, golden and cooked through.",
+     "min": 28
+    },
+    {
+     "text": "Serve warm with the mustard.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Cheese and onion rolls (vegetarian)",
+     "course": "s",
+     "prep_min": 25,
+     "cook_min": 30,
+     "make_ahead": "Roll the cheese and onion filling in the pastry up to a day ahead and chill; bake to serve",
+     "ingredients": [
+      {
+       "q": 250,
+       "u": "g",
+       "item": "vintage cheddar, grated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "brown onion, finely diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "potato, peeled, boiled and mashed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "dried sage",
+       "aisle": "Spices"
+      },
+      {
+       "q": 3,
+       "u": "",
+       "item": "sheets frozen puff pastry, thawed",
+       "aisle": "Frozen"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "egg, beaten",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "jar English mustard",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Mix the cheddar, onion, potato, sage and pepper.",
+       "min": 5
+      },
+      {
+       "text": "Halve each pastry sheet, lay a log of filling along each strip, roll it up and seal with egg.",
+       "min": 12
+      },
+      {
+       "text": "Cut into short lengths, brush with egg and set on lined trays.",
+       "min": 8
+      },
+      {
+       "text": "Bake at 200C until puffed and golden.",
+       "min": 25
+      },
+      {
+       "text": "Serve warm with the mustard.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Coronation chicken with rice salad",
+   "course": "m",
+   "prep_min": 30,
+   "cook_min": 95,
+   "make_ahead": "Poach the chicken and make the sauce and rice salad up to a day ahead and chill; fold together to serve",
+   "ingredients": [
+    {
+     "q": 800,
+     "u": "g",
+     "item": "chicken breast fillets",
+     "aisle": "Meat"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, halved",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "mild curry powder",
+     "aisle": "Spices"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "apricot jam",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 200,
+     "u": "ml",
+     "item": "whole-egg mayonnaise",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "natural yoghurt",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "dried apricots, chopped",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "flaked almonds, toasted",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "item": "long-grain rice",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "frozen peas",
+     "aisle": "Frozen"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "item": "bunch parsley, chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Poach the chicken gently with the onion in salted water until cooked, then cool in the liquid.",
+     "min": 25
+    },
+    {
+     "text": "Fry the curry powder in the oil for a minute, stir in the jam and cool, then mix into the mayonnaise and yoghurt.",
+     "min": 8
+    },
+    {
+     "text": "Boil the rice until tender, adding the peas for the last 2 minutes, then drain and cool.",
+     "min": 15
+    },
+    {
+     "text": "Dress the rice with lemon juice, a little oil and the parsley.",
+     "min": 3
+    },
+    {
+     "text": "Shred the chicken and fold it through the sauce with the apricots, then chill.",
+     "min": 60
+    },
+    {
+     "text": "Spoon onto the rice and scatter with the almonds.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Coronation chickpeas with rice salad (vegetarian)",
+     "course": "m",
+     "prep_min": 25,
+     "cook_min": 90,
+     "make_ahead": "Roast the cauliflower and make the sauce and rice salad up to a day ahead and chill; fold together to serve",
+     "ingredients": [
+      {
+       "q": 0.5,
+       "u": "",
+       "item": "cauliflower, in small florets",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "x 400g tins chickpeas, drained",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "mild curry powder",
+       "aisle": "Spices"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "apricot jam",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 200,
+       "u": "ml",
+       "item": "whole-egg mayonnaise",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 100,
+       "u": "g",
+       "item": "natural yoghurt",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "dried apricots, chopped",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "flaked almonds, toasted",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 250,
+       "u": "g",
+       "item": "long-grain rice",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 150,
+       "u": "g",
+       "item": "frozen peas",
+       "aisle": "Frozen"
+      },
+      {
+       "q": 0.5,
+       "u": "",
+       "item": "bunch parsley, chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Roast the cauliflower with half the oil at 210C until golden, then cool.",
+       "min": 25
+      },
+      {
+       "text": "Fry the curry powder in the rest of the oil, stir in the jam and cool, then mix into the mayonnaise and yoghurt.",
+       "min": 8
+      },
+      {
+       "text": "Boil the rice, adding the peas for the last 2 minutes, then drain, cool and dress with lemon and parsley.",
+       "min": 18
+      },
+      {
+       "text": "Fold the chickpeas, cauliflower and apricots through the sauce and chill.",
+       "min": 60
+      },
+      {
+       "text": "Spoon onto the rice and scatter with the almonds.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Cold poached salmon with dill mayonnaise",
+   "course": "m",
+   "prep_min": 30,
+   "cook_min": 140,
+   "make_ahead": "Poach and chill the salmon and make the dill mayonnaise up to a day ahead; dress and boil the potatoes to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "side of salmon, skin on, pin-boned",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, sliced, plus 1 in wedges",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "bay leaves",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "Lebanese cucumber",
+     "aisle": "Produce"
+    },
+    {
+     "q": 200,
+     "u": "ml",
+     "item": "whole-egg mayonnaise",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "item": "bunch dill, chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 800,
+     "u": "g",
+     "item": "small new potatoes",
+     "aisle": "Produce"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "sprigs mint",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Lay the salmon in a roasting pan with the lemon slices and bay, cover with boiling salted water and foil and bake at 160C until just set.",
+     "min": 25
+    },
+    {
+     "text": "Cool the salmon in the liquid, then lift it out and chill.",
+     "min": 90
+    },
+    {
+     "text": "Stir most of the dill and a squeeze of lemon into the mayonnaise.",
+     "min": 3
+    },
+    {
+     "text": "Boil the potatoes with the mint until tender, drain and toss with the butter.",
+     "min": 20
+    },
+    {
+     "text": "Peel the skin off the salmon, lay thin cucumber slices over it like scales and serve with the potatoes, mayonnaise, dill and lemon.",
+     "min": 10
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Asparagus and egg salad with dill mayonnaise (vegetarian)",
+     "course": "m",
+     "prep_min": 20,
+     "cook_min": 30,
+     "make_ahead": "Make the dill mayonnaise and boil the eggs up to a day ahead and chill; cook the asparagus and potatoes to serve",
+     "ingredients": [
+      {
+       "q": 3,
+       "u": "",
+       "item": "bunches asparagus, trimmed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 6,
+       "u": "",
+       "item": "eggs",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "Lebanese cucumber",
+       "aisle": "Produce"
+      },
+      {
+       "q": 200,
+       "u": "ml",
+       "item": "whole-egg mayonnaise",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 0.5,
+       "u": "",
+       "item": "bunch dill, chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon",
+       "aisle": "Produce"
+      },
+      {
+       "q": 800,
+       "u": "g",
+       "item": "small new potatoes",
+       "aisle": "Produce"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "sprigs mint",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Boil the potatoes with the mint until tender, drain and toss with the butter.",
+       "min": 20
+      },
+      {
+       "text": "Soft-boil the eggs for 7 minutes, cool in iced water and peel.",
+       "min": 10
+      },
+      {
+       "text": "Blanch the asparagus for 2 minutes and refresh in iced water.",
+       "min": 5
+      },
+      {
+       "text": "Stir the dill and a squeeze of lemon into the mayonnaise.",
+       "min": 3
+      },
+      {
+       "text": "Lay out the asparagus, halved eggs, cucumber and potatoes with the mayonnaise.",
+       "min": 6
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Victoria sponge birthday cake",
+   "course": "w",
+   "prep_min": 30,
+   "cook_min": 70,
+   "make_ahead": "Bake the sponges up to a day ahead and keep them wrapped; fill with jam and cream on the day",
+   "ingredients": [
+    {
+     "q": 225,
+     "u": "g",
+     "item": "butter, softened",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 225,
+     "u": "g",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 225,
+     "u": "g",
+     "item": "self-raising flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "vanilla extract",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "strawberry jam",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 300,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "item": "strawberries",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "icing sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 5,
+     "u": "",
+     "item": "birthday candles",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Beat the butter and sugar until pale, then beat in the eggs one at a time with the vanilla.",
+     "min": 10
+    },
+    {
+     "text": "Fold in the flour and milk and divide between two lined 20cm tins.",
+     "min": 5
+    },
+    {
+     "text": "Bake at 180C until golden and springy.",
+     "min": 25
+    },
+    {
+     "text": "Cool the sponges completely on a rack.",
+     "min": 45
+    },
+    {
+     "text": "Whip the cream, spread jam over one sponge, then the cream and sliced strawberries, and sit the other on top.",
+     "min": 8
+    },
+    {
+     "text": "Dust with icing sugar, add the candles and bring it out lit.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Pimm's cup by the jug",
+   "course": "d",
+   "prep_min": 10,
+   "cook_min": 0,
+   "make_ahead": "Slice the fruit up to 2 hours ahead and chill; build the jug just before serving",
+   "ingredients": [
+    {
+     "q": 200,
+     "u": "ml",
+     "item": "Pimm's No. 1 liqueur",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "item": "chilled lemonade",
+     "aisle": "Drinks"
+    },
+    {
+     "q": 6,
+     "u": "",
+     "item": "strawberries, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 0.5,
+     "u": "",
+     "item": "Lebanese cucumber, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "orange, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch mint",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bag of ice",
+     "aisle": "Frozen"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Fill a big jug with ice, strawberries, cucumber, orange and mint.",
+     "min": 5
+    },
+    {
+     "text": "Pour in the Pimm's, top with lemonade and stir gently.",
+     "min": 3
+    },
+    {
+     "text": "Pour into tall glasses with plenty of fruit.",
+     "min": 2
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "Garden cup by the jug (no alcohol)",
+     "course": "d",
+     "prep_min": 10,
+     "cook_min": 0,
+     "make_ahead": "Slice the fruit up to 2 hours ahead and chill; mix the garden cup just before serving",
+     "ingredients": [
+      {
+       "q": 500,
+       "u": "ml",
+       "item": "chilled ginger beer",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 250,
+       "u": "ml",
+       "item": "apple juice",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 500,
+       "u": "ml",
+       "item": "chilled lemonade",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 6,
+       "u": "",
+       "item": "strawberries, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 0.5,
+       "u": "",
+       "item": "Lebanese cucumber, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "orange, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch mint",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bag of ice",
+       "aisle": "Frozen"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Fill a big jug with ice, strawberries, cucumber, orange and mint.",
+       "min": 5
+      },
+      {
+       "text": "Pour in the ginger beer, apple juice and lemonade and stir gently.",
+       "min": 3
+      },
+      {
+       "text": "Pour into tall glasses with plenty of fruit.",
+       "min": 2
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

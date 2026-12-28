@@ -40,11 +40,12 @@ jobs:
           node scripts/build-data.cjs | tail -3
       - name: Checks
         continue-on-error: true
+        shell: bash {0}
         run: |
           mapfile -t F < <(grep -v '^\s*$' wip/next120/browser-run.txt)
           mkdir -p out/logs out/shots
           for c in check-print-text check-menu-fit check-price-sense check-phone-panels check-view-cuts check-fullsize check-phone-fit check-prep-a4; do
-            echo "== $c" ; timeout 3600 node scripts/$c.cjs "${F[@]}" > out/logs/$c.txt 2>&1; echo "exit $?" >> out/logs/$c.txt; tail -15 out/logs/$c.txt
+            echo "== $c" ; r=0; timeout 3600 node scripts/$c.cjs "${F[@]}" > out/logs/$c.txt 2>&1 || r=$?; echo "exit $r" >> out/logs/$c.txt; tail -15 out/logs/$c.txt
           done
           node scripts/dump-cards.cjs /tmp/cards.json "${F[@]}" > out/logs/dump-cards.txt 2>&1
           python3 scripts/check-touch.py /tmp/cards.json > out/logs/check-touch.txt 2>&1; echo "exit $?" >> out/logs/check-touch.txt
@@ -63,7 +64,7 @@ jobs:
       - name: Logs and shots to wip/next120-shots
         if: always()
         run: |
-          cd out
+          mkdir -p out && cd out
           git init -q -b wip/next120-shots && git config user.name "movie-night-bot" && git config user.email "actions@users.noreply.github.com"
           git add -A && git commit -qm "Browser run $(date -u +%FT%TZ)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:wip/next120-shots

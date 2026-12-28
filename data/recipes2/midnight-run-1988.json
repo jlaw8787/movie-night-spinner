@@ -1,0 +1,629 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Lyonnaise potatoes",
+   "course": "s",
+   "prep_min": 15,
+   "cook_min": 40,
+   "make_ahead": "Boil and slice the potatoes and brown the onions up to a day ahead and chill; fry together to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "waxy potatoes",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "brown onions, thinly sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "white wine vinegar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "small bunch flat-leaf parsley, chopped",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Boil the whole potatoes in salted water until just tender, then cool and slice 5mm thick.",
+     "min": 25
+    },
+    {
+     "text": "Cook the onions slowly in half the butter until soft and deep golden.",
+     "min": 20
+    },
+    {
+     "text": "Fry the potato slices in the oil and remaining butter in a wide pan until crisp on both sides.",
+     "min": 15
+    },
+    {
+     "text": "Fold in the onions, splash in the vinegar, season and scatter with parsley.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Green chile cheese crisp",
+   "course": "s",
+   "prep_min": 10,
+   "cook_min": 15,
+   "make_ahead": "Grate the cheese and chop the chiles up to a day ahead and chill; bake to serve",
+   "ingredients": [
+    {
+     "q": 2,
+     "u": "",
+     "item": "large flour tortillas",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 20,
+     "u": "g",
+     "item": "butter, melted",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "cheddar, grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "Monterey Jack cheese, grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "x 200g tin diced green chillies, drained",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "jar tomato salsa",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Brush the tortillas with butter and bake on trays at 200C until just crisp, about 5 minutes.",
+     "min": 6
+    },
+    {
+     "text": "Scatter with both cheeses and the green chillies.",
+     "min": 4
+    },
+    {
+     "text": "Bake again until the cheese melts and bubbles at the edges.",
+     "min": 8
+    },
+    {
+     "text": "Cut in wedges and serve with salsa.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Chorizo and eggs with tortillas",
+   "course": "m",
+   "prep_min": 10,
+   "cook_min": 20,
+   "make_ahead": "Heat the refried beans up to a day ahead and chill; cook the chorizo and eggs to serve",
+   "ingredients": [
+    {
+     "q": 400,
+     "u": "g",
+     "item": "fresh Mexican-style pork chorizo, skins removed",
+     "aisle": "Meat"
+    },
+    {
+     "q": 8,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "x 435g tin refried beans",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 8,
+     "u": "",
+     "item": "small flour tortillas",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "item": "cheddar, grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "small bunch coriander",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "jar tomato salsa",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Fry the chorizo and onion in a frying pan, breaking it up, until the fat runs red and it crisps.",
+     "min": 10
+    },
+    {
+     "text": "Warm the refried beans in a small pan, stirring.",
+     "min": 5
+    },
+    {
+     "text": "Beat the eggs with salt, pour over the chorizo and stir gently until just set.",
+     "min": 5
+    },
+    {
+     "text": "Warm the tortillas in a dry pan.",
+     "min": 4
+    },
+    {
+     "text": "Plate the eggs with the beans topped with cheese, the tortillas, coriander and salsa.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Black bean and potato eggs with tortillas (vegetarian)",
+     "course": "m",
+     "prep_min": 10,
+     "cook_min": 20,
+     "make_ahead": "Dice and parboil the potato up to a day ahead and chill; fry and scramble to serve",
+     "ingredients": [
+      {
+       "q": 2,
+       "u": "",
+       "item": "potatoes, diced small",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "x 400g tin black beans, drained",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "smoked paprika",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "ground cumin",
+       "aisle": "Spices"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 8,
+       "u": "",
+       "item": "eggs",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "brown onion, diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "x 435g tin refried beans",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 8,
+       "u": "",
+       "item": "small flour tortillas",
+       "aisle": "Bakery"
+      },
+      {
+       "q": 80,
+       "u": "g",
+       "item": "cheddar, grated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "jar tomato salsa",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Fry the potato and onion in the oil until golden, then stir in the paprika, cumin and black beans.",
+       "min": 12
+      },
+      {
+       "text": "Warm the refried beans.",
+       "min": 4
+      },
+      {
+       "text": "Pour in the beaten eggs and stir gently until just set.",
+       "min": 5
+      },
+      {
+       "text": "Warm the tortillas and plate everything with cheese and salsa.",
+       "min": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Fried chicken with biscuits and gravy",
+   "course": "m",
+   "prep_min": 140,
+   "cook_min": 45,
+   "make_ahead": "Soak the chicken in buttermilk overnight; bake the biscuits on the day and fry the chicken to serve",
+   "ingredients": [
+    {
+     "q": 1.2,
+     "u": "kg",
+     "item": "chicken drumsticks and thighs, skin on",
+     "aisle": "Meat"
+    },
+    {
+     "q": 600,
+     "u": "ml",
+     "item": "buttermilk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 450,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "sweet paprika",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "garlic powder",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1.5,
+     "u": "l",
+     "item": "vegetable oil, for frying",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "baking powder",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 90,
+     "u": "g",
+     "item": "cold butter, diced",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 375,
+     "u": "ml",
+     "item": "milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "coarse black pepper",
+     "aisle": "Spices"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Soak the chicken in 400ml buttermilk with 2 tsp salt in the fridge for at least 2 hours.",
+     "min": 120
+    },
+    {
+     "text": "Rub the butter into 250g flour, the baking powder and a pinch of salt, stir in the rest of the buttermilk, pat out 2cm thick and cut 8 biscuits.",
+     "min": 10
+    },
+    {
+     "text": "Bake the biscuits at 220C until risen and golden.",
+     "min": 15
+    },
+    {
+     "text": "Season 150g flour with the paprika, garlic powder, salt and pepper and dredge the chicken in it.",
+     "min": 8
+    },
+    {
+     "text": "Fry the chicken in oil at 160C in batches until deep golden and cooked through, about 14 minutes a batch.",
+     "min": 28
+    },
+    {
+     "text": "Whisk 2 tbsp of the frying oil with 50g flour, add the milk and simmer to a thick gravy with the black pepper.",
+     "min": 6
+    },
+    {
+     "text": "Serve the chicken with split biscuits and the gravy.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Fried cauliflower with biscuits and gravy (vegetarian)",
+     "course": "m",
+     "prep_min": 30,
+     "cook_min": 40,
+     "make_ahead": "Cut the cauliflower and mix the seasoned flour a day ahead; bake the biscuits and fry to serve",
+     "ingredients": [
+      {
+       "q": 1,
+       "u": "",
+       "item": "large cauliflower, in big florets",
+       "aisle": "Produce"
+      },
+      {
+       "q": 600,
+       "u": "ml",
+       "item": "buttermilk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 450,
+       "u": "g",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "sweet paprika",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "garlic powder",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1.5,
+       "u": "l",
+       "item": "vegetable oil, for frying",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "baking powder",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 90,
+       "u": "g",
+       "item": "cold butter, diced",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 375,
+       "u": "ml",
+       "item": "milk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "coarse black pepper",
+       "aisle": "Spices"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Make the biscuits: rub the butter into 250g flour, the baking powder and salt, stir in 200ml buttermilk, cut 8 and bake at 220C.",
+       "min": 25
+      },
+      {
+       "text": "Dip the cauliflower in the rest of the buttermilk, then in 150g flour seasoned with paprika, garlic powder, salt and pepper.",
+       "min": 10
+      },
+      {
+       "text": "Fry in oil at 170C in batches until golden and tender.",
+       "min": 24
+      },
+      {
+       "text": "Whisk 2 tbsp oil with 50g flour, add the milk and simmer to a thick pepper gravy.",
+       "min": 8
+      },
+      {
+       "text": "Serve with the biscuits and gravy.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Coffee shop apple pie",
+   "course": "w",
+   "prep_min": 75,
+   "cook_min": 50,
+   "make_ahead": "Bake the pie up to a day ahead and keep it covered; warm it through and whip the cream to serve",
+   "ingredients": [
+    {
+     "q": 2,
+     "u": "",
+     "item": "sheets frozen shortcrust pastry, thawed",
+     "aisle": "Frozen"
+    },
+    {
+     "q": 6,
+     "u": "",
+     "item": "Granny Smith apples, peeled and sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "brown sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "ground cinnamon",
+     "aisle": "Spices"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "cornflour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, juiced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "item": "butter, diced",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "egg",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 300,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Line a 23cm pie dish with one pastry sheet and chill it.",
+     "min": 10
+    },
+    {
+     "text": "Toss the apples with the sugar, cinnamon, cornflour and lemon juice and pile into the case, dotting with butter.",
+     "min": 10
+    },
+    {
+     "text": "Cut the second sheet into strips and weave a lattice over the top, then brush with beaten egg.",
+     "min": 12
+    },
+    {
+     "text": "Bake at 190C until golden and bubbling, about 50 minutes.",
+     "min": 50
+    },
+    {
+     "text": "Cool for 40 minutes so the filling sets.",
+     "min": 40
+    },
+    {
+     "text": "Whip the cream and serve the pie warm in wedges.",
+     "min": 4
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Cream soda float",
+   "course": "d",
+   "prep_min": 5,
+   "cook_min": 0,
+   "make_ahead": "Chill the cream soda and glasses a day ahead; scoop and pour to serve",
+   "ingredients": [
+    {
+     "q": 1.25,
+     "u": "l",
+     "item": "vanilla cream soda, chilled",
+     "aisle": "Drinks"
+    },
+    {
+     "q": 500,
+     "u": "ml",
+     "item": "vanilla ice cream",
+     "aisle": "Frozen"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Put a big scoop of ice cream into each of 4 tall chilled glasses.",
+     "min": 2
+    },
+    {
+     "text": "Pour the cream soda slowly over the ice cream and serve with straws and long spoons.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  }
+ ]
+}
