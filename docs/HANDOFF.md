@@ -3025,3 +3025,4 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Ripple: 3. feature. Shows on Box office only. Guest and member the same, kids mode the same. No data saved, no privacy change. build-data run. tests/xmas-wheel.test.cjs added; tests/watched-state.test.cjs now counts wheel films.
 - Tests and check-ripple pass. Beta reel-dinner-beta bb15b63 (noindex kept on line 5, sw.js left empty): Everything (958 films), no Christmas programme, line-up with no Christmas posters.
 - TO DEPLOY on Josh's word: fast-forward main to fix/xmas-off-wheel, publish.
+- DEPLOYED on Josh's go (28 Dec, about 9:10pm Brisbane): main fast-forwarded d52a0659 to d1d5536c (fix/xmas-off-wheel); Publish site run 52281641602 passed. Live check on reeldinner.com: Everything (958 films), no Christmas programme, no Christmas posters in Now showing.
