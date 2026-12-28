@@ -72,6 +72,9 @@ for fid in want:
     out[fid] = {'id': tid, 'conf': conf, 'tmdb_title': d.get('title'), 'tmdb_date': d.get('release_date'), 'runtime': d.get('runtime'), 'overview': d.get('overview'),
                 'poster': d.get('poster_path'), 'cert': cert, 'trailer': vids[0]['key'] if vids else '',
                 'stills': [[b['file_path'], b['width'], b['height'], b.get('iso_639_1')] for b in bd[:200]],
-                'logo': [lg[0]['file_path'], lg[0]['width'], lg[0]['height']] if lg else None, 'providers': prov}
+                'logo': [lg[0]['file_path'], lg[0]['width'], lg[0]['height']] if lg else None, 'providers': prov,
+                'genres': [g['name'] for g in d.get('genres', [])]}
+    if conf != 'high':
+        out[fid]['cands'] = [[r.get('id'), r.get('title'), r.get('release_date'), bool(r.get('poster_path')), r.get('vote_count', 0)] for r in get('search/movie', query=title.split(':')[0], include_adult='false').get('results', [])[:10]]
     print(fid, '->', tid, d.get('title'), d.get('release_date'), conf, cert, 'trailer' if vids else 'no trailer', len(bd), 'stills')
 json.dump(out, open(REPO / os.environ.get('NEWFILMS_DIR', 'wip/newfilms') / 'tmdb.json', 'w'), ensure_ascii=False, indent=1)
