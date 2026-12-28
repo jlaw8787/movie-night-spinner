@@ -68,4 +68,13 @@ Tangerine ofl/tangerine/Tangerine-Bold.ttf
 Bangers ofl/bangers/Bangers-Regular.ttf
 Rye ofl/rye/Rye-Regular.ttf
 Bungee ofl/bungee/Bungee-Regular.ttf
+Sniglet-Regular ofl/sniglet/Sniglet-Regular.ttf
+Sniglet-ExtraBold ofl/sniglet/Sniglet-ExtraBold.ttf
+CaveatBrush ofl/caveatbrush/CaveatBrush-Regular.ttf
+MedievalSharp ofl/medievalsharp/MedievalSharp.ttf
+Almendra-Regular ofl/almendra/Almendra-Regular.ttf
+Almendra-Bold ofl/almendra/Almendra-Bold.ttf
+LilitaOne ofl/lilitaone/LilitaOne-Regular.ttf
+Nunito ofl/nunito/Nunito%5Bwght%5D.ttf
+PatrickHand ofl/patrickhand/PatrickHand-Regular.ttf
 L

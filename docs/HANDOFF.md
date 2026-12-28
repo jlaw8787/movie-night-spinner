@@ -2966,3 +2966,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - setup.sh gained Bangers, Rye and Bungee.
 - 40 of 41 tests and check-ripple pass. dialogs.test and check-kits still need a Playwright browser, which this cloud setup cannot download.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch seven (branch wip/kits-batch7 off wip/kits-batch6, on beta, NOT on live)
+
+- Toy Story (Pizza Planet placemat), Shrek (Farquaad's eviction notice), Finding Nemo (the Tank Gang's escape plan), Monsters, Inc. (scare totals board), The Lion King (Timon and Pumbaa's bug menu), Mrs. Doubtfire (housekeeper ad and her application), The Sandlot (the plan to get the ball back), Jumanji (1969 missing notice), Ratatouille (Ego's review). About 1.8 to 2.3 MB a kit.
+- setup.sh gained Sniglet, Caveat Brush, MedievalSharp, Almendra, Lilita One, Nunito and Patrick Hand.
+- 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Checked by eye, colour and black only. Contact sheet kit-checks/batch-seven-nine-kits.jpg.
+- Not test printed. No paper kit has been.
