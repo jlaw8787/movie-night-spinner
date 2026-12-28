@@ -35,7 +35,7 @@ function boot(values={},blocked=false) {
   return {run,$,storage};
 }
 let app=boot();
-const count=app.run('FILMS.length');
+const count=app.run('FILMS.filter(f=>wheelFilm(f)).length'); // Christmas films sit off the wheel from 27 Dec to 30 Sep (tests/xmas-wheel.test.cjs)
 assert.ok(count>=709);
 assert.equal(app.run('list.length'),count);
 app.run('current=FILMS[0];setWatched(current,true)');

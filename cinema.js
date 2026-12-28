@@ -81,7 +81,7 @@
 
   /* tonight's line-up: the film you last locked in (if any) up front, then eight picked fresh each day */
   function lineup(){
-    const all=(typeof FILMS!=="undefined"?FILMS:[]).filter(f=>poster(f)&&(!(typeof kidsMode!=="undefined"&&kidsMode)||typeof isKidSafe!=="function"||isKidSafe(f)));
+    const all=(typeof FILMS!=="undefined"?FILMS:[]).filter(f=>poster(f)&&(typeof wheelFilm!=="function"||wheelFilm(f))&&(!(typeof kidsMode!=="undefined"&&kidsMode)||typeof isKidSafe!=="function"||isKidSafe(f)));
     const d=new Date(),seed0=d.getFullYear()*1000+Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
     let s=seed0;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
     const out=[],seen=new Set();

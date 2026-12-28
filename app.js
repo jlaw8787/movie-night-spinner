@@ -101,8 +101,8 @@ const sel=$("themeSel");
 FILMS.forEach(f=>{if(/ - /.test(f.title))f.title=f.title.replace(/ - /g,", ")});
 /* review 29: counts read the same everywhere (1,000 not 1000) */
 const nAU=n=>Number(n).toLocaleString("en-AU");
-sel.innerHTML=`<option value="all">Everything (${nAU(FILMS.length)} films)</option>`+
-  Object.entries(T).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,t])=>`<option value="${k}">${t.name} (${FILMS.filter(f=>f.theme===k).length})</option>`).join("");
+sel.innerHTML=`<option value="all">Everything (${nAU(FILMS.filter(f=>wheelFilm(f)).length)} films)</option>`+
+  Object.entries(T).filter(([k])=>!(k==="xmas"&&xmasOffWheel())).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,t])=>`<option value="${k}">${t.name} (${FILMS.filter(f=>f.theme===k).length})</option>`).join("");
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -206,10 +206,14 @@ function setWatched(f,done){
     if(input)input.focus();else $("watchFilter").focus();
   }
 }
+/* Josh, 28 Dec: Christmas films come off the wheel after Boxing Day and go back on from 1 October to Boxing Day each year.
+   Only the wheel and its line-up: menus, kits, film pages, search and the Galaxy Video shelves still show them */
+function xmasOffWheel(now){const d=now||new Date(),m=d.getMonth();return m<9||(m===11&&d.getDate()>26)}
+function wheelFilm(f,now){return!(f&&f.theme==="xmas"&&xmasOffWheel(now))}
 function setList(){
   if(spinning)return;
   const films=programmeFilms();
-  list=shuffle(films.filter(f=>(!skipWatched||!watched.has(f.id))&&(!kidsMode||isKidSafe(f))&&(typeof onSvc==="undefined"||onSvc(f,svc))));
+  list=shuffle(films.filter(f=>wheelFilm(f)&&(!skipWatched||!watched.has(f.id))&&(!kidsMode||isKidSafe(f))&&(typeof onSvc==="undefined"||onSvc(f,svc))));
   wedges=list.length?Array.from({length:N},(_,i)=>list[i%list.length]):[];
   rot=0;winner=-1;
   ctx.clearRect(0,0,canvas.width,canvas.height);draw();
