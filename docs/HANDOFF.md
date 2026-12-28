@@ -2973,3 +2973,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - setup.sh gained Sniglet, Caveat Brush, MedievalSharp, Almendra, Lilita One, Nunito and Patrick Hand.
 - 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Checked by eye, colour and black only. Contact sheet kit-checks/batch-seven-nine-kits.jpg.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch eight (branch wip/kits-batch8 off wip/kits-batch7, on beta, NOT on live)
+
+- Last Crusade (grail diary page), Pirates of the Caribbean (harbourmaster's mooring notice), Gladiator (games programme), Lethal Weapon (Riggs's psych evaluation), Ocean's Eleven (the crew's job sheet), John Wick (the Continental's house rules), Spider-Man (Peter's photo invoice to the Bugle), Batman (Smylex drum label), The Fifth Element (Fhloston Paradise prize letter). About 1.9 to 2.3 MB a kit.
+- setup.sh gained Cinzel. 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Checked by eye. Contact sheet kit-checks/batch-eight-nine-kits.jpg.
+- Not test printed. No paper kit has been.

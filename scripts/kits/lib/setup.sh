@@ -77,4 +77,5 @@ Almendra-Bold ofl/almendra/Almendra-Bold.ttf
 LilitaOne ofl/lilitaone/LilitaOne-Regular.ttf
 Nunito ofl/nunito/Nunito%5Bwght%5D.ttf
 PatrickHand ofl/patrickhand/PatrickHand-Regular.ttf
+Cinzel ofl/cinzel/Cinzel%5Bwght%5D.ttf
 L
