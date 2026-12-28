@@ -2979,3 +2979,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Last Crusade (grail diary page), Pirates of the Caribbean (harbourmaster's mooring notice), Gladiator (games programme), Lethal Weapon (Riggs's psych evaluation), Ocean's Eleven (the crew's job sheet), John Wick (the Continental's house rules), Spider-Man (Peter's photo invoice to the Bugle), Batman (Smylex drum label), The Fifth Element (Fhloston Paradise prize letter). About 1.9 to 2.3 MB a kit.
 - setup.sh gained Cinzel. 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Checked by eye. Contact sheet kit-checks/batch-eight-nine-kits.jpg.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch nine (branch wip/kits-batch9 off wip/kits-batch8, on beta, NOT on live)
+
+- Step Brothers (Prestige Worldwide business plan), Superbad (the party list), The Hangover (morning after checklist), Zoolander (Center for Kids brochure), School of Rock (band roles blackboard), Dodgeball (tournament entry form), Hot Fuzz (Village of the Year entry form), Shaun of the Dead (Ed's bar tab at the Winchester), Meet the Parents (polygraph record). About 1.7 to 2.5 MB a kit. Kept family clean.
+- 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Checked by eye. Contact sheet kit-checks/batch-nine-nine-kits.jpg.
+- Not test printed. No paper kit has been.
