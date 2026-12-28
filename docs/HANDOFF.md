@@ -2985,3 +2985,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Step Brothers (Prestige Worldwide business plan), Superbad (the party list), The Hangover (morning after checklist), Zoolander (Center for Kids brochure), School of Rock (band roles blackboard), Dodgeball (tournament entry form), Hot Fuzz (Village of the Year entry form), Shaun of the Dead (Ed's bar tab at the Winchester), Meet the Parents (polygraph record). About 1.7 to 2.5 MB a kit. Kept family clean.
 - 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Checked by eye. Contact sheet kit-checks/batch-nine-nine-kits.jpg.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch ten (branch wip/kits-batch10 off wip/kits-batch9, on beta, NOT on live)
+
+- When Harry Met Sally (guest check), Notting Hill (travel bookshop receipt), Legally Blonde (law school application), The Devil Wears Prada (Miranda's errands list), The Karate Kid (chores list), Footloose (Bomont ordinance on dancing), The Shawshank Redemption (Andy's letters for library money), Crocodile Dundee (Walkabout Creek slate), A Christmas Story (Ralphie's theme, C+). About 1.7 to 2.3 MB a kit.
+- Helpers were cut off mid batch by a usage limit; the seven built kits were then reviewed page by page and fixed before packing again.
+- 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Contact sheet kit-checks/batch-ten-nine-kits.jpg.
+- Not test printed. No paper kit has been.
