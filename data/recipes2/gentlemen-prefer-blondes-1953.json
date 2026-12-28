@@ -1,0 +1,1330 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Chilled vichyssoise with chives",
+   "course": "s",
+   "prep_min": 15,
+   "cook_min": 275,
+   "make_ahead": "Make up to 2 days ahead and keep it in the fridge; stir and season again before serving",
+   "ingredients": [
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "leeks, white parts, sliced and washed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 500,
+     "u": "g",
+     "item": "floury potatoes, peeled and sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "item": "chicken stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch chives",
+     "aisle": "Produce"
+    },
+    {
+     "q": 0.25,
+     "u": "tsp",
+     "item": "ground white pepper",
+     "aisle": "Spices"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Melt the butter and cook the leeks and onion gently with a pinch of salt until soft but not coloured.",
+     "min": 12
+    },
+    {
+     "text": "Add the potatoes and stock and simmer until the potatoes break up.",
+     "min": 20
+    },
+    {
+     "text": "Blend until very smooth, then stir in the cream, white pepper and salt.",
+     "min": 5
+    },
+    {
+     "text": "Chill until very cold.",
+     "min": 240
+    },
+    {
+     "text": "Ladle into cold bowls and scatter over the snipped chives.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Chilled vichyssoise with chives (vegetarian)",
+     "course": "s",
+     "prep_min": 15,
+     "cook_min": 275,
+     "make_ahead": "Make the soup on vegetable stock up to 2 days ahead and chill; season again before serving",
+     "ingredients": [
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 3,
+       "u": "",
+       "item": "leeks, white parts, sliced and washed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "brown onion, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 500,
+       "u": "g",
+       "item": "floury potatoes, peeled and sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "l",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 250,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch chives",
+       "aisle": "Produce"
+      },
+      {
+       "q": 0.25,
+       "u": "tsp",
+       "item": "ground white pepper",
+       "aisle": "Spices"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Soften the leeks and onion in the butter without colouring.",
+       "min": 12
+      },
+      {
+       "text": "Add the potatoes and vegetable stock and simmer until the potatoes break up.",
+       "min": 20
+      },
+      {
+       "text": "Blend smooth with the cream, white pepper and salt.",
+       "min": 5
+      },
+      {
+       "text": "Chill until very cold.",
+       "min": 240
+      },
+      {
+       "text": "Serve in cold bowls with the chives.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Buckwheat blinis with caviar and sour cream",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 75,
+   "make_ahead": "Make the blinis up to a day ahead, cool and keep them covered in the fridge; warm in a low oven to serve",
+   "ingredients": [
+    {
+     "q": 100,
+     "u": "g",
+     "item": "buckwheat flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "dried yeast",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "item": "warm milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "eggs, separated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter, melted, plus extra for the pan",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "sour cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "black lumpfish caviar or salmon roe",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch chives",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, in wedges",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Whisk the flours, yeast, sugar and a pinch of salt with the warm milk, egg yolks and melted butter.",
+     "min": 5
+    },
+    {
+     "text": "Cover and leave somewhere warm until bubbly.",
+     "min": 60
+    },
+    {
+     "text": "Whisk the egg whites to soft peaks and fold them through the batter.",
+     "min": 3
+    },
+    {
+     "text": "Fry tablespoons of batter in a buttered frying pan for about a minute a side, in batches.",
+     "min": 15
+    },
+    {
+     "text": "Top each blini with sour cream, a little caviar and snipped chives, and serve with lemon.",
+     "min": 10
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Buckwheat blinis with beetroot and sour cream (vegetarian)",
+     "course": "s",
+     "prep_min": 20,
+     "cook_min": 75,
+     "make_ahead": "Make the blinis and pickle the beetroot up to a day ahead; warm the blinis in a low oven to serve",
+     "ingredients": [
+      {
+       "q": 100,
+       "u": "g",
+       "item": "buckwheat flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "dried yeast",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "caster sugar",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 250,
+       "u": "ml",
+       "item": "warm milk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "eggs, separated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter, melted, plus extra for the pan",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "sour cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "small cooked beetroot, finely diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "white wine vinegar",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch dill",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch chives",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Whisk the flours, yeast, sugar, salt, warm milk, yolks and melted butter.",
+       "min": 5
+      },
+      {
+       "text": "Leave somewhere warm until bubbly, and toss the beetroot with the vinegar, chopped dill and salt.",
+       "min": 60
+      },
+      {
+       "text": "Fold in the whisked egg whites.",
+       "min": 3
+      },
+      {
+       "text": "Fry tablespoons of batter in a buttered frying pan, a minute a side.",
+       "min": 15
+      },
+      {
+       "text": "Top with sour cream, the pickled beetroot and chives.",
+       "min": 10
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Lobster Thermidor",
+   "course": "m",
+   "prep_min": 25,
+   "cook_min": 25,
+   "make_ahead": "Make the sauce up to a day ahead and chill; fold in the lobster, fill the shells and grill to serve",
+   "ingredients": [
+    {
+     "q": 2,
+     "u": "",
+     "item": "cooked lobsters, about 700g each, halved lengthways",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "French shallots, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 60,
+     "u": "ml",
+     "item": "brandy",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "item": "fish stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 150,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "Dijon mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "egg yolk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "item": "gruyère, finely grated",
+     "aisle": "Deli"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "chopped tarragon or parsley",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, in wedges",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Lift the lobster meat from the shells and tails, cut it into chunks and keep the cleaned half shells.",
+     "min": 15
+    },
+    {
+     "text": "Melt the butter and soften the shallots, stir in the flour, then add the brandy and let it bubble off.",
+     "min": 5
+    },
+    {
+     "text": "Whisk in the stock and cream and simmer until thick, then take off the heat and beat in the mustard, yolk and half the cheese.",
+     "min": 8
+    },
+    {
+     "text": "Fold the lobster and herbs through the sauce and pile it back into the shells.",
+     "min": 5
+    },
+    {
+     "text": "Scatter over the rest of the cheese and grill until bubbling and golden. Serve with lemon.",
+     "min": 17
+    }
+   ],
+   "veg": false,
+   "af": false,
+   "alt": {
+    "veg": {
+     "n": "Mushroom Thermidor (vegetarian)",
+     "course": "m",
+     "prep_min": 20,
+     "cook_min": 25,
+     "make_ahead": "Cook the mushrooms and make the sauce up to a day ahead; fill the dishes and grill to serve",
+     "ingredients": [
+      {
+       "q": 600,
+       "u": "g",
+       "item": "king brown mushrooms, thickly sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "French shallots, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 60,
+       "u": "ml",
+       "item": "brandy",
+       "aisle": "Bottle shop"
+      },
+      {
+       "q": 250,
+       "u": "ml",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "egg yolk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 50,
+       "u": "g",
+       "item": "gruyère, finely grated",
+       "aisle": "Deli"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped tarragon or parsley",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Sear the mushrooms in half the butter until golden, then set aside.",
+       "min": 10
+      },
+      {
+       "text": "Soften the shallots in the rest of the butter, stir in the flour and add the brandy.",
+       "min": 5
+      },
+      {
+       "text": "Whisk in the stock and cream, simmer until thick, then beat in the mustard, yolk and half the cheese.",
+       "min": 8
+      },
+      {
+       "text": "Fold in the mushrooms and herbs and spoon into 4 small baking dishes.",
+       "min": 5
+      },
+      {
+       "text": "Top with the rest of the cheese and grill until golden.",
+       "min": 17
+      }
+     ]
+    },
+    "af": {
+     "n": "Lobster Thermidor (alcohol-free)",
+     "course": "m",
+     "prep_min": 25,
+     "cook_min": 25,
+     "make_ahead": "Make the sauce without the brandy up to a day ahead; fold in the lobster and grill to serve",
+     "ingredients": [
+      {
+       "q": 2,
+       "u": "",
+       "item": "cooked lobsters, about 700g each, halved lengthways",
+       "aisle": "Seafood"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "French shallots, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 300,
+       "u": "ml",
+       "item": "fish stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "lemon juice",
+       "aisle": "Produce"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "egg yolk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 50,
+       "u": "g",
+       "item": "gruyère, finely grated",
+       "aisle": "Deli"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped tarragon or parsley",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Lift out the lobster meat, cut it into chunks and keep the half shells.",
+       "min": 15
+      },
+      {
+       "text": "Soften the shallots in the butter and stir in the flour.",
+       "min": 5
+      },
+      {
+       "text": "Whisk in the stock, lemon juice and cream, simmer until thick, then beat in the mustard, yolk and half the cheese.",
+       "min": 8
+      },
+      {
+       "text": "Fold in the lobster and herbs and fill the shells.",
+       "min": 5
+      },
+      {
+       "text": "Top with cheese and grill until golden.",
+       "min": 17
+      }
+     ]
+    },
+    "veg_af": {
+     "n": "Mushroom Thermidor (vegetarian, alcohol-free)",
+     "course": "m",
+     "prep_min": 20,
+     "cook_min": 25,
+     "make_ahead": "Cook the mushrooms and make the brandy-free sauce up to a day ahead; grill to serve",
+     "ingredients": [
+      {
+       "q": 600,
+       "u": "g",
+       "item": "king brown mushrooms, thickly sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "French shallots, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 300,
+       "u": "ml",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "lemon juice",
+       "aisle": "Produce"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "egg yolk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 50,
+       "u": "g",
+       "item": "gruyère, finely grated",
+       "aisle": "Deli"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped tarragon or parsley",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Sear the mushrooms in half the butter until golden.",
+       "min": 10
+      },
+      {
+       "text": "Soften the shallots in the rest of the butter and stir in the flour.",
+       "min": 5
+      },
+      {
+       "text": "Whisk in the stock, lemon juice and cream, simmer, then beat in the mustard, yolk and half the cheese.",
+       "min": 8
+      },
+      {
+       "text": "Fold in the mushrooms and herbs and spoon into baking dishes.",
+       "min": 5
+      },
+      {
+       "text": "Top with cheese and grill until golden.",
+       "min": 17
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Steak Diane",
+   "course": "m",
+   "prep_min": 15,
+   "cook_min": 20,
+   "make_ahead": "Slice the mushrooms and chop the shallots up to a day ahead; cook the steaks to order",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "sirloin steaks, about 200g each",
+     "aisle": "Meat"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "French shallots, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "button mushrooms, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "ml",
+     "item": "brandy",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "Dijon mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "Worcestershire sauce",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 150,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "chopped parsley",
+     "aisle": "Produce"
+    },
+    {
+     "q": 800,
+     "u": "g",
+     "item": "small potatoes",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Boil the potatoes until tender, drain and toss with a little butter and salt.",
+     "min": 20
+    },
+    {
+     "text": "Pound the steaks between baking paper to about 1cm thick and season well.",
+     "min": 5
+    },
+    {
+     "text": "Sear the steaks in the oil and half the butter in a very hot frying pan for 1 to 2 minutes a side, then rest them on a warm plate.",
+     "min": 5
+    },
+    {
+     "text": "Cook the shallots and mushrooms in the rest of the butter, add the brandy and carefully set it alight, letting the flames die down.",
+     "min": 3
+    },
+    {
+     "text": "Stir in the mustard, Worcestershire and cream, bubble for a minute, return the steaks and spoon over the sauce with parsley.",
+     "min": 2
+    }
+   ],
+   "veg": false,
+   "af": false,
+   "alt": {
+    "veg": {
+     "n": "Portobello Diane (vegetarian)",
+     "course": "m",
+     "prep_min": 15,
+     "cook_min": 25,
+     "make_ahead": "Slice the mushrooms and chop the shallots up to a day ahead; cook to order",
+     "ingredients": [
+      {
+       "q": 8,
+       "u": "",
+       "item": "large portobello mushrooms",
+       "aisle": "Produce"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "French shallots, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "button mushrooms, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 60,
+       "u": "ml",
+       "item": "brandy",
+       "aisle": "Bottle shop"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "soy sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped parsley",
+       "aisle": "Produce"
+      },
+      {
+       "q": 800,
+       "u": "g",
+       "item": "small potatoes",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Boil the potatoes until tender and toss with butter and salt.",
+       "min": 20
+      },
+      {
+       "text": "Pan-fry the portobellos in the oil and half the butter until tender, then keep warm.",
+       "min": 10
+      },
+      {
+       "text": "Cook the shallots and sliced mushrooms in the rest of the butter, add the brandy and flame it.",
+       "min": 5
+      },
+      {
+       "text": "Stir in the mustard, soy and cream, return the portobellos and finish with parsley.",
+       "min": 5
+      }
+     ]
+    },
+    "af": {
+     "n": "Steak Diane (alcohol-free)",
+     "course": "m",
+     "prep_min": 15,
+     "cook_min": 20,
+     "make_ahead": "Slice the mushrooms and chop the shallots up to a day ahead; cook the steaks to order",
+     "ingredients": [
+      {
+       "q": 4,
+       "u": "",
+       "item": "sirloin steaks, about 200g each",
+       "aisle": "Meat"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "French shallots, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "button mushrooms, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 80,
+       "u": "ml",
+       "item": "beef stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "Worcestershire sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped parsley",
+       "aisle": "Produce"
+      },
+      {
+       "q": 800,
+       "u": "g",
+       "item": "small potatoes",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Boil the potatoes until tender and toss with butter and salt.",
+       "min": 20
+      },
+      {
+       "text": "Pound the steaks to about 1cm thick and season.",
+       "min": 5
+      },
+      {
+       "text": "Sear the steaks in a very hot frying pan for 1 to 2 minutes a side and rest them.",
+       "min": 5
+      },
+      {
+       "text": "Cook the shallots and mushrooms in the rest of the butter and add the stock.",
+       "min": 3
+      },
+      {
+       "text": "Stir in the mustard, Worcestershire and cream, return the steaks and finish with parsley.",
+       "min": 2
+      }
+     ]
+    },
+    "veg_af": {
+     "n": "Portobello Diane (vegetarian, alcohol-free)",
+     "course": "m",
+     "prep_min": 15,
+     "cook_min": 25,
+     "make_ahead": "Slice the mushrooms and chop the shallots up to a day ahead; cook to order",
+     "ingredients": [
+      {
+       "q": 8,
+       "u": "",
+       "item": "large portobello mushrooms",
+       "aisle": "Produce"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "French shallots, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "button mushrooms, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 80,
+       "u": "ml",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "soy sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped parsley",
+       "aisle": "Produce"
+      },
+      {
+       "q": 800,
+       "u": "g",
+       "item": "small potatoes",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Boil the potatoes until tender and toss with butter and salt.",
+       "min": 20
+      },
+      {
+       "text": "Pan-fry the portobellos in the oil and half the butter until tender.",
+       "min": 10
+      },
+      {
+       "text": "Cook the shallots and sliced mushrooms in the rest of the butter and add the stock.",
+       "min": 5
+      },
+      {
+       "text": "Stir in the mustard, soy and cream, return the portobellos and add parsley.",
+       "min": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Peach Melba",
+   "course": "w",
+   "prep_min": 15,
+   "cook_min": 68,
+   "make_ahead": "Poach the peaches and make the sauce up to 2 days ahead and keep them in the fridge",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "ripe yellow peaches",
+     "aisle": "Produce"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "vanilla bean, split",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, peeled in strips",
+     "aisle": "Produce"
+    },
+    {
+     "q": 300,
+     "u": "g",
+     "item": "raspberries, fresh or frozen",
+     "aisle": "Produce"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "item": "icing sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 500,
+     "u": "ml",
+     "item": "vanilla ice cream",
+     "aisle": "Frozen"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "flaked almonds, toasted",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Simmer the caster sugar, vanilla and lemon peel in 750ml water until the sugar dissolves.",
+     "min": 4
+    },
+    {
+     "text": "Poach the whole peaches in the syrup until just tender, then slip off the skins, halve and stone them and cool them in the syrup.",
+     "min": 10
+    },
+    {
+     "text": "Blitz the raspberries with the icing sugar and push through a sieve.",
+     "min": 5
+    },
+    {
+     "text": "Chill the peaches and sauce until cold.",
+     "min": 60
+    },
+    {
+     "text": "Set two peach halves on scoops of ice cream, spoon over the raspberry sauce and scatter with almonds.",
+     "min": 4
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Champagne cocktail",
+   "course": "d",
+   "prep_min": 5,
+   "cook_min": 0,
+   "make_ahead": "Chill the champagne and the glasses well; build to order",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "sugar cubes",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "Angostura bitters",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 60,
+     "u": "ml",
+     "item": "cognac",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "750ml bottle dry champagne, chilled",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, peeled in strips",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Drop a sugar cube into each chilled flute and shake a few dashes of bitters over it.",
+     "min": 2
+    },
+    {
+     "text": "Add a splash of cognac, top slowly with champagne and twist a strip of lemon peel over each glass.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "Champagne cocktail (alcohol-free)",
+     "course": "d",
+     "prep_min": 5,
+     "cook_min": 0,
+     "make_ahead": "Chill the sparkling juice and glasses well; build to order",
+     "ingredients": [
+      {
+       "q": 4,
+       "u": "",
+       "item": "sugar cubes",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "orange, peeled in strips",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "750ml bottle sparkling white grape juice, chilled",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon, peeled in strips",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Drop a sugar cube and a strip of orange peel into each chilled flute.",
+       "min": 2
+      },
+      {
+       "text": "Top slowly with the sparkling grape juice and twist lemon peel over each glass.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

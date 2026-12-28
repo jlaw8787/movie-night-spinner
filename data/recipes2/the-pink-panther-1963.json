@@ -1,0 +1,735 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Casunziei all'ampezzana",
+   "course": "s",
+   "prep_min": 85,
+   "cook_min": 30,
+   "make_ahead": "Fill and shape the ravioli up to a day ahead and keep them on a floured tray in the fridge; cook to serve",
+   "ingredients": [
+    {
+     "q": 300,
+     "u": "g",
+     "item": "00 flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "item": "cooked beetroot, drained",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "floury potato, about 200g",
+     "aisle": "Produce"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "fresh ricotta",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "parmesan, finely grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 0.25,
+     "u": "tsp",
+     "item": "ground nutmeg",
+     "aisle": "Spices"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "poppy seeds",
+     "aisle": "Spices"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Mix the flour and eggs into a dough and knead until smooth.",
+     "min": 10
+    },
+    {
+     "text": "Wrap the dough and leave it to rest at room temperature.",
+     "min": 30
+    },
+    {
+     "text": "Boil the potato in its skin until tender, then peel it.",
+     "min": 20
+    },
+    {
+     "text": "Blitz the beetroot, potato, ricotta, 30g of the parmesan and the nutmeg to a thick puree and season.",
+     "min": 5
+    },
+    {
+     "text": "Roll the dough out thin and cut it into 7cm rounds.",
+     "min": 20
+    },
+    {
+     "text": "Put a teaspoon of filling on each round, fold into half-moons and press the edges to seal.",
+     "min": 20
+    },
+    {
+     "text": "Cook in boiling salted water for 3 to 4 minutes until they float.",
+     "min": 5
+    },
+    {
+     "text": "Melt the butter until foaming.",
+     "min": 3
+    },
+    {
+     "text": "Toss the ravioli in the butter and serve with the poppy seeds and the rest of the parmesan.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Speck canederli in broth",
+   "course": "s",
+   "prep_min": 35,
+   "cook_min": 20,
+   "make_ahead": "Shape the dumplings up to a day ahead and keep them covered in the fridge; poach in the broth to serve",
+   "ingredients": [
+    {
+     "q": 200,
+     "u": "g",
+     "item": "stale white bread, cut in small cubes",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "speck, finely diced",
+     "aisle": "Deli"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 20,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 200,
+     "u": "ml",
+     "item": "milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "flat-leaf parsley, chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch chives, snipped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1.5,
+     "u": "l",
+     "item": "beef stock",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Fry the onion and speck in the butter until soft and golden.",
+     "min": 6
+    },
+    {
+     "text": "Whisk the eggs and milk, pour over the bread with the speck, onion, parsley and half the chives, and leave to soak.",
+     "min": 20
+    },
+    {
+     "text": "Mix in the flour and roll into 8 firm balls with wet hands.",
+     "min": 10
+    },
+    {
+     "text": "Bring the stock to a gentle simmer and poach the dumplings until they float and are cooked through.",
+     "min": 15
+    },
+    {
+     "text": "Serve 2 in each bowl of broth with the rest of the chives.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Spinach canederli in broth (vegetarian)",
+     "course": "s",
+     "prep_min": 35,
+     "cook_min": 20,
+     "make_ahead": "Shape the spinach dumplings up to a day ahead; poach in the broth to serve",
+     "ingredients": [
+      {
+       "q": 200,
+       "u": "g",
+       "item": "stale white bread, cut in small cubes",
+       "aisle": "Bakery"
+      },
+      {
+       "q": 250,
+       "u": "g",
+       "item": "baby spinach",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "brown onion, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 20,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "eggs",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 200,
+       "u": "ml",
+       "item": "milk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 80,
+       "u": "g",
+       "item": "parmesan, grated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch chives, snipped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 50,
+       "u": "g",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1.5,
+       "u": "l",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Soften the onion in the butter, add the spinach until wilted, then squeeze dry and chop.",
+       "min": 8
+      },
+      {
+       "text": "Whisk the eggs and milk, pour over the bread with the spinach, onion and parmesan, and leave to soak.",
+       "min": 20
+      },
+      {
+       "text": "Mix in the flour and roll into 8 firm balls.",
+       "min": 10
+      },
+      {
+       "text": "Poach in the simmering stock until they float.",
+       "min": 15
+      },
+      {
+       "text": "Serve in the broth with the chives.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Venison stew with soft polenta",
+   "course": "m",
+   "prep_min": 25,
+   "cook_min": 160,
+   "make_ahead": "Braise the venison up to 2 days ahead and reheat gently; make the polenta to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "venison shoulder or beef chuck, diced",
+     "aisle": "Meat"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "carrot, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "celery stick, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "garlic cloves, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 6,
+     "u": "",
+     "item": "juniper berries, crushed",
+     "aisle": "Spices"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "bay leaves",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "rosemary sprig",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "tomato paste",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "red wine vinegar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 750,
+     "u": "ml",
+     "item": "beef stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "item": "polenta",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "parmesan, grated",
+     "aisle": "Dairy"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Toss the venison in the flour and brown it in the oil in batches.",
+     "min": 15
+    },
+    {
+     "text": "Soften the onion, carrot and celery in the same pot.",
+     "min": 10
+    },
+    {
+     "text": "Stir in the garlic, juniper and tomato paste for a minute.",
+     "min": 3
+    },
+    {
+     "text": "Add the vinegar, stock, bay and rosemary, cover and simmer gently until the meat is very tender.",
+     "min": 120
+    },
+    {
+     "text": "Bring 1.25 litres of salted water to the boil and whisk in the polenta, then stir often over low heat until thick and soft.",
+     "min": 40
+    },
+    {
+     "text": "Beat the butter and parmesan into the polenta and serve the stew on top.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Porcini and chestnut stew with soft polenta (vegetarian)",
+     "course": "m",
+     "prep_min": 20,
+     "cook_min": 75,
+     "make_ahead": "Make the mushroom stew up to 2 days ahead and reheat; make the polenta to serve",
+     "ingredients": [
+      {
+       "q": 20,
+       "u": "g",
+       "item": "dried porcini mushrooms",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 750,
+       "u": "g",
+       "item": "field mushrooms, thickly sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "cooked peeled chestnuts",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 3,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "brown onion, diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "carrot, diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "garlic cloves, sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 6,
+       "u": "",
+       "item": "juniper berries, crushed",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "rosemary sprig",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "tomato paste",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 500,
+       "u": "ml",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 250,
+       "u": "g",
+       "item": "polenta",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 50,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "parmesan, grated",
+       "aisle": "Dairy"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Soak the porcini in 250ml hot water, then chop them and keep the liquid.",
+       "min": 10
+      },
+      {
+       "text": "Brown the field mushrooms in the oil in batches.",
+       "min": 10
+      },
+      {
+       "text": "Soften the onion and carrot, then add the garlic, juniper and tomato paste.",
+       "min": 8
+      },
+      {
+       "text": "Add the porcini and their liquid, the stock, rosemary and chestnuts and simmer until thick.",
+       "min": 30
+      },
+      {
+       "text": "Cook the polenta in 1.25 litres of salted water, stirring often, then beat in the butter and parmesan and serve the stew on top.",
+       "min": 40
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Apple strudel with vanilla cream",
+   "course": "w",
+   "prep_min": 30,
+   "cook_min": 45,
+   "make_ahead": "Mix the apple filling and toast the crumbs up to a day ahead; roll and bake to serve",
+   "ingredients": [
+    {
+     "q": 8,
+     "u": "",
+     "item": "sheets filo pastry",
+     "aisle": "Frozen"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "butter, melted, plus 30g for the crumbs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "dry breadcrumbs",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 5,
+     "u": "",
+     "item": "Granny Smith apples, peeled and thinly sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "ground cinnamon",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, zested and juiced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "sultanas",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "pine nuts",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 300,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "vanilla extract",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "icing sugar",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Toast the breadcrumbs in 30g of butter until golden.",
+     "min": 5
+    },
+    {
+     "text": "Toss the apples with the sugar, cinnamon, lemon, sultanas and pine nuts.",
+     "min": 10
+    },
+    {
+     "text": "Layer the filo sheets on a tea towel, brushing each with melted butter.",
+     "min": 10
+    },
+    {
+     "text": "Scatter the crumbs along one long edge, pile the apples on top and roll up tightly, then brush with butter.",
+     "min": 5
+    },
+    {
+     "text": "Bake at 190°C until crisp and deep golden.",
+     "min": 35
+    },
+    {
+     "text": "Rest the strudel before slicing.",
+     "min": 10
+    },
+    {
+     "text": "Whip the cream with the vanilla, dust the strudel with icing sugar and serve warm with the cream.",
+     "min": 4
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "White peach Bellini",
+   "course": "d",
+   "prep_min": 10,
+   "cook_min": 0,
+   "make_ahead": "Blend the peach puree up to a day ahead and keep it cold; pour to order",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "",
+     "item": "x 410g tin white peaches in juice, drained",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "lemon juice",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "x 750ml bottle prosecco, chilled",
+     "aisle": "Bottle shop"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Blend the peaches with the lemon juice until smooth, then push through a sieve and chill.",
+     "min": 7
+    },
+    {
+     "text": "Spoon 2 tablespoons of puree into each flute and top slowly with prosecco, stirring once.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "White peach Bellini (alcohol-free)",
+     "course": "d",
+     "prep_min": 10,
+     "cook_min": 0,
+     "make_ahead": "Blend the peach puree up to a day ahead and keep it cold",
+     "ingredients": [
+      {
+       "q": 1,
+       "u": "",
+       "item": "x 410g tin white peaches in juice, drained",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "lemon juice",
+       "aisle": "Produce"
+      },
+      {
+       "q": 750,
+       "u": "ml",
+       "item": "sparkling white grape juice, chilled",
+       "aisle": "Drinks"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Blend the peaches with the lemon juice until smooth, sieve and chill.",
+       "min": 7
+      },
+      {
+       "text": "Spoon the puree into flutes and top with the sparkling grape juice.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,769 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Cheese bread",
+   "course": "s",
+   "prep_min": 10,
+   "cook_min": 15,
+   "make_ahead": "Spread the garlic butter on the loaf up to a day ahead and chill; add the cheese and bake to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "",
+     "item": "French stick",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "butter, softened",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "garlic cloves, crushed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "flat-leaf parsley, chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "item": "tasty cheese, grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "item": "Monterey Jack cheese, grated",
+     "aisle": "Dairy"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Beat the butter with the garlic, parsley and a pinch of salt.",
+     "min": 3
+    },
+    {
+     "text": "Split the loaf lengthways and spread the cut sides with the garlic butter.",
+     "min": 4
+    },
+    {
+     "text": "Pile on both cheeses and bake at 220C until bubbling and browned at the edges.",
+     "min": 15
+    },
+    {
+     "text": "Cut into thick fingers and serve hot.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Beer-battered onion rings",
+   "course": "s",
+   "prep_min": 15,
+   "cook_min": 20,
+   "make_ahead": "Slice the onions up to a day ahead and keep them chilled; mix the batter and fry to serve",
+   "ingredients": [
+    {
+     "q": 2,
+     "u": "",
+     "item": "large sweet white onions",
+     "aisle": "Produce"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "plain flour, plus extra for dusting",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "cornflour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "sweet paprika",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "egg",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1.5,
+     "u": "l",
+     "item": "vegetable oil, for deep-frying",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 125,
+     "u": "ml",
+     "item": "tomato sauce",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 330,
+     "u": "ml",
+     "item": "cold lager",
+     "aisle": "Bottle shop"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Slice the onions into 1.5cm rings, separate them and dust with flour.",
+     "min": 6
+    },
+    {
+     "text": "Whisk the flour, cornflour, paprika and 1 tsp salt with the egg and the cold lager to a smooth batter.",
+     "min": 4
+    },
+    {
+     "text": "Heat the oil in a deep pan to 180C.",
+     "min": 10
+    },
+    {
+     "text": "Dip the rings in the batter and fry in batches until deep golden, then drain on paper towel and salt.",
+     "min": 12
+    },
+    {
+     "text": "Pile high and serve hot with the tomato sauce.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "Soda-battered onion rings (alcohol-free)",
+     "course": "s",
+     "prep_min": 15,
+     "cook_min": 20,
+     "make_ahead": "Slice the onions up to a day ahead and chill; whisk the soda batter just before frying",
+     "ingredients": [
+      {
+       "q": 2,
+       "u": "",
+       "item": "large sweet white onions",
+       "aisle": "Produce"
+      },
+      {
+       "q": 150,
+       "u": "g",
+       "item": "plain flour, plus extra for dusting",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "cornflour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "sweet paprika",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "egg",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1.5,
+       "u": "l",
+       "item": "vegetable oil, for deep-frying",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 125,
+       "u": "ml",
+       "item": "tomato sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 330,
+       "u": "ml",
+       "item": "ice-cold soda water",
+       "aisle": "Drinks"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Slice the onions into 1.5cm rings, separate them and dust with flour.",
+       "min": 6
+      },
+      {
+       "text": "Whisk the flour, cornflour, paprika and salt with the egg and the cold soda water.",
+       "min": 4
+      },
+      {
+       "text": "Heat the oil in a deep pan to 180C.",
+       "min": 10
+      },
+      {
+       "text": "Dip the rings and fry in batches until golden, then drain and salt.",
+       "min": 12
+      },
+      {
+       "text": "Serve hot with the tomato sauce.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Honky-tonk sirloin with a loaded baked potato",
+   "course": "m",
+   "prep_min": 15,
+   "cook_min": 75,
+   "make_ahead": "Bake the potatoes up to a day ahead and reheat in a hot oven; cook the steaks to serve",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "porterhouse (sirloin) steaks, about 300g each",
+     "aisle": "Meat"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "large floury potatoes",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "rashers streaky bacon",
+     "aisle": "Deli"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "sour cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch chives, snipped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "garlic cloves, bruised",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Rub the potatoes with a little oil and salt and bake at 200C until the skins are crisp and the middles soft.",
+     "min": 60
+    },
+    {
+     "text": "Fry the bacon until crisp and crumble it.",
+     "min": 6
+    },
+    {
+     "text": "Season the steaks well and sear in a very hot pan with the oil for 3 to 4 minutes a side for medium rare, adding the butter and garlic at the end to baste.",
+     "min": 8
+    },
+    {
+     "text": "Rest the steaks for 5 minutes.",
+     "min": 5
+    },
+    {
+     "text": "Split the potatoes, top with sour cream, chives and bacon, and serve beside the steaks.",
+     "min": 4
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Honky-tonk mushroom steak with a loaded baked potato (vegetarian)",
+     "course": "m",
+     "prep_min": 15,
+     "cook_min": 65,
+     "make_ahead": "Bake the potatoes up to a day ahead and reheat in a hot oven; sear the mushrooms to serve",
+     "ingredients": [
+      {
+       "q": 8,
+       "u": "",
+       "item": "large portobello mushrooms",
+       "aisle": "Produce"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "large floury potatoes",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "garlic cloves, crushed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 80,
+       "u": "g",
+       "item": "tasty cheese, grated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "sour cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch chives, snipped",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Rub the potatoes with oil and salt and bake at 200C until crisp outside and soft inside.",
+       "min": 60
+      },
+      {
+       "text": "Sear the mushrooms in a hot pan with the oil, then add the butter and garlic and baste until tender.",
+       "min": 10
+      },
+      {
+       "text": "Split the potatoes and top with cheese, sour cream and chives.",
+       "min": 4
+      },
+      {
+       "text": "Serve two mushrooms beside each potato.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Black Widows chili with saltines",
+   "course": "m",
+   "prep_min": 15,
+   "cook_min": 75,
+   "make_ahead": "Make the chili up to 3 days ahead and chill; it tastes better reheated",
+   "ingredients": [
+    {
+     "q": 800,
+     "u": "g",
+     "item": "beef mince",
+     "aisle": "Meat"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "brown onions, 1 diced and 1 finely chopped to serve",
+     "aisle": "Produce"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "garlic cloves, crushed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 3,
+     "u": "tbsp",
+     "item": "chilli powder (mild American style)",
+     "aisle": "Spices"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "ground cumin",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "dried oregano",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "x 400g tin crushed tomatoes",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "x 400g tins pinto beans, drained",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 375,
+     "u": "ml",
+     "item": "beef stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "item": "tasty cheese, grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "packet small salted crackers",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Soften the diced onion and garlic in the oil in a heavy pot, then brown the mince well, breaking it up.",
+     "min": 15
+    },
+    {
+     "text": "Stir in the chilli powder, cumin and oregano for a minute, then add the tomatoes, beans and stock.",
+     "min": 3
+    },
+    {
+     "text": "Simmer gently, partly covered, stirring now and then, until thick and dark.",
+     "min": 60
+    },
+    {
+     "text": "Season, ladle into bowls and top with cheese and chopped onion, with crackers on the side.",
+     "min": 4
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Black Widows bean chili with saltines (vegetarian)",
+     "course": "m",
+     "prep_min": 15,
+     "cook_min": 45,
+     "make_ahead": "Make the bean chili up to 3 days ahead and chill; reheat with a splash of water",
+     "ingredients": [
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "brown onions, 1 diced and 1 finely chopped to serve",
+       "aisle": "Produce"
+      },
+      {
+       "q": 3,
+       "u": "",
+       "item": "garlic cloves, crushed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "red capsicum, diced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 3,
+       "u": "tbsp",
+       "item": "chilli powder (mild American style)",
+       "aisle": "Spices"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "ground cumin",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "dried oregano",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "x 400g tin crushed tomatoes",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "x 400g tins pinto beans, drained",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "x 400g tin black beans, drained",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 375,
+       "u": "ml",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 120,
+       "u": "g",
+       "item": "tasty cheese, grated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "packet small salted crackers",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Soften the diced onion, garlic and capsicum in the oil in a heavy pot.",
+       "min": 10
+      },
+      {
+       "text": "Stir in the chilli powder, cumin and oregano, then add the tomatoes, beans and stock.",
+       "min": 4
+      },
+      {
+       "text": "Simmer gently, stirring now and then, until thick.",
+       "min": 40
+      },
+      {
+       "text": "Season, ladle into bowls and top with cheese and chopped onion, with crackers on the side.",
+       "min": 4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Clyde's banana cream pie",
+   "course": "w",
+   "prep_min": 135,
+   "cook_min": 25,
+   "make_ahead": "Make the crust and custard up to a day ahead and chill; add the bananas and cream within a few hours of serving",
+   "ingredients": [
+    {
+     "q": 250,
+     "u": "g",
+     "item": "plain sweet biscuits (such as Granita or digestives)",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 110,
+     "u": "g",
+     "item": "butter, melted",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 500,
+     "u": "ml",
+     "item": "milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "egg yolks",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 110,
+     "u": "g",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 35,
+     "u": "g",
+     "item": "cornflour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "vanilla extract",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "ripe bananas",
+     "aisle": "Produce"
+    },
+    {
+     "q": 300,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "icing sugar",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Crush the biscuits, mix with the melted butter, press into a 23cm pie dish and bake at 180C for 10 minutes, then cool.",
+     "min": 15
+    },
+    {
+     "text": "Whisk the yolks, caster sugar and cornflour, pour on the hot milk, then stir over medium heat until thick and bubbling. Stir in the vanilla.",
+     "min": 12
+    },
+    {
+     "text": "Cover the custard with baking paper and chill for 2 hours.",
+     "min": 120
+    },
+    {
+     "text": "Slice 3 bananas over the crust and spread the custard on top.",
+     "min": 5
+    },
+    {
+     "text": "Whip the cream with the icing sugar, pile it on and chill until serving.",
+     "min": 5
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Boilermaker",
+   "course": "d",
+   "prep_min": 5,
+   "cook_min": 0,
+   "make_ahead": "Chill the lager and the glasses well; pour to order",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "x 375ml bottles cold lager",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 120,
+     "u": "ml",
+     "item": "Kentucky bourbon",
+     "aisle": "Bottle shop"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Pour each lager into a frosted glass.",
+     "min": 2
+    },
+    {
+     "text": "Pour 30ml bourbon into 4 shot glasses and set one beside each beer.",
+     "min": 2
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "Alcohol-free boilermaker",
+     "course": "d",
+     "prep_min": 10,
+     "cook_min": 0,
+     "make_ahead": "Brew and chill the vanilla tea shot up to 2 days ahead; pour the beer to order",
+     "ingredients": [
+      {
+       "q": 4,
+       "u": "",
+       "item": "x 375ml bottles alcohol-free lager",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "black tea bags",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "brown sugar",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 0.5,
+       "u": "tsp",
+       "item": "vanilla extract",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Steep the tea bags in 150ml boiling water for 5 minutes, stir in the sugar and vanilla and chill.",
+       "min": 5
+      },
+      {
+       "text": "Pour the beers into frosted glasses and set a shot of the cold tea beside each.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+# High Noon (1952). Saloon layout, Ramirez' Saloon in Hadleyville, New Mexico Territory, read as the Sunday noon dinner.
+# Sources: Wikipedia (High_Noon: plot, Ramirez' Saloon posse scene, Hadleyville in New Mexico Territory, cast, filming),
+# filmsite.org high.html and high2.html (Sunday church bells, Harvey drinking whiskey at the bar, Amy's ticket to St. Louis,
+# the hotel clerk and clocks, story probably set between 1870 and 1880), moviemistakes.com quotes, ranker.com High Noon quotes,
+# allthetropes.org High_Noon. Quote checked word for word on ranker.com and allthetropes.org.
+FILM = {"id": "High Noon (1952)", "theme": "western",
+        "T": "Sunday dinner at noon. Eat before the train.",
+        "D": "On his wedding day, a retiring marshal stays to face the outlaw due on the noon train, when nobody in town will stand with him.",
+        "P": "Serve the mains as the noon train pulls into Hadleyville."}
+FORMAT = {"format": "saloon", "era": "1950s", "tone": "tense"}
+PALETTE = {"dark": "#2b1d12", "accent": "#a8452a"}
+SERIES = []
+SET_YEAR = None
+DRY = False
+QUOTES = ["He is not my man. He's yours."]
+FLAVOUR = {"venue": "Ramírez Saloon", "sign": "Hadleyville, New Mexico Territory",
+           "note": {"text": "He is not my man. He's yours.", "by": "Helen Ramírez", "kind": "quote"},
+           "winks": ["The clocks on every wall", "Frank Miller's gang at the depot", "Kane's star dropped in the dirt", "Amy's ticket to St. Louis"],
+           "prop": {"kind": "ticket", "title": "Railroad Ticket", "lines": ["Hadleyville to St. Louis", "One way, Sunday"]},
+           "number": "12", "reward": "$500", "priceEra": "1800s"}
+HOUSE = {"s": {"n": "Pickled eggs from the jar", "note": "Hard-boiled eggs pickled in spiced vinegar with onion, from the big jar on the bar.", "meat": False},
+         "d": {"n": "Rye whiskey, neat", "note": "A short glass of rye at the bar, what Harvey drinks after he hands in his badge.", "alc": True}}
+TRIVIA = [{"q": "What is the name of the town Will Kane is marshal of?", "a": ["Hadleyville", "Tombstone", "Rock Ridge", "Big Whiskey"], "c": 0},
+          {"q": "What faith does Amy Fowler Kane follow?", "a": ["Quaker", "Mormon", "Catholic", "Amish"], "c": 0},
+          {"q": "Who shoots Jim Pierce in the final gunfight?", "a": ["Amy", "Will Kane", "Harvey Pell", "Helen Ramírez"], "c": 0}]
+DISHES = [
+ {"n": "Skillet cornbread with honey butter", "course": "s",
+  "line": "Buttermilk cornbread baked hot in cast iron, honey butter melting on top, cut in thick wedges.",
+  "note": "Cast-iron buttermilk cornbread with whipped honey butter.",
+  "prep": 15, "cook": 25, "ahead": "Whip the honey butter up to 3 days ahead; bake the cornbread to serve",
+  "ing": [(180, "g", "fine polenta (cornmeal)", "Pantry"), (125, "g", "plain flour", "Pantry"), (2, "tsp", "baking powder", "Pantry"), (0.5, "tsp", "bicarbonate of soda", "Pantry"), (1, "tbsp", "caster sugar", "Pantry"), (2, "", "eggs", "Dairy"), (375, "ml", "buttermilk", "Dairy"), (150, "g", "butter, softened, 60g of it melted", "Dairy"), (2, "tbsp", "honey", "Pantry")],
+  "steps": [("Heat a 25cm cast-iron frying pan in the oven at 220°C.", 10), ("Whisk the dry ingredients, then stir in the eggs, buttermilk and 50g of the melted butter until just mixed.", 5), ("Swirl the last 10g of melted butter in the hot pan, pour in the batter and bake until golden and springy.", 20), ("Beat the softened butter with the honey and a pinch of salt.", 3), ("Cut into wedges and serve hot with the honey butter.", 3)]},
+ {"n": "Saloon lunch board", "course": "s",
+  "line": "Sliced ham, sharp cheddar, pickled onions and mustard on dark rye, set out along the bar.",
+  "note": "Ham, sharp cheddar, pickled onions, hot mustard and rye bread.",
+  "prep": 15, "cook": 0, "ahead": "Slice everything up to a day ahead and keep it covered in the fridge",
+  "ing": [(300, "g", "leg ham, thickly sliced", "Deli"), (200, "g", "sharp vintage cheddar", "Dairy"), (1, "", "jar pickled onions", "Pantry"), (1, "", "jar dill pickles", "Pantry"), (3, "tbsp", "hot English mustard", "Pantry"), (8, "", "slices dark rye bread", "Bakery"), (40, "g", "butter", "Dairy")],
+  "steps": [("Slice the cheese into thick fingers and the pickles in halves.", 6), ("Butter the rye bread and cut each slice in two.", 5), ("Lay the ham, cheese, pickles, onions and a pot of mustard out on a board.", 4)],
+  "alt": {"veg": {"n": "Saloon lunch board (vegetarian)", "note": "Hard-boiled eggs, sharp cheddar, pickled onions, hot mustard and rye bread.", "prep": 15, "cook": 10, "ahead": "Boil the eggs and slice the cheese up to a day ahead; lay out to serve",
+                  "ing": [(6, "", "eggs", "Dairy"), (250, "g", "sharp vintage cheddar", "Dairy"), (1, "", "jar pickled onions", "Pantry"), (1, "", "jar dill pickles", "Pantry"), (3, "tbsp", "hot English mustard", "Pantry"), (8, "", "slices dark rye bread", "Bakery"), (40, "g", "butter", "Dairy")],
+                  "steps": [("Boil the eggs for 9 minutes, cool in cold water, peel and halve.", 12), ("Slice the cheese and pickles and butter the rye.", 9), ("Lay everything out on a board with a pot of mustard.", 4)]}}},
+ {"n": "Sunday fried chicken with cream gravy", "course": "m",
+  "line": "Buttermilk-soaked chicken fried crisp with mashed potatoes and peppery cream gravy, Sunday dinner.",
+  "note": "Buttermilk fried chicken with mashed potatoes and black pepper cream gravy.",
+  "prep": 20, "cook": 300, "ahead": "Soak the chicken in the buttermilk from the morning or the night before; fry and make the gravy to serve",
+  "ing": [(1.2, "kg", "chicken thighs and drumsticks, bone in", "Meat"), (500, "ml", "buttermilk", "Dairy"), (250, "g", "plain flour, plus 2 tbsp for the gravy", "Pantry"), (2, "tsp", "sweet paprika", "Spices"), (1, "tsp", "garlic powder", "Spices"), (1, "l", "vegetable oil, for frying", "Pantry"), (1, "kg", "floury potatoes, peeled", "Produce"), (80, "g", "butter", "Dairy"), (500, "ml", "milk, plus a splash for the potatoes", "Dairy"), (1, "tsp", "cracked black pepper", "Spices")],
+  "steps": [("Salt the chicken well, cover with the buttermilk and leave in the fridge.", 240), ("Boil the potatoes until soft, then mash with half the butter and a splash of milk.", 25), ("Mix the flour, paprika, garlic powder and salt, and dredge the chicken until well coated.", 5), ("Fry in oil at 170°C in batches, turning, until deep golden and cooked through.", 25), ("Pour off all but 2 tbsp of the oil, add the rest of the butter and the 2 tbsp flour and cook a minute, then whisk in the milk and pepper and simmer until thick.", 6), ("Serve the chicken with the mashed potatoes and the gravy over.", 3)],
+  "alt": {"veg": {"n": "Sunday fried cauliflower with cream gravy (vegetarian)", "note": "Buttermilk fried cauliflower with mashed potatoes and black pepper cream gravy.", "prep": 20, "cook": 60, "ahead": "Boil and mash the potatoes up to a day ahead and reheat; fry the cauliflower to serve",
+                  "ing": [(1, "", "large cauliflower, in big florets", "Produce"), (500, "ml", "buttermilk", "Dairy"), (250, "g", "plain flour, plus 2 tbsp for the gravy", "Pantry"), (2, "tsp", "sweet paprika", "Spices"), (1, "tsp", "garlic powder", "Spices"), (1, "l", "vegetable oil, for frying", "Pantry"), (1, "kg", "floury potatoes, peeled", "Produce"), (80, "g", "butter", "Dairy"), (500, "ml", "milk, plus a splash for the potatoes", "Dairy"), (1, "tsp", "cracked black pepper", "Spices")],
+                  "steps": [("Toss the cauliflower in the buttermilk with salt and leave for 20 minutes.", 20), ("Boil and mash the potatoes with half the butter and a splash of milk.", 25), ("Dredge the cauliflower in the seasoned flour and fry at 170°C until golden.", 15), ("Make the gravy with the rest of the butter, the 2 tbsp flour, milk and pepper.", 8), ("Serve with the mashed potatoes and gravy.", 3)]}}},
+ {"n": "Red chile pork with pinto beans", "course": "m",
+  "line": "Pork shoulder braised soft in New Mexico red chile and garlic, with pinto beans and flour tortillas.",
+  "note": "Pork slow-braised in dried red chile, garlic and oregano, with beans and tortillas.",
+  "prep": 25, "cook": 165, "ahead": "Braise the pork up to 2 days ahead; it is better reheated. Warm the beans and tortillas to serve",
+  "ing": [(1.2, "kg", "pork shoulder, in large cubes", "Meat"), (8, "", "dried guajillo or New Mexico chillies, seeds out", "Spices"), (1, "", "brown onion, chopped", "Produce"), (5, "", "garlic cloves", "Produce"), (2, "tsp", "dried oregano", "Spices"), (1, "tsp", "ground cumin", "Spices"), (2, "tbsp", "cider vinegar", "Pantry"), (2, "tbsp", "vegetable oil", "Pantry"), (2, "", "x 400g tins pinto beans, drained", "Pantry"), (8, "", "flour tortillas", "Bakery")],
+  "steps": [("Toast the chillies in a dry pan for a few seconds a side, then soak in 500ml hot water.", 15), ("Blend the chillies and their water with the onion, garlic, oregano, cumin, vinegar and salt until smooth.", 5), ("Brown the pork in the oil in batches.", 12), ("Pour over the chile sauce, cover and cook at 160°C until the pork falls apart.", 140), ("Warm the beans with a ladle of the sauce and heat the tortillas in a dry pan.", 8), ("Serve the pork in its red sauce with the beans and tortillas.", 3)],
+  "alt": {"veg": {"n": "Red chile mushrooms with pinto beans (vegetarian)", "note": "Field mushrooms and potatoes braised in dried red chile and garlic, beans and tortillas.", "prep": 20, "cook": 60, "ahead": "Make the red chile sauce up to 3 days ahead; braise the mushrooms to serve",
+                  "ing": [(750, "g", "field mushrooms, thickly sliced", "Produce"), (400, "g", "waxy potatoes, diced", "Produce"), (8, "", "dried guajillo or New Mexico chillies, seeds out", "Spices"), (1, "", "brown onion, chopped", "Produce"), (5, "", "garlic cloves", "Produce"), (2, "tsp", "dried oregano", "Spices"), (1, "tsp", "ground cumin", "Spices"), (2, "tbsp", "cider vinegar", "Pantry"), (3, "tbsp", "vegetable oil", "Pantry"), (2, "", "x 400g tins pinto beans, drained", "Pantry"), (8, "", "flour tortillas", "Bakery")],
+                  "steps": [("Toast and soak the chillies, then blend with the onion, garlic, oregano, cumin, vinegar and salt.", 20), ("Brown the mushrooms in the oil in batches.", 10), ("Add the potatoes and chile sauce and simmer covered until the potatoes are tender.", 35), ("Warm the beans and tortillas and serve.", 10)]}}},
+ {"n": "Dried-apple pie with heavy cream", "course": "w",
+  "line": "Stewed dried apples, brown sugar and cinnamon under a flaky butter crust, cold heavy cream to pour.",
+  "note": "Double-crust pie of dried apples, brown sugar and cinnamon, with cream.",
+  "prep": 40, "cook": 105, "ahead": "Bake the pie up to a day ahead and keep it at room temperature; warm it to serve",
+  "ing": [(250, "g", "dried apple rings", "Pantry"), (750, "ml", "water", "Pantry"), (100, "g", "brown sugar", "Pantry"), (1, "tsp", "ground cinnamon", "Spices"), (0.25, "tsp", "ground nutmeg", "Spices"), (1, "", "lemon, juiced", "Produce"), (300, "g", "plain flour", "Pantry"), (200, "g", "cold butter, diced", "Dairy"), (100, "ml", "iced water", "Pantry"), (1, "", "egg, beaten", "Dairy"), (300, "ml", "pure cream", "Dairy")],
+  "steps": [("Simmer the dried apples in the water until plump and soft and most of the liquid is gone, then stir in the sugar, spices and lemon and cool.", 30), ("Rub the butter into the flour with a pinch of salt, then bring together with the iced water, wrap and chill.", 40), ("Roll out two thirds of the pastry to line a 23cm pie dish, fill with the apples and cover with the rest, crimping the edge.", 15), ("Brush with egg, cut a few vents and bake at 200°C until deep golden.", 45), ("Cool a little and serve in wedges with cold cream to pour.", 15)]},
+ {"n": "Rye whiskey sour", "course": "d",
+  "line": "Lemon, sugar and egg white shaken hard with rye whiskey, served short at the long bar.",
+  "note": "Fresh lemon, sugar syrup and egg white shaken with rye.",
+  "prep": 5, "cook": 0, "ahead": "Make the sugar syrup and squeeze the lemons up to a day ahead; shake to order",
+  "ing": [(240, "ml", "rye whiskey", "Bottle shop"), (120, "ml", "fresh lemon juice", "Produce"), (80, "ml", "sugar syrup", "Pantry"), (2, "", "egg whites", "Dairy"), (1, "", "bag of ice", "Frozen")],
+  "steps": [("Shake the whiskey, lemon juice, syrup and egg whites hard without ice to froth them.", 2), ("Add ice, shake again and strain into 4 short glasses.", 3)],
+  "alt": {"af": {"n": "Rye whiskey sour (alcohol-free)", "note": "Strong cold black tea shaken with lemon, sugar syrup, vanilla and egg white.", "prep": 10, "cook": 0, "ahead": "Brew and chill the tea up to a day ahead; shake to order",
+                 "ing": [(240, "ml", "strong black tea, cold", "Drinks"), (120, "ml", "fresh lemon juice", "Produce"), (80, "ml", "sugar syrup", "Pantry"), (0.5, "tsp", "vanilla extract", "Pantry"), (2, "", "egg whites", "Dairy"), (1, "", "bag of ice", "Frozen")],
+                 "steps": [("Brew the tea strong and chill it.", 5), ("Shake everything hard without ice, then again with ice, and strain into short glasses.", 5)]}}},
+]

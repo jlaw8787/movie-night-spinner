@@ -6,6 +6,9 @@ import json, re, sys, pathlib, importlib.util
 R = pathlib.Path(__file__).resolve().parents[2]; D = R / "data"
 spec = importlib.util.spec_from_file_location("p100", R / "wip/next100/pack.py"); P = importlib.util.module_from_spec(spec); spec.loader.exec_module(P)
 paths = sys.argv[1:]; P.put(paths)
+# the rollout keeps one row per film on the wheel (main still had Kicking & Screaming, swapped for Hall Pass in review 33)
+ro_p = R / "menu-artwork-rollout.json"; ro = json.load(open(ro_p)); have = {f"{x['title']} ({x['year']})" for x in json.load(open(D / "films.json"))}
+ro["films"] = [x for x in ro["films"] if x["id"] in have]; ro["total"] = len(ro["films"]); json.dump(ro, open(ro_p, "w"), ensure_ascii=False, indent=2)
 packs = [json.load(open(p)) for p in paths]
 tv = json.load(open(D / "trivia.json")); ql = json.load(open(D / "quote-list.json")); sy = json.load(open(D / "film-set-year.json"))
 for p in packs:
@@ -40,7 +43,11 @@ for p in packs:
     if t.get("poster"): posters[fid] = t["poster"]
     else: print("CHECK no poster", fid)
     c = (t.get("cert") or "").replace(" ", ""); ratings[fid] = c if c in AU else US2AU.get(c, "")
-    trailers[fid] = t.get("trailer") or ""; provs[fid] = t.get("providers") or {"t": t["id"]}
+    trailers[fid] = t.get("trailer") or ""; pv = json.loads(json.dumps(t.get("providers") or {"t": t["id"]}))
+    if "Horror" not in (t.get("genres") or []):  # horror-only services only on horror films (tests/providers.test.cjs)
+        for k in ("s", "r", "b"):
+            if k in pv: pv[k] = [x for x in pv[k] if x[0] not in ("Bloodstream", "Shudder")]
+    provs[fid] = pv
     if t.get("stills"): stills[fid] = t["stills"]
     if t.get("logo"): logos[fid] = t["logo"]
     genres[fid] = t.get("genres") or []

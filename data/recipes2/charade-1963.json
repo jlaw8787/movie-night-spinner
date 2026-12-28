@@ -1,0 +1,928 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Les Halles onion soup gratinée",
+   "course": "s",
+   "prep_min": 15,
+   "cook_min": 70,
+   "make_ahead": "Make the soup up to 2 days ahead and keep it in the fridge; reheat, top and grill to serve",
+   "ingredients": [
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "brown onions, thinly sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1.5,
+     "u": "l",
+     "item": "beef stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "thyme sprigs",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bay leaf",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "red wine vinegar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 8,
+     "u": "",
+     "item": "slices baguette",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "gruyère, grated",
+     "aisle": "Dairy"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Slice the onions thinly.",
+     "min": 10
+    },
+    {
+     "text": "Melt the butter in a heavy pot and cook the onions over low heat, stirring often, until deep brown and sticky.",
+     "min": 45
+    },
+    {
+     "text": "Stir in the flour for a minute or two.",
+     "min": 2
+    },
+    {
+     "text": "Add the stock, thyme and bay leaf and simmer for 15 minutes.",
+     "min": 15
+    },
+    {
+     "text": "Stir in the vinegar and season with salt and pepper.",
+     "min": 2
+    },
+    {
+     "text": "Toast the baguette slices until crisp.",
+     "min": 5
+    },
+    {
+     "text": "Ladle the soup into ovenproof bowls, float the toast on top, cover with gruyère and grill until bubbling and brown.",
+     "min": 6
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Les Halles onion soup gratinée (vegetarian)",
+     "course": "s",
+     "prep_min": 15,
+     "cook_min": 70,
+     "make_ahead": "Make the mushroom broth soup up to 2 days ahead; reheat, top and grill to serve",
+     "ingredients": [
+      {
+       "q": 1,
+       "u": "kg",
+       "item": "brown onions, thinly sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1.5,
+       "u": "l",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 10,
+       "u": "g",
+       "item": "dried porcini mushrooms",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "soy sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 3,
+       "u": "",
+       "item": "thyme sprigs",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "red wine vinegar",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 8,
+       "u": "",
+       "item": "slices baguette",
+       "aisle": "Bakery"
+      },
+      {
+       "q": 200,
+       "u": "g",
+       "item": "gruyère, grated",
+       "aisle": "Dairy"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Slice the onions and soak the porcini in a cup of the hot stock.",
+       "min": 10
+      },
+      {
+       "text": "Cook the onions slowly in the butter, stirring often, until deep brown.",
+       "min": 45
+      },
+      {
+       "text": "Stir in the flour, then add the stock, chopped porcini with their liquid, soy sauce and thyme and simmer for 15 minutes.",
+       "min": 17
+      },
+      {
+       "text": "Add the vinegar and season.",
+       "min": 2
+      },
+      {
+       "text": "Toast the baguette, float it on the soup in ovenproof bowls, cover with gruyère and grill until bubbling.",
+       "min": 11
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Coquilles Saint-Jacques",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 20,
+   "make_ahead": "Make the mushroom sauce up to a day ahead and keep it cold; add the scallops, fill the shells and bake to serve",
+   "ingredients": [
+    {
+     "q": 12,
+     "u": "",
+     "item": "scallops, roe off",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "button mushrooms, finely sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "French shallot, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "item": "milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 125,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, zested and juiced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "gruyère, grated",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 30,
+     "u": "g",
+     "item": "fresh breadcrumbs",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "scallop shells or small gratin dishes",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Pat the scallops dry and slice each one into 2 discs.",
+     "min": 5
+    },
+    {
+     "text": "Melt the butter and cook the shallot and mushrooms until soft and their juice has gone.",
+     "min": 6
+    },
+    {
+     "text": "Stir in the flour, then whisk in the milk and cream and simmer until thick.",
+     "min": 6
+    },
+    {
+     "text": "Add the lemon zest and juice and season.",
+     "min": 2
+    },
+    {
+     "text": "Fold the raw scallops through the hot sauce off the heat.",
+     "min": 3
+    },
+    {
+     "text": "Spoon into the shells, scatter over the gruyère and breadcrumbs.",
+     "min": 5
+    },
+    {
+     "text": "Bake at 220°C until golden and bubbling.",
+     "min": 10
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Coquilles of mushroom and leek (vegetarian)",
+     "course": "s",
+     "prep_min": 20,
+     "cook_min": 20,
+     "make_ahead": "Make the leek and mushroom filling up to a day ahead; fill the shells and bake to serve",
+     "ingredients": [
+      {
+       "q": 1,
+       "u": "",
+       "item": "leek, white part, thinly sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 300,
+       "u": "g",
+       "item": "button mushrooms, quartered",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "French shallot, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "plain flour",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 250,
+       "u": "ml",
+       "item": "milk",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 125,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "lemon, zested and juiced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "gruyère, grated",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 30,
+       "u": "g",
+       "item": "fresh breadcrumbs",
+       "aisle": "Bakery"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Cook the leek, shallot and mushrooms in the butter until soft and golden.",
+       "min": 12
+      },
+      {
+       "text": "Stir in the flour, then whisk in the milk and cream and simmer until thick.",
+       "min": 6
+      },
+      {
+       "text": "Add the lemon and season.",
+       "min": 2
+      },
+      {
+       "text": "Spoon into shells or small dishes, top with gruyère and crumbs.",
+       "min": 5
+      },
+      {
+       "text": "Bake at 220°C until golden and bubbling.",
+       "min": 10
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Sole meunière",
+   "course": "m",
+   "prep_min": 10,
+   "cook_min": 30,
+   "make_ahead": "Boil the potatoes up to a day ahead and warm them in butter; fry the fish to serve",
+   "ingredients": [
+    {
+     "q": 8,
+     "u": "",
+     "item": "sole or flounder fillets",
+     "aisle": "Seafood"
+    },
+    {
+     "q": 50,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "lemons",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "small capers, rinsed",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 0.5,
+     "u": "cup",
+     "item": "flat-leaf parsley, chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 600,
+     "u": "g",
+     "item": "small potatoes",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Boil the potatoes in salted water until tender, drain and toss with a knob of the butter.",
+     "min": 20
+    },
+    {
+     "text": "Season the fish and dust it lightly with flour.",
+     "min": 3
+    },
+    {
+     "text": "Fry the fillets in the oil and a little butter, 2 to 3 minutes a side, in batches, and keep warm.",
+     "min": 10
+    },
+    {
+     "text": "Wipe the pan, add the rest of the butter and cook until it smells nutty and turns brown.",
+     "min": 3
+    },
+    {
+     "text": "Take off the heat and add the juice of 1 lemon, the capers and parsley.",
+     "min": 2
+    },
+    {
+     "text": "Spoon the butter over the fish and serve with lemon wedges and the potatoes.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Cauliflower meunière (vegetarian)",
+     "course": "m",
+     "prep_min": 10,
+     "cook_min": 35,
+     "make_ahead": "Boil the potatoes up to a day ahead; roast the cauliflower to serve",
+     "ingredients": [
+      {
+       "q": 1,
+       "u": "",
+       "item": "large cauliflower, cut into 4 thick steaks",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 120,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "lemons",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "small capers, rinsed",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 0.5,
+       "u": "cup",
+       "item": "flat-leaf parsley, chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 600,
+       "u": "g",
+       "item": "small potatoes",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Boil the potatoes in salted water until tender and toss with a knob of the butter.",
+       "min": 20
+      },
+      {
+       "text": "Brown the cauliflower steaks in the oil, then roast at 220°C until tender.",
+       "min": 20
+      },
+      {
+       "text": "Brown the rest of the butter, then add lemon juice, capers and parsley.",
+       "min": 4
+      },
+      {
+       "text": "Spoon over the cauliflower and serve with the potatoes.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Steak au poivre with frites",
+   "course": "m",
+   "prep_min": 20,
+   "cook_min": 45,
+   "make_ahead": "Cut the potatoes and give them their first fry up to a day ahead; cook the steaks and second fry to serve",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "sirloin (porterhouse) steaks, about 250g each",
+     "aisle": "Meat"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "black peppercorns, coarsely crushed",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "French shallot, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 250,
+     "u": "ml",
+     "item": "beef stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 150,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "green peppercorns in brine, drained",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "Dijon mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "floury potatoes",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "l",
+     "item": "vegetable oil, for frying",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Cut the potatoes into thin chips, rinse in cold water and dry well.",
+     "min": 15
+    },
+    {
+     "text": "Fry in batches at 160°C until soft but pale, then drain.",
+     "min": 10
+    },
+    {
+     "text": "Press the crushed pepper into both sides of the steaks and salt them.",
+     "min": 5
+    },
+    {
+     "text": "Sear the steaks in the oil and half the butter, 3 to 4 minutes a side for medium-rare, then rest.",
+     "min": 10
+    },
+    {
+     "text": "Soften the shallot in the pan, add the stock and boil until reduced by half.",
+     "min": 8
+    },
+    {
+     "text": "Stir in the cream, green peppercorns, mustard and the rest of the butter and simmer until it coats a spoon.",
+     "min": 4
+    },
+    {
+     "text": "Fry the chips again at 190°C until crisp and golden, and salt them.",
+     "min": 6
+    },
+    {
+     "text": "Serve the steaks with the sauce poured over and the frites alongside.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Mushroom au poivre with frites (vegetarian)",
+     "course": "m",
+     "prep_min": 20,
+     "cook_min": 45,
+     "make_ahead": "Give the chips their first fry up to a day ahead; cook the mushrooms and second fry to serve",
+     "ingredients": [
+      {
+       "q": 8,
+       "u": "",
+       "item": "large portobello mushrooms",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "black peppercorns, coarsely crushed",
+       "aisle": "Spices"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 40,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "French shallot, finely chopped",
+       "aisle": "Produce"
+      },
+      {
+       "q": 250,
+       "u": "ml",
+       "item": "vegetable stock",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 150,
+       "u": "ml",
+       "item": "thickened cream",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "green peppercorns in brine, drained",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "Dijon mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 1,
+       "u": "kg",
+       "item": "floury potatoes",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "l",
+       "item": "vegetable oil, for frying",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Cut, rinse and dry the chips.",
+       "min": 15
+      },
+      {
+       "text": "Fry in batches at 160°C until soft but pale, then drain.",
+       "min": 10
+      },
+      {
+       "text": "Press the pepper into the mushroom caps and roast them with the oil at 220°C until juicy.",
+       "min": 15
+      },
+      {
+       "text": "Soften the shallot in the butter, add the stock and reduce by half, then stir in the cream, green peppercorns and mustard.",
+       "min": 12
+      },
+      {
+       "text": "Fry the chips again at 190°C until crisp and serve with the mushrooms and sauce.",
+       "min": 9
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Profiteroles with hot chocolate sauce",
+   "course": "w",
+   "prep_min": 35,
+   "cook_min": 45,
+   "make_ahead": "Bake the choux buns up to 2 days ahead and keep them airtight; crisp in the oven, fill and sauce to serve",
+   "ingredients": [
+    {
+     "q": 75,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 185,
+     "u": "ml",
+     "item": "water",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 110,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "item": "vanilla ice cream",
+     "aisle": "Frozen"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "dark chocolate, chopped",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 150,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "golden syrup",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Bring the water, butter, sugar and a pinch of salt to the boil.",
+     "min": 3
+    },
+    {
+     "text": "Tip in the flour all at once and beat over the heat until the dough leaves the sides of the pan.",
+     "min": 3
+    },
+    {
+     "text": "Cool for a few minutes, then beat in the eggs one at a time until glossy.",
+     "min": 7
+    },
+    {
+     "text": "Pipe or spoon 20 small mounds onto lined trays.",
+     "min": 6
+    },
+    {
+     "text": "Bake at 200°C until puffed and deep golden, then pierce each one to let the steam out.",
+     "min": 25
+    },
+    {
+     "text": "Leave the buns to cool completely.",
+     "min": 20
+    },
+    {
+     "text": "Heat the cream and golden syrup, pour over the chocolate and stir until smooth.",
+     "min": 5
+    },
+    {
+     "text": "Split the buns and fill each with a small scoop of ice cream.",
+     "min": 6
+    },
+    {
+     "text": "Pile into bowls and pour over the hot sauce at the table.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Kir royal",
+   "course": "d",
+   "prep_min": 5,
+   "cook_min": 0,
+   "make_ahead": "Chill the champagne and flutes well; pour to order",
+   "ingredients": [
+    {
+     "q": 80,
+     "u": "ml",
+     "item": "crème de cassis",
+     "aisle": "Bottle shop"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "x 750ml bottle champagne, chilled",
+     "aisle": "Bottle shop"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Pour 20ml of cassis into each of 4 chilled flutes.",
+     "min": 2
+    },
+    {
+     "text": "Top slowly with the champagne and serve straight away.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": false,
+   "alt": {
+    "af": {
+     "n": "Kir royal (alcohol-free)",
+     "course": "d",
+     "prep_min": 5,
+     "cook_min": 0,
+     "make_ahead": "Chill the sparkling grape juice and flutes; pour to order",
+     "ingredients": [
+      {
+       "q": 80,
+       "u": "ml",
+       "item": "blackcurrant cordial",
+       "aisle": "Drinks"
+      },
+      {
+       "q": 750,
+       "u": "ml",
+       "item": "sparkling white grape juice, chilled",
+       "aisle": "Drinks"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Pour 20ml of blackcurrant cordial into each of 4 chilled flutes.",
+       "min": 2
+      },
+      {
+       "text": "Top slowly with the sparkling grape juice.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

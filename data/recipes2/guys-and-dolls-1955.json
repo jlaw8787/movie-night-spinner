@@ -1,0 +1,728 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Matzo ball soup",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 140,
+   "make_ahead": "Make the broth and the matzo mix up to 2 days ahead; roll and simmer the balls on the day",
+   "ingredients": [
+    {
+     "q": 1.2,
+     "u": "kg",
+     "item": "chicken pieces, thighs and wings",
+     "aisle": "Meat"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "carrots, 1 whole and 1 sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "celery sticks",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, halved",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch dill",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "bay leaves",
+     "aisle": "Spices"
+    },
+    {
+     "q": 125,
+     "u": "g",
+     "item": "matzo meal",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 60,
+     "u": "ml",
+     "item": "vegetable oil or melted chicken fat",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 60,
+     "u": "ml",
+     "item": "soda water",
+     "aisle": "Drinks"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Cover the chicken, whole carrot, celery, onion, bay leaves and dill stalks with 2.5 L cold water and simmer gently, skimming, for the broth.",
+     "min": 90
+    },
+    {
+     "text": "Beat the eggs, oil, soda water and a good pinch of salt into the matzo meal and chill to firm up.",
+     "min": 30
+    },
+    {
+     "text": "Strain the broth, season it well, and shred some of the chicken back in with the sliced carrot.",
+     "min": 5
+    },
+    {
+     "text": "Roll the matzo mix into walnut-sized balls with wet hands and simmer them in salted water, covered, until puffed.",
+     "min": 30
+    },
+    {
+     "text": "Ladle the broth over the matzo balls and scatter with chopped dill.",
+     "min": 5
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Matzo ball soup (vegetarian)",
+     "course": "s",
+     "prep_min": 20,
+     "cook_min": 95,
+     "make_ahead": "Make the vegetable broth and the matzo mix up to 2 days ahead; simmer the balls on the day",
+     "ingredients": [
+      {
+       "q": 3,
+       "u": "",
+       "item": "carrots, 2 whole and 1 sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 3,
+       "u": "",
+       "item": "celery sticks",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "brown onions, halved",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "parsnip",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "bunch dill",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "bay leaves",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "ground turmeric",
+       "aisle": "Spices"
+      },
+      {
+       "q": 125,
+       "u": "g",
+       "item": "matzo meal",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "eggs",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 60,
+       "u": "ml",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 60,
+       "u": "ml",
+       "item": "soda water",
+       "aisle": "Drinks"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Simmer the whole carrots, celery, onions, parsnip, bay leaves, turmeric and dill stalks in 2 L water for a golden broth.",
+       "min": 45
+      },
+      {
+       "text": "Beat the eggs, oil, soda water and salt into the matzo meal and chill to firm up.",
+       "min": 30
+      },
+      {
+       "text": "Strain and season the broth and add the sliced carrot.",
+       "min": 5
+      },
+      {
+       "text": "Roll the mix into balls and simmer, covered, in salted water until puffed.",
+       "min": 30
+      },
+      {
+       "text": "Ladle the broth over the balls with chopped dill.",
+       "min": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Potato knishes with brown mustard",
+   "course": "s",
+   "prep_min": 40,
+   "cook_min": 75,
+   "make_ahead": "Make the filling up to 2 days ahead, or bake the knishes a day ahead and warm them in the oven",
+   "ingredients": [
+    {
+     "q": 300,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "baking powder",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "eggs, 1 for glazing",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 80,
+     "u": "ml",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "white vinegar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 800,
+     "u": "g",
+     "item": "floury potatoes, peeled",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "brown onions, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "cracked black pepper",
+     "aisle": "Spices"
+    },
+    {
+     "q": 4,
+     "u": "tbsp",
+     "item": "brown deli mustard",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Mix the flour, baking powder, 2 eggs, oil, vinegar, a pinch of salt and about 80ml warm water into a soft dough, then rest it covered.",
+     "min": 30
+    },
+    {
+     "text": "Boil the potatoes until tender, drain well and mash.",
+     "min": 20
+    },
+    {
+     "text": "Fry the onions slowly in the butter until deep golden and stir them into the potato with plenty of pepper and salt.",
+     "min": 15
+    },
+    {
+     "text": "Roll the dough thin, lay a log of filling along it, roll up, twist into 8 pieces and press each into a round with the filling showing on top.",
+     "min": 15
+    },
+    {
+     "text": "Brush with beaten egg and bake at 190C until golden.",
+     "min": 30
+    },
+    {
+     "text": "Serve warm with the brown mustard.",
+     "min": 5
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Hot pastrami on rye",
+   "course": "m",
+   "prep_min": 10,
+   "cook_min": 15,
+   "make_ahead": "Buy the pastrami sliced on the day; steam and stack to order",
+   "ingredients": [
+    {
+     "q": 700,
+     "u": "g",
+     "item": "beef pastrami, thinly sliced",
+     "aisle": "Deli"
+    },
+    {
+     "q": 8,
+     "u": "",
+     "item": "slices seeded rye bread",
+     "aisle": "Bakery"
+    },
+    {
+     "q": 4,
+     "u": "tbsp",
+     "item": "brown deli mustard",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "large sour dill pickles",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "item": "coleslaw",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Steam the pastrami in a covered steamer or colander over simmering water until hot and soft.",
+     "min": 10
+    },
+    {
+     "text": "Lightly warm the rye bread.",
+     "min": 3
+    },
+    {
+     "text": "Spread the bread with mustard, pile on the pastrami and close the sandwiches.",
+     "min": 7
+    },
+    {
+     "text": "Cut in half and serve with a pickle and coleslaw.",
+     "min": 5
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Smoked mushroom on rye (vegetarian)",
+     "course": "m",
+     "prep_min": 10,
+     "cook_min": 20,
+     "make_ahead": "Slice the mushrooms up to a day ahead; cook and stack to order",
+     "ingredients": [
+      {
+       "q": 600,
+       "u": "g",
+       "item": "king brown mushrooms, thinly sliced",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "olive oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "smoked paprika",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "tsp",
+       "item": "ground coriander",
+       "aisle": "Spices"
+      },
+      {
+       "q": 2,
+       "u": "tsp",
+       "item": "cracked black pepper",
+       "aisle": "Spices"
+      },
+      {
+       "q": 1,
+       "u": "tbsp",
+       "item": "soy sauce",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 8,
+       "u": "",
+       "item": "slices Swiss cheese",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 8,
+       "u": "",
+       "item": "slices seeded rye bread",
+       "aisle": "Bakery"
+      },
+      {
+       "q": 4,
+       "u": "tbsp",
+       "item": "brown deli mustard",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 4,
+       "u": "",
+       "item": "large sour dill pickles",
+       "aisle": "Pantry"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Fry the mushrooms in the oil in a hot frying pan with the paprika, coriander and pepper until browned.",
+       "min": 12
+      },
+      {
+       "text": "Splash in the soy and lay the cheese over to melt.",
+       "min": 3
+      },
+      {
+       "text": "Spread the rye with mustard and stack in the mushrooms and cheese.",
+       "min": 10
+      },
+      {
+       "text": "Cut and serve with a pickle.",
+       "min": 5
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Sirloin steak and eggs with hash browns",
+   "course": "m",
+   "prep_min": 10,
+   "cook_min": 25,
+   "make_ahead": "Grate and squeeze the potatoes up to a few hours ahead and keep them in the fridge; cook to order",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "sirloin steaks, about 250g each",
+     "aisle": "Meat"
+    },
+    {
+     "q": 8,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 800,
+     "u": "g",
+     "item": "floury potatoes, peeled and coarsely grated",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "small brown onion, grated",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "butter",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 3,
+     "u": "tbsp",
+     "item": "vegetable oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "chopped parsley",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Squeeze the grated potato and onion dry in a clean tea towel and season well.",
+     "min": 5
+    },
+    {
+     "text": "Press the potato into a hot oiled frying pan in 4 flat cakes and cook until deep golden on both sides.",
+     "min": 15
+    },
+    {
+     "text": "Season the steaks and sear them in a very hot pan for about 3 minutes a side for rare, then rest.",
+     "min": 8
+    },
+    {
+     "text": "Fry the eggs in the butter until the whites are set.",
+     "min": 4
+    },
+    {
+     "text": "Plate the steaks with the eggs and hash browns and scatter with parsley.",
+     "min": 3
+    }
+   ],
+   "veg": false,
+   "af": true,
+   "alt": {
+    "veg": {
+     "n": "Mushroom steak and eggs with hash browns (vegetarian)",
+     "course": "m",
+     "prep_min": 10,
+     "cook_min": 25,
+     "make_ahead": "Grate and squeeze the potatoes up to a few hours ahead and keep them in the fridge; cook to order",
+     "ingredients": [
+      {
+       "q": 8,
+       "u": "",
+       "item": "large field mushrooms",
+       "aisle": "Produce"
+      },
+      {
+       "q": 2,
+       "u": "",
+       "item": "garlic cloves, crushed",
+       "aisle": "Produce"
+      },
+      {
+       "q": 8,
+       "u": "",
+       "item": "eggs",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 800,
+       "u": "g",
+       "item": "floury potatoes, peeled and coarsely grated",
+       "aisle": "Produce"
+      },
+      {
+       "q": 1,
+       "u": "",
+       "item": "small brown onion, grated",
+       "aisle": "Produce"
+      },
+      {
+       "q": 60,
+       "u": "g",
+       "item": "butter",
+       "aisle": "Dairy"
+      },
+      {
+       "q": 3,
+       "u": "tbsp",
+       "item": "vegetable oil",
+       "aisle": "Pantry"
+      },
+      {
+       "q": 2,
+       "u": "tbsp",
+       "item": "chopped parsley",
+       "aisle": "Produce"
+      }
+     ],
+     "steps": [
+      {
+       "text": "Squeeze the potato and onion dry and season.",
+       "min": 5
+      },
+      {
+       "text": "Fry the potato in 4 flat cakes until deep golden.",
+       "min": 15
+      },
+      {
+       "text": "Sear the mushrooms with the garlic and some of the butter until tender.",
+       "min": 8
+      },
+      {
+       "text": "Fry the eggs in the rest of the butter.",
+       "min": 4
+      },
+      {
+       "text": "Plate with parsley.",
+       "min": 3
+      }
+     ]
+    }
+   }
+  },
+  {
+   "n": "Mindy's cheesecake",
+   "course": "w",
+   "prep_min": 25,
+   "cook_min": 615,
+   "make_ahead": "Bake the day before; it needs a night in the fridge to set",
+   "ingredients": [
+    {
+     "q": 200,
+     "u": "g",
+     "item": "digestive or wheatmeal biscuits",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "item": "butter, melted",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "kg",
+     "item": "cream cheese, at room temperature",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 250,
+     "u": "g",
+     "item": "caster sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "sour cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lemon, zested",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "tsp",
+     "item": "vanilla extract",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Crush the biscuits, mix with the butter and press into a lined 23cm springform tin, then bake at 170C.",
+     "min": 15
+    },
+    {
+     "text": "Beat the cream cheese, sugar and flour until smooth, then beat in the eggs one at a time with the sour cream, lemon zest and vanilla.",
+     "min": 10
+    },
+    {
+     "text": "Pour over the base and bake at 160C until set at the edges with a slight wobble in the middle.",
+     "min": 70
+    },
+    {
+     "text": "Turn off the oven and leave it inside with the door ajar to cool slowly.",
+     "min": 60
+    },
+    {
+     "text": "Chill overnight before cutting.",
+     "min": 480
+    },
+    {
+     "text": "Cut into wedges with a hot knife.",
+     "min": 5
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "New York egg cream",
+   "course": "d",
+   "prep_min": 5,
+   "cook_min": 0,
+   "make_ahead": "Chill the milk, glasses and soda water well; mix to order",
+   "ingredients": [
+    {
+     "q": 8,
+     "u": "tbsp",
+     "item": "chocolate syrup",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 500,
+     "u": "ml",
+     "item": "full cream milk, very cold",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 1,
+     "u": "l",
+     "item": "soda water, very cold",
+     "aisle": "Drinks"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Spoon 2 tbsp chocolate syrup into each tall chilled glass and pour in the cold milk.",
+     "min": 2
+    },
+    {
+     "text": "Pour in the soda water fast over the back of a spoon, stirring hard so a thick white foam rises to the top.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  }
+ ]
+}

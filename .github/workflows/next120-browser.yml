@@ -1,0 +1,69 @@
+# Next 120 films only: the browser steps this cloud box cannot run (no browser can be downloaded there).
+# Runs on a push to feat/next120 that changes wip/next120/browser-run.txt (one "Title (Year)" per line).
+# Renders the film page previews, runs the print and phone checks on those films, commits the previews and the data they
+# stamp back to feat/next120, and puts the check logs and page shots on the side branch wip/next120-shots.
+# Never touches main or the live site. Remove this file before the next 120 merge into main.
+name: Next 120 browser run
+on:
+  push:
+    branches: [feat/next120]
+    paths: ['wip/next120/browser-run.txt']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: next120-browser
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/next120
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser and tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils > /dev/null
+          pip install -q pillow
+          mkdir -p "$RUNNER_TEMP/pw"
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund playwright-core@1.56.1
+          echo "PLAYWRIGHT_MODULE=$RUNNER_TEMP/pw/node_modules/playwright-core" >> "$GITHUB_ENV"
+          echo "MNS_BROWSER=$(command -v google-chrome || command -v chromium)" >> "$GITHUB_ENV"
+      - name: Previews
+        run: |
+          mapfile -t F < <(grep -v '^\s*$' wip/next120/browser-run.txt)
+          WORKERS=3 node scripts/render-previews.cjs "${F[@]}" 2>&1 | tail -40
+          node scripts/build-data.cjs | tail -3
+      - name: Checks
+        continue-on-error: true
+        run: |
+          mapfile -t F < <(grep -v '^\s*$' wip/next120/browser-run.txt)
+          mkdir -p out/logs out/shots
+          for c in check-print-text check-menu-fit check-price-sense check-phone-panels check-view-cuts check-fullsize check-phone-fit check-prep-a4; do
+            echo "== $c" ; timeout 3600 node scripts/$c.cjs "${F[@]}" > out/logs/$c.txt 2>&1; echo "exit $?" >> out/logs/$c.txt; tail -15 out/logs/$c.txt
+          done
+          node scripts/dump-cards.cjs /tmp/cards.json "${F[@]}" > out/logs/dump-cards.txt 2>&1
+          python3 scripts/check-touch.py /tmp/cards.json > out/logs/check-touch.txt 2>&1; echo "exit $?" >> out/logs/check-touch.txt
+          python3 scripts/check-notes-first.py > out/logs/check-notes-first.txt 2>&1; echo "exit $?" >> out/logs/check-notes-first.txt
+          node scripts/check-pages.cjs "${F[@]}" > out/logs/check-pages.txt 2>&1; echo "exit $?" >> out/logs/check-pages.txt
+          cp /tmp/cards.json out/logs/cards.json
+          timeout 5400 node scripts/sweep-shot.cjs out/shots "${F[@]}" > out/logs/sweep-shot.txt 2>&1; echo "exit $?" >> out/logs/sweep-shot.txt
+          rm -f out/shots/*.pdf
+          for t in tests/*.test.cjs; do node "$t" > /dev/null 2>&1 || echo "FAIL $t"; done > out/logs/tests.txt
+      - name: Commit previews to feat/next120
+        run: |
+          git config user.name "movie-night-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add assets/menu-previews data menu sitemap.xml index.html sw.js docs/layout-tracker.csv 2>/dev/null || true
+          if ! git diff --cached --quiet; then git commit -qm "Next 120: previews and stamps from the browser run"; git pull -q --rebase origin feat/next120 && git push -q origin HEAD:feat/next120; fi
+      - name: Logs and shots to wip/next120-shots
+        if: always()
+        run: |
+          cd out
+          git init -q -b wip/next120-shots && git config user.name "movie-night-bot" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Browser run $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:wip/next120-shots

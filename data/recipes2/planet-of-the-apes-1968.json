@@ -1,0 +1,521 @@
+{
+ "serves": 4,
+ "dishes": [
+  {
+   "n": "Charred green belt corn on the cob",
+   "course": "s",
+   "prep_min": 10,
+   "cook_min": 15,
+   "make_ahead": "Make the herb butter up to 3 days ahead and keep it in the fridge; char the corn to serve",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "corn cobs, husks pulled back or removed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 80,
+     "u": "g",
+     "item": "butter, softened",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "chopped parsley",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "chopped chives",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "thyme leaves",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "garlic clove, crushed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "sea salt flakes",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "lime, in wedges",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Mash the butter with the parsley, chives, thyme and garlic.",
+     "min": 5
+    },
+    {
+     "text": "Cook the corn on a very hot barbecue or chargrill pan, turning, until blackened in patches and tender.",
+     "min": 12
+    },
+    {
+     "text": "Brush the hot corn with the herb butter, scatter with salt flakes and serve with lime.",
+     "min": 5
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Adobe oven fig and walnut flatbread",
+   "course": "s",
+   "prep_min": 20,
+   "cook_min": 75,
+   "make_ahead": "Make the dough up to a day ahead and keep it in the fridge; bring to room temperature and bake to serve",
+   "ingredients": [
+    {
+     "q": 300,
+     "u": "g",
+     "item": "plain flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "dried yeast",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 200,
+     "u": "ml",
+     "item": "warm water",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 6,
+     "u": "",
+     "item": "fresh figs, quartered",
+     "aisle": "Produce"
+    },
+    {
+     "q": 60,
+     "u": "g",
+     "item": "walnuts, toasted and broken",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 120,
+     "u": "g",
+     "item": "soft goat's cheese",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "honey",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "thyme leaves",
+     "aisle": "Produce"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Mix the flour, yeast, sugar, a pinch of salt, the warm water and 1 tbsp oil into a soft dough and knead until smooth.",
+     "min": 10
+    },
+    {
+     "text": "Cover and leave to rise until doubled.",
+     "min": 60
+    },
+    {
+     "text": "Stretch the dough into 2 rough ovals on hot oiled trays and bake at 250C until blistered.",
+     "min": 8
+    },
+    {
+     "text": "Scatter with the figs, walnuts and goat's cheese, drizzle with the honey and the rest of the oil, add the thyme and tear to share.",
+     "min": 5
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Harvest barley and squash stew",
+   "course": "m",
+   "prep_min": 20,
+   "cook_min": 60,
+   "make_ahead": "Make up to 2 days ahead and reheat with a splash of water; it thickens as it sits",
+   "ingredients": [
+    {
+     "q": 800,
+     "u": "g",
+     "item": "butternut pumpkin, peeled and cubed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 3,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "carrots, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "celery sticks, diced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "garlic cloves, sliced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "pearl barley, rinsed",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1.5,
+     "u": "l",
+     "item": "vegetable stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "item": "tin cannellini beans, drained",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 4,
+     "u": "",
+     "item": "thyme sprigs",
+     "aisle": "Produce"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "baby spinach",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "loaf crusty bread",
+     "aisle": "Bakery"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Toss the pumpkin in 2 tbsp oil and roast at 220C until browned at the edges.",
+     "min": 30
+    },
+    {
+     "text": "Meanwhile soften the onion, carrots, celery and garlic in the rest of the oil.",
+     "min": 10
+    },
+    {
+     "text": "Add the barley, stock and thyme and simmer until the barley is tender.",
+     "min": 40
+    },
+    {
+     "text": "Stir in the beans, roast pumpkin and spinach, warm through and season well.",
+     "min": 5
+    },
+    {
+     "text": "Ladle into bowls and serve with the bread.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Stuffed bell peppers with rice and pine nuts",
+   "course": "m",
+   "prep_min": 20,
+   "cook_min": 55,
+   "make_ahead": "Stuff the peppers up to a day ahead and keep them covered in the fridge; bake to serve",
+   "ingredients": [
+    {
+     "q": 4,
+     "u": "",
+     "item": "large red capsicums",
+     "aisle": "Produce"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "long-grain rice",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "brown onion, finely chopped",
+     "aisle": "Produce"
+    },
+    {
+     "q": 3,
+     "u": "tbsp",
+     "item": "olive oil",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "pine nuts",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 40,
+     "u": "g",
+     "item": "currants",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 400,
+     "u": "g",
+     "item": "tin crushed tomatoes",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "ground allspice",
+     "aisle": "Spices"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch dill",
+     "aisle": "Produce"
+    },
+    {
+     "q": 300,
+     "u": "ml",
+     "item": "vegetable stock",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 200,
+     "u": "g",
+     "item": "Greek yoghurt",
+     "aisle": "Dairy"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Soften the onion in the oil, add the pine nuts until golden, then stir in the rice, currants, allspice and half the tomatoes.",
+     "min": 10
+    },
+    {
+     "text": "Add 250ml of the stock, cover and cook gently until the liquid is absorbed, then stir through chopped dill and season.",
+     "min": 15
+    },
+    {
+     "text": "Cut the tops off the capsicums, scoop out the seeds and fill them with the rice.",
+     "min": 5
+    },
+    {
+     "text": "Stand them in a baking dish with the rest of the tomatoes and stock, put the tops back on, cover and bake at 190C until soft.",
+     "min": 40
+    },
+    {
+     "text": "Serve with the yoghurt and more dill.",
+     "min": 3
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Banana and date upside-down cake",
+   "course": "w",
+   "prep_min": 20,
+   "cook_min": 60,
+   "make_ahead": "Bake up to a day ahead and keep it covered; warm slices in a low oven and whip the cream to serve",
+   "ingredients": [
+    {
+     "q": 150,
+     "u": "g",
+     "item": "butter, softened, plus 50g for the caramel",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 100,
+     "u": "g",
+     "item": "brown sugar, for the caramel",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "ripe bananas, sliced lengthways",
+     "aisle": "Produce"
+    },
+    {
+     "q": 8,
+     "u": "",
+     "item": "medjool dates, pitted and halved",
+     "aisle": "Produce"
+    },
+    {
+     "q": 150,
+     "u": "g",
+     "item": "brown sugar",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 3,
+     "u": "",
+     "item": "eggs",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 225,
+     "u": "g",
+     "item": "self-raising flour",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "tsp",
+     "item": "ground cinnamon",
+     "aisle": "Spices"
+    },
+    {
+     "q": 125,
+     "u": "ml",
+     "item": "milk",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 300,
+     "u": "ml",
+     "item": "thickened cream",
+     "aisle": "Dairy"
+    },
+    {
+     "q": 2,
+     "u": "tbsp",
+     "item": "honey",
+     "aisle": "Pantry"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Melt 50g butter with 100g brown sugar and pour it into a lined 23cm cake tin, then lay the bananas and dates in it, cut side down.",
+     "min": 8
+    },
+    {
+     "text": "Beat the 150g butter with 150g brown sugar until pale, beat in the eggs, then fold in the flour, cinnamon and milk.",
+     "min": 10
+    },
+    {
+     "text": "Spread the batter over the fruit and bake at 180C until a skewer comes out clean.",
+     "min": 45
+    },
+    {
+     "text": "Rest for 10 minutes, then turn out onto a plate.",
+     "min": 10
+    },
+    {
+     "text": "Whip the cream with the honey and serve with warm slices.",
+     "min": 5
+    }
+   ],
+   "veg": true,
+   "af": true
+  },
+  {
+   "n": "Watermelon and mint cooler",
+   "course": "d",
+   "prep_min": 10,
+   "cook_min": 0,
+   "make_ahead": "Blend and strain the watermelon up to a day ahead and keep it cold; add the mint and ice to serve",
+   "ingredients": [
+    {
+     "q": 1.5,
+     "u": "kg",
+     "item": "seedless watermelon flesh, cubed",
+     "aisle": "Produce"
+    },
+    {
+     "q": 2,
+     "u": "",
+     "item": "limes, juiced",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bunch mint",
+     "aisle": "Produce"
+    },
+    {
+     "q": 1,
+     "u": "tbsp",
+     "item": "honey",
+     "aisle": "Pantry"
+    },
+    {
+     "q": 1,
+     "u": "",
+     "item": "bag of ice",
+     "aisle": "Frozen"
+    }
+   ],
+   "steps": [
+    {
+     "text": "Blend the watermelon with the lime juice and honey and push it through a sieve into a jug.",
+     "min": 6
+    },
+    {
+     "text": "Bruise the mint into the jug, add plenty of ice and pour.",
+     "min": 4
+    }
+   ],
+   "veg": true,
+   "af": true
+  }
+ ]
+}
