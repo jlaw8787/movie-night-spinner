@@ -3016,3 +3016,12 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Tests and check-ripple pass. Beta reel-dinner-beta 36c2a7f (noindex kept on line 5, sw.js left empty). Landing checked on beta at desktop and phone width.
 - TO DEPLOY on Josh's word: fast-forward main to fix/marquee-flash, publish.
 - DEPLOYED on Josh's go (28 Dec, about 6:55pm Brisbane): main fast-forwarded 8b11dcad to 8960df34 (fix/marquee-flash); Publish site run 52260203370 passed; live sw mns-a8573de0 and cinema.js?v=ec3bdfe7 checked on reeldinner.com, landing checked at desktop and phone width. Kits site route and all 104 kits unchanged.
+
+## 28 Dec, night: Christmas films off the wheel until October (branch fix/xmas-off-wheel off main d52a0659, on beta, NOT live)
+
+- Josh: hide the Christmas films on the wheel for now and keep them hidden until October. Christmas films are the 42 in the xmas theme (the same list as the Galaxy Video Christmas shelf). Die Hard, Love Actually and Trading Places sit in other themes and stay on.
+- xmasOffWheel and wheelFilm sit just above setList in app.js: off from 27 Dec to 30 Sep, on from 1 Oct to 26 Dec, by the date on the phone. Off the wheel means: not in the Everything programme (its count reads 958), the Christmas in the City programme leaves the dropdown, and the Now showing line-up in cinema.js skips them (Holiday Inn no longer comes up as a New Year's Eve pick there).
+- Still reachable all year on purpose: search, film pages, menus, kits, Lock in, Galaxy Video shelves (Christmas in July in the store in July, Christmas from 1 Nov). Match night decks and the Match and Quiz teasers are unchanged.
+- Ripple: 3. feature. Shows on Box office only. Guest and member the same, kids mode the same. No data saved, no privacy change. build-data run. tests/xmas-wheel.test.cjs added; tests/watched-state.test.cjs now counts wheel films.
+- Tests and check-ripple pass. Beta reel-dinner-beta bb15b63 (noindex kept on line 5, sw.js left empty): Everything (958 films), no Christmas programme, line-up with no Christmas posters.
+- TO DEPLOY on Josh's word: fast-forward main to fix/xmas-off-wheel, publish.
