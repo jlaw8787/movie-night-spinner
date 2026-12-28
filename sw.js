@@ -11,7 +11,7 @@
    Fonts (assets/fonts/files) and the save tools (assets/lib): saved the first time a menu or a save needs them,
    never all at once. Their names change whenever their content does, so they sit in their own store that app updates
    leave alone, and a menu that worked offline once keeps working after an update. */
-const VERSION = 'mns-91a86562';
+const VERSION = 'mns-3a40a874';
 const FILMS_CACHE = 'mns-films';
 const IMAGES_CACHE = 'mns-images';
 const STATIC_CACHE = 'mns-static';
@@ -176,6 +176,8 @@ self.addEventListener('fetch', e => {
   if (same && FILM_RX.test(url.pathname)) return e.respondWith(filmFetch(req));
   if (same && STATIC_RX.test(url.pathname)) return e.respondWith(cacheFirst(req, STATIC_CACHE));
   if (same && url.searchParams.has('v')) return e.respondWith(cacheFirst(req));
+  /* table kit pictures from the kits site (docs/KITS-SITE.md): stamped with ?v like our own, so the saved copy is safe to use */
+  if (url.host === 'kits.reeldinner.com' && url.searchParams.has('v')) return e.respondWith(cacheFirst(req));
   if (same && /\.(js|json|webmanifest)$/.test(url.pathname)) return e.respondWith(staleWhileRevalidate(req, e));
   if ((same && IMG_RX.test(url.pathname) && !url.searchParams.has('v')) || url.host === 'image.tmdb.org') return e.respondWith(imageFetch(req, e));
   if (same) return e.respondWith(cacheFirst(req));

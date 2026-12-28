@@ -5,7 +5,7 @@
    Positions are in the scripts' own units, 300 to the inch. */
 (function(){
 "use strict";
-const KEY="office-space-1999",A="assets/kits/"+KEY+"/",V=(window.KIT_VER||{})[KEY]||"";
+const KEY="office-space-1999",A=(window.KIT_BASE||"")+"assets/kits/"+KEY+"/",V=(window.KIT_VER||{})[KEY]||"";
 const U=f=>A+f+(V?"?v="+V:"");
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const PAGE="box-sizing:border-box;position:relative;overflow:hidden;background:#ffffff;";
@@ -93,7 +93,7 @@ function fit(page){page.querySelectorAll("img.sk-ink").forEach(im=>{const d=JSON
 
 /* ---------- the phone invite: a pink phone message slip under a photo of whoever the guest is playing ---------- */
 const NOTE=["he may be late","hide the stapler","bring the mug","more badges please","not near the printer","do not ask him to sing"];
-const BG={},bgImg=k=>BG[k]||(BG[k]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete BG[k];ok(null)};i.src=U(`invite-${k}.webp`)}));
+const BG={},bgImg=k=>BG[k]||(BG[k]=new Promise(ok=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=()=>{delete BG[k];ok(null)};i.src=U(`invite-${k}.webp`)}));
 /* "Saturday, 7pm" fills in the date and the time. With a night locked in, the day gets its date. Anything else typed in goes on the date line */
 function when2(when){when=String(when||"").trim();if(!when)return ["soon",""];let [a,...b]=when.split(/\s*,\s*/);b=b.join(" ");if(!b){const m=/^(.*?)\s*\b(?:at\s+)?(\d{1,2}(?:[:.]\d{2})?\s*[ap]m)$/i.exec(a);if(m){a=m[1];b=m[2]}}
   const D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];

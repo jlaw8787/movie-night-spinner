@@ -7,7 +7,7 @@
    Positions below are in the scripts' own units, 300 to the inch, so the two can be checked against each other. */
 (function(){
 "use strict";
-const KEY="point-break-1991",A="assets/kits/"+KEY+"/",V=(window.KIT_VER||{})[KEY]||"";
+const KEY="point-break-1991",A=(window.KIT_BASE||"")+"assets/kits/"+KEY+"/",V=(window.KIT_VER||{})[KEY]||"";
 const U=f=>A+f+(V?"?v="+V:"");
 const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const PAGE="box-sizing:border-box;position:relative;overflow:hidden;background:#ffffff;";
@@ -186,7 +186,7 @@ function fit(page){page.querySelectorAll("img.sk-ink").forEach(im=>{const d=JSON
 
 /* ---------- the phone invite: each guest's own character off the tape, date and time stamped on it ---------- */
 const TAPE=[["CAM 1","AP","bring a towel"],["CAM 3","AP","he always turns up"],["CAM 2","BH","why is there one of me"],["CAM 1","AP","be nice to this one"],["CAM 4","AP","SEE. bow tie"],["CAM 2","AP","act busy"]];
-const BG={},bgImg=k=>BG[k]||(BG[k]=new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete BG[k];ok(null)};i.src=U(`invite-${k}.webp`)}));
+const BG={},bgImg=k=>BG[k]||(BG[k]=new Promise(ok=>{const i=new Image();i.crossOrigin="anonymous";i.onload=()=>ok(i);i.onerror=()=>{delete BG[k];ok(null)};i.src=U(`invite-${k}.webp`)}));
 /* "Saturday, 7pm" becomes what a recorder would stamp: SAT 9 JAN, then 7.00PM. Anything else typed in is stamped as it is */
 function stampOf(when){when=String(when||"").trim();if(!when)return ["DATE TO COME",""];let [a,...b]=when.split(/\s*,\s*/);b=b.join(" ");if(!b){const m=/^(.*?)\s*\b(?:at\s+)?(\d{1,2}(?:[:.]\d{2})?\s*[ap]m)$/i.exec(a);if(m){a=m[1];b=m[2]}}
   const D=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
