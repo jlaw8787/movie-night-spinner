@@ -2992,3 +2992,11 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Helpers were cut off mid batch by a usage limit; the seven built kits were then reviewed page by page and fixed before packing again.
 - 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser. Contact sheet kit-checks/batch-ten-nine-kits.jpg.
 - Not test printed. No paper kit has been.
+
+## 28 Dec: batch eleven, five kits (branch wip/kits-batch11 off wip/kits-batch10, on beta, NOT on live). The next 50 are done.
+
+- Spaceballs (Perri-Air can), Galaxy Quest (fan convention programme), Bill and Ted's Excellent Adventure (oral report marking sheet), Teenage Mutant Ninja Turtles (pizza docket for the sewer), Chef (El Jefe truck menu). About 1.7 to 2.1 MB a kit.
+- All 50 of the next 50 are on beta only: batches six to eleven, branches wip/kits-batch6 to wip/kits-batch11, each on top of the one before. wip/kits-batch11 holds them all on top of main 05f0e304. 104 bulk and hand-made kits once deployed.
+- TO DEPLOY on Josh's word: fast-forward main to wip/kits-batch11 (it sits straight on main), run build-data, then publish. Josh also chose to move the kits to their own site at kits.reeldinner.com because Pages caps a site at 1 GB (site about 650 MB with these); that is a separate task.
+- 40 of 41 tests and check-ripple pass; dialogs.test and check-kits still need a browser this cloud setup cannot download. Every kit checked by eye, colour and black only. Run check-kits on beta from a setup with a browser before deploy.
+- Not test printed. No paper kit has been. Print one before any deploy.
