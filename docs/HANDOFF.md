@@ -3026,3 +3026,8 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Tests and check-ripple pass. Beta reel-dinner-beta bb15b63 (noindex kept on line 5, sw.js left empty): Everything (958 films), no Christmas programme, line-up with no Christmas posters.
 - TO DEPLOY on Josh's word: fast-forward main to fix/xmas-off-wheel, publish.
 - DEPLOYED on Josh's go (28 Dec, about 9:10pm Brisbane): main fast-forwarded d52a0659 to d1d5536c (fix/xmas-off-wheel); Publish site run 52281641602 passed. Live check on reeldinner.com: Everything (958 films), no Christmas programme, no Christmas posters in Now showing.
+
+## 31 Dec 2026: backup kit pictures off reeldinner.com (branch wip/kits-backup-removal, not live)
+- kits.reeldinner.com/check/: 2,080 of 2,080 loaded first try and matched (228 MB, 55s).
+- assets/kits/ out of git and in .gitignore (local copies stay on disk for kit builds). build-data with no local pictures: no file changed, so KIT_VER stamps hold. All tests but dialogs pass, ripple 0 gaps.
+- Published site goes from about 609 MB to about 381 MB. Goes live only on Josh's deploy word: fast-forward main, run Publish site, then check a kit on live.

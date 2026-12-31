@@ -7,3 +7,6 @@ audit/shots/
 www/
 node_modules/
 wip/next100/src/__pycache__/
+
+# table kit pictures live in the kits repo, served from kits.reeldinner.com (docs/KITS-SITE.md). Local kit builds still write here.
+assets/kits/
