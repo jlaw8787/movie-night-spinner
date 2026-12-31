@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Twenty Questions • Reel Dinner</title><meta name="theme-color" content="#e6edcf">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Cherry Swash';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/cherry-swash-5be599b559.woff2) format('woff2')}
+@font-face{font-family:'Cherry Swash';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cherry-swash-7e90afb372.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-2dcffba418.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+:root{--bg:#e6edcf;--ink:#26321a;--body:'Nunito',sans-serif;--ring:#6b8e23;--grain:.08;--exitR:16px;--line:#c9d3a8;--headFont:700 32px/1.05 'Cherry Swash',cursive;--ac:#6b8e23;--mainR:16px;--mainFont:700 19px/1 'Nunito',sans-serif;--numFont:700 30px/1 'Cherry Swash',cursive}
+.vine{height:16px;background:radial-gradient(circle at 8px 8px,#6b8e23 5px,transparent 6px) 0 0/30px 16px}
+h1{font:700 clamp(27px,8.6vw,34px)/1.05 'Cherry Swash',cursive;color:#3f5a14}
+.tag{font:700 13px 'Nunito',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7a6a2a}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.ch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.ch button{min-height:48px;border:2px solid #26321a;border-radius:12px;background:#fbfcf3;font:700 15px/1.15 'Nunito',sans-serif;color:inherit;padding:4px 6px}
+.ch button[aria-pressed=true]{background:#3f5a14;color:#fbfcf3}
+.who{background:#fbfcf3;border:3px solid #3f5a14;border-radius:16px;padding:14px;text-align:center;font:700 26px 'Cherry Swash',cursive;margin:6px 0}
+.box{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0}.box i{aspect-ratio:1;border:2px solid #26321a;border-radius:4px}.box i.y{background:#6b8e23}.box i.n{background:#b5543a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.two button{min-height:58px;border:2px solid #26321a;border-radius:14px;background:#fbfcf3;font:700 19px 'Nunito',sans-serif;color:inherit}.two .y{background:#3f5a14;color:#fbfcf3}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const NM=['Cinderella','Snow White','Rapunzel','Sleeping Beauty','Little Red Riding Hood','The Big Bad Wolf','Goldilocks','Jack and the beanstalk','The giant','Rumpelstiltskin','Hansel','Gretel','The Gingerbread Man','Pinocchio','Peter Pan','Tinker Bell','The Frog Prince','The Little Mermaid','The Pied Piper','Puss in Boots','The Ugly Duckling','Humpty Dumpty','Prince Charming','The Fairy Godmother']
+const MAX=20,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*2,pk=(T,k)=>ppl(T)[k%ppl(T).length],gs=(T,k)=>ppl(T)[(k+1)%ppl(T).length]
+const gain=q=>q<=5?3:q<=10?2:1
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x.ok)p[x.g]+=gain(x.q);else p[x.p]+=2;return p}
+const T=RDTable({id:'twenty-questions',film:'Shrek',title:'Twenty Questions',min:2,oneMin:2,pace:()=>1000,over:T=>(T.st.k||0)>=TOT(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
+ how:'Once upon a time there were two players. One picks a fairy tale character in secret. The other asks yes or no questions, out loud, up to twenty. The picker taps each answer and a box ticks down. Guess it in five or fewer for three points, ten or fewer for two, twenty for one. Not guessed? The picker takes two. Swap each round.',
+ eg:["You pick The Gingerbread Man. Dan asks: are you made of food? You tap yes.", "Dan guesses The Gingerbread Man on question seven. Two points to Dan."],
+ invite:'pick a fairy tale character. I get twenty questions.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TOT(T))return end(T)
+  const p0=pk(T,k),g=gs(T,k),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',mine=one||p0===T.me,p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Round '+(k+1)+' of '+TOT(T),vn='<div class="vine" aria-hidden="true"></div>'
+  const last=st.last?`<p class="sub">It was ${T.esc(NM[st.last.c])}. ${st.last.ok?nm(st.last.g)+' got it on question '+st.last.q+'.':'Nobody got it. Two to '+nm(st.last.p)+'.'}</p>`:''
+  if(!st.ph){if(!mine)return {key:'w'+k,html:vn+T.bar(who)+`<div class="pg"><p class="tag">${nm(p0)} picks, ${nm(g)} asks</p><h1 data-head tabindex="-1">${nm(p0)} is picking</h1>${last}<div class="fill"></div>${sc}</div>`}
+   const L=T.loc.k===k?T.loc:(T.loc={k})
+   return {key:'p'+k+'-'+L.c,html:vn+T.bar(who)+`<div class="pg"><p class="tag">${one?nm(p0)+', in secret':'In secret'}</p><h1 data-head tabindex="-1">Pick a character</h1>${last}<div class="ch">${NM.map((n,i)=>`<button type="button" data-do="c:${i}" aria-pressed="${L.c===i}">${n}</button>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="pick" ${L.c!=null?'':'disabled'}>${L.c!=null?(one?'Lock it and hand over':'Lock it in'):'Pick one first'}</button></div>`}}
+  const a=st.a||[]
+  return {key:'q'+k+'-'+a.length,html:vn+T.bar(who)+`<div class="pg"><p class="tag">${nm(g)} asks, ${nm(p0)} answers</p><h1 data-head tabindex="-1">Question ${Math.min(MAX,a.length+1)} of ${MAX}</h1>${mine?`<div class="who">${T.esc(NM[st.c])}</div>`:''}<div class="box" aria-label="${a.length} asked">${Array.from({length:MAX},(_,i)=>`<i class="${a[i]==null?'':a[i]?'y':'n'}"></i>`).join('')}</div>${mine?`<div class="two"><button type="button" class="y" data-do="a:1">Yes</button><button type="button" data-do="a:0">No</button></div><div class="two"><button type="button" class="y" data-do="end:1">They guessed it</button><button type="button" data-do="end:0">Twenty up</button></div>`:`<p class="sub">${a.length?'Last answer: '+(a[a.length-1]?'yes':'no')+'.':'Ask a yes or no question, out loud.'}</p>`}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{c(T,i){T.loc.c=+i;T.paint()},pick(T){const k=T.st.k||0,c=T.loc.c;if(c==null)return;T.loc={};T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.c=c;s.a=[]})},
+  a(T,v){const k=T.st.k||0,n=(T.st.a||[]).length;if(n>=MAX)return;T.set(s=>{if(s.ph!==1||(s.k||0)!==k||(s.a||[]).length!==n)return false;s.a=(s.a||[]).concat(+v)})},
+  end(T,v){const k=T.st.k||0,ok=+v,q=Math.max(1,(T.st.a||[]).length);T.set(s=>{if(s.ph!==1||(s.k||0)!==k)return false;const r={g:gs(T,k),p:pk(T,k),ok:!!ok,q,c:s.c};s.log=(s.log||[]).concat(r);s.last=r;s.k=k+1;s.ph=0;s.a=[]})},
+  again(T){T.loc={};T.again(st=>{st.k=0;st.ph=0;st.log=[];st.last=null;st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="vine" aria-hidden="true"></div>'+T.bar('The end')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">And they all lived happily ever after. Now give dinner its onions, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another story. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

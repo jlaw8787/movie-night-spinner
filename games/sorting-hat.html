@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>The Sorting Hat • Reel Dinner</title><meta name="theme-color" content="#1c1630">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Cinzel Decorative';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-decorative-1a21ed4ee2.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alegreya-0a668ce5fd.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alegreya-c01893fd0e.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/alegreya-c01893fd0e.woff2) format('woff2')}
+:root{--bg:#1c1630;--ink:#efe6cf;--body:'Alegreya',serif;--ring:#e6b850;--grain:.08;--exitR:6px;--line:#3a3058;--headFont:700 28px/1.1 'Cinzel Decorative',serif;--ac:#e6b850;--acInk:#24190a;--mainR:6px;--mainFont:700 19px/1 'Alegreya',serif;--numFont:700 28px/1 'Cinzel Decorative',serif}
+body{background:radial-gradient(circle at 20% 10%,#ffffff10 1px,transparent 2px) 0 0/34px 34px,radial-gradient(circle at 70% 60%,#ffffff0c 1px,transparent 2px) 0 0/52px 52px,#1c1630}
+h1{font:700 clamp(23px,7.4vw,29px)/1.12 'Cinzel Decorative',serif;color:#e6b850}
+.tag{font:700 14px 'Alegreya',serif;letter-spacing:2px;text-transform:uppercase;color:#a99bd0}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px}
+.qs{display:grid;gap:14px}
+.q p{font:700 19px 'Alegreya',serif;padding-bottom:6px}
+.q .o{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q button{min-height:52px;border:1px solid #5a4d85;border-radius:6px;background:#261f42;color:inherit;font:400 17px/1.15 'Alegreya',serif;padding:6px 8px;text-align:left}
+.q button[aria-pressed=true]{background:#e6b850;color:#24190a;border-color:#e6b850;font-weight:700}
+.hd{font:700 13px 'Alegreya',serif;letter-spacing:3px;text-transform:uppercase;color:#e6b850;padding:16px 0 4px;border-top:1px solid #3a3058;margin-top:8px}
+.hat{width:120px;height:96px;display:block;margin:4px auto 0}
+.hs{display:grid;gap:10px;padding:8px 0}
+.hs div{background:#261f42;border:1px solid #5a4d85;border-radius:8px;padding:12px 14px}
+.hs b{display:block;font:700 22px 'Cinzel Decorative',serif;color:#e6b850}.hs small{font-size:16px;color:#c9bfe6}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const Q=[['Pick a pudding','treacle tart','jelly','a cake you baked','whatever is fanciest'],['Pick a pet','an owl','a toad','a cat','a snake'],['A door says do not enter','go in','find a book about it','go and tell someone','send someone else in'],['Pick a seat on the train','any free one','near the front','next to anyone lonely','the best one, for you'],['Your best subject','flying','charms','herbology','potions'],['At a feast you','eat everything','talk about the homework','pass the dishes','complain about the dishes']]
+const HO=['The Brave','The Clever','The Loyal','The Ambitious'],HT=['First through any door.','Has already read the next chapter.','Turns up, stays late, brings snacks.','Has a plan, and a plan for the plan.']
+const ppl=T=>T.seats.map(x=>x.s),ins=T=>ppl(T).filter(s=>T.got(1,s)),nx=(T,s)=>{const a=ppl(T);return a[(a.indexOf(s)+1)%a.length]}
+/* mostly a, b, c or d. A tie goes to the first one the hat came to */
+const house=a=>{const c=[0,0,0,0];for(const x of a)c[x]++;return c.indexOf(Math.max(...c))}
+const score=(T,s)=>{const m=T.got(1,s),t=T.got(1,nx(T,s));return m&&t?m.g.filter((x,i)=>x===t.a[i]).length:0}
+const HAT='<svg class="hat" viewBox="0 0 120 96" aria-hidden="true"><path d="M8 84q52 16 104 0l-18-10q-8-30-30-66q-6 18-2 30q-14 16-18 36z" fill="#5b4632" stroke="#e6b850" stroke-width="2"/><path d="M38 66q20 6 42 0" stroke="#2c2016" stroke-width="3" fill="none"/></svg>'
+const T=RDTable({id:'sorting-hat',film:"Harry Potter and the Philosopher's Stone",title:'The Sorting Hat',min:2,oneMin:2,rounds:1,
+ how:'Answer six questions for yourself. Then guess how the person on your left answered theirs. One point for every right guess. Then the hat reads out where everyone has been sorted: mostly a is brave, mostly b is clever, mostly c is loyal, mostly d is ambitious.',
+ eg:["You pick treacle tart for yourself, and guess Dan picks whatever is fanciest.", "Dan did pick whatever is fanciest. A point to you. Dan is sorted as The Ambitious."],
+ invite:'six questions, then the hat decides. Guess my answers.',
+ draw(T){
+  if(T.open<1){const a=T.actor(1)
+   if(!a)return {key:'wt',html:T.bar('Under the hat')+`<div class="pg">${HAT}<h1 data-head tabindex="-1">The hat is thinking</h1><p class="sub">It reads out once everyone has answered.</p><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(1),d:T.gone(1)}}
+   const c=T.cover(a,'Answer in private, then guess for '+T.name(nx(T,a),false)+'.');if(c)return c
+   const L=T.loc.k===a?T.loc:(T.loc={k:a,a:[],g:[]}),t=T.esc(T.name(nx(T,a),false)),left=12-L.a.filter(x=>x!=null).length-L.g.filter(x=>x!=null).length
+   const blk=(w,lbl)=>Q.map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="o">${[1,2,3,4].map(k=>`<button type="button" data-do="p:${w}-${i}-${k-1}" aria-pressed="${L[w][i]===k-1}" aria-label="${lbl}: ${q[0]}, ${q[k]}">${q[k]}</button>`).join('')}</div></div>`).join('')
+   return {key:'q'+T.st.g+'-'+a,html:T.bar('The questions')+`<div class="pg"><p class="tag">${T.mode==='one'?T.esc(T.name(a))+', in private':'In private'}</p><h1 data-head tabindex="-1">Your answers</h1><div class="qs">${blk('a','You')}</div><p class="hd">Now guess what ${t} picked</p><div class="qs">${blk('g',t)}</div><div style="height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to go':'Put on the hat'}</button></div>`}}
+  return end(T)
+ },
+ on:{p(T,x){const [w,i,k]=x.split('-');T.loc[w][+i]=+k;T.paint()},lock(T){const L=T.loc;if(!L.a||[...Array(6).keys()].some(i=>L.a[i]==null||L.g[i]==null))return;T.loc={};T.play([[1,{a:L.a,g:L.g}]],T.actor(1))},again(T){T.loc={};T.again()}}})
+function end(T){const o=ins(T).sort((a,b)=>score(T,b)-score(T,a)),w=o.filter(s=>score(T,s)===score(T,o[0])),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('The hat has spoken')+`<div class="pg">${HAT}<h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><div class="hs">${o.map(s=>{const h=house(T.got(1,s).a);return `<div><small>${T.esc(T.name(s))}</small><b>${HO[h]}</b><small>${HT[h]}</small></div>`}).join('')}</div><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${score(T,s)}</b><span>right about ${T.esc(T.name(nx(T,s),false))}</span></li>`).join('')}</ul><p class="sum">Now give dinner its snitches, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Back under the hat. Get in':'Sort again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

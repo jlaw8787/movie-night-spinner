@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Fill the Canister • Reel Dinner</title><meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/luckiest-guy-f3dff7c50e.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1f2a44;--ink:#f2f4fa;--body:'Barlow Condensed',sans-serif;--ring:#ffd23f;--grain:.06;--exitR:14px;--line:#3d4a6e;--headFont:400 34px/1.05 'Luckiest Guy',cursive;--ac:#ffd23f;--acInk:#1f2a44;--mainR:30px;--mainFont:400 22px/1.1 'Luckiest Guy',cursive;--numFont:400 30px/1 'Luckiest Guy',cursive}
+.doors{height:22px;background:linear-gradient(90deg,#7ab4d6 0 16.6%,#ecbe46 0 33.3%,#c86496 0 50%,#82be6e 0 66.6%,#aa8cd6 0 83.3%,#e2785a 0)}
+h1{font:400 clamp(30px,9.6vw,40px)/1.05 'Luckiest Guy',cursive;color:#ffd23f;letter-spacing:1px}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 8px;font-weight:500}
+.cans{display:flex;gap:12px;justify-content:center;align-items:flex-end;margin:6px 0}
+.can{width:74px;text-align:center;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.can .g{height:170px;border:3px solid #c9d2e8;border-radius:12px 12px 6px 6px;position:relative;overflow:hidden;background:#141c30;margin-bottom:4px}
+.can .g:before{content:'';position:absolute;top:-3px;left:8px;right:8px;height:10px;background:#c9d2e8;border-radius:4px}
+.can .g i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ffe67a,#ffc21f);transition:height .4s;box-shadow:0 0 18px #ffd23f99}
+.can .g i:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 16px,#0002 16px 17px)}
+.can.on .g{border-color:#ffd23f}
+.can b{display:block;font:400 20px 'Luckiest Guy',cursive;color:#ffd23f}
+.pot{text-align:center;padding:6px 0}.pot b{font:400 64px/1 'Luckiest Guy',cursive;color:#ffd23f}
+.pot small{display:block;font-size:16px;font-weight:700;color:#c9d2e8}
+.die{width:84px;height:84px;margin:4px auto;background:#fff;border-radius:14px;display:grid;place-items:center;font:400 52px 'Luckiest Guy',cursive;color:#1f2a44;box-shadow:0 4px 0 #9aa6c2}
+.die.bust{background:#e2785a;color:#fff;font-size:30px}
+.die.r{animation:tumble .45s ease-out}@keyframes tumble{from{transform:rotate(-180deg) scale(.5)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.two button{min-height:64px;border:3px solid #ffd23f;border-radius:32px;background:transparent;color:#ffd23f;font:400 20px 'Luckiest Guy',cursive}
+.two .r{background:#ffd23f;color:#1f2a44}
+.two button:disabled{opacity:.35}
+.msg{text-align:center;font-size:18px;font-weight:700;min-height:28px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const GOAL=50,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s))
+const tot=T=>T.st.c||{},won=T=>ppl(T).find(s=>(tot(T)[s]||0)>=GOAL)
+const T=RDTable({id:'fill-the-canister',film:'Monsters, Inc.',title:'Fill the Canister',min:2,oneMin:2,pace:()=>1200,over:T=>!!won(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.t=0;st.pot=0;st.c={};st.six=0;st.n=0},
+ how:'Take turns. Roll as many times as you dare and add up the screams. Stop whenever you like and bank them into your canister. Roll a 1 and the turn is over, a 2319, and you bank nothing. First to fill 50 wins the shift.',
+ eg:["You roll 5, 4, 6. That is 15 screams. Bank them and they are safe.", "Roll again and get a 1? All 15 gone. Two three one nine."],
+ invite:'scream canisters need filling. Push your luck at dinner.',
+ draw(T){
+  if(won(T))return end(T)
+  const st=T.st,p=ppl(T),c=tot(T),turn=p[st.t||0],mine=T.mode==='one'||turn===T.me,nm=s=>T.esc(T.name(s,false)),L=st.l||{}
+  return {key:'g'+(st.g||1)+'-'+(st.n||0),html:'<div class="doors" aria-hidden="true"></div>'+T.bar('Scare floor')+`<div class="pg"><h1 data-head tabindex="-1">${mine?(T.mode==='one'?nm(turn)+', roll':'Your shift'):nm(turn)+' is rolling'}</h1><div class="cans">${p.map((s,i)=>`<div class="can${i===(st.t||0)?' on':''}"><div class="g" aria-hidden="true"><i style="height:${Math.min(100,(c[s]||0)/GOAL*100)}%"></i></div>${nm(s)}<b>${c[s]||0}</b></div>`).join('')}</div><div class="die${L.v===1?' bust':''}${L.v?' r':''}" aria-hidden="true">${L.v===1?'2319':L.v||'?'}</div><div class="pot" role="status"><b>${st.pot||0}</b><small>screams this turn, not banked</small></div><p class="msg">${L.m||''}</p><div class="fill"></div><div class="two"><button type="button" class="r" data-do="roll" ${mine?'':'disabled'}>Roll</button><button type="button" data-do="bank" ${mine&&st.pot?'':'disabled'}>Bank it</button></div></div>`}
+ },
+ on:{
+  roll(T){const p=ppl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return;const v=1+crypto.getRandomValues(new Uint8Array(1))[0]%6
+   T.set(st=>{st.n=(st.n||0)+1;if(v===1){st.l={v,m:'A sock on the back. Two three one nine. Turn over.'};st.pot=0;st.six=0;st.t=((st.t||0)+1)%st.p.length;return}
+    st.pot=(st.pot||0)+v;if(v===6){st.six=(st.six||0)+1;if(st.six===3)st.pot++}st.l={v,m:v===6&&st.six===3?'Three sixes. One more for luck.':'Keep going, or bank it.'}})},
+  bank(T){const p=ppl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return
+   T.set(st=>{if(!st.pot)return false;st.n=(st.n||0)+1;st.c=st.c||{};st.c[turn]=(st.c[turn]||0)+st.pot;st.l={m:T.name(turn,false)+' banks '+st.pot+'.'};st.pot=0;st.six=0;st.t=((st.t||0)+1)%st.p.length})},
+  again(T){T.again(st=>{st.c={};st.pot=0;st.t=0;st.six=0;st.l={};st.p=ppl(T)})}}})
+function end(T){const c=tot(T),o=ppl(T).slice().sort((a,b)=>(c[b]||0)-(c[a]||0)),w=won(T),you=T.name(w)==='You'
+ return {key:'end'+T.st.g,html:'<div class="doors" aria-hidden="true"></div>'+T.bar('End of shift')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.name(w))} ${you?'fill':'fills'} the canister first</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${c[s]||0}</b><span>screams</span></li>`).join('')}</ul><p class="sum">The shift winner picks the film. Now rate dinner, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new shift is on. Get in':'New shift'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

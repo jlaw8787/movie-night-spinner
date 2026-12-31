@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Put the Night in Order • Reel Dinner</title><meta name="theme-color" content="#11151f">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bebas-neue-1f063bd9a3.woff2) format('woff2')}
+@font-face{font-family:'VT323';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/vt323-4f33d638cb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#11151f;--ink:#f2ece0;--body:'Barlow Condensed',sans-serif;--ring:#ff8a2a;--grain:.08;--exitR:2px;--line:#3a4256;--headFont:400 44px/1 'Bebas Neue',sans-serif;--ac:#ff7a1a;--acInk:#140a02;--mainR:2px;--mainFont:400 26px/1 'Bebas Neue',sans-serif;--numFont:400 40px/1 VT323,monospace}
+body[data-k=dim]{--bg:#090b11;--ink:#b9b3a8}
+h1{font:400 clamp(40px,12.6vw,52px)/.95 'Bebas Neue',sans-serif;color:#ff8a2a;letter-spacing:1px}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#6fb4ff;text-transform:uppercase}
+.sub{font-size:19px;line-height:1.3;padding:6px 0 12px;font-weight:500}
+.fire{height:6px;margin:8px 0 12px;background:linear-gradient(90deg,#ff3d00,#ff8a2a 40%,#ffd36a);border-radius:3px;box-shadow:0 0 12px #ff6a00aa}
+.ord{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.ord button{width:100%;min-height:54px;display:grid;grid-template-columns:54px 1fr;align-items:center;gap:12px;border:1px solid #3a4256;background:#191f2d;border-radius:2px;text-align:left;padding:4px 10px 4px 4px;font:500 19px/1.2 'Barlow Condensed',sans-serif;color:#f2ece0}
+.ord i{font:400 34px/1 VT323,monospace;font-style:normal;background:#05070b;color:#3a4256;height:44px;display:grid;place-items:center;border-radius:2px;text-shadow:none}
+.ord [aria-pressed=true] i{color:#ff5a3c;text-shadow:0 0 8px #ff3d00}
+.ord [aria-pressed=true]{border-color:#ff8a2a}
+.ord button.hit{border-color:#6fb4ff}.ord button.hit span{color:#9fcbff}
+.ord small{display:block;font-size:15px;color:#9aa3b8;padding-top:2px}
+.say{font-size:18px;line-height:1.35;min-height:48px;padding:4px 0 10px}
+.ans{list-style:none;margin:6px 0;padding:0}
+.ans li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid #3a4256;font-size:18px}
+.ans b{font:400 30px/1 VT323,monospace;color:#ff8a2a}.ans em{font-style:normal;color:#9aa3b8}.ans em.ok{color:#9fe08a}
+h2{font:400 24px 'Bebas Neue',sans-serif;letter-spacing:1px;color:#6fb4ff;padding-top:16px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,MO=['A guitar solo goes on too long','The dog goes first','A punch lands','Something hits a clock','A pine tree has a bad night','Dinner in front of the new television','The biggest amplifier in town','A car full of manure','Marty asks for a drink with no sugar','A visitor from space turns up the volume']
+/* where each one really falls in the film, from the kit card */
+const ANS=[9,2,8,10,3,5,1,7,4,6]
+const mine=(T,s)=>(T.got(1,s)||{}).n,right=n=>n?n.filter((v,i)=>v===ANS[i]).length:0
+const seen=T=>T.st.seen||[]
+const T=RDTable({id:'night-in-order',film:'Back to the Future',title:'Put the Night in Order',min:1,show:true,
+ how:'Somebody has knocked the night out of order. Before you press play, number ten moments from 1 to 10, in the order they happen in the film. A point for each one in its right place.',
+ eg:["You think the dog goes first, so you tap it first and it gets a 1.", "During the film, tap a moment when it happens so the table can see how the order is really going."],
+ invite:'somebody knocked the night out of order. Help me put it back.',pace:()=>4000,over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1)
+  if(a){const c=T.cover(a,'Number the ten moments. Then pass it on.');if(c)return c
+   const o=T.loc.o||[]
+   return {key:'set'+T.st.g+'-'+a,html:T.bar('Before the film')+`<div class="pg"><p class="tag">Hill Valley, mostly 1955</p><h1 data-head tabindex="-1">Put the night in order</h1><div class="fire" aria-hidden="true"></div><p class="sub">Tap them in the order they happen. Tap one again to take its number back.</p>${F.order(T,MO)}<div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${o.length<10?'disabled':''}>${o.length<10?10-o.length+' to go':'Lock it in'}</button></div>`}}
+  const n=T.mode==='many'?mine(T,T.me):null,s=seen(T),w=T.todo(1).filter(x=>x!==T.me)
+  return {key:'watch'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">Tap it when it happens</h1><p class="say" role="status">${T.loc.say||(w.length?F.names(T,w)+(w.length>1?' are':' is')+' still putting the night in order.':'Any phone can tap. The numbers show the order the table has seen so far.')}</p><ol class="ord">${MO.map((t,i)=>{const k=s.indexOf(i)+1;return `<li><button type="button" data-do="seen:${i}" aria-pressed="${!!k}" class="${k?'hit':''}" aria-label="${t}${k?', seen '+k+'. Tap to undo':''}"><i aria-hidden="true">${k||''}</i><span>${t}${n?`<small>You said ${n[i]}</small>`:''}</span></button></li>`}).join('')}</ol><div class="fill" style="min-height:14px"></div>${F.credits(T,'Show the real order and add it up?')}</div>`}
+ },
+ on:{...F.on,
+  lock(T){const a=T.actor(1),o=T.loc.o||[];if(o.length<10)return;const n=MO.map((_,i)=>o.indexOf(i)+1);T.loc={};T.play([[1,{n}]],a)},
+  seen(T,i){i=+i;const was=seen(T).includes(i);T.loc.say=MO[i]+(was?'. Taken back.':'. Noted.');T.set(st=>{const s=st.seen=st.seen||[];const k=s.indexOf(i);if(k<0)s.push(i);else s.splice(k,1)})}}})
+function end(T){
+ const a=F.seats(T,1).filter(s=>mine(T,s)),p={};for(const s of a)p[s]=right(mine(T,s));a.sort((x,y)=>p[y]-p[x])
+ const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[],me=T.mode==='many'?mine(T,T.me):a.length?mine(T,a[0]):null,real=ANS.map((v,i)=>[v,i]).sort((x,y)=>x[0]-y[0])
+ return {key:'end'+T.st.g,html:T.bar('Back in 1985')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'Nobody locked in':a.length<2?p[a[0]]+' out of 10':F.does(T,w,'pick','picks')+' the next film'}</h1><div class="fire" aria-hidden="true"></div><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>out of 10${p[s]===10?', perfect':''}</span></li>`).join('')}</ul><h2>How the night really went</h2><ul class="ans">${real.map(([v,i])=>`<li><b>${v}</b><span>${MO[i]}</span><em class="${me&&me[i]===v?'ok':''}">${me?(me[i]===v?'Got it':'You said '+me[i]):''}</em></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<a.length?F.names(T,lo)+(lo.length>1||T.name(lo[0])==='You'?' do':' does')+' the dishes.':'Nobody does the dishes tonight. Great Scott.'}</p>${F.foot(T,'Go again')}</div>`}
+}
+</script></body></html>

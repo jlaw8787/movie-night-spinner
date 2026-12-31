@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>The Food Bracket • Reel Dinner</title><meta name="theme-color" content="#efe4cc">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-e30aae05f7.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#efe4cc;--ink:#2a1f14;--body:'Barlow Condensed',sans-serif;--ring:#9a2a1c;--grain:.14;--exitR:2px;--line:#c2ab82;--headFont:700 30px/1.1 Cinzel,serif;--ac:#9a2a1c;--mainR:2px;--mainFont:700 18px/1.1 Cinzel,serif;--numFont:700 28px/1 Cinzel,serif}
+body[data-k=dim]{--bg:#efe4cc}
+h1{font:700 clamp(24px,7.6vw,31px)/1.1 Cinzel,serif;color:#9a2a1c}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#6d5532;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.m{border:2px solid #2a1f14;background:#fbf5e6;margin:6px 0;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+.m button{min-height:56px;border:0;background:transparent;font:700 18px/1.1 'Barlow Condensed',sans-serif;color:#2a1f14;padding:6px}
+.m button[aria-pressed=true]{background:#2a1f14;color:#f6d98a}
+.m button.lost{text-decoration:line-through;color:#a08c6a}
+.m i{align-self:center;font:700 13px Cinzel,serif;font-style:normal;color:#9a2a1c;padding:0 4px}
+.rd{font:700 14px Cinzel,serif;letter-spacing:2px;color:#6d5532;padding-top:14px}
+.thumbs{display:flex;gap:6px;justify-content:center;padding:4px 0;font-size:15px;font-weight:700;color:#6d5532}
+.champ{border:3px double #9a2a1c;padding:12px;text-align:center;margin-top:10px;background:#fbf5e6}
+.champ b{display:block;font:700 26px/1.1 Cinzel,serif;color:#9a2a1c}
+.wait{font-size:18px;padding-top:8px}.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,SETS=[['Bread and olives','Roast lamb','Honey cakes','Grapes','Figs','Sausage stew','Cheese','Dates'],['Olives','Honey wine','Lentils','Pomegranate','Flatbread','Roast chicken','Walnuts','Apricots']]
+const foods=T=>SETS[((T.st.g||1)-1)%2]
+/* matches 0 to 3 are the first round, 4 and 5 the semis, 6 the final. The table settles each one */
+const sides=(T,res,m)=>m<4?[m*2,m*2+1]:m<6?[res[(m-4)*2],res[(m-4)*2+1]]:[res[4],res[5]]
+const pick=(T,s)=>T.got(1,s)
+const score=(T,s,res)=>{const p=pick(T,s);if(!p)return 0;let n=0;for(let m=0;m<4;m++)if(res[m]!=null&&p.q[m]===res[m])n++;if(res[6]!=null&&p.c===res[6])n+=3;return n}
+const T=RDTable({id:'food-bracket',film:'Gladiator',title:'The Food Bracket',min:1,show:true,pace:()=>3000,
+ how:'Eight foods enter. One leaves. Before the fights, call the winner of each first round match and pick your champion. Then the table settles every match with thumbs up or down, and the winner moves along. A point for each first round call, three for the champion.',
+ eg:["You call roast lamb over bread and olives. The table agrees. A point.", "You pick honey cakes as champion and they win the final. Three more."],
+ invite:'eight foods enter, one leaves. The crowd decides. Come and vote.',over:T=>(T.st.res||[])[6]!=null&&!!T.st.end,
+ draw(T){
+  const fd=foods(T),res=T.st.res||[],nm=s=>T.esc(T.name(s))
+  if(T.st.end)return end(T)
+  const a=T.actor(1)
+  if(a){const c=T.cover(a,'Call the first round and your champion.');if(c)return c
+   const L=T.loc,q=L.q||(L.q=[null,null,null,null])
+   return {key:'p'+T.st.g+'-'+a+'-'+(L.c==null?'x':L.c),html:T.bar('Before the games')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' calls it':'Your calls'}</p><h1 data-head tabindex="-1">Eight enter</h1><p class="sub">Tap the winner of each first round match, then your champion.</p>${[0,1,2,3].map(m=>`<div class="m">${[m*2,m*2+1].map((f,k)=>(k?'<i>v</i>':'')+`<button type="button" data-do="q:${m}-${f}" aria-pressed="${q[m]===f}">${fd[f]}</button>`).join('')}</div>`).join('')}<p class="rd">YOUR CHAMPION</p><div class="m" style="grid-template-columns:1fr 1fr">${fd.map((f,i)=>`<button type="button" data-do="c:${i}" aria-pressed="${L.c===i}">${f}</button>`).join('')}</div><div class="fill" style="min-height:12px"></div><button type="button" class="main" data-do="lock" ${q.some(x=>x==null)||L.c==null?'disabled':''}>Enter the arena</button></div>`}}
+  const next=[0,1,2,3,4,5,6].find(m=>res[m]==null)
+  return {key:'a'+T.st.g+'-'+(next==null?'d':next),html:T.bar('The arena')+`<div class="pg"><p class="tag">${next==null?'The final is over':next<4?'First round':next<6?'Semi final':'The final'}</p><h1 data-head tabindex="-1">${next==null?T.esc(fd[res[6]])+' is champion':'Thumbs up or down'}</h1>${next!=null?`<p class="sub">Read the match out. Everyone gives a thumb. Tap the winner.</p>`:''}${[0,1,2,3,4,5,6].map(m=>{const s=m<4||res[(m-4)*2]!=null&&(m<6?res[(m-4)*2+1]!=null:res[4]!=null&&res[5]!=null)?sides(T,res,m):null;if(!s)return '';return (m===4?'<p class="rd">SEMI FINALS</p>':m===6?'<p class="rd">THE FINAL</p>':m===0?'<p class="rd">FIRST ROUND</p>':'')+`<div class="m">${s.map((f,k)=>(k?'<i>v</i>':'')+`<button type="button" data-do="w:${m}-${f}" aria-pressed="${res[m]===f}" class="${res[m]!=null&&res[m]!==f?'lost':''}">${fd[f]}</button>`).join('')}</div>`}).join('')}${res[6]!=null?`<div class="champ">Champion<b>${fd[res[6]]}</b></div>`:''}<div class="fill" style="min-height:12px"></div>${res[6]!=null?'<button type="button" class="main" data-do="wrap">Crown the winner</button>':''}</div>`}
+ },
+ on:{...F.on,q(T,x){const [m,f]=x.split('-').map(Number);T.loc.q[m]=f;T.paint()},c(T,i){T.loc.c=+i;T.paint()},
+  lock(T){const L=T.loc;if(L.q.some(x=>x==null)||L.c==null)return;T.loc={};T.play([[1,{q:L.q,c:L.c}]],T.actor(1))},
+  w(T,x){const [m,f]=x.split('-').map(Number);T.set(st=>{const r=st.res=st.res||[];if(r[m]===f){for(let k=m;k<7;k++)if(k===m||k>=4)r[k]=null;return}r[m]=f;for(let k=Math.max(m+1,4);k<7;k++)r[k]=null})},
+  again(T){T.loc={};T.again(st=>{st.res=[];delete st.end})}}})
+function end(T){const fd=foods(T),res=T.st.res||[],a=F.seats(T,1).filter(s=>pick(T,s)),p={};for(const s of a)p[s]=score(T,s,res);a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[]
+ return {key:'end'+T.st.g,html:T.bar('The crowd has spoken')+`<div class="pg"><h1 data-head tabindex="-1">${res[6]!=null?T.esc(fd[res[6]])+' wins the arena':'No champion yet'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>called ${T.esc(fd[pick(T,s).c])}</span></li>`).join('')}</ul><p class="sum">${w.length&&a.length>1?F.does(T,w,'pick','picks')+' the next film.':''} Now give dinner a thumb.</p>${F.foot(T,'New games')}</div>`}}
+</script></body></html>

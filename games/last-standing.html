@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Last One Standing • Reel Dinner</title><meta name="theme-color" content="#f6c869">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Ultra';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/ultra-04529fdcf2.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#f6c869;--ink:#3a1f0c;--body:'Barlow Condensed',sans-serif;--ring:#b8431c;--grain:.07;--exitR:10px;--line:#e0a94a;--headFont:400 28px/1.05 'Ultra',serif;--ac:#3a1f0c;--acInk:#f6c869;--mainR:10px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Ultra',serif}
+body{background:radial-gradient(circle at 50% 108%,#fff3c4 0 22%,transparent 23%),linear-gradient(#f9a64a,#f6c869 55%)}
+.rock{height:18px;background:linear-gradient(170deg,transparent 40%,#3a1f0c 41%)}
+h1{font:400 clamp(23px,7.4vw,29px)/1.08 'Ultra',serif}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#8a3a14}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.q{background:#fff6dc;border-radius:12px;padding:14px;font:700 21px/1.25 'Barlow Condensed',sans-serif;margin:6px 0}.q small{display:block;font-weight:500;font-size:17px;color:#8a3a14;padding-top:6px}
+.pl{display:grid;gap:6px}.pl div{display:flex;justify-content:space-between;align-items:center;min-height:50px;border-bottom:2px solid #e0a94a;font:700 20px 'Barlow Condensed',sans-serif}
+.pl div.x{opacity:.45;text-decoration:line-through}
+.pl button{min-height:42px;padding:4px 14px;border:2px solid #3a1f0c;border-radius:21px;background:transparent;color:inherit;font:700 16px 'Barlow Condensed',sans-serif}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const QZ=[["What is the name of Simba's mother?",'Sarabi'],['What kind of animal is Pumbaa?','A warthog'],['What does Zazu bring the king every morning?','The morning report'],['Name all three hyenas.','Shenzi, Banzai, Ed'],['Who voices grown-up Simba?','Matthew Broderick'],['Where are the cubs told never to go?','The elephant graveyard'],['Who voices Mufasa?','James Earl Jones'],['What kind of animal is Rafiki?','A mandrill'],['What do Timon and Pumbaa eat instead of meat?','Bugs'],['In what year did the film come out?','1994'],
+ ['What kind of animal is Timon?','A meerkat'],["Who is Simba's uncle?",'Scar'],['What stampedes through the gorge?','Wildebeest'],['Who voices Timon?','Nathan Lane'],["What is the name of the king's great rock?",'Pride Rock'],['Who voices Scar?','Jeremy Irons'],['What kind of bird is Zazu?','A hornbill'],['Who finds Simba lying in the desert?','Timon and Pumbaa'],['What does Rafiki paint on his tree?','Simba'],['Where does grown-up Simba see his father?','In the clouds']]
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),qm=T=>ppl(T)[0],pl=T=>ppl(T).slice(1),sat=T=>T.st.sat||[],up=T=>pl(T).filter(s=>!sat(T).includes(s)),nn=v=>isNaN(+v)?v:+v
+const fin=T=>!!T.st.go&&(up(T).length<2||(T.st.q||0)>=QZ.length)
+const T=RDTable({id:'last-standing',film:'The Lion King',title:'Last One Standing',min:3,oneMin:3,pace:()=>900,over:fin,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.q=0;st.sat=[];st.go=0},
+ how:'One quiz master, everyone else stands. The quiz master gets the questions and the answers, reads one out and points at someone still standing. Get it wrong and you sit down. Last one standing is king of the table and picks the film.',
+ eg:["The quiz master points at you: what kind of animal is Rafiki? You say a baboon. It is a mandrill. Sit down.", "Dan says Pride Rock. Right. Dan stays up."],
+ invite:'everyone stands. Get one wrong and you sit down.',
+ draw(T){
+  const st=T.st,nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',m=qm(T),mine=one||m===T.me,rk='<div class="rock" aria-hidden="true"></div>'
+  if(fin(T))return end(T)
+  const list=`<div class="pl">${pl(T).map(s=>`<div class="${sat(T).includes(s)?'x':''}"><span>${nm(s)}</span>${mine&&st.go&&!sat(T).includes(s)?`<button type="button" data-do="sit:${s}">Wrong, sit down</button>`:''}</div>`).join('')}</div>`
+  if(!st.go)return {key:'r',html:rk+T.bar('Everyone up')+`<div class="pg"><p class="tag">${nm(m)} is the quiz master</p><h1 data-head tabindex="-1">Everyone stands</h1>${list}<p class="sub">The quiz master points at someone for each question. Wrong answer, sit down.</p><div class="fill"></div>${mine?'<button type="button" class="main" data-do="go">First question</button>':''}</div>`}
+  const q=QZ[st.q||0]
+  return {key:'q'+(st.q||0)+'-'+sat(T).length,html:rk+T.bar('Question '+((st.q||0)+1))+`<div class="pg"><p class="tag">${up(T).length} still standing</p>${mine?`<div class="q">${q[0]}<small>Answer: ${q[1]}</small></div><p class="sub">Point at someone standing. Wrong? Tap them down.</p>`:`<h1 data-head tabindex="-1">${sat(T).includes(T.me)?'Sit tight':'Stay standing'}</h1>`}${list}<div class="fill" style="min-height:12px"></div>${mine?'<button type="button" class="main" data-do="nx">Next question</button>':''}</div>`}
+ },
+ on:{go(T){T.set(s=>{if(s.go)return false;s.go=1})},sit(T,x){x=nn(x);T.set(s=>{s.sat=s.sat||[];if(s.sat.includes(x))return false;s.sat.push(x)})},nx(T){const q=T.st.q||0;T.set(s=>{if((s.q||0)!==q)return false;s.q=q+1})},
+  again(T){T.again(st=>{st.q=0;st.sat=[];st.go=0;const p=ppl(T);st.p=p.slice(1).concat(p[0])})}}})
+function end(T){const u=up(T),w=u.length===1?u:u,pl2=w.length>1||T.name(w[0])==='You',order=u.concat(sat(T).slice().reverse())
+ return {key:'end'+T.st.g,html:'<div class="rock" aria-hidden="true"></div>'+T.bar('King of the table')+`<div class="pg"><h1 data-head tabindex="-1">${w.length?T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl2?'':'s')+' the film':'Everyone sat down'}</h1><ul class="res">${order.map((s,i)=>`<li>${T.esc(T.name(s))}<b>${i+1}</b><span>${u.includes(s)?'still standing':'sat down'}</span></li>`).join('')}</ul><p class="sum">${u.length>1?'Out of questions with more than one standing. Shared crown.':''} Next game, the quiz master passes to the left. Now give dinner its grubs, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Everyone up again. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

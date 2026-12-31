@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Ten Foods • Reel Dinner</title><meta name="theme-color" content="#f4ead6">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+:root{--bg:#f4ead6;--ink:#2b1d14;--body:'Oswald',sans-serif;--ring:#b3262c;--grain:.08;--exitR:3px;--line:#dccba6;--headFont:400 28px/1.08 'Alfa Slab One',serif;--ac:#b3262c;--acInk:#fff;--mainR:3px;--mainFont:600 19px/1 'Oswald',sans-serif;--numFont:400 26px/1 'Alfa Slab One',serif}
+.deli{height:16px;background:repeating-linear-gradient(90deg,#b3262c 0 18px,#f4ead6 18px 36px);border-bottom:2px solid #2b1d14}
+h1{font:400 clamp(24px,7.6vw,30px)/1.08 'Alfa Slab One',serif;color:#b3262c}
+.tag{font:600 13px 'Oswald',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7a5a3a}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px;font-weight:500}
+.ord{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ord button{width:100%;min-height:50px;display:grid;grid-template-columns:46px 1fr;align-items:center;gap:12px;border:2px solid #2b1d14;background:#fffaf0;border-radius:3px;text-align:left;padding:3px 10px 3px 3px;font:500 18px/1.2 'Oswald',sans-serif;color:inherit}
+.ord i{font:400 22px/1 'Alfa Slab One',serif;font-style:normal;background:#efe1c2;color:#b9a57d;height:40px;display:grid;place-items:center;border-radius:2px}
+.ord [aria-pressed=true] i{background:#b3262c;color:#fff}
+.cmp{width:100%;border-collapse:collapse;font-size:17px;margin:8px 0}.cmp th,.cmp td{border-bottom:1px solid #dccba6;padding:6px 4px;text-align:center}.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp th{font:600 13px 'Oswald',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#7a5a3a}.cmp .p2{color:#1d7a3a;font-weight:600}.cmp .p1{color:#a1661b;font-weight:600}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,FOODS=[['Pecan pie','Pastrami on rye','Apple pie','Pickles','Grapes','Chef salad','Pizza','Mashed potato','Cheesecake','Bagels'],['Egg cream','Pecan pie','Rye bread','Ice cream','Popcorn','Coleslaw','Pastrami on rye','Pancakes','Grapes','Chicken soup']]
+const fd=T=>FOODS[(T.st.g||1)%2],two=T=>T.seats.map(x=>x.s).slice(0,2),other=(T,s)=>two(T).find(x=>x!==s)
+const pos=(o,i)=>o.indexOf(i)
+/* my guess of their order against their real order */
+const mark=(T,s)=>{const g=T.got(2,s),real=T.got(1,other(T,s));if(!g||!real)return {t:0,m:[]};let t=0;const m=fd(T).map((_,i)=>{const d=Math.abs(pos(g,i)-pos(real,i)),v=d===0?2:d===1?1:0;t+=v;return v});return {t,m}}
+const T=RDTable({id:'ten-foods',film:'When Harry Met Sally',title:'Ten Foods',min:2,oneMin:2,rounds:2,
+ needs:(T,r)=>two(T),
+ how:'For two. Rank ten foods from your favourite to your least, in private. Then rank them the way you think your partner did. Spot on scores two, one place off scores one. Most points picks the film. The loser orders exactly what the winner is having.',
+ eg:["You put pecan pie first. Dan guessed you would put it second. One point to Dan.", "Dan put pickles last and you guessed last. Two points to you."],
+ invite:'rank ten foods, then guess how your partner ranked them.',
+ draw(T){
+  const r=T.at,nm=s=>T.esc(T.name(s,false)),dl='<div class="deli" aria-hidden="true"></div>',L=fd(T);if(r>2)return end(T)
+  if(r===2&&T.open>=2)return end(T)
+  if(r===1&&T.open>=1)return {key:'m',html:dl+T.bar('Both ranked')+`<div class="pg"><h1 data-head tabindex="-1">Now guess theirs</h1><p class="sub">Same ten foods. This time rank them the way you think your partner did.</p><div class="fill"></div><button type="button" class="main" data-do="next">Start guessing</button></div>`}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:dl+T.bar(r===1?'Your order':'Their order')+`<div class="pg"><h1 data-head tabindex="-1">Yours is in</h1><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,r===1?'Rank the ten foods your way. Nobody else looks.':'Rank them the way your partner did. Nobody else looks.');if(cv)return cv
+  const K=r+'-'+a;if(T.loc.k!==K)T.loc={k:K,o:[]};const n=T.loc.o.length
+  return {key:'o'+K+'-'+T.loc.o.join(),html:dl+T.bar(r===1?'Your order':'Their order')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+', in private':'In private'}</p><h1 data-head tabindex="-1">${r===1?'Your favourite first':'How '+nm(other(T,a))+' ranked them'}</h1><p class="sub">Tap them in order, best first. Tap one again to take its number back.</p>${F.order(T,L)}<div style="height:12px"></div><button type="button" class="main" data-do="send" ${n<10?'disabled':''}>${n<10?(10-n)+' to go':'Hand it in'}</button></div>`}
+ },
+ on:{...F.on,send(T){const o=T.loc.o||[];if(o.length<10)return;const r=T.at;T.loc={};T.play([[r,o.slice()]],T.actor(r))},again(T){T.loc={};T.again()}}})
+function end(T){const [A,B]=two(T),a=mark(T,A),b=mark(T,B),L=fd(T),w=a.t===b.t?[A,B]:a.t>b.t?[A]:[B],lo=a.t===b.t?[]:a.t>b.t?[B]:[A],nm=s=>T.esc(T.name(s,false)),cell=v=>`<td class="p${v}">${v?'+'+v:''}</td>`
+ return {key:'end'+T.st.g,html:'<div class="deli" aria-hidden="true"></div>'+T.bar('The bill')+`<div class="pg"><h1 data-head tabindex="-1">${a.t===b.t?'A tie. Share the pick':F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res"><li>${T.esc(T.name(A))}<b>${a.t}</b><span>points</span></li><li>${T.esc(T.name(B))}<b>${b.t}</b><span>points</span></li></ul><table class="cmp"><tr><th>Food</th><th>${nm(A)}</th><th>${nm(B)}</th></tr>${L.map((f,i)=>`<tr><td>${f}</td>${cell(a.m[i]||0)}${cell(b.m[i]||0)}</tr>`).join('')}</table><p class="sum">${lo.length?F.does(T,lo,'order','orders')+' what '+F.names(T,w)+' '+(T.name(w[0])==='You'?'are':'is')+' having, next time out. ':''}Now rate dinner, out of five.</p>${F.foot(T,'Play again')}</div>`}}
+</script></body></html>

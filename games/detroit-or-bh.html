@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Detroit or Beverly Hills? • Reel Dinner</title><meta name="theme-color" content="#fdf3e3">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Righteous';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/righteous-6e40f54123.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#fdf3e3;--ink:#1f2430;--body:'Barlow Condensed',sans-serif;--ring:#e0457b;--grain:.06;--exitR:3px;--line:#c8b89c;--headFont:400 34px/1.05 Righteous,sans-serif;--ac:#e0457b;--mainR:3px;--mainFont:400 20px/1.1 Righteous,sans-serif;--numFont:400 28px/1 Righteous,sans-serif}
+h1{font:400 clamp(26px,8vw,34px)/1.05 Righteous,sans-serif;color:#1f2430}
+h1 em{font-style:normal;color:#e0457b}
+.sub{font-size:17px;line-height:1.3;padding:4px 0 8px;font-weight:500}
+.cap{display:flex;justify-content:space-between;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;padding:6px 0 3px}
+.cap b{color:#e0457b}
+.pic{width:100%;display:block;border:3px solid #1f2430;border-radius:3px;background:#fff;touch-action:manipulation}
+.pic.t{cursor:crosshair}
+.ring{fill:none;stroke:#e0457b;stroke-width:3.5;animation:ring .35s ease-out}
+@keyframes ring{from{stroke-width:12;opacity:0}}
+.miss{fill:none;stroke:#1f2430;stroke-width:2;stroke-dasharray:3 3;animation:fade 1s forwards}
+@keyframes fade{to{opacity:0}}
+.prog{display:flex;gap:5px;padding:8px 0 0}.prog i{flex:1;height:10px;border-radius:5px;background:#e6dcc8}.prog i.on{background:#e0457b}
+.say{font-size:17px;font-weight:700;min-height:38px;padding-top:8px}
+.clock{font:400 20px Righteous,sans-serif;color:#e0457b}
+.board{list-style:none;margin:10px 0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:10px;min-height:46px;align-items:center;border-bottom:1px dashed #c8b89c;font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.board li b{font:400 20px Righteous,sans-serif}
+.ansl{margin:6px 0;padding-left:22px;font-size:17px;font-weight:600;line-height:1.4}
+.sum{font-size:18px;font-weight:500;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+/* our own street, drawn twice. The eight changes in the bottom one are the kit card's answers */
+const DIFF=[{n:'Sun, not cloud',x:258,y:28,r:22},{n:'Palm, not a bare tree',x:34,y:84,r:30},{n:'Valet only sign',x:150,y:56,r:20},{n:'No fire hydrant',x:118,y:160,r:14},{n:'Pot plant, not a rubbish bin',x:214,y:140,r:16},{n:'Broken window',x:110,y:76,r:16},{n:'Striped awning',x:178,y:96,r:22},{n:'Banana in the tailpipe',x:262,y:170,r:14}]
+function scene(bh,marks){
+ const sky=bh?'#9fd6f2':'#aeb7c0'
+ return `<rect width="300" height="200" fill="${sky}"/>`+
+ (bh?`<circle cx="258" cy="28" r="14" fill="#ffd54a"/><g stroke="#ffd54a" stroke-width="3">${[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return `<line x1="${258+Math.cos(r)*18}" y1="${28+Math.sin(r)*18}" x2="${258+Math.cos(r)*24}" y2="${28+Math.sin(r)*24}"/>`}).join('')}</g>`:`<g fill="#e8ecef"><ellipse cx="250" cy="30" rx="22" ry="11"/><ellipse cx="266" cy="24" rx="15" ry="10"/><ellipse cx="238" cy="26" rx="12" ry="8"/></g>`)+
+ `<rect x="70" y="40" width="160" height="118" fill="${bh?'#f2dcc2':'#b9a58e'}"/><rect x="70" y="36" width="160" height="8" fill="#6d5a48"/>`+
+ `<g fill="#5a7891">${[86,110,134,192,214].map(x=>`<rect x="${x}" y="64" width="16" height="22"/>`).join('')}</g>`+
+ (bh?`<path d="M110 64l8 9-5 4 9 9M118 73l6-6" stroke="#fff" stroke-width="1.6" fill="none"/>`:'')+
+ (bh?`<rect x="132" y="48" width="38" height="14" rx="2" fill="#1f2430"/><text x="151" y="58" font-size="8" font-family="Barlow Condensed,sans-serif" font-weight="700" fill="#fff" text-anchor="middle">VALET ONLY</text>`:'')+
+ `<rect x="150" y="104" width="22" height="54" fill="#3c2f26"/>`+
+ (bh?`<g>${[0,1,2,3,4,5,6].map(i=>`<rect x="${158+i*6}" y="90" width="6" height="12" fill="${i%2?'#fff':'#e0457b'}"/>`).join('')}</g>`:`<rect x="158" y="90" width="42" height="12" fill="#6d5a48"/>`)+
+ `<rect x="0" y="158" width="300" height="42" fill="#5d6168"/><rect x="0" y="154" width="300" height="6" fill="#c9c2b6"/>`+
+ (bh?`<path d="M34 156c2-30 0-52 3-70" stroke="#8a6a3e" stroke-width="5" fill="none"/><g fill="#3f9a4a"><path d="M37 86c-14-6-26 0-30 8 10-5 20-6 30-8z"/><path d="M37 86c14-6 26 0 30 8-10-5-20-6-30-8z"/><path d="M37 86c-6-12-16-16-24-14 8 2 16 6 24 14z"/><path d="M37 86c6-12 16-16 24-14-8 2-16 6-24 14z"/></g>`:`<path d="M34 156V96M34 112l-14-14M34 104l12-14M34 124l12-8M20 98l-6-4M46 90l4-8" stroke="#5a4632" stroke-width="4" fill="none" stroke-linecap="round"/>`)+
+ (bh?'':`<rect x="113" y="146" width="10" height="12" rx="3" fill="#c8322b"/><rect x="111" y="148" width="14" height="3" fill="#c8322b"/>`)+
+ (bh?`<path d="M206 156h16l-3-12h-10z" fill="#b5653a"/><circle cx="214" cy="136" r="9" fill="#3f9a4a"/>`:`<rect x="206" y="132" width="16" height="24" fill="#4a5058"/><rect x="204" y="130" width="20" height="4" fill="#3a3f46"/>`)+
+ `<g><rect x="150" y="150" width="106" height="24" rx="6" fill="#3b4c7a"/><path d="M168 150l10-14h46l12 14z" fill="#3b4c7a"/><path d="M181 148l7-10h12v10zM204 148v-10h18l8 10z" fill="#bcd4e6"/><circle cx="174" cy="176" r="9" fill="#1f2430"/><circle cx="234" cy="176" r="9" fill="#1f2430"/><circle cx="174" cy="176" r="4" fill="#aaa"/><circle cx="234" cy="176" r="4" fill="#aaa"/><rect x="256" y="166" width="8" height="4" fill="#777"/></g>`+
+ (bh?`<path d="M263 168c5-3 10-3 14 1-4-1-9 0-14 3z" fill="#ffd54a" stroke="#a88a1a" stroke-width=".8"/>`:'')+
+ (marks||'')}
+const sec=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const ppl=T=>T.mode==='one'?[T.seats[0].s]:T.here().map(x=>x.s),done=(T,s)=>T.got(1,s)
+setInterval(()=>{const n=document.querySelector('[data-clock]');if(n&&window.T0)n.textContent=sec(Date.now()-window.T0+(window.PEN||0))},500)
+const T=RDTable({id:'detroit-or-bh',film:'Beverly Hills Cop',title:'Detroit or Beverly Hills?',min:1,oneMin:1,show:true,pace:()=>3000,
+ oneHead:'One street, all eyes on it.',oneText:'Find the eight together. The clock is running.',
+ how:'Same street, same car. Somebody has been to one of them. Find the eight differences and tap them on the bottom picture. A wrong tap costs five seconds. First to find all eight picks the film.',
+ eg:["The top street has a cloud. The bottom one has the sun out. Tap the sun.", "Tap the kerb where nothing changed and five seconds go on your time."],
+ invite:'same street, eight differences. Race me.',over:T=>!!T.st.end||ppl(T).every(s=>done(T,s)),
+ begin(st,T){st.t0=T.now()},
+ draw(T){
+  if(T.st.end||ppl(T).every(s=>done(T,s)))return end(T)
+  const me=ppl(T)[0]&&T.mode==='one'?T.seats[0].s:T.me
+  window.T0=(T.st.t0||Date.now())-T.skew;window.PEN=(T.loc.pen||0)*1000
+  if(done(T,me))return {key:'w'+T.st.g,html:T.bar('All eight')+`<div class="pg"><h1 data-head tabindex="-1">All eight in ${sec(done(T,me).t)}</h1><p class="sub">Now look relaxed while the others squint.</p><ul class="board">${ppl(T).map(s=>`<li>${T.esc(T.name(s))}<b>${done(T,s)?sec(done(T,s).t):'still looking'}</b></li>`).join('')}</ul><div class="fill"></div><div>${T.gone()}</div><button type="button" class="u" data-do="sure">Stop the clock for everyone</button>${T.loc.sure?'<button type="button" class="main" data-do="wrap">Yes, show the answers</button>':''}</div>`}
+  const f=T.loc.f||(T.loc.f=[]),marks=f.map(i=>`<circle class="ring" cx="${DIFF[i].x}" cy="${DIFF[i].y}" r="${DIFF[i].r}"/>`).join('')+(T.loc.m?`<circle class="miss" cx="${T.loc.m[0]}" cy="${T.loc.m[1]}" r="10"/>`:'')
+  return {key:'st'+T.st.g+'-'+f.length+'-'+(T.loc.mk||0),html:T.bar('<span class="clock" data-clock>0:00</span>')+`<div class="pg"><h1 data-head tabindex="-1">Detroit <em>or Beverly Hills?</em></h1><p class="sub">Tap the eight differences on the bottom picture.</p><p class="cap"><span>Detroit</span></p><svg class="pic" viewBox="0 0 300 200" role="img" aria-label="The street in Detroit">${scene(0)}</svg><p class="cap"><span>Beverly Hills</span><b>${f.length} of 8</b></p><svg class="pic t" id="bh" viewBox="0 0 300 200" role="img" aria-label="The street in Beverly Hills. Tap the differences. ${f.length} found">${scene(1,marks)}</svg><div class="prog" aria-hidden="true">${DIFF.map((_,i)=>`<i class="${i<f.length?'on':''}"></i>`).join('')}</div><p class="say" role="status">${T.loc.say||''}</p></div>`}
+ },
+ after(T,el){const s=el.querySelector('#bh');if(!s||s.dataset.on)return;s.dataset.on=1;s.addEventListener('click',e=>{const r=s.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300,y=(e.clientY-r.top)/r.height*200;hit(T,x,y)})},
+ on:{sure(T){T.loc.sure=!T.loc.sure;T.paint()},wrap(T){T.set(st=>{if(st.end)return false;st.end=1})},
+  again(T){T.loc={};T.again(st=>{delete st.end;st.t0=T.now()})}}})
+function hit(T,x,y){const f=T.loc.f,i=DIFF.findIndex((d,k)=>!f.includes(k)&&Math.hypot(d.x-x,d.y-y)<=d.r+8)
+ if(i<0){if(DIFF.some((d,k)=>f.includes(k)&&Math.hypot(d.x-x,d.y-y)<=d.r+8)){T.loc.say='Got that one already.';return T.paint()}T.loc.pen=(T.loc.pen||0)+5;T.loc.m=[x,y];T.loc.mk=(T.loc.mk||0)+1;T.loc.say='Nothing changed there. Plus five seconds.';return T.paint()}
+ f.push(i);T.loc.m=null;T.loc.say=DIFF[i].n+'.';T.tell(DIFF[i].n)
+ if(f.length===8){const t=Math.round(T.now()-(T.st.t0||T.now()))+(T.loc.pen||0)*1000,me=T.mode==='one'?T.seats[0].s:T.me;T.play([[1,{t}]],me)}else T.paint()}
+function end(T){
+ const o=ppl(T).filter(s=>done(T,s)).sort((a,b)=>done(T,a).t-done(T,b).t),rest=ppl(T).filter(s=>!done(T,s)),w=o[0],nm=s=>T.esc(T.name(s))
+ return {key:'end'+T.st.g,html:T.bar('Case closed')+`<div class="pg"><h1 data-head tabindex="-1">${w?(T.mode==='one'?'All eight in '+sec(done(T,w).t):nm(w)+(T.name(w)==='You'?' find':' finds')+' them first and '+(T.name(w)==='You'?'pick':'picks')+' the film'):'The street wins'}</h1><ul class="board">${o.map(s=>`<li>${nm(s)}<b>${sec(done(T,s).t)}</b></li>`).join('')}${rest.map(s=>`<li>${nm(s)}<b>still looking</b></li>`).join('')}</ul><svg class="pic" viewBox="0 0 300 200" role="img" aria-label="Beverly Hills with all eight circled">${scene(1,DIFF.map(d=>`<circle class="ring" cx="${d.x}" cy="${d.y}" r="${d.r}"/>`).join(''))}</svg><ol class="ansl">${DIFF.map(d=>`<li>${d.n}</li>`).join('')}</ol><p class="sum">Now rate dinner in bananas, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are looking again. Get in':'Look again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Find Someone Who • Reel Dinner</title><meta name="theme-color" content="#120d2a">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/orbitron-d686c7f2bf.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/files/orbitron-d686c7f2bf.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#120d2a;--ink:#efeaff;--body:'Barlow Condensed',sans-serif;--ring:#ffcf3f;--grain:.06;--exitR:3px;--line:#3d3470;--headFont:700 26px/1.1 Orbitron,sans-serif;--ac:#d6334a;--mainR:3px;--mainFont:700 17px/1.1 Orbitron,sans-serif;--numFont:800 26px/1 Orbitron,sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(#fff 1px,transparent 1.4px) 0 0/37px 37px,radial-gradient(#ffcf3f 1px,transparent 1.4px) 13px 19px/53px 53px;opacity:.35}
+.pg{position:relative;z-index:1}
+h1{font:700 clamp(22px,7vw,28px)/1.1 Orbitron,sans-serif;color:#ffcf3f;text-transform:uppercase}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#8fd3ff;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.tabs2{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.tabs2 button{flex:none;min-height:40px;padding:0 12px;border:1px solid #3d3470;border-radius:20px;background:transparent;color:inherit;font:700 16px 'Barlow Condensed',sans-serif}.tabs2 button[aria-pressed=true]{background:#ffcf3f;color:#120d2a}
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.g9 button{min-height:104px;border:2px solid #3d3470;background:#1c1640;border-radius:4px;color:#efeaff;font:600 15px/1.15 'Barlow Condensed',sans-serif;padding:6px;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
+.g9 button b{font:800 14px Orbitron,sans-serif;color:#ffcf3f;overflow-wrap:anywhere}
+.g9 button.on{border-color:#ffcf3f;background:#2a2160}.g9 button.w{box-shadow:0 0 0 2px #d6334a inset}
+.pick{position:fixed;inset:auto 0 0 0;z-index:5;background:#1c1640;border-top:2px solid #ffcf3f;padding:16px 18px max(18px,env(safe-area-inset-bottom))}
+.pick p{font-size:18px;font-weight:700;padding-bottom:10px}
+.pick .row{display:flex;flex-wrap:wrap;gap:8px}.pick .row button{min-height:46px;padding:0 14px;border:2px solid #efeaff;border-radius:23px;background:transparent;color:inherit;font:700 17px 'Barlow Condensed',sans-serif}
+.pick .row button:disabled{opacity:.35}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.say{font-size:17px;font-weight:700;min-height:36px;padding-top:8px}.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,FIND=[['has been to a fan convention','can do an alien voice','has never seen Galaxy Quest','has dressed up as a character','knows a whole film by heart','can explain the Omega 13','owns a toy still in its box','has watched a show twice through','has cried at a film'],
+ ['has met someone famous','can do a robot walk','has been on a stage','stayed up all night for a show','collects something','can hum a theme tune','has built a model kit','has a catchphrase','has asked for an autograph']]
+const ppl=T=>T.seats.map(x=>x.s),card=(T,s)=>FIND[(ppl(T).indexOf(s))%2],sig=(T,s)=>(T.got(1,s)||{})
+/* a point a square, two more for every full line */
+const score=(T,s)=>{const g=sig(T,s),on=Object.keys(g).map(Number);return on.length+2*F.row(on).length}
+let open=-1
+const T=RDTable({id:'find-someone',film:'Galaxy Quest',title:'Find Someone Who',min:2,oneMin:2,show:true,pace:()=>2500,
+ how:'Like a convention floor. Ask round the table and find a different guest for each square who can honestly say yes. Tap the square and pick who it was. Nobody signs your card twice. A point a square, two more for a full line.',
+ eg:["Dan has been to a fan convention. Tap that square and pick Dan.", "Dan can do an alien voice too? Tough. Find someone else for that one."],
+ invite:'find someone who can explain the Omega 13. Convention floor, my place.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const nm=s=>T.esc(T.name(s)),me=T.mode==='one'?(T.loc.who||ppl(T)[0]):T.me,g=sig(T,me),on=Object.keys(g).map(Number),lines=F.row(on).flat(),c=card(T,me)
+  const used=Object.values(g),others=ppl(T).filter(s=>s!==me)
+  return {key:'c'+T.st.g+'-'+me+'-'+open,html:T.bar('Convention floor')+`<div class="pg">${T.mode==='one'?`<div class="tabs2" role="group" aria-label="Whose card">${ppl(T).map(s=>`<button type="button" data-do="who:${s}" aria-pressed="${s===me}">${nm(s)}</button>`).join('')}</div>`:''}<p class="tag">${T.mode==='one'?nm(me)+"'s card":'Your card'}</p><h1 data-head tabindex="-1">Find someone who</h1><div class="g9">${c.map((t,i)=>`<button type="button" class="${g[i]?'on':''}${lines.includes(i)?' w':''}" data-do="sq:${i}" aria-label="${t}${g[i]?', signed by '+nm(g[i]):''}">${t}${g[i]?`<b>${nm(g[i])}</b>`:''}</button>`).join('')}</div><p class="say" role="status">${T.loc.say||''}</p><div class="sc"><span>${on.length} squares, ${F.row(on).length} full ${F.row(on).length===1?'line':'lines'}</span><span>${score(T,me)} points</span></div><div class="fill"></div>${F.credits(T,'Floor closing. Count the cards?')}</div>${open>=0?`<div class="pick" role="dialog" aria-label="Who said yes"><p>Who ${T.esc(c[open])}?</p><div class="row">${others.map(s=>`<button type="button" data-do="sign:${s}" ${used.includes(s)&&g[open]!==s?'disabled':''}>${nm(s)}</button>`).join('')}<button type="button" data-do="sign:0">${g[open]?'Clear it':'Never mind'}</button></div></div>`:''}`}
+ },
+ on:{...F.on,who(T,s){T.loc.who=+s;open=-1;T.paint()},sq(T,i){open=+i;T.paint()},
+  sign(T,s){s=+s;const me=T.mode==='one'?(T.loc.who||ppl(T)[0]):T.me,g={...sig(T,me)},i=open;open=-1;if(s)g[i]=s;else delete g[i];T.loc.say=s?T.esc(T.name(s,false))+' signed it.':'';T.play([[1,g]],me)},
+  again(T){T.loc={};open=-1;T.again(st=>{delete st.end})}}})
+function end(T){const o=ppl(T).sort((a,b)=>score(T,b)-score(T,a)),w=F.top(o,s=>score(T,s)),nm=s=>T.esc(T.name(s))
+ return {key:'end'+T.st.g,html:T.bar('Floor closed')+`<div class="pg"><h1 data-head tabindex="-1">${F.does(T,w,'pick','picks')} the film</h1><ul class="res">${o.map(s=>`<li>${nm(s)}<b>${score(T,s)}</b><span>${Object.keys(sig(T,s)).length} squares</span></li>`).join('')}</ul><p class="sum">Thanks for coming to the convention. Rate dinner, out of five.</p>${F.foot(T,'New cards')}</div>`}}
+</script></body></html>

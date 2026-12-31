@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Ligers and Other Mixes • Reel Dinner</title><meta name="theme-color" content="#f3ead8">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Ranchers';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/ranchers-e837fddcd2.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-2dcffba418.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+:root{--bg:#f3ead8;--ink:#2b2416;--body:'Nunito',sans-serif;--ring:#d1442f;--grain:.08;--exitR:12px;--line:#dccfb2;--headFont:400 34px/1 'Ranchers',cursive;--ac:#d1442f;--mainR:12px;--mainFont:700 19px/1 'Nunito',sans-serif;--numFont:400 30px/1 'Ranchers',cursive}
+h1{font:400 clamp(30px,9.6vw,40px)/1 'Ranchers',cursive;color:#2b2416;letter-spacing:.5px}
+.tag{font:700 13px 'Nunito',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d1442f}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.mix{background:#fff;border:3px solid #2b2416;border-radius:14px;padding:16px;text-align:center;margin:6px 0}
+.mix b{display:block;font:400 40px/1 'Ranchers',cursive;color:#d1442f}.mix em{display:block;font-size:18px;padding-top:6px}
+.ans{font-size:18px;font-weight:700;background:#2b2416;color:#f3ead8;border-radius:10px;padding:8px 12px;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.two button{min-height:60px;border:3px solid #2b2416;border-radius:12px;background:#fff;font:700 19px 'Nunito',sans-serif;color:inherit}
+.two .y{background:#2b2416;color:#f3ead8}
+.pad{position:relative;background:#fff;border:3px solid #2b2416;border-radius:14px;touch-action:none;aspect-ratio:1;width:100%;overflow:hidden}
+.pad canvas,.pad svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pad svg path{fill:none;stroke:#2b2416;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.in{width:100%;font:400 18px 'Nunito',sans-serif;padding:10px;border:2px solid #2b2416;border-radius:10px;background:#fff;color:inherit;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const A=[['Zorse','striped, but rides like one','a zebra and a horse'],['Wholphin','lives in the sea, both halves','a false killer whale and a dolphin'],['Beefalo','a farm one and a prairie one','a cow and a bison'],['Geep','woolly and stubborn','a goat and a sheep'],['Cama','two that spit','a camel and a llama'],['Tigon','the other way round from a liger','a tiger dad and a lion mum'],['Leopon','spots and a mane','a leopard and a lion'],['Jaglion','big cats, two continents','a jaguar and a lion'],['Mule','works hard, cannot be bred','a donkey and a horse'],['Pizzly bear','one white, one brown','a polar bear and a grizzly'],['Zonkey','stripes and long ears','a zebra and a donkey'],['Dzo','a mountain one and a farm one','a yak and a cow']]
+const QN=12,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),n=T=>ppl(T).length,rd=(T,k)=>ppl(T)[k%n(T)],gs=(T,k)=>ppl(T)[(k+1)%n(T)]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.g]!=null)p[x.g]+=x.p;return p}
+const pic=d=>`<svg viewBox="0 0 100 100" aria-hidden="true">${(d||[]).map(s=>`<path d="M${s.map((v,i)=>v+(i%2?(i<s.length-1?' L':''):' ')).join('').replace(/ L$/,'')}"/>`).join('')}</svg>`
+const done=T=>(T.st.k||0)>=QN&&(T.st.dk||0)>=n(T)
+const T=RDTable({id:'ligers',film:'Napoleon Dynamite',title:'Ligers and Other Mixes',min:2,oneMin:2,pace:()=>1200,over:done,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.log=[];st.dr={};st.dk=0},
+ how:'Every animal here is real, and each one is two animals mixed. Take turns reading a name and its clue. Name both animals for a point. Then everyone draws their own mix with a finger and names it in secret. The next person has to guess both animals for two points.',
+ eg:["You read: Zorse. Striped, but rides like one. Dan says zebra and horse. A point to Dan.", "You draw a pig with an eagle's wings. Dan guesses pig and eagle. Two points to Dan."],
+ invite:'real animal mixes, then draw your own.',
+ draw(T){
+  if(done(T))return end(T)
+  const st=T.st,k=st.k||0,nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`
+  if(k<QN){const r=rd(T,k),g=gs(T,k),x=A[k],mine=one||r===T.me
+   return {key:'q'+k,html:T.bar('Mix '+(k+1)+' of '+QN)+`<div class="pg"><p class="tag">${nm(r)} reads, ${nm(g)} names both</p><h1 data-head tabindex="-1">${mine?'Read it out':g===T.me?'Name both animals':'Listen in'}</h1><div class="mix"><b>${x[0]}</b><em>${x[1]}</em></div>${mine?`<p class="ans">Answer: ${x[2]}</p><div class="two"><button type="button" class="y" data-do="ok:1">Got both</button><button type="button" data-do="ok:0">Missed</button></div>`:''}<div class="fill"></div>${sc}</div>`}}
+  const dr=st.dr||{},todo=ppl(T).filter(s=>!dr[s])
+  if(todo.length){const a=one?todo[0]:dr[T.me]?null:T.me
+   if(!a)return {key:'dw',html:T.bar('Your own mix')+`<div class="pg"><h1 data-head tabindex="-1">Drawing sent</h1><p class="sub">Waiting on ${T.esc(T.list(todo.map(s=>T.name(s))))}.</p><div class="pad">${pic(dr[T.me].d)}</div>${sc}</div>`}
+   if(one&&T.held!==a)return {key:'dc'+a,html:T.bar('Your own mix')+`<div class="pg"><h1 data-head tabindex="-1">Pass it to ${nm(a)}</h1><p class="sub">Draw your own mix of two animals. Nobody else looks.</p><div class="fill"></div><button type="button" class="main" data-do="hold:${a}">I'm ${nm(a)}</button></div>`}
+   return {key:'dd'+a,html:T.bar('Your own mix')+`<div class="pg"><p class="tag">${one?nm(a)+', in secret':'In secret'}</p><h1 data-head tabindex="-1">Draw your mix</h1><div class="pad" data-pad><canvas></canvas></div><div class="row"><input class="in" data-a1 maxlength="20" placeholder="First animal" autocomplete="off"><input class="in" data-a2 maxlength="20" placeholder="Second animal" autocomplete="off"></div><div class="two"><button type="button" data-do="wipe">Wipe it</button><button type="button" class="y" data-do="send">Send it over</button></div></div>`}}
+  const dk=st.dk||0,dw=ppl(T)[dk],gg=ppl(T)[(dk+1)%n(T)],d=dr[dw],mine=one||dw===T.me
+  return {key:'g'+dk,html:T.bar('Drawing '+(dk+1)+' of '+n(T))+`<div class="pg"><p class="tag">${nm(dw)} drew it, ${nm(gg)} guesses</p><h1 data-head tabindex="-1">${gg===T.me?'Which two animals?':mine?'Did they get both?':'Guess along'}</h1><div class="pad">${pic(d.d)}</div>${mine?`<p class="ans">It is ${T.esc(d.a)}</p><div class="two"><button type="button" class="y" data-do="dg:1">Got both</button><button type="button" data-do="dg:0">Missed</button></div>`:''}<div class="fill"></div>${sc}</div>`}
+ },
+ after(T){const pad=document.querySelector('[data-pad]');if(!pad||pad.dataset.on)return;pad.dataset.on=1;const cv=pad.querySelector('canvas'),r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const cx=cv.getContext('2d');cx.scale(dpr,dpr);cx.lineWidth=3;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#2b2416'
+  T.loc.st=T.loc.st||[];let cur=null;const pt=e=>{const b=pad.getBoundingClientRect();return [Math.round((e.clientX-b.left)/b.width*100),Math.round((e.clientY-b.top)/b.height*100)]}
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=pt(e);T.loc.st.push(cur)};pad.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.length;if(Math.abs(q[0]-cur[l-2])+Math.abs(q[1]-cur[l-1])<2||T.loc.st.reduce((a,s)=>a+s.length,0)>1600)return;cx.beginPath();cx.moveTo(cur[l-2]*r.width/100,cur[l-1]*r.height/100);cx.lineTo(q[0]*r.width/100,q[1]*r.height/100);cx.stroke();cur.push(q[0],q[1])};pad.onpointerup=pad.onpointercancel=()=>{cur=null}},
+ on:{ok(T,v){const k=T.st.k||0,g=gs(T,k);T.set(s=>{if((s.k||0)!==k)return false;s.log=(s.log||[]).concat({g,p:+v});s.k=k+1})},
+  wipe(T){T.loc.st=[];const c=document.querySelector('[data-pad] canvas');if(c)c.getContext('2d').clearRect(0,0,9999,9999)},
+  send(T){const a1=document.querySelector('[data-a1]'),a2=document.querySelector('[data-a2]'),x=a1?a1.value.trim():'',y=a2?a2.value.trim():'';if(a1&&(!x||!y)){T.tell('Name both animals first');(x?a2:a1).focus();return}
+   const me=T.mode==='one'?ppl(T).find(s=>!(T.st.dr||{})[s]):T.me,d=(T.loc.st||[]).filter(s=>s.length>2);T.loc={};T.set(s=>{s.dr=s.dr||{};if(s.dr[me])return false;s.dr[me]={d,a:(x||'something')+' and '+(y||'something')}})},
+  dg(T,v){const dk=T.st.dk||0,g=ppl(T)[(dk+1)%n(T)];T.set(s=>{if((s.dk||0)!==dk)return false;s.log=(s.log||[]).concat({g,p:+v*2});s.dk=dk+1})},
+  again(T){T.loc={};T.again(st=>{st.k=0;st.log=[];st.dr={};st.dk=0;st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('All mixed up')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Now give dinner its points out of five. Tater tots count double.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'More mixes. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

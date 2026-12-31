@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Multiply • Reel Dinner</title><meta name="theme-color" content="#eef2f6">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bowlby One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bowlby-one-028cd8a398.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#eef2f6;--ink:#1e1c1a;--body:'Courier Prime',monospace;--ring:#c42424;--grain:.07;--exitR:2px;--headFont:400 40px/1.05 'Bowlby One',sans-serif;--ac:#c42424;--mainR:2px;--mainFont:400 22px/1.1 'Bowlby One',sans-serif;--numFont:400 34px/1 'Bowlby One',sans-serif;--line:#9aa6b2}
+h1{font:400 clamp(32px,10vw,42px)/1.02 'Bowlby One',sans-serif;color:#c42424;text-transform:uppercase;letter-spacing:.5px}
+.sub{font-size:18px;font-weight:700;line-height:1.3;padding:6px 0 12px}
+.rules{background:#1e1c1a;color:#f6f0e2;padding:10px 14px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:15px;font-weight:700;line-height:1.25;margin:10px 0 0}
+.rules b{font:400 15px/1.25 'Bowlby One',sans-serif;color:#f0c83c}
+.who2{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:8px;margin:4px 0 12px}
+.pl{border:3px solid var(--c);padding:8px 10px;background:#fff;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pl span{font-size:17px;font-weight:700;overflow-wrap:anywhere;line-height:1.15}
+.pl b{font:400 32px/1 'Bowlby One',sans-serif;color:var(--c)}
+.pl.on{background:var(--c);color:#fff}.pl.on b{color:#fff}
+.pl.r{--c:#c42424}.pl.g{--c:#286e3c;text-align:right}
+.clock{align-self:center;text-align:center;font:400 13px/1.1 'Bowlby One',sans-serif;color:#1e1c1a}
+.clock b{display:block;font:700 22px/1 'Courier Prime',monospace;background:#1e1c1a;color:#f06048;padding:6px 6px 4px;margin-top:4px;letter-spacing:1px}
+.board{--n:5;display:grid;grid-template-columns:repeat(5,14px 1fr) 14px;grid-template-rows:repeat(5,14px 1fr) 14px;aspect-ratio:1;width:100%;background:#fbfaf6;border:2px solid #1e1c1a;padding:10px;box-shadow:4px 4px 0 #1e1c1a22}
+.d{width:14px;height:14px;border-radius:50%;background:#1e1c1a;align-self:center;justify-self:center;z-index:2}
+.ln{border:0;padding:0;background:transparent;position:relative;min-width:0;min-height:0}
+.ln:before{content:'';position:absolute;background:#c9ced6;border-radius:2px}
+.ln.h:before{left:-4px;right:-4px;top:50%;height:4px;margin-top:-2px;background-image:repeating-linear-gradient(90deg,#c9ced6 0 6px,transparent 6px 11px);background-color:transparent}
+.ln.v:before{top:-4px;bottom:-4px;left:50%;width:4px;margin-left:-2px;background-image:repeating-linear-gradient(#c9ced6 0 6px,transparent 6px 11px);background-color:transparent}
+.ln.h{height:44px;margin:-15px 0;align-self:center;z-index:1}
+.ln.v{width:44px;margin:0 -15px;justify-self:center;z-index:1}
+.ln.on:before{background:#1e1c1a;background-image:none;height:6px;margin-top:-3px}
+.ln.v.on:before{width:6px;margin-left:-3px;height:auto}
+.ln.last:before{background:#c42424}
+.ln:not(.on):active:before,.ln:not(.on):hover:before{background:#c4242466;background-image:none}
+.ln:disabled{cursor:default}
+.bx{display:grid;place-items:center;min-width:0;min-height:0;overflow:hidden}
+.bx svg{width:86%;height:86%;transform-origin:50% 80%;animation:wig 1.6s ease-in-out infinite;animation-delay:var(--dl)}
+.bx.new svg{animation:pop .45s cubic-bezier(.3,1.6,.6,1) both,wig 1.6s .45s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-1px)}}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}}
+.tip{font-size:16px;font-weight:700;padding-top:12px;min-height:44px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(#fff 1.4px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.2px);background-size:46px 46px,29px 29px;background-position:0 0,14px 20px;opacity:.9;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:0 460px,14px 310px}}
+.cnt{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cnt svg{width:40px;height:40px}
+.sum{font-size:18px;font-weight:700;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const N=5,ALL=2*N*(N+1),COL=['#c42424','#286e3c'],CK=['r','g']
+/* our own midnight critter, owner's colour: a round lump with two tufts, odd eyes and far too many teeth */
+const GREM=(c,i)=>`<svg viewBox="0 0 60 60" aria-hidden="true" style="--dl:-${(i*0.37)%1.6}s"><path d="M22 14l-3-9 7 6M38 14l4-8-1 9" fill="${c}" stroke="#1e1c1a" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 38c0-16 10-26 22-26s22 10 22 26c0 10-9 16-22 16S8 48 8 38z" fill="${c}" stroke="#1e1c1a" stroke-width="2.5"/><circle cx="22" cy="31" r="6" fill="#fff" stroke="#1e1c1a" stroke-width="2"/><circle cx="39" cy="32" r="4" fill="#fff" stroke="#1e1c1a" stroke-width="2"/><circle cx="23" cy="32" r="2.2" fill="#1e1c1a"/><circle cx="38" cy="33" r="1.6" fill="#1e1c1a"/><path d="M17 42h26l-3 5H20z" fill="#fff" stroke="#1e1c1a" stroke-width="2" stroke-linejoin="round"/><path d="M21 42l2 4 2-4 2 4 2-4 2 4 2-4 2 4 2-4" fill="none" stroke="#1e1c1a" stroke-width="1.2"/><path d="M8 40l-5 4M52 40l5 4" stroke="#1e1c1a" stroke-width="2.4" stroke-linecap="round"/></svg>`
+/* lines are h{row}{col} across and v{row}{col} down. A box knows its four sides */
+const sides=b=>{const r=Math.floor(b/N),c=b%N;return ['h'+r+'-'+c,'h'+(r+1)+'-'+c,'v'+r+'-'+c,'v'+r+'-'+(c+1)]}
+const boxesOf=id=>{const r=+id.slice(1).split('-')[0],c=+id.split('-')[1],o=[];if(id[0]==='h'){if(r>0)o.push((r-1)*N+c);if(r<N)o.push(r*N+c)}else{if(c>0)o.push(r*N+c-1);if(c<N)o.push(r*N+c)}return o}
+const pl=T=>(T.st.p&&T.st.p.length===2?T.st.p:T.seats.slice(0,2).map(x=>x.s))
+const won=T=>{const b=T.st.B||{},n=[0,0];for(const k in b)n[b[k]]++;return n}
+const clock=T=>{const m=Math.round(60*((T.st.L||[]).length/ALL));return m>=60?'12:00':'11:'+String(m).padStart(2,'0')}
+let fresh=[]
+const T=RDTable({id:'multiply',film:'Gremlins',title:'Multiply',min:2,oneMin:2,
+ how:'Dots and boxes for two. Take turns drawing a line. Close a box and a gremlin moves in, and you go again. Most gremlins when the grid is full picks the film.',
+ eg:["You draw the fourth side of a box. A red gremlin moves in and you draw again.", "Your line only makes three sides? Now Bex can close it. Careful."],
+ invite:'it is a game of dots and boxes. With gremlins. Before midnight.',
+ over:T=>Object.keys(T.st.B||{}).length===N*N,
+ begin(st,T){const h=T.here?T.here():T.seats;st.p=h.slice(0,2).map(x=>x.s);st.L=[];st.B={};st.t=0},
+ draw(T){
+  const st=T.st,p=pl(T),L=st.L||[],B=st.B||{},n=won(T)
+  if(Object.keys(B).length===N*N)return end(T)
+  const turn=p[st.t||0],mine=T.mode==='one'||turn===T.me,watching=T.mode==='many'&&!p.includes(T.me)
+  const nm=s=>T.esc(T.name(s))
+  let g=''
+  for(let r=0;r<=2*N;r++)for(let c=0;c<=2*N;c++){
+   if(r%2===0&&c%2===0)g+='<i class="d"></i>'
+   else if(r%2===0){const id='h'+r/2+'-'+(c-1)/2,on=L.includes(id);g+=`<button type="button" class="ln h${on?' on':''}${st.last===id?' last':''}" data-do="ln:${id}" aria-label="Line across, row ${r/2+1}, gap ${(c+1)/2}${on?', drawn':''}" ${on||!mine?'disabled':''}></button>`}
+   else if(c%2===0){const id='v'+(r-1)/2+'-'+c/2,on=L.includes(id);g+=`<button type="button" class="ln v${on?' on':''}${st.last===id?' last':''}" data-do="ln:${id}" aria-label="Line down, row ${(r+1)/2}, column ${c/2+1}${on?', drawn':''}" ${on||!mine?'disabled':''}></button>`}
+   else{const b=((r-1)/2)*N+(c-1)/2,o=B[b];g+=`<div class="bx${o!=null&&fresh.includes(b)?' new':''}" ${o!=null?`role="img" aria-label="${nm(p[o])}'s gremlin"`:''}>${o!=null?GREM(COL[o],b):''}</div>`}
+  }
+  fresh=[]
+  const head=watching?'Watching':mine?(T.mode==='one'?nm(turn)+', your line':'Your line'):nm(turn)+' is thinking'
+  return {key:'board'+st.g,html:T.bar('Kingston Falls')+`<div class="snow" aria-hidden="true"></div><div class="pg"><h1 data-head tabindex="-1">${head}</h1><div class="who2">${p.map((s,i)=>`<div class="pl ${CK[i]}${(st.t||0)===i?' on':''}"><span>${nm(s)}</span><b>${n[i]}</b></div>`).join('<div class="clock">TIME<b>'+clock(T)+'</b></div>')}</div><div class="board" role="group" aria-label="Dots and boxes">${g}</div><p class="tip" role="status">${T.loc.say||(st.last?'Close a box and go again.':'Draw any line between two dots that sit side by side.')}</p><div class="fill"></div><div class="rules"><b>ONE</b><span>Close a box, a gremlin moves in. Go again.</span><b>TWO</b><span>Spill a drink on the phone and you start again.</span><b>THREE</b><span>Never let the grid fill after midnight.</span></div></div>`}
+ },
+ on:{
+  ln(T,id){const st=T.st,p=pl(T);if(T.mode==='many'&&p[st.t||0]!==T.me)return
+   T.loc.say='';const before=Object.keys(st.B||{}).length
+   T.set(s=>{s.L=s.L||[];s.B=s.B||{};if(s.L.includes(id))return false;s.L.push(id);s.last=id;let got=0
+    for(const b of boxesOf(id))if(s.B[b]==null&&sides(b).every(x=>s.L.includes(x))){s.B[b]=s.t||0;got++;fresh.push(b)}
+    if(!got)s.t=(s.t||0)?0:1})
+   const after=Object.keys(T.st.B||{}).length;if(T.mode==='one'&&after>before)T.tell('Gremlin. Go again.')},
+  again(T){T.again(st=>{const n=won(T);st.p=pl(T);st.L=[];st.B={};st.last='';st.t=n[0]>n[1]?1:0})}}})
+function end(T){
+ const p=pl(T),n=won(T),w=n[0]>n[1]?0:1,nm=s=>T.esc(T.name(s)),you=T.name(p[w])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Midnight')+`<div class="snow" aria-hidden="true"></div><div class="pg"><h1 data-head tabindex="-1">${nm(p[w])} ${you?'pick':'picks'} the film</h1><p class="sub">${n[w]} gremlins to ${n[1-w]}. Somebody fed them after midnight.</p><ul class="res">${[w,1-w].map(i=>`<li>${nm(p[i])}<b>${n[i]}</b><span>${i===w?'Most gremlins':'Feeds them'}</span></li>`).join('')}</ul><div class="cnt" aria-hidden="true">${Array.from({length:n[w]},(_,i)=>GREM(COL[w],i)).join('')}</div><p class="sum">${nm(p[1-w])} ${T.name(p[1-w])==='You'?'feed':'feeds'} the gremlins. Before midnight, please.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new grid is up. Get in':'New grid'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

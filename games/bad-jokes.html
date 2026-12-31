@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Bad Jokes • Reel Dinner</title><meta name="theme-color" content="#1b1426">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/limelight-b567295604.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1b1426;--ink:#f1ead8;--body:'Barlow Condensed',sans-serif;--ring:#7be36b;--grain:.09;--exitR:2px;--line:#4a3b5e;--headFont:400 38px/1.05 Limelight,serif;--ac:#6b3fa0;--mainR:2px;--mainFont:400 21px/1.1 Limelight,serif;--numFont:400 32px/1 Limelight,serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60% 40% at 50% 0,#6b3fa055,transparent 70%),linear-gradient(transparent 70%,#0a0710)}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(32px,10vw,42px)/1.04 Limelight,serif;color:#7be36b}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#c9a7ff;text-transform:uppercase}
+.sub{font-size:19px;line-height:1.3;padding:6px 0 12px;font-weight:500}
+.cue{background:#f1ead8;color:#1b1426;padding:18px 16px;margin:6px 0 12px;border-left:10px solid #6b3fa0}
+.cue p{font:700 clamp(24px,7.4vw,30px)/1.2 'Barlow Condensed',sans-serif}
+.cue .pl{font-weight:500;padding-top:10px;margin-top:10px;border-top:2px dashed #b9ad94}
+.cue button{margin-top:12px;min-height:48px;width:100%;border:2px dashed #1b1426;background:transparent;font:700 18px 'Barlow Condensed',sans-serif}
+.res3{display:grid;gap:10px}
+.res3 button{min-height:62px;border:2px solid #4a3b5e;background:#251c33;text-align:left;padding:8px 14px;font:700 21px/1.15 'Barlow Condensed',sans-serif;color:#f1ead8;display:flex;justify-content:space-between;align-items:center}
+.res3 button b{font:400 26px Limelight,serif;color:#7be36b}
+.res3 .lol{border-color:#7be36b}
+.face{margin:auto;text-align:center;padding:20px 0}
+.face svg{width:140px;height:140px}
+.face p{font:400 22px/1.2 Limelight,serif;color:#c9a7ff;padding-top:12px}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sc span b{color:#7be36b}
+.verdict{font:400 clamp(28px,8.6vw,36px)/1.1 Limelight,serif;color:#f1ead8;padding:6px 0}
+.sum{font-size:18px;font-weight:500;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const JK=[['Why did the bat miss the train?','It spent too long hanging around.'],['Why did the tomato blush?','It saw the salad dressing.'],['What do you call cheese that is not yours?','Nacho cheese.'],["Why don't eggs tell jokes?",'They would crack each other up.'],['What did the grape do when it got stepped on?','Let out a little wine.'],['Why are skeletons so calm?','Nothing gets under their skin.'],['What do you call a sleeping bull?','A bulldozer.'],['Why did the biscuit go to the doctor?','It was feeling crummy.'],
+ ["Why don't scientists trust atoms?",'They make up everything.'],['What do you call a fish with no eyes?','A fsh.'],['What did the ocean say to the beach?','Nothing. It just waved.'],['Why did the bicycle fall over?','It was two tired.'],['What do you call a belt made of watches?','A waist of time.'],["Why couldn't the pony sing?",'It was a little hoarse.'],['What do you call a dinosaur having a nap?','A dino-snore.'],['Why did the golfer pack two pairs of trousers?','In case he got a hole in one.']]
+const R=16,GOAL=5,ppl=T=>T.seats.map(x=>x.s),teller=(T,r)=>ppl(T)[(r-1)%ppl(T).length],mark=(T,r)=>ppl(T)[r%ppl(T).length]
+const deck=g=>{const a=JK.map((_,i)=>i);let x=g*6151+9;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const jk=(T,r)=>JK[deck(T.st.g||1)[r-1]]
+function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){const v=T.got(r,teller(T,r));if(v)p[teller(T,r)]+=v}return p}
+const top=T=>{const p=pts(T,Math.min(T.open,R));return Math.max(...Object.values(p))}
+const STONE='<svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="#f1ead8"/><circle cx="48" cy="58" r="7" fill="#1b1426"/><circle cx="92" cy="58" r="7" fill="#1b1426"/><path d="M42 96h56" stroke="#1b1426" stroke-width="7" stroke-linecap="round"/><path d="M36 42l20 4M104 42l-20 4" stroke="#1b1426" stroke-width="5" stroke-linecap="round"/></svg>'
+const T=RDTable({id:'bad-jokes',film:'Batman',title:'Bad Jokes',min:2,oneMin:2,rounds:R,
+ needs:(T,r)=>[teller(T,r)],over:T=>top(T)>=GOAL,
+ how:'Take turns reading a terrible joke to the person next to you, face perfectly straight. If they smile, even a little, you score one. If they laugh out loud, two. First to five picks the film.',
+ eg:["You read: Why did the bicycle fall over? It was two tired. Dan smirks. One point.", "Dan snorts out loud? Two points. Dan stays stone faced? Nothing."],
+ invite:'I have some terrible jokes. Keep a straight face if you can.',
+ draw(T){
+  const r=T.at;if(r>R||top(T)>=GOAL&&T.open<r)return end(T)
+  if(T.open>=r)return shown(T,r)
+  const a=teller(T,r),b=mark(T,r),j=jk(T,r),nm=s=>T.esc(T.name(s)),p=pts(T,r-1),who='Joke '+r
+  const sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} <b>${p[s]}</b></span>`).join('')}<span>first to ${GOAL}</span></div>`
+  if(T.mode==='many'&&a!==T.me)return {key:'face'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(a)} has a joke for ${b===T.me?'you':nm(b)}</p><h1 data-head tabindex="-1">${b===T.me?'Keep a straight face':'Watch their face'}</h1><div class="face">${STONE}<p>${b===T.me?'Not a twitch. Not a dimple.':'Any smile counts.'}</p></div><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{d:T.gone(r)}}
+  const c=T.cover(a,'You tell the next one to '+nm(b)+'. Keep it hidden.');if(c)return c
+  const pk=T.loc.pk
+  return {key:'tell'+r+(pk?'p':''),html:T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' tells '+nm(b):'Tell it to '+nm(b)}</p><h1 data-head tabindex="-1">Deadpan delivery</h1><div class="cue"><p>${T.esc(j[0])}</p>${pk?`<p class="pl">${T.esc(j[1])}</p>`:'<button type="button" data-do="pk">Show the punchline</button>'}</div>${pk?`<div class="res3"><button type="button" class="lol" data-do="go:2">They laughed out loud<b>+2</b></button><button type="button" data-do="go:1">They smiled, even a little<b>+1</b></button><button type="button" data-do="go:0">Stone face<b>0</b></button></div>`:''}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{pk(T){T.loc.pk=1;T.paint()},go(T,v){T.loc={};T.play([[T.at,+v]],teller(T,T.at))},again(T){T.again()}}})
+function shown(T,r){
+ const v=T.got(r,teller(T,r)),a=teller(T,r),b=mark(T,r),j=jk(T,r),nm=s=>T.esc(T.name(s)),p=pts(T,r),won=Math.max(...Object.values(p))>=GOAL
+ return {key:'show'+r,html:T.bar('Joke '+r)+`<div class="pg"><p class="tag">${T.esc(j[0])}</p><p class="verdict">${T.esc(j[1])}</p><h1 data-head tabindex="-1">${v===2?nm(b)+' cracked up':v===1?nm(b)+' smiled':nm(b)+' held it'}</h1><p class="sub">${v?(v===2?'Two':'One')+' to '+nm(a)+'.':'Not a flicker. No points.'}</p><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} <b>${p[s]}</b></span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${won||r===R?'Who wins?':'Next joke'}</button></div>`}
+}
+function end(T){
+ const p=pts(T,Math.min(T.open,R)),o=ppl(T).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Last laugh')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${you?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Keeping a straight face is harder than it looks. Now rate dinner, one to five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'More jokes are coming. Get in':'More bad jokes'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Contraband • Reel Dinner</title><meta name="theme-color" content="#2b2a26">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/special-elite-f6a504bc19.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#2b2a26;--ink:#ece6d6;--body:'Barlow Condensed',sans-serif;--ring:#d9a441;--grain:.1;--exitR:2px;--line:#45433c;--headFont:400 30px/1.05 'Special Elite',monospace;--ac:#d9a441;--acInk:#1f1806;--mainR:2px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Special Elite',monospace}
+.bars{height:16px;background:repeating-linear-gradient(90deg,#55524a 0 5px,transparent 5px 26px)}
+h1{font:400 clamp(25px,8vw,32px)/1.08 'Special Elite',monospace;color:#d9a441}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a8a090}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.clk{font:400 40px/1 'Special Elite',monospace;text-align:center;padding:4px 0}
+.gd{display:grid;gap:6px}
+.gd button,.gd div{min-height:50px;border:1px solid #6b665a;border-radius:2px;background:#35332e;color:inherit;font:500 18px 'Barlow Condensed',sans-serif;padding:6px 10px;text-align:left;display:flex;justify-content:space-between;align-items:center}
+.gd button[aria-pressed=true]{border-color:#d9a441;background:#4a4232}
+.gd b{font:400 20px 'Special Elite',monospace;color:#d9a441}
+.off{border:2px dashed #d9a441;padding:12px;margin:8px 0;font-size:18px;line-height:1.35}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.two button{min-height:58px;border:2px solid #ece6d6;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif;border-radius:2px}.two .y{background:#d9a441;color:#1f1806;border-color:#d9a441}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const GD=['A rock hammer','A poster of a film star','A harmonica','Three cold beers','A Mozart record','A library book','A postcard from Mexico','A checkers set']
+const VAL=[[2,5,1,4,2,3,1,6],[6,2,4,1,5,1,3,2]],HOLD=[[0,2,4,6],[1,3,5,7]],SEC=300000,BONUS=5
+const two=T=>T.seats.map(x=>x.s).slice(0,2),idx=(T,s)=>two(T).indexOf(s),nn=v=>isNaN(+v)?v:+v
+const own=T=>{const o={};HOLD.forEach((h,k)=>h.forEach(g=>o[g]=two(T)[k]));return Object.assign(o,T.st.own||{})}
+const mine=(T,s)=>{const o=own(T);return GD.map((_,g)=>g).filter(g=>o[g]===s)}
+const worth=(T,s)=>{const k=idx(T,s),m=mine(T,s);return m.reduce((a,g)=>a+VAL[k][g],0)+(m.includes(0)&&m.includes(1)?BONUS:0)}
+const T=RDTable({id:'contraband',film:'The Shawshank Redemption',title:'Contraband',min:2,oneMin:2,pace:()=>1000,over:T=>!!T.st.end,
+ begin(st,T){st.ph=0;st.own={};st.of=null},
+ how:'A trading game for two. You each start with four goods. What each one is worth to you is on your phone, and only your phone. Offer a swap, one for one. Both of you have to say yes. Five minutes. Hold the rock hammer and the poster at the end for five more. Never show your values.',
+ eg:["Your harmonica is worth 1 to you. You offer it for their checkers set, worth 6 to you. They say yes.", "They wanted the harmonica more than you know. That is the game."],
+ invite:'four goods each, secret values, five minutes to trade. Never show your card.',
+ draw(T){
+  const st=T.st,[a,b]=two(T),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',bars='<div class="bars" aria-hidden="true"></div>'
+  if(st.end)return end(T)
+  if(!st.ph)return {key:'r',html:bars+T.bar('The yard')+`<div class="pg"><p class="tag">${nm(a)} and ${nm(b)} trade</p><h1 data-head tabindex="-1">Five minutes in the yard</h1><p class="sub">Each of you gets four goods and secret values. Trade one for one. Talk, plead, bluff.${T.seats.length>2?' Everyone else watches the yard.':''}</p><div class="fill"></div><button type="button" class="main" data-do="go">Start the five minutes</button></div>`}
+  const me=one?(T.held===a||T.held===b?T.held:null):T.me,inG=idx(T,me)>=0,o=own(T),of=st.of
+  if(one&&!me)return {key:'cv'+(of?'o':'n')+JSON.stringify(st.own),html:bars+T.bar('The yard')+`<div class="pg"><p class="clk" data-clock>5:00</p><h1 data-head tabindex="-1">${of?'Pass it to '+nm(of.to):'Who is making an offer?'}</h1><p class="sub">The phone only shows values to whoever holds it.</p><div class="two">${(of?[of.to]:[a,b]).map(s=>`<button type="button" class="y" data-do="hold:${s}">I'm ${nm(s)}</button>`).join('')}</div><div class="fill"></div><button type="button" class="u" data-do="done">We are done trading</button></div>`}
+  if(!inG)return {key:'w'+JSON.stringify(st.own)+(of?1:0),html:bars+T.bar('The yard')+`<div class="pg"><p class="clk" data-clock>5:00</p><h1 data-head tabindex="-1">Watching the yard</h1><p class="sub">${nm(a)} and ${nm(b)} are trading. ${of?'An offer is on the table.':''}</p></div>`}
+  const k=idx(T,me),them=two(T)[1-k],L=T.loc.k===JSON.stringify(st.own)?T.loc:(T.loc={k:JSON.stringify(st.own)}),hide=()=>{if(one)T.held=0}
+  const myG=mine(T,me),thG=mine(T,them)
+  if(of&&of.to===me)return {key:'of'+me+JSON.stringify(of),html:bars+T.bar('The yard')+`<div class="pg"><p class="clk" data-clock>5:00</p><p class="tag">An offer from ${nm(of.from)}</p><h1 data-head tabindex="-1">Swap?</h1><div class="off">You give: <b>${GD[of.get]}</b>, worth ${VAL[k][of.get]} to you.<br>You get: <b>${GD[of.give]}</b>, worth ${VAL[k][of.give]} to you.</div><div class="two"><button type="button" class="y" data-do="ans:1">Shake on it</button><button type="button" data-do="ans:0">No deal</button></div><p class="sub">Your total now: ${worth(T,me)}.</p></div>`}
+  if(of&&of.from===me)return {key:'ow'+me,html:bars+T.bar('The yard')+`<div class="pg"><p class="clk" data-clock>5:00</p><h1 data-head tabindex="-1">Offer made</h1><div class="off">${GD[of.give]} for ${GD[of.get]}.</div><p class="sub">${one?'Pass the phone to '+nm(them)+'.':'Waiting for '+nm(them)+'.'}</p>${one?'<button type="button" class="main" data-do="hold:0">Pass it over</button>':''}<button type="button" class="u" data-do="pull">Take the offer back</button></div>`}
+  return {key:'t'+me+'-'+L.k+'-'+L.g+'-'+L.w,html:bars+T.bar('The yard')+`<div class="pg"><p class="clk" data-clock>5:00</p><p class="tag">${nm(me)}, your goods. Total ${worth(T,me)}</p><div class="gd">${myG.map(g=>`<button type="button" data-do="g:${g}" aria-pressed="${L.g===g}">${GD[g]}<b>${VAL[k][g]}</b></button>`).join('')}</div><p class="tag" style="padding-top:12px">${nm(them)} has</p><div class="gd">${thG.map(g=>`<button type="button" data-do="w:${g}" aria-pressed="${L.w===g}">${GD[g]}<b>${VAL[k][g]}</b></button>`).join('')}</div><p class="sub">Numbers are what each one is worth to you. Hammer and poster together at the end: five more.</p><button type="button" class="main" data-do="offer" ${L.g!=null&&L.w!=null?'':'disabled'}>${L.g!=null&&L.w!=null?'Offer the swap':'Pick one to give and one to get'}</button>${one?'<button type="button" class="u" data-do="hold:0">Hide my values</button>':''}<button type="button" class="u" data-do="done">We are done trading</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{go(T){const now=Math.round(T.now());T.set(s=>{if(s.ph)return false;s.ph=1;s.dl=now+SEC;s.own={};s.of=null})},
+  g(T,g){T.loc.g=+g;T.paint()},w(T,g){T.loc.w=+g;T.paint()},
+  offer(T){const me=T.mode==='one'?T.held:T.me,L=T.loc,them=two(T)[1-idx(T,me)];if(L.g==null||L.w==null)return;T.set(s=>{if(s.of||s.end)return false;s.of={from:me,to:them,give:L.g,get:L.w}});T.loc={}},
+  pull(T){T.set(s=>{if(!s.of)return false;s.of=null})},
+  ans(T,v){const of=T.st.of;if(!of)return;T.set(s=>{if(!s.of||s.end)return false;if(+v){const o=Object.assign(own({...T,st:s}),{});o[of.give]=of.to;o[of.get]=of.from;s.own=o}s.of=null});T.tell(+v?'Done. Shake on it':'No deal');if(T.mode==='one')T.held=0},
+  done(T){T.set(s=>{if(s.end)return false;s.end=1})},
+  again(T){T.loc={};T.again(st=>{st.ph=0;st.own={};st.of=null;st.end=0})}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||!T.st.ph||T.st.end)return;const left=T.st.dl-T.now(),s=Math.max(0,Math.ceil(left/1000));el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+ if(left<-300){T.set(x=>{if(x.end)return false;x.end=1});return}clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),250)}
+function end(T){const [a,b]=two(T),o=[a,b].sort((x,y)=>worth(T,y)-worth(T,x)),w=o.filter(s=>worth(T,s)===worth(T,o[0])),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="bars" aria-hidden="true"></div>'+T.bar('Lights out')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${worth(T,s)}</b><span>${mine(T,s).includes(0)&&mine(T,s).includes(1)?'got out: hammer and poster':'points'}</span></li>`).join('')}</ul><p class="sum">Now rate the mess hall out of five rock hammers.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Back in the yard. Get in':'Trade again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

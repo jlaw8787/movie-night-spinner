@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>The Helicopter List • Reel Dinner</title><meta name="theme-color" content="#f1ebd9">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Anton';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/anton-b9beea0804.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#f1ebd9;--ink:#1d2219;--body:'Barlow Condensed',sans-serif;--ring:#c6371e;--grain:.08;--exitR:4px;--line:#d6ccb2;--headFont:400 38px/1 'Anton',sans-serif;--ac:#c6371e;--mainR:4px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Anton',sans-serif}
+body[data-k=dim]{--bg:#14261b;--ink:#d9e2cf;--line:#2c4434}
+.leaf{height:16px;background:linear-gradient(135deg,#2f6b3a 25%,transparent 25%) 0 0/16px 16px,linear-gradient(225deg,#2f6b3a 25%,transparent 25%) 0 0/16px 16px,#f0b323}
+h1{font:400 clamp(32px,10vw,42px)/1 'Anton',sans-serif;color:#c6371e;letter-spacing:.5px}
+body[data-k=dim] h1{color:#f0b323}
+.sub{font-size:17px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.ls{list-style:none;margin:0;padding:0}
+.ls li{display:grid;grid-template-columns:1fr;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ls .n{font:700 20px/1.1 'Barlow Condensed',sans-serif}.ls .n small{font-weight:500;font-size:16px;opacity:.75;padding-left:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button,.two span{min-height:46px;border:2px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:700 17px 'Barlow Condensed',sans-serif;display:flex;align-items:center;justify-content:center;letter-spacing:1px}
+.two button[aria-pressed=true]{background:#1d2219;color:#f0b323;border-color:#1d2219}
+.two span{opacity:.4;border-style:dashed}.two span.me{opacity:1;border-style:solid}.two span.ok{opacity:1;background:#2f6b3a;border-color:#2f6b3a;color:#fff}.two span.no{opacity:1;background:#c6371e;border-color:#c6371e;color:#fff}
+.seen{min-height:44px;border:2px solid currentColor;border-radius:4px;background:transparent;color:inherit;font:700 16px 'Barlow Condensed',sans-serif}
+.seen[aria-pressed=true]{background:#f0b323;color:#1d2219;border-color:#f0b323}
+.say{font-size:17px;min-height:40px;padding:2px 0 8px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,WHO=[['Alan Grant','digs'],['Ellie Sattler','plants'],['Ian Malcolm','chaos'],['Donald Gennaro','the lawyer'],['Lex','computers'],['Tim','has read the book'],['Robert Muldoon','gamekeeper'],['Ray Arnold','runs the control room'],['Dennis Nedry','in a hurry'],['John Hammond','paid for it all']]
+const OPT=['Helicopter','Lunch'],ANS=[0,0,0,1,0,0,1,1,1,0]
+const picks=(T,s)=>(T.got(1,s)||{}).b,right=(b,h)=>b?h.filter(i=>b[i]===ANS[i]).length:0
+const T=RDTable({id:'helicopter-list',film:'Jurassic Park',title:'The Helicopter List',min:1,show:true,pace:()=>4000,
+ how:'Ten people on the island. Before the film, decide who makes the helicopter and who ends up as somebody else\'s lunch. Locked when you press play. Tap each person as their fate is sealed. A point for each one you called. Best ranger picks the next film.',
+ eg:["You put the lawyer down for lunch. You were right. One point.", "You put Ray Arnold on the helicopter. Ray does not make the helicopter. No point."],
+ invite:'ten people, one helicopter. Call who gets home before the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1),lf='<div class="leaf" aria-hidden="true"></div>'
+  if(a){const c=T.cover(a,'Make your ten calls. Then pass it on.');if(c)return c
+   const b=T.loc.b||(T.loc.b=Array(10).fill(null)),left=b.filter(x=>x==null).length
+   return {key:'c'+T.st.g+'-'+a,html:lf+T.bar('Before the film')+`<div class="pg"><h1 data-head tabindex="-1">Who gets home?</h1><p class="sub">Helicopter or lunch, for all ten. Locked once you press the button.</p><ul class="ls">${WHO.map(([n,d],i)=>`<li><span class="n">${n}<small>${d}</small></span><div class="two">${OPT.map((o,k)=>`<button type="button" data-do="b:${i}-${k}" aria-pressed="${b[i]===k}" aria-label="${n}: ${o}">${o}</button>`).join('')}</div></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to call':'Lock my list'}</button></div>`}}
+  const me=T.mode==='many'?picks(T,T.me):null,h=T.st.h||[]
+  return {key:'w'+T.st.g,tone:'dim',html:lf+T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${me?right(me,h)+' called right':h.length+' of 10 settled'}</h1><p class="say" role="status">${T.loc.say||'Tap a name once their fate is sealed. Any phone can.'}</p><ul class="ls">${WHO.map(([n,d],i)=>`<li><span class="n">${n}<small>${d}</small></span>${h.includes(i)?`<div class="two">${OPT.map((o,k)=>`<span class="${k===ANS[i]?(me?(me[i]===k?'ok':'no'):'ok'):me&&me[i]===k?'me':''}">${o}</span>`).join('')}</div>`:me?`<div class="two">${OPT.map((o,k)=>`<span class="${me[i]===k?'me':''}">${o}</span>`).join('')}</div>`:''}<button type="button" class="seen" data-do="h:${i}" aria-pressed="${h.includes(i)}">${h.includes(i)?'Settled. Tap to undo':'Fate sealed'}</button></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div>${F.credits(T,'Helicopter has gone. Count the calls?')}</div>`}
+ },
+ on:{...F.on,b(T,x){const [i,v]=x.split('-').map(Number);T.loc.b[i]=v;T.paint()},lock(T){const b=T.loc.b;if(!b||b.some(x=>x==null))return;T.loc={};T.play([[1,{b}]],T.actor(1))},
+  h(T,i){i=+i;const on=!(T.st.h||[]).includes(i);T.loc.say=on?WHO[i][0]+(ANS[i]?' is lunch.':' makes the helicopter.'):'Taken back.';T.set(st=>{const h=st.h=st.h||[];const k=h.indexOf(i);if(k<0)h.push(i);else h.splice(k,1)})}}})
+function end(T){const a=F.seats(T,1).filter(s=>picks(T,s)),all=WHO.map((_,i)=>i),p={};for(const s of a)p[s]=right(picks(T,s),all);a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[]
+ return {key:'end'+T.st.g,html:'<div class="leaf" aria-hidden="true"></div>'+T.bar('Wheels up')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'No lists made':a.length<2?p[a[0]]+' of 10':F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>right</span></li>`).join('')}</ul><p class="sum">Lunch: Gennaro, Nedry, Arnold and Muldoon. Everyone else gets a lift home. ${lo.length&&lo.length<a.length?F.does(T,lo,'carry','carries')+' the plates past the kitchen.':''} Now score dinner out of five.</p>${F.foot(T,'Call them again')}</div>`}}
+</script></body></html>

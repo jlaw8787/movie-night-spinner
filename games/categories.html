@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Categories • Reel Dinner</title><meta name="theme-color" content="#101014">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bungee-5ec5c9e8c0.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#101014;--ink:#f2f2f2;--body:'Barlow Condensed',sans-serif;--ring:#ff3b3b;--grain:.08;--exitR:6px;--line:#26262e;--headFont:400 30px/1.05 'Bungee',sans-serif;--ac:#ff3b3b;--acInk:#fff;--mainR:6px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Bungee',sans-serif}
+.amp{height:16px;background:repeating-linear-gradient(90deg,#1c1c22 0 6px,#2a2a33 6px 8px);border-bottom:3px solid #ff3b3b}
+h1{font:400 clamp(26px,8.4vw,33px)/1.05 'Bungee',sans-serif}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7fb2ff}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.let{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 8px}
+.let b{width:84px;height:84px;border-radius:10px;background:#ff3b3b;color:#fff;font:400 54px/84px 'Bungee',sans-serif;text-align:center}
+.clk{font:400 34px 'Bungee',sans-serif;color:#7fb2ff}.clk.lo{color:#ff3b3b}
+label.c{display:block;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#b9b9c4;padding-top:8px}
+.in{width:100%;font:500 19px 'Barlow Condensed',sans-serif;padding:10px;border:2px solid #3a3a46;border-radius:6px;background:#1b1b22;color:inherit;margin:4px 0}
+.cat{padding:8px 0;border-bottom:1px solid #26262e}.cat p{font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;color:#b9b9c4;padding-bottom:4px}
+.cat div{display:flex;justify-content:space-between;font-size:18px;padding:2px 0}.cat s{opacity:.5}.cat em{font-style:normal;color:#ff3b3b;font-weight:700}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const CATS=['A band','A snack','Something in a basement','A car','A word for excellent','Something on TV'],LS='BCSMPD',RN=3,SEC=120
+const ppl=T=>T.seats.map(x=>x.s),letter=(T,r)=>LS[((T.st.g||1)*2+r)%LS.length],cats=r=>[0,1,2,3].map(i=>CATS[(i+r*2)%CATS.length])
+const norm=v=>String(v||'').toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/^(the|a|an) /,'').replace(/ +/g,' ').trim()
+const score=(T,r)=>{const L=letter(T,r).toLowerCase(),who=ppl(T).filter(s=>T.got(r,s)),p={},mk={};for(const s of who){p[s]=0;mk[s]=[]}
+ for(let c=0;c<4;c++)for(const s of who){const v=norm(T.got(r,s)[c]),ok=v&&v[0]===L,dup=ok&&who.some(o=>o!==s&&norm(T.got(r,o)[c])===v);mk[s][c]=!v?'':!ok?'bad':dup?'dup':'ok';if(mk[s][c]==='ok')p[s]++}return {p,mk}}
+const tot=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;const x=score(T,r).p;for(const s in x)p[nn(s)]+=x[s]}return p},nn=v=>isNaN(+v)?v:+v
+const T=RDTable({id:'categories',film:"Wayne's World",title:'Categories',min:1,oneMin:2,rounds:RN,
+ how:'One letter, four categories, two minutes. Everyone writes an answer for each that starts with the letter, in private. Then the phones compare. If two of you wrote the same thing, it cancels out and nobody scores it. Three letters. Most points picks the film.',
+ eg:["The letter is B. A band: you write Blondie. Dan writes Blondie too. Cancelled.", "A snack: you write biltong. Nobody else did. One point."],
+ invite:'one letter, four categories, two minutes. Party on.',
+ draw(T){
+  const r=T.at,nm=s=>T.esc(T.name(s,false)),amp='<div class="amp" aria-hidden="true"></div>';if(r>RN)return end(T)
+  const L=letter(T,r),cs=cats(r),bar=T.bar('Letter '+r+' of '+RN),p=tot(T,r-1),sc=ppl(T).length>1?`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`:''
+  if(T.open>=r){const {p:q,mk}=score(T,r),who=ppl(T).filter(s=>T.got(r,s))
+   return {key:'s'+r,html:amp+bar+`<div class="pg"><div class="let"><h1 data-head tabindex="-1">How it went</h1><b>${L}</b></div>${cs.map((c,i)=>`<div class="cat"><p>${c}</p>${who.map(s=>{const v=T.esc(T.got(r,s)[i]||''),m=mk[s][i];return `<div><span>${nm(s)}</span>${!v?'<s>nothing</s>':m==='ok'?'<span>'+v+' <em>+1</em></span>':m==='dup'?'<s>'+v+', same</s>':'<s>'+v+', wrong letter</s>'}</div>`}).join('')}</div>`).join('')}<div class="sc">${who.map(s=>`<span>${nm(s)} +${q[s]}</span>`).join('')}</div><div class="fill"></div><button type="button" class="main" data-do="next">${r>=RN?'See who picks':'Next letter'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:amp+bar+`<div class="pg"><h1 data-head tabindex="-1">Yours are in</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,'Two minutes, four answers. Nobody else looks.');if(cv)return cv
+  const K=r+'-'+a;if(T.loc.k!==K)T.loc={k:K,t0:T.now()}
+  return {key:'p'+K,html:amp+bar+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+', in private':'In private'}</p><div class="let"><h1 data-head tabindex="-1">Starts with</h1><b>${L}</b></div><p class="clk" data-clock aria-live="off">2:00</p>${cs.map((c,i)=>`<label class="c" for="a${i}">${c}</label><input class="in" id="a${i}" data-a="${i}" maxlength="40" autocomplete="off" autocapitalize="words">`).join('')}<div style="height:12px"></div><button type="button" class="main" data-do="send">Pencils down</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{send(T){send(T)},again(T){T.loc={};T.again()}}})
+function send(T){const r=T.at,a=T.actor(r);if(!a||T.loc.sent===T.loc.k)return;T.loc.sent=T.loc.k;const v=[0,1,2,3].map(i=>{const e=document.querySelector('[data-a="'+i+'"]');return e?e.value.trim().slice(0,40):''});T.play([[r,v]],a)}
+function tick(T){const el=document.querySelector('[data-clock]');clearTimeout(window.TK);if(!el||!T.loc.t0)return;const left=SEC*1000-(T.now()-T.loc.t0),s=Math.max(0,Math.ceil(left/1000));el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('lo',s<=15);if(left<=0){T.tell('Time. Pencils down');send(T);return}window.TK=setTimeout(()=>tick(T),250)}
+function end(T){const p=tot(T,RN),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="amp" aria-hidden="true"></div>'+T.bar('Game over')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?p[o[0]]+' points':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Now rate dinner, out of ten. Be honest.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New letters. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

@@ -1,8 +1,8 @@
 /* Candy bar stage (cinematic upgrade, step 7).
    A dark stage like the landing: a giant CANDY behind a floating popcorn box, an outline BAR over the top,
    tonight's snacks floating either side, all lit in tonight's film colour.
-   Spin a film hands off to the wheel; Browse the counter opens the whole counter in place.
-   Everything under it (price board, combos, glass case, tray, counter) is drawn by renderSnacks() in app.js. */
+   Popcorn Lab opens the lab (popcorn.html); See the recipes scrolls to them.
+   Everything under it (the Snack Lab) is drawn by snack-lab.js. */
 (function(){
   "use strict";
   const doc=document,$=id=>doc.getElementById(id);
@@ -21,20 +21,11 @@
       <div class="kb-big line" aria-hidden="true">BAR</div>
       <div class="kb-fade" aria-hidden="true"></div>
       <div class="kb-copy"><p class="kb-kick" id="kbKick"></p><h2 class="kb-h" id="kbH">The candy bar</h2><p class="kb-line" id="kbLine"></p>
-        <div class="kb-actions"><button type="button" class="cine-btn gold" id="kbSpin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Spin a film</button><button type="button" class="cine-btn ghost" id="kbBrowse">Browse the counter</button></div></div>`;
+        <div class="kb-actions"><a class="cine-btn gold" href="popcorn.html" style="text-decoration:none">Popcorn Lab</a><button type="button" class="cine-btn ghost" id="kbBrowse">See the recipes</button></div></div>`;
     view.insertBefore(st,view.firstChild);
     view.classList.add("kb-on");
 
-    $("kbSpin").onclick=()=>{
-      if(typeof goView==="function")goView("wheel");
-      setTimeout(()=>{const b=$("spin");if(b&&!b.disabled)b.click()},RM?60:700);
-    };
-    $("kbBrowse").onclick=()=>{
-      const more=sc.querySelector("[data-sc-all]");
-      if(more&&more.getAttribute("aria-expanded")!=="true")more.click();
-      setTimeout(()=>{const t=$("scAll")||sc;if(typeof toEl==="function")toEl(t);else t.scrollIntoView({behavior:RM?"auto":"smooth"});
-        const c=t.querySelector("[data-sc-cat][aria-pressed=true]");if(c)c.focus({preventScroll:true})},40);
-    };
+    $("kbBrowse").onclick=()=>{if(typeof toEl==="function")toEl(sc);else sc.scrollIntoView({behavior:RM?"auto":"smooth"})};
 
     /* renderSnacks() redraws the counter every time the film or the tray changes, so the stage follows it */
     new MutationObserver(()=>{clearTimeout(update.t);update.t=setTimeout(update,30)}).observe(sc,{childList:true});
@@ -59,10 +50,10 @@
     $("viewCrave").style.setProperty("--kg",g);
     if(key===lastKey)return;lastKey=key;
     const T=f?esc(f.title):"";
-    $("kbKick").textContent=f?`Now showing: ${f.title}`:"Nothing showing yet";
-    $("kbH").innerHTML=f?`Snacks for <span>${T}</span>`:"Popcorn's on";
-    $("kbLine").textContent=f?`Three combos made up for the film, at ${f.year} prices. Add one and it goes on the prep sheet and shopping list.`
-      :"Choc tops, slushies and the whole counter. Spin a film and we make up three combos to match it.";
+    const n=(window.SNACKS||[]).filter(x=>x.kind==="make"&&x.img).length;
+    $("kbKick").textContent=f?`Now showing: ${f.title}`:"The snack lab";
+    $("kbH").innerHTML=f?`Snacks for <span>${T}</span>`:"Make something good";
+    $("kbLine").textContent=`117 popcorn mixes and ${n} snack recipes, from the classic choc top to a skewer named after Rita Hayworth.`;
     const [a,b]=sides(f),pic=(x,el)=>{el.innerHTML=x?`<img src="${esc(x.img)}" alt="" width="200" height="200" loading="lazy" decoding="async">`:""};
     pic(a,st.querySelector(".kb-side.a"));pic(b,st.querySelector(".kb-side.b"));
   }

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>The Dare Ladder • Reel Dinner</title><meta name="theme-color" content="#f3ead6">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/limelight-b567295604.woff2) format('woff2')}
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+:root{--bg:#f3ead6;--ink:#2a2018;--body:'DM Serif Display',serif;--ring:#b3261e;--grain:.11;--exitR:2px;--line:#b9a47e;--headFont:400 40px/1.05 Limelight,serif;--ac:#b3261e;--mainR:2px;--mainFont:600 20px/1.1 Oswald,sans-serif;--numFont:600 32px/1 Oswald,sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(#fff 1px,transparent 1.5px) 0 0/34px 34px,radial-gradient(#fff 1.2px,transparent 1.6px) 17px 13px/41px 41px;opacity:.55}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(32px,10vw,42px)/1.04 Limelight,serif;color:#b3261e}
+.lab{font:600 13px Oswald,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#2e6b3f}
+.sub{font-size:19px;line-height:1.35;padding:6px 0 12px}
+.lad{position:relative;padding:0 34px;margin:4px 0 8px;display:flex;flex-direction:column;gap:12px}
+.lad:before,.lad:after{content:'';position:absolute;top:-8px;bottom:-8px;width:14px;background:linear-gradient(90deg,#7a4f2a,#a87443 50%,#6a4222);border-radius:3px}
+.lad:before{left:8px}.lad:after{right:8px}
+.lad button{position:relative;z-index:1;min-height:62px;border:0;border-radius:3px;background:linear-gradient(#b98451,#8f5f33);color:#fff7e8;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;font:600 19px/1.1 Oswald,sans-serif;letter-spacing:1px;text-transform:uppercase;box-shadow:0 3px 0 #5a3a1c}
+.lad button b{font:600 16px Oswald,sans-serif;background:#fff7e8;color:#2a2018;border-radius:12px;padding:3px 10px;flex:none}
+.lad button:disabled{background:#d8c8a8;color:#8a7a5c;box-shadow:none;text-decoration:line-through}
+.lad button.top:not(:disabled){background:linear-gradient(#c7372c,#97201a);box-shadow:0 3px 0 #5e140f}
+.dare{background:#fffaf0;border:2px solid #2a2018;padding:18px 16px;margin:4px 0 14px;position:relative;box-shadow:4px 4px 0 #2a201822}
+.dare .lab{color:#b3261e;padding-bottom:8px}
+.dare p{font:400 clamp(25px,7.6vw,31px)/1.22 'DM Serif Display',serif}
+.two{display:grid;gap:10px}
+.two button{min-height:64px;border:2px solid #2a2018;background:#fffaf0;text-align:left;padding:8px 14px;font:600 19px/1.15 Oswald,sans-serif}
+.two button small{display:block;font:400 16px 'DM Serif Display',serif;padding-top:3px}
+.two button.ok{background:#2e6b3f;border-color:#2e6b3f;color:#fff}
+.sc{display:flex;flex-wrap:wrap;gap:4px 18px;font:600 17px Oswald,sans-serif;padding-top:12px}
+.big{font:400 clamp(30px,9vw,40px)/1.1 Limelight,serif;color:#2e6b3f;padding:6px 0}
+.rule{font-size:16px;font-style:italic;padding-top:10px}
+.stars{color:#c89a2c;font-size:30px;letter-spacing:4px}
+.sum{font-size:19px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+/* the five rungs and their dares, from the kit card. Ten dares, each used once */
+const RUNGS=[['Triple dog dare',5,['Swap seats with the host for a whole course.','Talk like a dad fighting the furnace for twenty seconds. No bad words.']],
+ ['Triple dare',4,['Accept a major award, with a thirty second speech.','Read out what you want for Christmas as if it were a school theme.']],
+ ['Double dog dare',3,['Balance a spoon on your nose for five seconds.','Hold your arms straight out like a kid in a snowsuit for one minute.']],
+ ['Double dare',2,['Wear your napkin as bunny ears until the next course.','Do your best tired department store Santa.']],
+ ['Dare',1,['Say fragile the Old Man\'s way, three times.','Eat your next bite with your eyes shut.']]]
+const R=10,ppl=T=>T.seats.map(x=>x.s),asker=(T,r)=>ppl(T)[(r-1)%ppl(T).length],target=(T,r)=>ppl(T)[r%ppl(T).length]
+const used=(T,upto)=>{const u=[];for(let r=1;r<=upto;r++){const m=T.got(r,asker(T,r));if(m)u.push(m.k*2+m.d)}return u}
+/* points: the dare's worth to whoever did it, or to the asker if they chickened out */
+function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){const m=T.got(r,asker(T,r));if(!m)continue;p[m.r?target(T,r):asker(T,r)]+=RUNGS[m.k][1]}return p}
+const T=RDTable({id:'dare-ladder',film:'A Christmas Story',title:'The Dare Ladder',min:2,oneMin:2,rounds:R,
+ needs:(T,r)=>[asker(T,r)],
+ how:'Take turns. Pick a rung and read one of its dares to the person next to you. They do it and score the points, or chicken out and you score them. Ten dares, each used once, all the way up to the triple dog dare.',
+ eg:["You pick the double dare and read: wear your napkin as bunny ears. Dan does it. Two points to Dan.", "Dan chickens out? The two points are yours."],
+ invite:'I double dog dare you to come to dinner.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  if(T.open>=r)return shown(T,r)
+  const a=asker(T,r),b=target(T,r),nm=s=>T.esc(T.name(s)),u=used(T,r-1),p=pts(T,r-1),who='Dare '+r+' of '+R
+  const sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`
+  if(T.mode==='many'&&a!==T.me)return {key:'wait'+r,html:T.bar(who)+`<div class="pg"><p class="lab">On the school steps</p><h1 data-head tabindex="-1">${b===T.me?nm(a)+' is daring you':nm(a)+' is daring '+nm(b)}</h1><p class="sub">${b===T.me?'Do it, or chicken out and hand them the points. Everyone will remember.':'Stand back. Nobody touches the flagpole.'}</p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{d:T.gone(r)}}
+  const c=T.cover(a,'You dare '+nm(b)+'. Hold it so they cannot see.');if(c)return c
+  const k=T.loc.k
+  if(k==null)return {key:'rung'+r,html:T.bar(who)+`<div class="pg"><p class="lab">${T.mode==='one'?nm(a)+' dares '+nm(b):'You dare '+nm(b)}</p><h1 data-head tabindex="-1">Pick a rung</h1><div class="lad">${RUNGS.map((g,i)=>{const free=[0,1].filter(d=>!u.includes(i*2+d)).length;return `<button type="button" class="${i?'':'top'}" data-do="rung:${i}" ${free?'':'disabled'} aria-label="${g[0]}, ${g[1]} ${g[1]>1?'points':'point'}, ${free} left">${g[0]}<b>${g[1]} ${g[1]>1?'pts':'pt'}</b></button>`}).join('')}</div><p class="rule">${u.length>=8&&[0,1].some(d=>!u.includes(d))?'The triple dog dare is still up there. Skipping it is a breach of etiquette.':'Each dare gets used once, so somebody has to climb all the way up.'}</p><div class="fill"></div>${sc}</div>`}
+  const d=[0,1].find(x=>!u.includes(k*2+x)),g=RUNGS[k]
+  return {key:'dare'+r+'-'+k,html:T.bar(who)+`<div class="pg"><p class="lab">${g[0]}, ${g[1]} ${g[1]>1?'points':'point'}</p><h1 data-head tabindex="-1">Read it to ${nm(b)}</h1><div class="dare"><p class="lab">${nm(b)}, I ${g[0].toLowerCase()} you to</p><p>${g[2][d].replace(/^./,c=>c.toLowerCase())}</p></div><div class="two"><button type="button" class="ok" data-do="res:1">${nm(b)} did it<small>${g[1]} to ${nm(b)}</small></button><button type="button" data-do="res:0">${nm(b)} chickened out<small>${g[1]} to ${T.mode==='one'?nm(a):'you'}</small></button></div><div class="fill"></div><button type="button" class="u" data-do="back">Pick another rung</button>${sc}</div>`}
+ },
+ on:{rung(T,k){T.loc.k=+k;T.paint()},back(T){T.loc.k=null;T.paint()},
+  res(T,v){const r=T.at,u=used(T,r-1),k=T.loc.k,d=[0,1].find(x=>!u.includes(k*2+x));T.loc={};T.play([[r,{k,d,r:+v}]],asker(T,r))},again(T){T.again()}}})
+function shown(T,r){
+ const m=T.got(r,asker(T,r)),a=asker(T,r),b=target(T,r),g=RUNGS[m.k],nm=s=>T.esc(T.name(s)),p=pts(T,r),win=m.r?b:a
+ return {key:'show'+r,html:T.bar('Dare '+r+' of '+R)+`<div class="pg"><p class="lab">${g[0]}</p><h1 data-head tabindex="-1">${m.r?nm(b)+(T.name(b)==='You'?' did it':' did it'):nm(b)+(T.name(b)==='You'?' chickened out':' chickened out')}</h1><p class="big">${g[1]} to ${nm(win)}</p><p class="sub">${g[2][m.d]}</p><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'Hand out the report cards':'Next dare'}</button></div>`}
+}
+function end(T){
+ const p=pts(T,R),o=ppl(T).sort((x,y)=>p[y]-p[x]),w=o.filter(s=>p[s]===p[o[0]]),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Report cards')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${you?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">No flagpoles. No tongues on anything cold. Now grade dinner on the report card, out of five.</p><p class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are climbing again. Get in':'Climb again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

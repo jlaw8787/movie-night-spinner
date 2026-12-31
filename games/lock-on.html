@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Lock On • Reel Dinner</title><meta name="theme-color" content="#0e1a24">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Saira Stencil One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/saira-stencil-one-0b383b2f89.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0e1a24;--ink:#e6eef2;--body:'Barlow Condensed',sans-serif;--ring:#ff5a36;--grain:.06;--exitR:4px;--line:#1f3242;--headFont:400 32px/1 'Saira Stencil One',sans-serif;--ac:#ff5a36;--acInk:#fff;--mainR:4px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Saira Stencil One',sans-serif}
+body[data-k=dim]{--bg:#060c11;--ink:#a9bac4;--line:#14222e}
+.hud{height:14px;background:linear-gradient(90deg,transparent 48%,#5fe08a 48% 52%,transparent 52%),repeating-linear-gradient(90deg,#1f3242 0 1px,transparent 1px 20px)}
+h1{font:400 clamp(28px,9vw,36px)/1 'Saira Stencil One',sans-serif;color:#5fe08a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#8fa6b5}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.tg{display:grid;gap:8px}.tg button,.tg div{display:flex;align-items:center;gap:12px;min-height:56px;border:1px solid #2c4558;border-radius:4px;background:transparent;color:inherit;font:700 19px/1.2 'Barlow Condensed',sans-serif;padding:6px 12px;text-align:left}
+.tg i{flex:0 0 28px;height:28px;border:2px solid currentColor;border-radius:50%;position:relative}.tg i:before,.tg i:after{content:'';position:absolute;background:currentColor}.tg i:before{left:50%;top:-6px;bottom:-6px;width:2px;margin-left:-1px}.tg i:after{top:50%;left:-6px;right:-6px;height:2px;margin-top:-1px}
+.tg [aria-pressed=true]{border-color:#ff5a36;color:#ff5a36}.tg .hit{border-color:#5fe08a;color:#5fe08a}.tg .gone{opacity:.45}
+.tg span{flex:1}.tg small{font-weight:500;font-size:15px}
+.say{font-size:18px;min-height:40px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,MO=['A jet buzzes the tower','A volleyball game','Somebody sings in a bar','Somebody plays the piano','A jet flies upside down','A photo gets taken','A motorbike at sunset','A trophy changes hands']
+const picks=(T,s)=>(T.got(1,s)||{}).k,kills=(k,h)=>k?k.filter(i=>h.includes(i)).length:0
+const T=RDTable({id:'lock-on',film:'Top Gun',title:'Lock On',min:1,show:true,pace:()=>4000,over:T=>!!T.st.end,
+ how:'Eight targets. Before the film, lock on to three of them. Locked once you press the button. When one of yours turns up, tap it and the whole table hears the tone. Most kills when the credits roll picks the next film.',
+ eg:["You lock on to the piano, the volleyball and the trophy. The volleyball turns up. One kill.", "Dan locked the motorbike. It never comes. Dan buys the next round of drinks."],
+ invite:'lock on to three. Most kills picks the next film.',
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1),hd='<div class="hud" aria-hidden="true"></div>'
+  if(a){const c=T.cover(a,'Lock on to three targets. Then pass it on.');if(c)return c
+   const k=T.loc.k||(T.loc.k=[]),left=3-k.length
+   return {key:'c'+T.st.g+'-'+a+'-'+k.join(),html:hd+T.bar('Before the film')+`<div class="pg"><p class="tag">Pick three</p><h1 data-head tabindex="-1">Lock on</h1><div class="tg">${MO.map((t,i)=>`<button type="button" data-do="k:${i}" aria-pressed="${k.includes(i)}"><i aria-hidden="true"></i><span>${t}</span></button>`).join('')}</div><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' more to lock':'Locked. Ready to fly'}</button></div>`}}
+  const me=T.mode==='many'?picks(T,T.me):null,h=T.st.h||[]
+  return {key:'w'+T.st.g,tone:'dim',html:hd+T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${me?kills(me,h)+' kill'+(kills(me,h)===1?'':'s'):h.length+' of 8 seen'}</h1><p class="say" role="status">${T.loc.say||'Tap a target when it turns up. Any phone can.'}</p><div class="tg">${MO.map((t,i)=>`<button type="button" data-do="h:${i}" class="${h.includes(i)?'hit':me&&!me.includes(i)?'gone':''}" aria-pressed="${!!(me&&me.includes(i)&&!h.includes(i))}"><i aria-hidden="true"></i><span>${t}<small>${h.includes(i)?' . Seen. Tap to undo':me&&me.includes(i)?' . Locked':''}</small></span></button>`).join('')}</div><div class="fill" style="min-height:14px"></div>${F.credits(T,'Credits rolling. Count the kills?')}</div>`}
+ },
+ on:{...F.on,k(T,i){i=+i;const k=T.loc.k,at=k.indexOf(i);if(at>=0)k.splice(at,1);else if(k.length<3)k.push(i);else{T.tell('Three only. Tap one to unlock it');return}T.paint()},lock(T){const k=T.loc.k;if(!k||k.length!==3)return;T.loc={};T.play([[1,{k}]],T.actor(1))},
+  h(T,i){i=+i;const on=!(T.st.h||[]).includes(i);T.loc.say=on?MO[i]+'. Tone.':'Taken back.';if(on)ping();T.set(st=>{const h=st.h=st.h||[];const x=h.indexOf(i);if(x<0)h.push(i);else h.splice(x,1)})}}})
+function ping(){try{const A=window.AudioContext||window.webkitAudioContext,c=ping.c||(ping.c=new A()),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=1200;g.gain.setValueAtTime(.05,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.35);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.36)}catch(e){}}
+function end(T){const h=T.st.h||[],a=F.seats(T,1).filter(s=>picks(T,s)),p={};for(const s of a)p[s]=kills(picks(T,s),h);a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[]
+ return {key:'end'+T.st.g,html:'<div class="hud" aria-hidden="true"></div>'+T.bar('Wheels down')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'Nobody locked on':a.length<2?p[a[0]]+' of 3':F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>kills</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<a.length?F.does(T,lo,'buy','buys')+' the next round of drinks. ':''}Now rate dinner as a fly by, out of five.</p>${F.foot(T,'Fly again')}</div>`}}
+</script></body></html>

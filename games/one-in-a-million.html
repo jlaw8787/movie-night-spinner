@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>One in a Million • Reel Dinner</title><meta name="theme-color" content="#eaf3f7">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bowlby One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bowlby-one-028cd8a398.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#eaf3f7;--ink:#1d2430;--body:'Courier Prime',monospace;--ring:#e2771f;--grain:.08;--exitR:2px;--line:#9fb3c2;--headFont:400 32px/1.05 'Bowlby One',sans-serif;--ac:#e2771f;--mainR:2px;--mainFont:400 19px/1.1 'Bowlby One',sans-serif;--numFont:400 28px/1 'Bowlby One',sans-serif}
+body[data-k=dim]{--bg:#121820;--ink:#c9d4de;--line:#34404e}
+h1{font:400 clamp(26px,8.2vw,34px)/1.05 'Bowlby One',sans-serif;color:#e2771f;text-transform:uppercase}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:700}
+.slip{list-style:none;margin:0;padding:0;border:2px dashed currentColor}
+.slip li{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;min-height:56px;padding:4px 8px;border-bottom:1px dashed var(--line);font-size:16px;font-weight:700}
+.slip button{min-width:56px;min-height:44px;border:2px solid currentColor;background:transparent;font:400 14px 'Bowlby One',sans-serif;color:inherit;border-radius:2px}
+.slip button[aria-pressed=true]{background:#e2771f;border-color:#e2771f;color:#fff}
+.slip .seen{min-width:92px}.slip .seen[aria-pressed=true]{background:#3c8f5a;border-color:#3c8f5a}
+.slip li em{grid-column:1/4;font-style:normal;font-size:14px;color:#7a8a99;font-weight:400}
+.say{font-size:16px;font-weight:700;min-height:40px;padding:4px 0 8px}
+.ious{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}.ious span{border:2px solid #1d2430;padding:4px 8px;font-weight:700;transform:rotate(-2deg);background:#fff}
+.sum{font-size:17px;line-height:1.35;padding-top:12px;font-weight:700}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,BET=[['Someone buys a very fast car',1],['Someone sells a dead bird',1],['The dog van makes it to Aspen',0],['A tongue gets stuck',1],['The snowball fight stays friendly',0],['Lloyd drives the right way all night',0],['A cork takes out an owl',1],['Lloyd gets the girl',0],['They take the job on the bikini bus',0],['A policeman drinks the wrong thing',1]]
+const bets=(T,s)=>(T.got(1,s)||{}).b,right=b=>b?b.filter((v,i)=>v===BET[i][1]).length:0
+const T=RDTable({id:'one-in-a-million',film:'Dumb and Dumber',title:'One in a Million',min:1,show:true,pace:()=>4000,
+ how:'Ten bets on what happens in the film. Yes or no on each, locked before you press play. Every bet you call right pays out an IOU. Most IOUs picks the next film.',
+ eg:["You bet yes on a tongue getting stuck. It does. One IOU to you.", "You bet yes on Lloyd getting the girl. One in a million. Still, a chance."],
+ invite:'ten bets, locked before the film. Winner collects in IOUs.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1)
+  if(a){const c=T.cover(a,'Place your ten bets. Then pass it on.');if(c)return c
+   const b=T.loc.b||(T.loc.b=Array(10).fill(null)),left=b.filter(x=>x==null).length
+   return {key:'bet'+T.st.g+'-'+a,html:T.bar('Before the film')+`<div class="pg"><h1 data-head tabindex="-1">Betting slip</h1><p class="sub">Will it happen? Yes or no on all ten.</p><ul class="slip">${BET.map(([t],i)=>`<li>${t}<button type="button" data-do="b:${i}-1" aria-pressed="${b[i]===1}">Yes</button><button type="button" data-do="b:${i}-0" aria-pressed="${b[i]===0}">No</button></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to go':'Lock in my bets'}</button></div>`}}
+  const me=T.mode==='many'?bets(T,T.me):null,h=T.st.h||[]
+  return {key:'w'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">It happened</h1><p class="say" role="status">${T.loc.say||'Tap a bet the moment it happens. Any phone can.'}</p><ul class="slip">${BET.map(([t],i)=>`<li>${t}<span></span><button type="button" class="seen" data-do="h:${i}" aria-pressed="${h.includes(i)}">${h.includes(i)?'It did':'Did it?'}</button>${me?`<em>You bet ${me[i]?'yes':'no'}</em>`:''}</li>`).join('')}</ul><div class="fill" style="min-height:14px"></div>${F.credits(T,'Credits rolling. Pay out the bets?')}</div>`}
+ },
+ on:{...F.on,b(T,x){const [i,v]=x.split('-').map(Number);T.loc.b[i]=v;T.paint()},lock(T){const b=T.loc.b;if(b.some(x=>x==null))return;T.loc={};T.play([[1,{b}]],T.actor(1))},
+  h(T,i){i=+i;T.loc.say=BET[i][0]+'.';T.set(st=>{const h=st.h=st.h||[];const k=h.indexOf(i);if(k<0)h.push(i);else h.splice(k,1)})}}})
+function end(T){const a=F.seats(T,1).filter(s=>bets(T,s)),p={};for(const s of a)p[s]=right(bets(T,s));a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[],me=T.mode==='many'?bets(T,T.me):a.length?bets(T,a[0]):null
+ return {key:'end'+T.st.g,html:T.bar('Pay out')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'No bets placed':a.length<2?p[a[0]]+' IOUs':F.does(T,w,'pick','picks')+' the next film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>IOUs</span></li>`).join('')}</ul><ul class="slip">${BET.map(([t,v],i)=>`<li>${t}<span>${v?'Yes':'No'}</span><span>${me?(me[i]===v?'Paid':'Lost'):''}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<a.length?F.names(T,lo)+(lo.length>1||T.name(lo[0])==='You'?' owe':' owes')+' the winner one big favour.':'Nobody owes anybody. Suspicious.'}</p>${F.foot(T,'Bet again')}</div>`}}
+</script></body></html>

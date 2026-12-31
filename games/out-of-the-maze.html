@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Out of the Maze • Reel Dinner</title><meta name="theme-color" content="#e9eef0">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-e30aae05f7.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#e9eef0;--ink:#1b2a26;--body:'Barlow Condensed',sans-serif;--ring:#a3201c;--grain:.06;--exitR:4px;--line:#c9d3d6;--headFont:700 28px/1.05 'Cinzel',serif;--ac:#a3201c;--mainR:4px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:700 26px/1 'Cinzel',serif}
+.carpet{height:16px;background:repeating-linear-gradient(60deg,#a3201c 0 6px,#d56a1e 6px 12px,#5a2a18 12px 18px)}
+h1{font:700 clamp(23px,7.4vw,29px)/1.08 'Cinzel',serif;color:#1b2a26}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a3201c}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.mz{background:#f8fbfc;border-radius:6px;padding:4px;touch-action:manipulation}
+.mz svg{display:block;width:100%;height:auto}
+.mz .wl{stroke:#2d4a3e;stroke-width:3.2;stroke-linecap:round}
+.mz .sn{fill:#fff;opacity:.9}.mz .me{fill:#a3201c}.mz .ex{fill:#d9b44a}
+.pad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,56px);gap:6px;justify-content:center;margin-top:8px}
+.pad button{border:2px solid #1b2a26;border-radius:10px;background:#fff;font:700 24px 'Barlow Condensed',sans-serif;color:inherit}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+.clk{font:700 26px 'Cinzel',serif;text-align:center;padding:6px 0 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const W=9,H=12,S=36,RNDS=3,rnd=s=>()=>(s=(s*9301+49297)%233280)/233280,ppl=T=>T.seats.map(x=>x.s),fmt=ms=>(ms/1000).toFixed(1)+'s'
+/* a perfect maze: every cell joined to every other by exactly one path. Start bottom left, exit top right */
+function maze(T,r){const R=rnd((T.st.g||1)*557+r*83),op=Array.from({length:W*H},()=>[0,0,0,0]),seen=new Set([0]),st=[0],D=[[0,-1],[1,0],[0,1],[-1,0]]
+ while(st.length){const c=st[st.length-1],x=c%W,y=Math.floor(c/W),nb=[0,1,2,3].filter(d=>{const nx=x+D[d][0],ny=y+D[d][1];return nx>=0&&ny>=0&&nx<W&&ny<H&&!seen.has(ny*W+nx)});if(!nb.length){st.pop();continue}const d=nb[Math.floor(R()*nb.length)],n=(y+D[d][1])*W+x+D[d][0];op[c][d]=1;op[n][(d+2)%4]=1;seen.add(n);st.push(n)}return op}
+const START=(H-1)*W,EXIT=W-1
+const wins=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;const t=ppl(T).filter(s=>T.got(r,s)!=null);if(!t.length)continue;const m=Math.min(...t.map(s=>T.got(r,s)));for(const s of t)if(T.got(r,s)===m)p[s]++}return p}
+function svg(op,pos,trail){let w='';for(let c=0;c<W*H;c++){const x=c%W*S,y=Math.floor(c/W)*S,o=op[c];if(!o[0])w+=`<path class="wl" d="M${x} ${y}h${S}"/>`;if(!o[3])w+=`<path class="wl" d="M${x} ${y}v${S}"/>`;if(c%W===W-1&&!o[1])w+=`<path class="wl" d="M${x+S} ${y}v${S}"/>`;if(c>=W*(H-1)&&!o[2])w+=`<path class="wl" d="M${x} ${y+S}h${S}"/>`}
+ const cell=(c,cls,rr)=>`<circle class="${cls}" cx="${c%W*S+S/2}" cy="${Math.floor(c/W)*S+S/2}" r="${rr}"/>`
+ return `<svg viewBox="-3 -3 ${W*S+6} ${H*S+6}" role="img" aria-label="Hedge maze">${trail.map(c=>`<rect class="sn" x="${c%W*S+3}" y="${Math.floor(c/W)*S+3}" width="${S-6}" height="${S-6}" rx="6"/>`).join('')}${w}${cell(EXIT,'ex',11)}${cell(pos,'me',10)}</svg>`}
+const T=RDTable({id:'out-of-the-maze',film:'The Shining',title:'Out of the Maze',min:1,oneMin:2,rounds:RNDS,
+ how:'The same hedge maze on every phone. Start at the red dot, bottom left, and find the gold exit, top right. Use the arrows. Snow settles behind you as you go. Fastest out wins the maze. Three mazes. Most wins picks the film. Last one out is on dishes for ever, and ever.',
+ eg:["You head up the left side and hit a dead end. Back down, through the snow you left.", "Dan gets out in 41 seconds. You take 55. The maze is Dan's."],
+ invite:'a hedge maze on every phone. First one out picks the film.',
+ draw(T){
+  const r=T.at;if(r>RNDS)return end(T)
+  const p=wins(T,r-1),nm=s=>T.esc(T.name(s,false)),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Maze '+r+' of '+RNDS,cp='<div class="carpet" aria-hidden="true"></div>'
+  if(T.open>=r){const t=ppl(T).filter(s=>T.got(r,s)!=null).sort((a,b)=>T.got(r,a)-T.got(r,b)),pp=wins(T,r)
+   return {key:'s'+r,html:cp+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(t.filter(s=>T.got(r,s)===T.got(r,t[0])).map(s=>T.name(s))))} got out first</h1><ul class="res">${t.map(s=>`<li>${T.esc(T.name(s))}<b>${fmt(T.got(r,s))}</b><span>${pp[s]} maze${pp[s]===1?'':'s'}</span></li>`).join('')}</ul><div class="fill"></div><button type="button" class="main" data-do="next">${r===RNDS?'Who got out':'Next maze'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:cp+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Out in ${fmt(T.got(r,T.me)||0)}</h1><p class="sub">Waiting for the others to find their way.</p><p class="wait" role="status" data-l="w"></p>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,'Your maze. The clock starts when you see it.');if(cv)return cv
+  const L=T.loc.k===r+'-'+a?T.loc:(T.loc={k:r+'-'+a,t0:T.now(),pos:START,tr:[START]})
+  return {key:'m'+r+'-'+a+'-'+L.pos,html:cp+T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' is in the maze':'Find the gold exit'}</p><div class="mz">${svg(maze(T,r),L.pos,L.tr)}</div><p class="clk" data-clock aria-hidden="true"></p><div class="pad"><button type="button" class="u" data-do="mv:0" aria-label="Up">&#9650;</button><button type="button" class="l" data-do="mv:3" aria-label="Left">&#9664;</button><button type="button" class="d" data-do="mv:2" aria-label="Down">&#9660;</button><button type="button" class="r" data-do="mv:1" aria-label="Right">&#9654;</button></div></div>`}
+ },
+ after(T){tick(T)},
+ on:{mv(T,d){d=+d;const r=T.at,a=T.actor(r),L=T.loc;if(!a||L.k!==r+'-'+a)return;const op=maze(T,r);if(!op[L.pos][d]){T.tell('Hedge');return}
+   L.pos+=[-W,1,W,-1][d];if(!L.tr.includes(L.pos))L.tr.push(L.pos);if(L.pos===EXIT){const ms=Math.round(T.now()-L.t0);T.loc={};T.play([[r,ms]],a);return}T.paint()},
+  again(T){T.loc={};T.again()}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||!T.loc.t0)return;el.textContent=fmt(T.now()-T.loc.t0);clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),100)}
+function end(T){const p=wins(T,RNDS),o=ppl(T).filter(s=>T.got(1,s)!=null).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="carpet" aria-hidden="true"></div>'+T.bar('Out of the snow')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?'All three mazes done':L(w)+' pick'+(pl(w)?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>mazes won</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' are':' is')+' on dishes for ever, and ever.':''} Now give dinner its stars, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New mazes have grown. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

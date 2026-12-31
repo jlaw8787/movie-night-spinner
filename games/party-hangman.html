@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Hangman, Party Words • Reel Dinner</title><meta name="theme-color" content="#fff6ea">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bungee-5ec5c9e8c0.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#fff6ea;--ink:#13234a;--body:'Barlow Condensed',sans-serif;--ring:#e0262f;--grain:.05;--exitR:10px;--line:#eadcc6;--headFont:400 28px/1.05 'Bungee',sans-serif;--ac:#e0262f;--mainR:10px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 26px/1 'Bungee',sans-serif}
+h1{font:400 clamp(22px,7vw,28px)/1.08 'Bungee',sans-serif;color:#13234a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e0262f}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.tower{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;height:120px;justify-content:flex-start;margin:6px 0}
+.tower div{display:flex;gap:2px}
+.tower i{width:22px;height:26px;background:#e0262f;clip-path:polygon(8% 0,92% 0,80% 100%,20% 100%);display:block}.tower i.x{background:#eadcc6}
+.word{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px;padding:10px 0;font:400 26px 'Bungee',sans-serif}
+.word span{min-width:24px;border-bottom:3px solid #13234a;text-align:center}.word span.sp{border:0;min-width:12px}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.keys button{height:46px;border:2px solid #13234a;border-radius:8px;background:#fff;font:400 17px 'Bungee',sans-serif;color:inherit;padding:0}
+.keys button[disabled]{opacity:.25}.keys button.ok[disabled]{opacity:1;background:#13234a;color:#fff6ea}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const WS=['SLEEPOVER','DANCE FLOOR','POLICE CAR','BEST FRIENDS','GRADUATION','SHOPPING LIST','HOUSE PARTY','HOME ECONOMICS','CORNER STORE','LOCKER ROOM','SCHOOL BUS','LAST DAY OF SCHOOL']
+const CUPS=10,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*2,gs=(T,k)=>ppl(T)[k%ppl(T).length]
+const word=(T,k)=>{const a=WS.map((_,i)=>i);let x=(T.st.g||1)*457+3;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return WS[a[k%a.length]]}
+const miss=(w,g)=>g.filter(c=>!w.includes(c)).length,solved=(w,g)=>[...w].every(c=>c===' '||g.includes(c))
+const score=T=>{const p={};for(const s of ppl(T))p[s]={w:0,c:0};for(const x of T.st.log||[])if(p[x.s]){if(x.ok)p[x.s].w++;p[x.s].c+=x.c}return p}
+const T=RDTable({id:'party-hangman',film:'Superbad',title:'Hangman, Party Words',min:1,oneMin:1,pace:()=>1200,over:T=>(T.st.k||0)>=TOT(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.gl=[];st.log=[]},
+ how:'The phone picks a party word. Take turns being the guesser: tap a letter at a time. Every wrong letter pulls a cup off the tower. Ten cups. Solve it before the tower is gone to win the word. Two words each. Most words picks the film, then most cups left.',
+ eg:["The word has two parts. You tap E. It is in there twice.", "You tap Z. No Z. One cup comes off the tower."],
+ invite:'hangman with a tower of ten cups. Be cool about it.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TOT(T))return end(T)
+  const g=gs(T,k),w=word(T,k),gl=st.gl||[],m=miss(w,gl),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',mine=one||g===T.me,p=score(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s].w}</span>`).join('')}</div>`
+  const tower=`<div class="tower" aria-label="${CUPS-m} cups left">${[4,3,2,1].map((n,row)=>{const before=[0,4,7,9][row];return `<div>${Array.from({length:n},(_,i)=>`<i class="${before+i>=CUPS-m?'x':''}"></i>`).join('')}</div>`}).join('')}</div>`
+  const L=st.last?`<p class="sub">${nm(st.last.s)} ${st.last.ok?'got':'missed'} ${st.last.w}.</p>`:''
+  return {key:'k'+k+'-'+gl.length,html:T.bar('Word '+(k+1)+' of '+TOT(T))+`<div class="pg"><p class="tag">${nm(g)} guesses</p><h1 data-head tabindex="-1">${mine?(one&&ppl(T).length>1?nm(g)+', pick a letter':'Pick a letter'):nm(g)+' is guessing'}</h1>${!gl.length?L:''}${tower}<div class="word" aria-label="${[...w].map(c=>c===' '?'space':gl.includes(c)?c:'blank').join(' ')}">${[...w].map(c=>c===' '?'<span class="sp"></span>':`<span>${gl.includes(c)?c:''}</span>`).join('')}</div>${mine?`<div class="keys">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map(c=>`<button type="button" data-do="l:${c}" class="${gl.includes(c)&&w.includes(c)?'ok':''}" ${gl.includes(c)?'disabled':''}>${c}</button>`).join('')}</div>`:''}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{l(T,c){const k=T.st.k||0,w=word(T,k),gl=(T.st.gl||[]);if(gl.includes(c))return;const ng=gl.concat(c),m=miss(w,ng),ok=solved(w,ng);if(!w.includes(c))T.tell('No '+c+'. A cup comes off');T.set(s=>{if((s.k||0)!==k||(s.gl||[]).length!==gl.length)return false
+   if(ok||m>=CUPS){s.log=(s.log||[]).concat({s:gs(T,k),ok,c:CUPS-m});s.last={s:gs(T,k),ok,w};s.k=k+1;s.gl=[]}else s.gl=ng})},
+  again(T){T.again(st=>{st.k=0;st.gl=[];st.log=[];st.last=null;st.p=ppl(T)})}}})
+function end(T){const p=score(T),v=s=>p[s].w*100+p[s].c,o=ppl(T).slice().sort((a,b)=>v(b)-v(a)),w=o.filter(s=>v(s)===v(o[0])),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Party over')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?p[o[0]].w+' of '+TOT(T)+' words':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s].w}</b><span>words, ${p[s].c} cups left</span></li>`).join('')}</ul><p class="sum">Be cool about it. Now give dinner its cups, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New words, new cups. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

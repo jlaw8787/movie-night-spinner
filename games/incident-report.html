@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Incident Report • Reel Dinner</title><meta name="theme-color" content="#eef0ea">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Abril Fatface';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/abril-fatface-ceed38b5f7.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-a50b0f7926.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-967e40d3a7.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-7ee4547691.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#eef0ea;--ink:#16202c;--body:'IM Fell English',serif;--ring:#1d3c78;--grain:.08;--exitR:4px;--line:#c9cfc2;--headFont:400 32px/1.05 'Abril Fatface',serif;--ac:#1d3c78;--mainR:4px;--mainFont:700 19px/1 'Courier Prime',monospace;--numFont:400 28px/1 'Abril Fatface',serif}
+.chk{height:14px;background:repeating-linear-gradient(90deg,#1d3c78 0 14px,#fff 14px 28px)}
+h1{font:400 clamp(28px,9vw,36px)/1.05 'Abril Fatface',serif;color:#1d3c78}
+.tag{font:700 13px 'Courier Prime',monospace;letter-spacing:3px;text-transform:uppercase;color:#6b7686}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px}
+.fld{padding:8px 0;border-bottom:1px solid #c9cfc2}
+.fld>p{font:700 12px 'Courier Prime',monospace;letter-spacing:2px;text-transform:uppercase;color:#6b7686;padding-bottom:6px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{min-height:42px;padding:6px 12px;border:1px solid #16202c;border-radius:4px;background:#fff;font:400 16px 'IM Fell English',serif;color:inherit;text-align:left}
+.ch button[aria-pressed=true]{background:#1d3c78;color:#fff;border-color:#1d3c78}
+.fld input{width:100%;font:400 17px 'Courier Prime',monospace;padding:9px 10px;border:0;border-bottom:2px solid #16202c;background:#fff;color:inherit;border-radius:4px 4px 0 0;margin-top:4px}
+.rep{background:#fff;border:1px solid #c9cfc2;padding:14px;font:400 17px/1.5 'Courier Prime',monospace;margin:6px 0}
+.rep b{display:block;font:700 11px 'Courier Prime',monospace;letter-spacing:2px;color:#6b7686;text-transform:uppercase;padding-top:6px}
+.rep em{font:italic 400 19px 'IM Fell English',serif}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who button{min-height:58px;border:2px solid #16202c;border-radius:4px;background:#fff;font:700 18px 'Courier Prime',monospace;color:inherit}
+.who button[aria-pressed=true]{background:#1d3c78;color:#fff}
+.row{padding:8px 0;border-bottom:1px solid #c9cfc2}.row p{font:700 16px 'Courier Prime',monospace;padding-bottom:4px}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:700 17px 'Courier Prime',monospace;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const OFF=['a hanging basket went missing','the swan got out again','a hedge was cut too short','the cake was not homemade',"singing after ten o'clock",'parked on the village green'],WH=['the pub','the castle','the church fete','the supermarket','the model village','the high street']
+const ppl=T=>T.seats.map(x=>x.s),n=T=>ppl(T).length,wr=(T,r)=>ppl(T)[Math.floor((r-1)/2)%n(T)],R=T=>2*n(T)
+const nn=v=>isNaN(+v)?v:+v
+/* round 2k-1: the writer files a report. Round 2k: everyone else points */
+const guesses=(T,r)=>{const g={},w=wr(T,r);if(T.mode==='one'){const m=T.got(r,ppl(T)[0])||{};for(const s in m)g[s]=m[s]}else for(const s of ppl(T))if(s!==w&&T.got(r,s)!=null)g[s]=T.got(r,s);return g}
+function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r+=2){if(T.open<r)break;const w=wr(T,r),rep=T.got(r-1,w);if(!rep)continue;const g=guesses(T,r),ks=Object.keys(g),ok=ks.filter(s=>nn(g[s])==rep.c)
+ if(ok.length===ks.length&&ks.length>1)continue;p[w]+=ok.length;for(const s of ok)p[nn(s)]++}return p}
+const T=RDTable({id:'incident-report',film:'Hot Fuzz',title:'Incident Report',min:3,oneMin:3,rounds:99,
+ needs:(T,r)=>r%2?[wr(T,r)]:T.mode==='one'?[ppl(T)[0]]:ppl(T).filter(s=>s!==wr(T,r)),over:T=>T.at>R(T),
+ how:'Take turns writing up a small village crime that someone at this table might have done. Pick the offence and the place, add three clues, and pick the culprit in secret. Read it out. Everyone points at a suspect. You score one for each right guess, and each right guesser scores one. If the whole table gets it, nobody scores: too easy.',
+ eg:["You file: the cake was not homemade, at the church fete. Clue one: they own a lot of shop bags.", "Two of three point at Dan, and it was Dan. You score two, they score one each."],
+ invite:'a crime has been committed at this table. Help me solve it.',
+ draw(T){
+  const r=T.at;if(r>R(T))return end(T)
+  const w=wr(T,r),nm=s=>T.esc(T.name(s,false)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Report '+Math.ceil(r/2)+' of '+n(T)
+  if(r%2){if(T.open>=r)return {key:'go'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Report filed</h1><p class="sub">${nm(w)} reads it out to the table.</p><div class="fill"></div><button type="button" class="main" data-do="next">Read the report</button></div>`}
+   const a=T.actor(r)
+   if(!a)return {key:'ww'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${nm(w)} is writing</h1><p class="sub">Look innocent. It might be you.</p><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+   const cv=T.cover(a,'Write up the crime. Nobody else looks.');if(cv)return cv
+   const L=T.loc.k===r?T.loc:(T.loc={k:r}),them=ppl(T).filter(s=>s!==a&&!(T.seat(s)||{}).x),ready=L.o!=null&&L.w!=null&&L.c!=null
+   const chips=(f,arr)=>`<div class="ch">${arr.map((t,i)=>`<button type="button" data-do="f:${f}-${i}" aria-pressed="${L[f]===i}">${T.esc(t)}</button>`).join('')}</div>`
+   return {key:'wr'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><p class="tag">Sandford police</p><h1 data-head tabindex="-1">Incident report</h1><div class="fld"><p>Offence</p>${chips('o',OFF)}</div><div class="fld"><p>Where</p>${chips('w',WH)}</div><div class="fld"><p>Three clues, no names</p>${[0,1,2].map(i=>`<input type="text" maxlength="60" autocomplete="off" data-cl="${i}" placeholder="Clue ${i+1}">`).join('')}</div><div class="fld"><p>The culprit, in secret</p><div class="ch">${them.map(s=>`<button type="button" data-do="f:c-${s}" aria-pressed="${L.c==s}">${nm(s)}</button>`).join('')}</div></div><div style="height:14px"></div><button type="button" class="main" data-do="file" ${ready?'':'disabled'}>${ready?'File the report':'Offence, place and culprit first'}</button></div>`}
+  }
+  const rep=T.got(r-1,w)
+  if(T.open>=r)return shown(T,r)
+  const a=T.actor(r),repH=`<div class="rep"><b>Offence</b><em>${T.esc(OFF[rep.o])}</em><b>Where</b><em>${T.esc(WH[rep.w])}</em>${rep.cl.map((c,i)=>c?`<b>Clue ${i+1}</b>${T.esc(c)}`:'').join('')}</div>`
+  if(!a)return {key:'pw'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.me===w?'Read it out':'Suspect named'}</h1>${repH}<p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  if(T.mode==='one'){const L=T.loc.k==='v'+r?T.loc:(T.loc={k:'v'+r,v:{}}),gs=ppl(T).filter(s=>s!==w),left=gs.filter(s=>L.v[s]==null).length
+   return {key:'pv'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><p class="tag">${nm(w)} reads it out</p><h1 data-head tabindex="-1">On three, point</h1>${repH}${gs.map(g=>`<div class="row"><p>${nm(g)} pointed at</p><div class="ch">${ppl(T).filter(s=>s!==g&&s!==w).map(s=>`<button type="button" data-do="v:${g}~${s}" aria-pressed="${L.v[g]==s}">${nm(s)}</button>`).join('')}</div></div>`).join('')}<div style="height:14px"></div><button type="button" class="main" data-do="vlock" ${left?'disabled':''}>${left?left+' still to point':'Open the case'}</button></div>`}}
+  return {key:'pv'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><p class="tag">${nm(w)} reads it out</p><h1 data-head tabindex="-1">Who did it?</h1>${repH}<div class="who">${ppl(T).filter(s=>s!==T.me&&s!==w).map(s=>`<button type="button" data-do="acc:${s}">${nm(s)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{f(T,x){const k=x.indexOf('-'),f=x.slice(0,k),v=x.slice(k+1);T.loc[f]=f==='c'?nn(v):+v;T.paint()},
+  file(T){const L=T.loc;if(L.o==null||L.w==null||L.c==null)return;const cl=[0,1,2].map(i=>{const e=document.querySelector('[data-cl="'+i+'"]');return e?e.value.trim().slice(0,60):''});const r=T.at;T.loc={};T.play([[r,{o:L.o,w:L.w,c:L.c,cl}]],T.actor(r))},
+  acc(T,s){const r=T.at;T.play([[r,nn(s)]],T.actor(r))},
+  v(T,x){const [g,s]=x.split('~');T.loc.v[nn(g)]=nn(s);T.paint()},
+  vlock(T){const r=T.at;T.play([[r,T.loc.v]],T.actor(r));T.loc={}},again(T){T.loc={};T.again()}}})
+function shown(T,r){const w=wr(T,r),rep=T.got(r-1,w),g=guesses(T,r),ks=Object.keys(g),ok=ks.filter(s=>nn(g[s])==rep.c),all=ok.length===ks.length&&ks.length>1,nm=s=>T.esc(T.name(nn(s),false)),p=pts(T,r)
+ return {key:'s'+r,html:'<div class="chk" aria-hidden="true"></div>'+T.bar('Case closed')+`<div class="pg"><p class="tag">It was</p><h1 data-head tabindex="-1">${nm(rep.c)}</h1><p class="sub">${all?'The whole table got it. Too easy, nobody scores.':ok.length?T.esc(T.list(ok.map(s=>T.name(nn(s)))))+' got it right.':'Nobody got it. Clean getaway.'}</p><ul class="res">${ks.map(s=>`<li>${nm(s)}<b>${nm(g[s])}</b><span>${nn(g[s])==rep.c?'right':'wrong'}</span></li>`).join('')}</ul><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r>=R(T)?'The scores':'Next report'}</button></div>`}}
+function end(T){const p=pts(T,R(T)),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="chk" aria-hidden="true"></div>'+T.bar('Case files closed')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Now give dinner its swans, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New crimes reported. Get in':'Another round of crime'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

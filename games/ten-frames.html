@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Ten Frames • Reel Dinner</title><meta name="theme-color" content="#1f1410">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Yellowtail';font-weight:400;font-display:swap;src:url(/assets/fonts/files/yellowtail-9f39f63af4.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+@font-face{font-family:'Covered By Your Grace';font-weight:400;font-display:swap;src:url(/assets/fonts/files/covered-by-your-grace-46ef71eb3a.woff2) format('woff2')}
+:root{--bg:#fbefd0;--ink:#22201d;--body:Oswald,sans-serif;--ring:#1d6f74;--grain:.12;--exitR:3px;--headFont:400 56px/1 Yellowtail,cursive;--ac:#bd4814;--mainFont:600 23px/1.1 Oswald,sans-serif;--numFont:400 34px/1 Anton,sans-serif}
+body[data-k=dim]{--bg:#1f1410;--ink:#f3e2bf;--ring:#f0b13c;--line:#6b5138}html:has([data-k=dim]){background:#1f1410}
+html:has([data-k=dim]){background:#1f1410}
+.wrap{flex:1;display:flex;flex-direction:column;padding:12px 10px max(20px,env(safe-area-inset-bottom))}
+.card{background:#efdfb6;color:#22201d;--ring:#1d6f74;--line:#22201d;padding-bottom:12px}
+.card+.card{margin-top:12px;padding-top:4px}
+.hd{background:#bd4814;color:#fff4df;padding:4px 14px 10px;display:flex;justify-content:space-between;align-items:center;overflow:hidden}
+.hd h1{font:400 44px/1.15 Yellowtail,cursive}.hd p{font-size:17px;font-weight:600;letter-spacing:.02em;line-height:1.2;overflow-wrap:anywhere}.hd svg{width:70px;flex:none;color:#f0b13c}
+/* one bowler: name, ten frames with the little box in the corner, and the running total under it */
+.bw{padding:10px 10px 0}
+.bw .n{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:17px;font-weight:600;line-height:1.2;padding-bottom:4px}
+.bw .n span{overflow-wrap:anywhere;min-width:0}
+.sh{display:grid;grid-template-columns:repeat(10,minmax(0,1fr)) minmax(0,1.35fr);border:2px solid #22201d}
+.sh>div{border-left:1px solid #22201d}.sh>div:first-child{border-left:0}
+.sh u{display:block;text-decoration:none;font-size:12px;font-weight:600;line-height:17px;text-align:center;background:#1d6f74;color:#fff}
+.sh .bx{position:relative;height:46px}
+.sh s{position:absolute;right:0;top:0;width:60%;height:20px;border:solid #22201d;border-width:0 0 1px 1px;text-decoration:none}
+.sh b{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 23px/25px 'Covered By Your Grace',cursive;color:#1a2f8c}
+.sh .t{border-left-width:2px!important}.sh .t u{background:#22201d}.sh .t b{font-size:30px;line-height:46px}
+.pen{display:block;width:100%;height:100%;color:#1a2f8c}
+.pen.new path{stroke-dasharray:40;animation:ink .35s ease-out}
+@keyframes ink{from{stroke-dashoffset:40}to{stroke-dashoffset:0}}
+.say{font:700 16px/1.35 'Courier Prime',monospace;padding:12px 12px 8px}
+.fr{list-style:none;margin:0 10px;padding:0}
+.fr li{border:1.5px solid #22201d;margin-top:5px}
+.fr li>button{display:grid;grid-template-columns:38px 1fr 50px;align-items:stretch;width:100%;min-height:50px;border:0;background:transparent;text-align:left;padding:0;font-size:18px;font-weight:500;line-height:1.2}
+.fr i{display:grid;place-items:center;font:400 20px/1 Anton,sans-serif;background:#1d6f74;color:#fff;font-style:normal}
+.fr .tx{align-self:center;padding:5px 10px}.fr small{display:block;font-size:15px;font-weight:500;padding-top:1px;overflow-wrap:anywhere}
+.fr .mk{border-left:1.5px solid #22201d;padding:9px 11px}
+.fr .open{border-width:3px;border-color:#bd4814}
+.act{padding:4px 10px 10px;display:flex;flex-wrap:wrap;gap:8px}
+.act p{flex:1 0 100%;font-size:17px;font-weight:600;line-height:1.3}
+.act button{flex:1 1 40%;min-height:50px;border:2px solid #22201d;border-radius:3px;background:transparent;font-size:18px;font-weight:600;line-height:1.1;overflow-wrap:anywhere;padding:4px 8px}
+.act button[aria-pressed=true]{background:#1d6f74;color:#fff}.act .ok{background:#bd4814;color:#fff;border-color:#bd4814}
+.card .sum{padding:14px 12px 4px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,M=['The rug gets ruined','Somebody has the wrong Lebowski','A ball gets licked','A gun comes out over a foul','There is a marmot in the bath','A small toe turns up','The wrong car gets smashed','A dream bowls through some dancers','A car catches fire','The wind changes']
+/* What a bowler has seen is move 2: {t:{moment:when}}. Strikes and spares are worked out from the times, so nobody has to win a race to the server,
+   and taking a tap back hands the strike to whoever was next. A frame stays quiet for a minute after the first tap, so a tap never tips off the couch. */
+const MIN=60000,V={X:10,'/':5,'-':0},WORD={X:'strike','/':'spare','-':'gutter ball'},many=(n,w)=>n+' '+w+(n===1?'':'s'),times=(T,s)=>{const d=T.got(2,s);return d&&d.t||{}}
+const order=T=>T.st.o||M.map((_,i)=>i),mix=()=>{const a=M.map((_,i)=>i);for(let i=9;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const first=(T,i)=>{let w=null;for(const s of F.seats(T,2)){const t=times(T,s)[i];if(t!==undefined&&(!w||t<w.t))w={s,t}}return w}
+const known=(T,i)=>{const w=first(T,i);return !!w&&(T.mode==='one'?T.loc.open!==i||!!T.st.end:!!T.st.end||times(T,T.me)[i]!==undefined||T.now()-w.t>MIN)}
+const mark=(T,s,i)=>{const w=first(T,i),t=times(T,s)[i];if(!w)return T.st.end?'-':'';if(t===w.t)return 'X';return t!==undefined&&(T.mode==='one'||t-w.t<=MIN)?'/':'-'}
+const shown=(T,s,i)=>T.st.end||known(T,i)?mark(T,s,i):'',sum=(T,s)=>M.reduce((a,_,i)=>a+(V[shown(T,s,i)]||0),0)
+const PEN={X:'M4 4C9 9 14 14 20 20M20 3C15 9 9 15 4 21','/':'M20 3C15 9 9 15 4 21','-':'M4 12C9 11 15 13 20 12'}
+const pen=(k,n)=>k?`<svg class="pen${n?' new':''}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="${PEN[k]}"/></svg>`:''
+const sheet=(T,s)=>{let run=0;const o=order(T),k=o.map(i=>shown(T,s,i)),t=sum(T,s);return `<div class="bw"><div class="n"><span>${T.esc(T.name(s))}</span></div><div class="sh" role="img" aria-label="${T.esc(T.name(s))}, ${t}. ${k.map((x,i)=>x?`Frame ${i+1} ${WORD[x]}`:'').filter(Boolean).join(', ')}">${k.map((x,i)=>{run+=V[x]||0;return `<div><u>${i+1}</u><div class="bx"><s>${pen(x)}</s><b>${x?run:''}</b></div></div>`}).join('')}<div class="t"><u>Total</u><div class="bx"><b>${t}</b></div></div></div></div>`}
+const STAR='<svg aria-hidden="true" viewBox="0 0 90 80" fill="currentColor"><path d="M52 6L55 34L84 40L55 46L52 76L49 46L20 40L49 34Z"/><path d="M14 2L15.500 11L25 13L15.500 15L14 24L12.500 15L3 13L12.500 11ZM18 56L19.500 63L27 65L19.500 67L18 74L16.500 67L9 65L16.500 63Z"/></svg>'
+const hd=t=>`<div class="hd"><div><h1 data-head tabindex="-1">Score sheet</h1><p>${t}</p></div>${STAR}</div>`
+const save=(T,s,i,on)=>{const t={...times(T,s)};if(on){let n=T.now();if(T.mode==='one')for(const x of F.seats(T,2)){const v=times(T,x)[i];if(v>=n)n=v+1}t[i]=n}else delete t[i];T.play([[2,{t}]],s)}
+const RD=RDTable({id:'ten-frames',film:'The Big Lebowski',title:'Ten Frames',min:1,show:true,
+ how:'Ten things happen in this film. See one first and tap it: strike, 10. See it within a minute of that: spare, 5. Miss it: gutter, nothing.',
+ eg:['The rug gets ruined. Dan taps it first. Strike, 10.','Bex taps it a few seconds later. Spare, 5.','You were getting ice. Gutter.'],
+ invite:'league night tonight. Here is your score sheet.',pace:()=>3000,over:T=>!!T.st.end,begin(st){st.o=mix()},
+ draw(T){
+  if(T.st.end)return end(T)
+  const one=T.mode==='one',all=F.seats(T,2),up=one?all.slice(0,3):[T.me],rest=all.filter(s=>!up.includes(s))
+  const say=one?'See one? Yell. Then tap it and tap who yelled first.':'See one? Tap it. The frames are in no order.'
+  const row=(i,n)=>{
+   const w=first(T,i),k=known(T,i),m=k?(one?'':mark(T,T.me,i)):'',open=T.loc.open===i,who=w&&T.esc(T.name(w.s))
+   const sub=!k?'':one?who+' saw it first':m==='X'?'You saw it first':m==='/'?'Spare. '+who+' got there first':'Gutter. '+who+' saw it'
+   let act=''
+   if(open&&one)act=`<div class="act"><p>${w?'Anyone else? Tap them for a spare.':'Who yelled first?'}</p>${all.map(s=>{const x=times(T,s)[i]!==undefined?mark(T,s,i):'';return `<button type="button" aria-pressed="${!!x}" data-do="yell:${i}-${s}">${T.esc(T.name(s))}${x?', '+WORD[x]:''}</button>`}).join('')}<button type="button" class="ok" data-do="row:${i}">${w?'Done':'Nobody. Close it'}</button></div>`
+   else if(open)act=`<div class="act"><p>Tapped the wrong one?</p><button type="button" class="ok" data-do="back:${i}">Take it back</button><button type="button" data-do="row:${i}">Leave it</button></div>`
+   return `<li class="${open?'open':''}"><button type="button" data-do="row:${i}" ${one||m==='X'||m==='/'?`aria-expanded="${open}"`:''} ${m==='-'?'disabled':''}><i>${n+1}</i><span class="tx">${M[i]}${sub?`<small>${sub}</small>`:''}</span><span class="mk">${pen(one?(k?'X':''):m,T.loc.now===i)}</span></button>${act}</li>`}
+  return {key:'sheet'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="wrap"><div class="card">${hd('The Big Lebowski, ten frames')}${up.map(s=>sheet(T,s)).join('')}<p class="say">${say}</p><ol class="fr">${order(T).map(row).join('')}</ol></div>${rest.length?`<div class="card">${rest.map(s=>sheet(T,s)).join('')}</div>`:''}<div class="fill" style="min-height:14px"></div>${F.credits(T,'Add up the sheets for the whole lane?')}</div>`}
+ },
+ on:{...F.on,
+  row(T,i){i=+i;T.loc.now=null;if(T.mode==='one'||times(T,T.me)[i]!==undefined){T.loc.open=T.loc.open===i?null:i;return T.paint()}
+   T.loc.open=null;T.loc.now=i;save(T,T.me,i,true);T.tell(mark(T,T.me,i)==='X'?'Strike. Ten.':'Spare. Five.')},
+  back(T,i){T.loc.open=null;save(T,T.me,+i,false);T.tell('Taken back')},
+  yell(T,x){const [i,s]=x.split('-').map(Number),on=times(T,s)[i]===undefined;save(T,s,i,on);T.tell(T.name(s)+(on?', '+WORD[mark(T,s,i)]:', taken back'))},
+  again(T){T.again(st=>{for(const k in st)if(k!=='g')delete st[k];st.o=mix()})}}})
+function end(T){
+ const o=F.seats(T,2).sort((a,b)=>sum(T,b)-sum(T,a)),solo=o.length<2,f=s=>sum(T,s),w=F.top(o,f),l=F.top(o,f,true)
+ return {key:'end'+T.st.g,tone:'dim',html:T.bar('League night')+`<div class="wrap"><div class="card">${hd(solo?`${f(o[0])} out of 100`:F.does(T,w,'pick','picks')+' the next film')}${o.map(s=>sheet(T,s)).join('')}<p class="sum">${solo?(f(o[0])>49?'A quiet beverage has been earned.':'Well, that is just the sheet’s opinion.'):l.length===o.length?'Dead level. Everybody rinses their own glass.':F.does(T,l,'rinse','rinses')+' the glasses.'}</p></div>${F.foot(T,'Bowl another ten')}</div>`}
+}
+</script></body></html>

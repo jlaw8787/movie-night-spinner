@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Last One Standing • Reel Dinner</title><meta name="theme-color" content="#050a07">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/michroma-35094eac63.woff2) format('woff2')}
+@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/share-tech-mono-ea30f8dd25.woff2) format('woff2')}
+:root{--bg:#050a07;--ink:#9cf5b6;--body:'Share Tech Mono',monospace;--ring:#f2c14e;--grain:.08;--exitR:0;--line:#2b6a43;--headFont:400 28px/1.15 Michroma,sans-serif;--ac:#9cf5b6;--acInk:#050a07;--mainR:0;--mainFont:400 17px/1.2 Michroma,sans-serif;--numFont:400 30px/1 Michroma,sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:3;background:repeating-linear-gradient(transparent 0 2px,#0006 2px 4px);mix-blend-mode:multiply}
+body[data-k=dim]{--ink:#5fae78;--line:#1f4a30}
+.pg,.bar{text-shadow:0 0 6px #4be08a55}
+h1{font:400 clamp(21px,6.6vw,27px)/1.2 Michroma,sans-serif;color:#d6ffe2;text-transform:uppercase;letter-spacing:1px}
+.mu{font-size:14px;letter-spacing:2px;color:#5fae78;padding-bottom:6px}
+.mu b{animation:blink 1s steps(1) infinite;font-weight:400}@keyframes blink{50%{opacity:0}}
+.sub{font-size:18px;line-height:1.35;padding:8px 0 12px}
+.crew{list-style:none;margin:0;padding:0;border-top:1px solid #2b6a43}
+.crew li{border-bottom:1px solid #2b6a43}
+.crew button{width:100%;min-height:54px;border:0;background:transparent;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;text-align:left;padding:0 4px;color:#9cf5b6}
+.crew button i{font:400 22px/1 Michroma,sans-serif;font-style:normal;width:44px;height:40px;border:1px solid #2b6a43;display:grid;place-items:center;color:#d6ffe2}
+.crew button[aria-pressed=true] i{background:#9cf5b6;color:#050a07;border-color:#9cf5b6}
+.crew button span{font:400 18px/1 Michroma,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.crew button small{font-size:15px;color:#5fae78}
+.crew li.gone button span{text-decoration:line-through;text-decoration-thickness:2px;color:#5fae78}
+.crew li.gone button small{color:#f2c14e}
+.legend{font-size:15px;color:#5fae78;padding:10px 0 0}
+.say{font-size:17px;line-height:1.35;padding:6px 0 10px;min-height:52px}
+.ans{list-style:none;margin:8px 0;padding:0;font-size:16px}
+.ans li{display:grid;grid-template-columns:110px 1fr auto;gap:10px;min-height:40px;align-items:center;border-bottom:1px dashed #2b6a43}
+.ans li b{font:400 15px Michroma,sans-serif;letter-spacing:1px}.ans li em{font-style:normal;color:#f2c14e}.ans li em.ok{color:#9cf5b6}
+h2{font:400 15px Michroma,sans-serif;letter-spacing:2px;color:#d6ffe2;padding-top:18px}
+.sum{font-size:17px;line-height:1.35;padding-top:12px}
+.main:disabled{color:#5fae78;border-color:#2b6a43}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,CREW=['Dallas','Kane','Ripley','Ash','Lambert','Parker','Brett','Jones the cat']
+/* Mother's file. Parker and Lambert go together, so 5 or 6 is right for either. 9 means still there at the end */
+const FILE=[[3],[1],[9],[4],[5,6],[5,6],[2],[9]],NUM=[3,1,9,4,'5 or 6','5 or 6',2,9]
+const pick=(T,s)=>(T.got(1,s)||{}).n,score=n=>n?n.filter((v,i)=>FILE[i].includes(v)).length:0
+const mu=t=>`<p class="mu">MU-TH-UR 6000 // ${t} <b>_</b></p>`
+const T=RDTable({id:'last-one-standing',film:'Alien',title:'Last One Standing',min:1,show:true,
+ how:'Eight on board. Before the film, put them in the order you think they leave the story. Anyone you think makes it to the end gets a 9. A point for every number you get right.',
+ eg:["You think Brett goes first, so you tap Brett first and he gets a 1.", "You leave Ripley without a number. That means you think she is still there at the end."],
+ invite:'eight on board. Tell me who goes first. Bring a torch.',pace:()=>4000,over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1)
+  if(a){const c=T.cover(a,'Put the crew in order. Then pass it on.');if(c)return c
+   const o=T.loc.o||[]
+   return {key:'set'+T.st.g+'-'+a,html:T.bar('Before the film')+`<div class="pg">${mu('CREW MANIFEST')}<h1 data-head tabindex="-1">Who leaves first?</h1><p class="sub">Tap them in the order they leave the story. Tap again to take a number back. Anyone without a number makes it to the end.</p><ul class="crew">${CREW.map((m,i)=>{const n=o.indexOf(i)+1;return `<li><button type="button" data-do="num:${i}" aria-pressed="${!!n}" aria-label="${m}${n?', number '+n:', makes it to the end'}"><i aria-hidden="true">${n||'9'}</i><span>${m}</span><small>${n?'':'survives'}</small></button></li>`}).join('')}</ul><p class="legend">9 means still on board at the end.</p><div class="fill"></div><button type="button" class="main" data-do="lock" ${o.length<2?'disabled':''}>${o.length<2?'Number at least two':'Lock the manifest'}</button></div>`}}
+  const n=T.mode==='many'?pick(T,T.me):null,out=T.st.out||[],w=T.todo(1).filter(s=>s!==T.me)
+  return {key:'watch'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg">${mu('MONITORING')}<h1 data-head tabindex="-1">Mark them as they go</h1><p class="say" role="status">${T.loc.say||(w.length?F.names(T,w)+(w.length>1?' are':' is')+' still filling in the manifest.':'One tap when somebody leaves the story. Any phone at the table can do it.')}</p><ul class="crew">${CREW.map((m,i)=>{const k=out.indexOf(i)+1;return `<li class="${k?'gone':''}"><button type="button" data-do="out:${i}" aria-pressed="${!!k}" aria-label="${m}${k?', gone, number '+k+'. Tap to undo':'. Tap when they leave'}"><i aria-hidden="true">${k||''}</i><span>${m}</span><small>${n?'you said '+n[i]:''}${k?(n?', ':'')+'gone':''}</small></button></li>`}).join('')}</ul><div class="fill"></div>${F.credits(T,'Open Mother\'s file and score the table?')}</div>`}
+ },
+ on:{...F.on,
+  lock(T){const a=T.actor(1),o=T.loc.o||[],n=CREW.map((_,i)=>o.indexOf(i)+1||9);T.loc={};T.play([[1,{n}]],a)},
+  out(T,i){i=+i;const was=(T.st.out||[]).includes(i);T.loc.say=CREW[i]+(was?' is back on board.':' has left the story.');T.set(st=>{const o=st.out=st.out||[];const k=o.indexOf(i);if(k<0)o.push(i);else o.splice(k,1)})}}})
+function end(T){
+ const a=F.seats(T,1).filter(s=>pick(T,s)),p={};for(const s of a)p[s]=score(pick(T,s));a.sort((x,y)=>p[y]-p[x])
+ const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[],me=T.mode==='many'?pick(T,T.me):a.length?pick(T,a[0]):null
+ return {key:'end'+T.st.g,html:T.bar('Mother\'s file')+`<div class="pg">${mu('SPECIAL ORDER: SCORE THE CREW')}<h1 data-head tabindex="-1">${!a.length?'Nobody filed a manifest':a.length<2?p[a[0]]+' of 8 right':F.does(T,w,'pick','picks')+' the next film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${p[s]===1?'number right':'numbers right'}</span></li>`).join('')}</ul><h2>THE FILE</h2><ul class="ans">${CREW.map((m,i)=>`<li><b>${m.split(' ')[0].toUpperCase()}</b><span>${NUM[i]===9?'still there':'number '+NUM[i]}</span><em class="${me&&FILE[i].includes(me[i])?'ok':''}">${me?(FILE[i].includes(me[i])?'Got it':'You said '+me[i]):''}</em></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<a.length?F.names(T,lo)+(lo.length>1||T.name(lo[0])==='You'?' go':' goes')+' in the vents to get dessert.':'Crew expendable. Dessert is in the vents.'}</p>${F.foot(T,'New manifest')}</div>`}
+}
+</script></body></html>

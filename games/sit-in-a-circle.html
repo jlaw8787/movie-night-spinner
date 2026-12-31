@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Sit in a Circle • Reel Dinner</title><meta name="theme-color" content="#f0ece4">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Rock Salt';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/rock-salt-ad8bb74453.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/archivo-narrow-7364ccc2d4.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/archivo-narrow-7364ccc2d4.woff2) format('woff2')}
+:root{--bg:#f0ece4;--ink:#1f1f22;--body:'Archivo Narrow',sans-serif;--ring:#2f5fa7;--grain:.07;--exitR:4px;--line:#d8d1c4;--headFont:400 24px/1.3 'Rock Salt',cursive;--ac:#2f5fa7;--mainR:4px;--mainFont:700 19px/1 'Archivo Narrow',sans-serif;--numFont:700 28px/1 'Archivo Narrow',sans-serif}
+.lib{height:16px;background:repeating-linear-gradient(90deg,#8a5a34 0 14px,#a86e40 14px 16px,#5b8fd1 16px 26px,#c74b3b 26px 36px,#e0b84a 36px 44px)}
+h1{font:400 clamp(20px,6.4vw,25px)/1.35 'Rock Salt',cursive;color:#1f1f22}
+.tag{font:700 13px 'Archivo Narrow',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#2f5fa7}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px;font-weight:500}
+.in{width:100%;font:500 18px 'Archivo Narrow',sans-serif;padding:10px;border:2px solid #1f1f22;border-radius:4px;background:#fff;color:inherit;margin:4px 0}
+.lie{display:flex;gap:6px;align-items:center;font-size:15px;padding-bottom:6px}.lie button{min-height:34px;padding:2px 10px;border:1px solid #1f1f22;border-radius:17px;background:#fff;font:700 14px 'Archivo Narrow',sans-serif;color:inherit}.lie button[aria-pressed=true]{background:#c74b3b;color:#fff;border-color:#c74b3b}
+.st{display:grid;gap:8px;margin:8px 0}.st button,.st div{min-height:60px;border:2px solid #1f1f22;border-radius:4px;background:#fff;font:700 18px/1.25 'Archivo Narrow',sans-serif;color:inherit;padding:8px 12px;text-align:left}
+.st div.l{border-color:#c74b3b;background:#fbe9e6}.st small{display:block;font-weight:500;font-size:14px;color:#6a6458;padding-top:2px}
+.row{padding:8px 0;border-bottom:1px solid #d8d1c4}.row p{font-weight:700;padding-bottom:4px}.ch{display:flex;gap:6px}.ch button{flex:1;min-height:42px;border:1px solid #1f1f22;border-radius:4px;background:#fff;font:700 16px 'Archivo Narrow',sans-serif;color:inherit}.ch button[aria-pressed=true]{background:#2f5fa7;color:#fff}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const ppl=T=>T.seats.map(x=>x.s),nn=v=>isNaN(+v)?v:+v,owner=(T,r)=>ppl(T).filter(s=>T.got(1,s))[r-2],R=T=>1+ppl(T).filter(s=>T.got(1,s)).length
+const guesses=(T,r)=>{const o=owner(T,r),g={};if(T.mode==='one')Object.assign(g,T.got(r,ppl(T)[0])||{});else for(const s of ppl(T))if(s!==o&&T.got(r,s)!=null)g[s]=T.got(r,s);return g}
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r++){if(T.open<r)break;const o=owner(T,r),lie=T.got(1,o).l,g=guesses(T,r);for(const s in g){if(g[s]===lie){if(p[s]!=null)p[s]++;else p[+s]++}else p[o]++}}return p}
+const fooled=(T,r)=>{const o=owner(T,r),lie=T.got(1,o).l,g=guesses(T,r);return Object.values(g).filter(v=>v!==lie).length}
+const T=RDTable({id:'sit-in-a-circle',film:'The Breakfast Club',title:'Sit in a Circle',min:3,oneMin:3,rounds:99,over:T=>T.open>=1&&T.at>R(T),
+ needs:(T,r)=>r===1?ppl(T):T.mode==='one'?[ppl(T)[0]]:ppl(T).filter(s=>s!==owner(T,r)),
+ how:'Before the film, everyone types two truths and a lie about themselves, in private. After the film, sit on the floor. The phone reads each set out and everyone picks the lie. A point for each lie you spot, and a point for every person your lie fooled. Fooled nobody? You are on dishes. Next Saturday too.',
+ eg:["You write: I have been to Japan. I can juggle. I once met a famous chef. The juggling is the lie.", "Two of three pick the chef. You fooled two people. Two points to you."],
+ invite:'two truths and a lie. Write them before the film, read them after.',
+ draw(T){
+  const r=T.at,nm=s=>T.esc(T.name(s,false)),lb='<div class="lib" aria-hidden="true"></div>'
+  if(r===1&&T.open<1){const a=T.actor(1)
+   if(!a)return {key:'w1',html:lb+T.bar('Before the film')+`<div class="pg"><h1 data-head tabindex="-1">Yours is in. Now watch the film</h1><p class="sub">Come back here when it is over.</p><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(1),d:T.gone(1)}}
+   const cv=T.cover(a,'Two truths and a lie. Nobody else looks.');if(cv)return cv
+   const L=T.loc.k===a?T.loc:(T.loc={k:a})
+   return {key:'wr'+a+'-'+L.l,html:lb+T.bar('Before the film')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+', in private':'In private'}</p><h1 data-head tabindex="-1">Two truths and a lie</h1>${[0,1,2].map(i=>`<input class="in" data-t="${i}" maxlength="80" autocomplete="off" placeholder="Thing ${i+1} about you"><div class="lie">Which one is the lie? <button type="button" data-do="l:${i}" aria-pressed="${L.l===i}">This one</button></div>`).join('')}<div style="height:10px"></div><button type="button" class="main" data-do="save" ${L.l!=null?'':'disabled'}>${L.l!=null?'Hand it in':'Mark the lie first'}</button></div>`}}
+  if(r===1)return {key:'g1',html:lb+T.bar('After the film')+`<div class="pg"><h1 data-head tabindex="-1">Everybody on the floor</h1><p class="sub">Sit in a circle. The phone reads each one out. Everyone picks the lie.</p><div class="fill"></div><button type="button" class="main" data-do="next">The film is over</button></div>`}
+  if(r>R(T))return end(T)
+  const o=owner(T,r),S=T.got(1,o),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`
+  if(T.open>=r){const g=guesses(T,r)
+   return {key:'s'+r,html:lb+T.bar(nm(o)+"'s three")+`<div class="pg"><p class="tag">The lie was</p><h1 data-head tabindex="-1">${T.esc(S.t[S.l])}</h1><div class="st">${S.t.map((t,i)=>`<div class="${i===S.l?'l':''}">${T.esc(t)}<small>${Object.keys(g).filter(s=>g[s]===i).map(s=>T.esc(T.name(nn(s),false))).join(', ')||'Nobody'}</small></div>`).join('')}</div><p class="sub">${fooled(T,r)?nm(o)+' fooled '+fooled(T,r)+'.':nm(o)+' fooled nobody.'}</p><div class="fill"></div><button type="button" class="main" data-do="next">${r>=R(T)?'Detention is over':'Next one'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:lb+T.bar(nm(o)+"'s three")+`<div class="pg"><h1 data-head tabindex="-1">${o===T.me?'Read yours out. Keep a straight face':'Picked'}</h1><div class="st">${S.t.map(t=>`<div>${T.esc(t)}</div>`).join('')}</div><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  if(T.mode==='one'){const L=T.loc.k==='v'+r?T.loc:(T.loc={k:'v'+r,v:{}}),gs=ppl(T).filter(s=>s!==o),left=gs.filter(s=>L.v[s]==null).length
+   return {key:'ov'+r+JSON.stringify(L.v),html:lb+T.bar(nm(o)+"'s three")+`<div class="pg"><p class="tag">${nm(o)} reads them out</p><div class="st">${S.t.map((t,i)=>`<div>${i+1}. ${T.esc(t)}</div>`).join('')}</div>${gs.map(g=>`<div class="row"><p>${nm(g)} thinks the lie is</p><div class="ch">${[0,1,2].map(i=>`<button type="button" data-do="ov:${g}~${i}" aria-pressed="${L.v[g]===i}">${i+1}</button>`).join('')}</div></div>`).join('')}<div style="height:12px"></div><button type="button" class="main" data-do="ol" ${left?'disabled':''}>${left?left+' still to pick':'Reveal the lie'}</button></div>`}}
+  return {key:'p'+r,html:lb+T.bar(nm(o)+"'s three")+`<div class="pg"><p class="tag">${nm(o)} reads them out</p><h1 data-head tabindex="-1">Which is the lie?</h1><div class="st">${S.t.map((t,i)=>`<button type="button" data-do="g:${i}">${T.esc(t)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{l(T,i){T.loc.l=+i;T.paint()},save(T){const L=T.loc;if(L.l==null)return;const t=[0,1,2].map(i=>{const e=document.querySelector('[data-t="'+i+'"]');return e?e.value.trim().slice(0,80):''});if(document.querySelector('[data-t]')&&t.some(x=>!x)){T.tell('Fill in all three');return}T.loc={};T.play([[1,{t:t.map((x,i)=>x||'Thing '+(i+1)),l:L.l}]],T.actor(1))},
+  g(T,i){const r=T.at;T.play([[r,+i]],T.actor(r))},ov(T,x){const [g,i]=x.split('~');T.loc.v[nn(g)]=+i;T.paint()},ol(T){const r=T.at;T.play([[r,T.loc.v]],T.actor(r));T.loc={}},again(T){T.loc={};T.again()}}})
+function end(T){const n=R(T),p=pts(T,n),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You',dish=[];for(let r=2;r<=n;r++)if(!fooled(T,r))dish.push(owner(T,r))
+ return {key:'end'+T.st.g,html:'<div class="lib" aria-hidden="true"></div>'+T.bar('Detention is over')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">${dish.length?T.esc(T.list(dish.map(s=>T.name(s))))+' fooled nobody, so '+(dish.length>1||T.name(dish[0])==='You'?'are':'is')+' on dishes. Next Saturday too.':'Everyone fooled someone. Nobody is on dishes.'} Now say how many Saturdays you would sit through for the food.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another Saturday. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

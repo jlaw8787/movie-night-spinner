@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>The Last Brownie • Reel Dinner</title><meta name="theme-color" content="#f4efe6">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-7bf50609f3.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+:root{--bg:#f4efe6;--ink:#2a2320;--body:'Jost',sans-serif;--ring:#2c5fa8;--grain:.06;--exitR:30px;--line:#e0d7c8;--headFont:400 34px/1.05 'DM Serif Display',serif;--ac:#2c5fa8;--mainR:30px;--mainFont:500 18px/1 'Jost',sans-serif;--numFont:400 30px/1 'DM Serif Display',serif}
+.door{height:16px;background:#2c5fa8;border-bottom:4px solid #1d4178}
+h1{font:400 clamp(28px,9vw,36px)/1.05 'DM Serif Display',serif}
+.tag{font:500 12px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#2c5fa8}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.pr{background:#fff;border-radius:18px;padding:18px;margin:8px 0}.pr b{display:block;font:400 28px/1.1 'DM Serif Display',serif}.pr i{display:block;padding-top:6px;color:#6f655b}
+.vt{display:grid;gap:8px}.vt button{min-height:56px;border:2px solid #2a2320;border-radius:28px;background:#fff;font:500 18px 'Jost',sans-serif;color:inherit}.vt button[disabled]{opacity:.3}
+.br{display:flex;gap:4px}.br i{width:16px;height:16px;background:#5a3a24;border-radius:3px;display:inline-block}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 17px 'Jost',sans-serif;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const PR=[['Your worst haircut','Say who did it, if you dare.'],['A holiday that went wrong','Weather, food or people.'],['The worst present you ever got','Bonus sympathy if you still own it.'],['A time you got soaked','Rain, sprinklers or a drink.'],['The worst job you ever had','Include the hat, if there was one.'],['Something you said to the wrong person','Keep it kind.']]
+const R=PR.length,ppl=T=>T.seats.map(x=>x.s),nn=v=>isNaN(+v)?v:+v
+const rw=(T,r)=>{if(T.mode==='one'){const v=T.got(r,ppl(T)[0]);return v!=null?[v]:[]}const c={};for(const s of ppl(T)){const v=T.got(r,s);if(v!=null)c[v]=(c[v]||0)+1}const m=Math.max(0,...Object.values(c));return m?Object.keys(c).filter(k=>c[k]===m).map(nn):[]}
+const wins=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;for(const w of rw(T,r))if(p[w]!=null)p[w]++}return p}
+const T=RDTable({id:'last-brownie',film:'Notting Hill',title:'The Last Brownie',min:3,oneMin:3,rounds:R,
+ needs:(T,r)=>T.mode==='one'?[ppl(T)[0]]:ppl(T),
+ how:'Six rounds. Read the prompt out. Everyone tells a short true story that fits, a minute at most. Then everyone votes for the saddest, on their own phone. Most rounds won gets the real last brownie.',
+ eg:["The prompt: your worst haircut. You tell the one about the fringe and the school photo.", "Three of four vote for yours. You win the round. One step closer to the brownie."],
+ invite:'sad but true stories. The saddest gets the last brownie.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const [h,s]=PR[r-1],nm=x=>T.esc(T.name(x,false)),p=wins(T,r-1),sc=`<div class="sc">${ppl(T).map(x=>`<span>${nm(x)} ${p[x]}</span>`).join('')}</div>`,who='Round '+r+' of '+R,dr='<div class="door" aria-hidden="true"></div>'
+  if(T.open>=r){const w=rw(T,r)
+   return {key:'s'+r,html:dr+T.bar(who)+`<div class="pg"><p class="tag">The saddest</p><h1 data-head tabindex="-1">${T.esc(T.list(w.map(x=>T.name(x))))}</h1><p class="sub">${w.length>1?'A tie. Both win the round.':'Wins the round.'}</p><div class="fill"></div>${`<div class="sc">${ppl(T).map(x=>`<span>${nm(x)} ${wins(T,r)[x]}</span>`).join('')}</div>`}<div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'Who gets the brownie':'Next prompt'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:dr+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Vote in</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  return {key:'v'+r+'-'+a,html:dr+T.bar(who)+`<div class="pg"><p class="tag">Read it out</p><div class="pr"><b>${h}</b><i>${s}</i></div><p class="sub">Everyone tells theirs, a minute at most. Then vote.</p><h1 data-head tabindex="-1">${T.mode==='one'?'On three, point. Tap the saddest':'The saddest one?'}</h1><div class="vt">${ppl(T).map(x=>`<button type="button" data-do="v:${x}" ${T.mode==='many'&&x===T.me?'disabled':''}>${nm(x)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{v(T,x){const r=T.at;T.play([[r,nn(x)]],T.actor(r))},again(T){T.again()}}})
+function end(T){const p=wins(T,R),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="door" aria-hidden="true"></div>'+T.bar('The last brownie')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} ${w.length>1?'split the brownie':pl?'get the brownie':'gets the brownie'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>rounds</span></li>`).join('')}</ul><p class="sum">${w.length>1?'Cut it fairly.':'Nice try, everyone else.'} The winner picks the film too. Now give dinner its brownies, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'More sad stories. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

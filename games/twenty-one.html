@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Twenty-One Against the House • Reel Dinner</title><meta name="theme-color" content="#2a0f1e">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Monoton';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/monoton-d340e6ae02.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#2a0f1e;--ink:#fbe9f1;--body:'Barlow Condensed',sans-serif;--ring:#ffd23f;--grain:.06;--exitR:10px;--line:#4a2238;--headFont:700 32px/1.02 'Barlow Condensed',sans-serif;--ac:#ffd23f;--acInk:#2a1d00;--mainR:10px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:700 32px/1 'Barlow Condensed',sans-serif}
+.neon{font:400 clamp(22px,7vw,30px)/1 'Monoton',cursive;color:#ff5fa2;text-align:center;padding:10px 0 2px;text-shadow:0 0 10px #ff5fa2}
+h1{font:700 clamp(27px,8.6vw,34px)/1.02 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#ffd23f}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.felt{background:#0f4a33;border:4px solid #8a5a2b;border-radius:16px;padding:14px;margin:8px 0;display:grid;gap:10px}
+.felt div{display:flex;justify-content:space-between;align-items:center;font:700 20px 'Barlow Condensed',sans-serif}
+.felt b{font:700 40px/1 'Barlow Condensed',sans-serif;color:#ffd23f}
+.dice{display:flex;flex-wrap:wrap;gap:6px}.dice i{width:34px;height:34px;border-radius:7px;background:#fff;color:#2a0f1e;font:700 22px/34px 'Barlow Condensed',sans-serif;font-style:normal;text-align:center}
+.dice i.h{background:#ffd23f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{min-height:62px;border:2px solid #fbe9f1;border-radius:10px;background:transparent;color:inherit;font:700 20px 'Barlow Condensed',sans-serif}.two .y{background:#ffd23f;color:#2a1d00;border-color:#ffd23f}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const HANDS=5,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*HANDS,pl=(T,k)=>ppl(T)[k%ppl(T).length]
+const sum=a=>(a||[]).reduce((x,y)=>x+y,0),d6=()=>1+Math.floor(Math.random()*6)
+const wins=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x.r==='win')p[x.s]++;return p}
+/* the house rolls until it reaches 17 */
+const house=()=>{const h=[];while(sum(h)<17)h.push(d6());return h}
+const T=RDTable({id:'twenty-one',film:'The Hangover',title:'Twenty-One Against the House',min:1,oneMin:1,pace:()=>900,over:T=>(T.st.k||0)>=TOT(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.r=[];st.log=[]},
+ how:'The phone is the house. Roll one die and add it up, as many times as you like. Stop when you dare. Over 21 is bust. Then the house rolls, and has to keep going until it reaches 17. Closest to 21 wins the hand. Five hands each. No real money, ever. No counting either.',
+ eg:["You roll 5, 6, 4, 3. That is 18. You stick. The house rolls to 20. House wins.", "You roll up to 23. Bust. The house does not even have to roll."],
+ invite:'twenty-one against the house. No real money, ever.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TOT(T))return end(T)
+  const s=pl(T,k),nm=x=>T.esc(T.name(x,false)),one=T.mode==='one',mine=one||s===T.me,r=st.r||[],t=sum(r),w=wins(T),sc=`<div class="sc">${ppl(T).map(x=>`<span>${nm(x)} ${w[x]}</span>`).join('')}</div>`,who='Hand '+(Math.floor(k/ppl(T).length)+1)+' of '+HANDS,ne='<p class="neon" aria-hidden="true">21</p>'
+  const L=st.last?`<p class="sub">Last hand: ${nm(st.last.s)} ${st.last.t}, house ${st.last.h||'did not roll'}. ${st.last.r==='win'?nm(st.last.s)+' wins.':st.last.r==='push'?'A tie goes to the house.':'House wins.'}</p>`:''
+  return {key:'h'+k+'-'+r.length,html:ne+T.bar(who)+`<div class="pg"><p class="tag">${nm(s)} against the house</p><h1 data-head tabindex="-1">${!r.length?(mine?'Roll when ready':nm(s)+' is up'):t>21?'Bust':t+' and counting'}</h1>${!r.length?L:''}<div class="felt"><div><span>${nm(s)}</span><b>${t}</b></div><div class="dice">${r.map(v=>`<i>${v}</i>`).join('')}</div></div>${mine?`<div class="two"><button type="button" class="y" data-do="roll">Roll</button><button type="button" data-do="stick" ${r.length?'':'disabled'}>Stick on ${t}</button></div>`:''}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{roll(T){const k=T.st.k||0,n=(T.st.r||[]).length,v=d6();T.set(s=>{if((s.k||0)!==k||(s.r||[]).length!==n)return false;s.r=(s.r||[]).concat(v);if(sum(s.r)>21){s.log=(s.log||[]).concat({s:pl(T,k),r:'bust'});s.last={s:pl(T,k),t:sum(s.r),h:0,r:'bust'};s.k=k+1;s.r=[]}})},
+  stick(T){const k=T.st.k||0,n=(T.st.r||[]).length,h=house();if(!n)return;T.set(s=>{if((s.k||0)!==k||(s.r||[]).length!==n)return false;const t=sum(s.r),ht=sum(h),res=ht>21||t>ht?'win':t===ht?'push':'lose';s.log=(s.log||[]).concat({s:pl(T,k),r:res});s.last={s:pl(T,k),t,h:ht+(ht>21?', bust':''),r:res};s.k=k+1;s.r=[]})},
+  again(T){T.again(st=>{st.k=0;st.r=[];st.log=[];st.last=null;st.p=ppl(T)})}}})
+function end(T){const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),pl2=top.length>1||T.name(top[0])==='You'
+ return {key:'end'+T.st.g,html:'<p class="neon" aria-hidden="true">21</p>'+T.bar('Cashing out')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?w[o[0]]+' of '+HANDS+' hands won':T.esc(T.list(top.map(s=>T.name(s))))+' pick'+(pl2?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>hands won</span></li>`).join('')}</ul><p class="sum">Now give dinner its tigers, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New shoe at the table. Get in':'Deal again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

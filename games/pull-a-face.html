@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Pull a Face • Reel Dinner</title><meta name="theme-color" content="#f7d9e3">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Josefin Sans';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/files/josefin-sans-9f734f3d07.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-0cb4a757b2.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-8d8cd4aad3.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-8d8cd4aad3.woff2) format('woff2')}
+:root{--bg:#f7d9e3;--ink:#1a1a1a;--body:'Josefin Sans',sans-serif;--ring:#c2185b;--grain:.05;--exitR:0;--line:#e9b7c8;--headFont:700 30px/1.05 'Bodoni Moda',serif;--ac:#1a1a1a;--acInk:#f7d9e3;--mainR:0;--mainFont:700 17px/1 'Josefin Sans',sans-serif;--numFont:700 28px/1 'Bodoni Moda',serif}
+.run{height:12px;background:linear-gradient(90deg,#1a1a1a 0 33%,#c2185b 33% 66%,#fff 66%)}
+h1{font:700 clamp(27px,8.6vw,34px)/1.05 'Bodoni Moda',serif}
+.tag{font:700 12px 'Josefin Sans',sans-serif;letter-spacing:4px;text-transform:uppercase;color:#c2185b}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px;font-weight:500}
+.look{border:2px solid #1a1a1a;background:#fff;padding:22px 16px;text-align:center;margin:8px 0}
+.look b{display:block;font:italic 700 clamp(30px,10vw,42px)/1.05 'Bodoni Moda',serif;color:#c2185b}
+.look em{display:block;font:italic 500 18px/1.35 'Josefin Sans',sans-serif;padding-top:10px}
+.ls{columns:2;gap:14px;font:500 16px/1.9 'Josefin Sans',sans-serif;padding:6px 0;list-style:none;margin:0}.ls li.x{opacity:.35;text-decoration:line-through}
+.who{display:grid;gap:8px}.who button{min-height:50px;border:2px solid #1a1a1a;background:transparent;color:inherit;font:700 17px 'Josefin Sans',sans-serif;border-radius:0}.who button.y{background:#1a1a1a;color:#f7d9e3}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:17px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const LK=[[['Blue Steel','the famous one. Lips out, eyes hard'],['Le Tigre','a lot like Blue Steel. Fiercer'],['Ferrari','also like Blue Steel. Faster'],['Magnum','the one that stops things in mid air'],['Cake for ants','you have been served a very small slice'],['Last prawn','you want it. You are too polite'],['Seen the bill','someone ordered the lobster'],['Cold chips','you waited too long to start'],['Second helpings','you said no. You meant yes'],['Gravy on the shirt','you have only just noticed'],['Lemon in the water','sour, but stylish'],['The left turn','you have to turn left. You cannot']],
+ [['Blue Steel','the famous one. Lips out, eyes hard'],['Le Tigre','a lot like Blue Steel. Fiercer'],['Ferrari','also like Blue Steel. Faster'],['Magnum','the one that stops things in mid air'],['Wrong fork','everyone else used the other one'],['Hot plate','you touched it. They warned you'],['Brain freeze','the ice cream got you'],['Surprise chilli','that was not a capsicum'],['Merman','someone said mermaid'],['Phone face','you have just read a text'],['Hand model','show off your best hand'],['Files found','they were in the computer']]]
+const WIN=5,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),set=T=>LK[(T.st.g||1)%2],nn=v=>isNaN(+v)?v:+v
+const order=T=>{const a=set(T).map((_,i)=>i);let x=(T.st.g||1)*271+7;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const look=(T,k)=>set(T)[order(T)[k%12]],pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x.g!=null){p[x.f]++;if(p[x.g]!=null)p[x.g]++}return p}
+const lead=T=>{const p=pts(T);return Object.keys(p).filter(s=>p[s]>=WIN).map(nn)},fin=T=>lead(T).length>0||(T.st.k||0)>=36
+const T=RDTable({id:'pull-a-face',film:'Zoolander',title:'Pull a Face',min:2,oneMin:2,pace:()=>900,over:fin,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.log=[]},
+ how:'Take turns. A look appears on your phone. Keep it secret. Pull that face and hold it for five seconds, no words, no clues. The first person to name the look scores a point, and so do you. Nobody gets it, nobody scores. First to five picks the film.',
+ eg:["Your look: Cold chips. You stare sadly at your plate. Dan says Cold chips.", "You both score a point. Dan pulls the next face."],
+ invite:'pull a look, no words. First to five picks the film.',
+ draw(T){
+  const st=T.st,k=st.k||0,f=ppl(T)[k%ppl(T).length],nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',mine=one||f===T.me,p=pts(T),rn='<div class="run" aria-hidden="true"></div>'
+  if(fin(T))return end(T)
+  const sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,used=(st.log||[]).map((_,i)=>look(T,i)[0]),last=st.log&&st.log.length?st.log[st.log.length-1]:null
+  const lastL=last?`<p class="sub">That was ${look(T,k-1)[0]}. ${last.g!=null?nm(last.g)+' named it.':'Nobody named it.'}</p>`:''
+  if(one&&T.held!==f)return {key:'c'+k,html:rn+T.bar('Look '+(k+1))+`<div class="pg"><p class="tag">${nm(f)} is up</p><h1 data-head tabindex="-1">Pass it to ${nm(f)}</h1>${lastL}<p class="sub">Only ${nm(f)} looks at the next screen.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="hold:${f}">I'm ${nm(f)}</button></div>`}
+  if(mine){const L=look(T,k)
+   return {key:'f'+k,html:rn+T.bar('Look '+(k+1))+`<div class="pg"><p class="tag">Your look. Keep it secret</p><div class="look"><b>${L[0]}</b><em>${L[1]}</em></div><p class="sub">Hold it for five seconds, no words. Then tap who named it first.</p><div class="who">${ppl(T).filter(s=>s!==f).map(s=>`<button type="button" class="y" data-do="got:${s}">${nm(s)}</button>`).join('')}<button type="button" data-do="got:x">Nobody got it</button></div><div class="fill" style="min-height:12px"></div>${sc}</div>`}}
+  return {key:'g'+k,html:rn+T.bar('Look '+(k+1))+`<div class="pg"><p class="tag">${nm(f)} is pulling a face</p><h1 data-head tabindex="-1">Name that look</h1>${lastL}<ul class="ls">${set(T).map(x=>`<li class="${used.includes(x[0])?'x':''}">${x[0]}</li>`).join('')}</ul><div class="fill" style="min-height:12px"></div>${sc}</div>`}
+ },
+ on:{got(T,x){const k=T.st.k||0,f=ppl(T)[k%ppl(T).length],g=x==='x'?null:nn(x);T.set(s=>{if((s.k||0)!==k)return false;s.log=(s.log||[]).concat({f,g});s.k=k+1})},
+  again(T){T.again(st=>{st.k=0;st.log=[];st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="run" aria-hidden="true"></div>'+T.bar('That is a wrap')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Now rate dinner, out of five looks. Pull the face that goes with it.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Back on the runway. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

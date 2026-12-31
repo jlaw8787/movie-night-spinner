@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>ESP Test • Reel Dinner</title><meta name="theme-color" content="#1c1c20">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:Righteous;font-display:swap;src:url(/assets/fonts/files/righteous-6e40f54123.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#f6f4ea;--ink:#1c1c20;--body:Oswald,sans-serif;--ring:#c41e22;--grain:.16;--exitR:4px;--headFont:400 40px/1.1 Righteous,sans-serif}
+.hd{background:#1c1c20;color:#fff;padding-bottom:16px;--ring:#facc2c;--line:#85858d}
+.hd h1{margin:8px 18px 0;font:400 clamp(40px,12.8vw,50px)/1 Righteous,sans-serif;color:#a8e25c;letter-spacing:1px}
+.hd .who{font-size:15px;font-weight:500;color:#dddcd2}
+.tape{height:16px;background:repeating-linear-gradient(125deg,#facc2c 0 14px,#1c1c20 14px 28px)}
+.in{flex:1;display:flex;flex-direction:column;align-items:center;padding:18px 16px max(20px,env(safe-area-inset-bottom));gap:12px}
+.track{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.track li{width:46px;height:46px;border:2px solid #77776f;color:#5f5f58;display:grid;place-items:center;font:400 22px Righteous,sans-serif}
+.track li.now{border-color:#1c1c20;color:#1c1c20}.track li.ok{background:#a8e25c}.track li.no{background:#f0c9c4}.track li.set{background:#fffdf3}.track li.ok,.track li.no,.track li.set{border-color:#1c1c20;color:#1c1c20}
+.track svg{width:28px;height:28px}
+.stage{flex:1;display:grid;place-items:center;width:100%;position:relative;min-height:200px;padding:6px 0}
+.card{height:min(266px,33svh);min-height:176px;aspect-ratio:196/266;display:grid;place-items:center;box-shadow:0 8px 14px #1c1c2047}
+.back{border:10px solid #fffdf3;outline:1px solid #1c1c2040;background:repeating-radial-gradient(circle at 50% 50%,#c41e22 0 5px,#981318 5px 10px);transform:rotate(-3deg)}
+.back span{background:#fffdf3;padding:10px 14px;font:700 17px 'Courier Prime',monospace;text-align:center}
+.face{background:#fffdf3;outline:1px solid #1c1c2040;transform:rotate(2deg);animation:flip .35s ease-out}.face svg{width:70%}
+.hit{position:absolute;top:4px;right:10px;padding:4px 12px;border:4px solid;background:#f6f4ea;font:400 32px Righteous,sans-serif;transform:rotate(9deg);animation:slam .22s ease-out}
+.hit.y{color:#276b1e}.hit.n{color:#c41e22}
+@keyframes flip{from{transform:rotateY(85deg) rotate(-3deg)}}@keyframes slam{from{transform:rotate(-20deg) scale(1.8)}}
+.ln{font:700 18px/1.3 'Courier Prime',monospace;text-align:center;min-height:48px;text-wrap:balance}
+.keys{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.keys button,.main{border:2px solid #1c1c20;border-radius:6px;box-shadow:0 4px 0 #1c1c20;background:#fff}
+.keys button{height:84px;padding:0;display:grid;place-items:center}.keys svg{width:44px;height:44px;max-width:90%}
+.main{width:100%;min-height:72px;background:#a8e25c;font:400 25px/1.1 Righteous,sans-serif;padding:8px 12px}
+.keys button:active,.main:active{transform:translateY(3px);box-shadow:0 1px 0 #1c1c20}
+.main:disabled{background:#dedccf;color:#55554f}
+.rep{align-items:stretch;gap:14px;padding:22px 20px max(20px,env(safe-area-inset-bottom))}
+.sc{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:3px solid #1c1c20;padding-bottom:10px}
+.sc b{font:400 118px/.8 Righteous,sans-serif}.sc span{font-size:20px;font-weight:600;text-align:right;overflow-wrap:anywhere;min-width:0}
+.st{align-self:flex-start;border:4px solid #c41e22;color:#c41e22;padding:6px 14px;font:400 27px/1.15 Righteous,sans-serif;transform:rotate(-2deg);margin:4px 0}
+.cp{font:400 19px/1.4 'Courier Prime',monospace}
+.job{background:#facc2c;padding:14px 16px}.job h2{font-size:17px;font-weight:600;margin-bottom:4px}.job p{font:400 17px/1.35 'Courier Prime',monospace}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}.duo button{min-height:50px;border:2px solid #1c1c20;border-radius:6px;background:#fff;font:600 17px Oswald,sans-serif;padding:4px 8px}
+.rd{list-style:none;margin:0;padding:0;width:100%}.rd li{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:56px;border-bottom:2px solid #1c1c20;font-size:21px;font-weight:600;overflow-wrap:anywhere}.rd small{display:block;font:400 16px 'Courier Prime',monospace}.rd b{font:400 32px Righteous,sans-serif;white-space:nowrap}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const NAMES=['Circle','Cross','Waves','Square','Star']
+/* every shape is one path, so the screen and the report picture draw from the same place */
+const PATHS=['M50 16a34 34 0 1 0 .1 0z','M50 12V88M12 50H88','M10 28q20 -18 40 0t40 0M10 50q20 -18 40 0t40 0M10 72q20 -18 40 0t40 0','M18 18H82V82H18Z','M50 8L61 38H93L67 57L77 88L50 69L23 88L33 57L7 38H39Z']
+const ic=(i,l)=>`<svg ${l?`role="img" aria-label="${l}"`:'aria-hidden="true"'} viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"><path d="${PATHS[i]}"/></svg>`
+const TITLES=['Psychic blackout','Control subject','Mildly suspicious','Possibly haunted','Unlicensed psychic','Security incident']
+const REPORT=['No detectable activity. To be fair, we tested the empty chair afterwards and it scored two.','Considerable confidence, despite overwhelming evidence to the contrary.','One more hit than expected. The funding application now calls this a breakthrough.','The subject is picking up signals. Unfortunately, so is the toaster.','Four cards correct, plus the technician’s childhood nickname.','Subject knew the results before we printed them. Please change the locks.']
+const GOOD=['We saw that too.','Keep this out of the papers.','The needle just bent.','Stop reading my notes.','Call the dean.']
+const BAD=['We are blaming the microwave.','The card denies moving.','Someone unplugged the lab.','Try the other eyebrow.','That one was a control.']
+const JOBS=['Take readings. Hold your phone near three people, look worried and write something down.','Ask whether the fridge has always made that noise. Get someone else to check.','Convince someone to leave an empty chair for the previous tenant.','Get someone to blame the plumbing without mentioning it yourself.','Ask for a second opinion on whether the mash looks haunted.','Persuade someone to give the table a minute of silence. Try to last five seconds.','Get someone to help you count the chairs twice. Look worried.']
+const hd=(T,w)=>`<div class="hd">${T.bar(w)}<h1>ESP TEST</h1></div><div class="tape"></div>`
+const KEYS=a=>`<div class="keys" role="group" aria-label="Pick a shape">${NAMES.map((n,i)=>`<button type="button" aria-label="${n}" data-do="${a}:${i}">${ic(i)}</button>`).join('')}</div>`
+const track=(cards,hits,now)=>`<ol class="track" aria-label="Cards so far">${[0,1,2,3,4].map(i=>i<cards.length&&(hits===null||i<hits.length)?`<li class="${hits===null?'set':hits[i]?'ok':'no'}">${ic(cards[i],NAMES[cards[i]]+(hits===null?'':hits[i]?', hit':', miss'))}</li>`:`<li class="${i===now?'now':''}">${i+1}</li>`).join('')}</ol>`
+const back='<div class="stage"><div class="card back"><span>No peeking</span></div></div>'
+const face=(i,hit)=>`<div class="stage"><div class="card face">${ic(i,NAMES[i])}</div>${hit===undefined?'':`<div class="hit ${hit?'y':'n'}">${hit?'HIT':'MISS'}</div>`}</div>`
+const card=(T,r)=>{const m=T.got(r,T.st.s);return m?m.c:null}
+const readers=T=>(T.mode==='one'?[T.st.r]:T.seats.filter(x=>x.s!==T.st.s&&(!x.x||T.got(1,x.s)!==undefined)).map(x=>x.s))
+const hitsOf=(T,s,n)=>[1,2,3,4,5].slice(0,n).map(r=>{const g=T.got(r,s);return !!g&&g.g===card(T,r)})
+const cardsTo=(T,n)=>[1,2,3,4,5].slice(0,n).map(r=>card(T,r))
+const score=h=>h.filter(Boolean).length
+const nextOf=(T,s)=>{const l=T.here().map(x=>x.s),i=l.indexOf(s);return l.find(x=>x>s)||l[0]}
+const them=(T,s)=>T.esc(T.name(s,false))
+let savedNote='',job='',rep=null,repFor=''
+
+const GAME={id:'esp',film:'Ghostbusters',title:'ESP Test',min:2,rounds:5,
+ how:'One of you picks five cards and thinks hard. Everyone else reads their mind. This is all very scientific.',
+ eg:["Dan picks the star and thinks star. You tap star. That is a hit.", "Five cards, then the lab writes you a report."],
+ invite:'can you read my mind? Sit an ESP test with me.',
+ begin(st,T){st.s=T.here()[0].s;if(T.mode==='one')st.r=T.here()[1].s},
+ needs:(T,r)=>T.mode==='one'?[T.st.s,T.st.r]:[...T.here().map(x=>x.s)].sort((a,b)=>(b===T.st.s)-(a===T.st.s)),
+ extra:()=>(savedNote?`<p class="how" style="padding:0 0 6px">${savedNote}</p>`:'')+'<button type="button" class="u" data-do="solo">On your own? Take the solo test</button>',
+ draw(T){
+  const st=T.st,r=T.at;if(!st.s)return {key:'load',html:hd(T,'')}
+  const one=T.mode==='one',snd=st.s,sending=!one&&snd===T.me,sn=them(T,snd)
+  if(r>5)return ending(T)
+  const sealed=T.got(1,snd)!==undefined
+  if(!sealed){
+   if(one||sending){
+    const c=T.cover(snd,'You are sending. Pick five cards and tell nobody.');if(c)return c
+    const p=T.loc.deck=T.loc.deck||[]
+    return {key:'deck',html:hd(T,one?sn+' is sending':'You are sending')+`<div class="in"><h2 class="ln" style="min-height:0" data-head tabindex="-1">Pick five cards in order. Repeats are allowed. Keep the screen to yourself.</h2><div data-l="t"></div><div class="stage" data-l="c"></div><div data-l="k" style="width:100%"></div></div>`,
+     live:{t:track(p,null,p.length),c:p.length?`<div class="card face" style="animation:none">${ic(p[p.length-1],'Card '+p.length+', '+NAMES[p[p.length-1]])}</div>`:'<div class="card back"><span>Eyes only</span></div>',k:(p.length<5?KEYS('add'):`<button type="button" class="main" data-do="seal">${one?'Seal it, pass to '+them(T,st.r):'Seal the deck'}</button>`)+(p.length?'<button type="button" class="u" data-do="undo" style="width:100%">Undo the last one</button>':'')}}}
+   const s=T.seat(snd),off=!s||s.x||!s.on
+   return {key:'hush',html:hd(T,sn+' is sending')+`<div class="in">${back}<h2 class="ln" data-head tabindex="-1">${sn} is picking five cards. Clear your mind. Take your time.</h2><div data-l="x"></div></div>`,live:{x:off?`<button type="button" class="u" data-do="take">${sn} dropped out. You send instead</button>`:''}}
+  }
+  const open=T.open>=r,k=card(T,r)
+  if(sending){
+   const rd=readers(T)
+   return {key:'send'+r+(open?'o':''),html:hd(T,'You are sending')+`<div class="in">${track(cardsTo(T,5),null)}${face(k)}<h2 class="ln" data-head tabindex="-1">${open?'They have guessed.':'Card '+r+'. Think about the '+NAMES[k].toLowerCase()+'. Think harder.'}</h2>${open?`<ul class="rd">${rd.map(s=>{const g=T.got(r,s),h=g&&g.g===k;return `<li><span>${them(T,s)}<small>${g?'Said '+NAMES[g.g].toLowerCase():'Said nothing'}</small></span><b style="color:${h?'#276b1e':'#c41e22'}">${h?'HIT':'MISS'}</b></li>`}).join('')}</ul><button type="button" class="main" data-do="next">${r===5?'See the scores':'Next card'}</button>`:'<p class="cp" role="status" data-l="w"></p><div data-l="d"></div>'}</div>`,live:open?{}:{w:T.waiting(r),d:T.gone(r)}}
+  }
+  const me=one?st.r:T.me,h=hitsOf(T,me,r-1)
+  if(open){const hit=hitsOf(T,me,r)[r-1],hh=[...h,hit]
+   return {key:'open'+r,html:hd(T,sn+' is sending')+`<div class="in">${track(cardsTo(T,r),hh,r)}${face(k,hit)}<h2 class="ln" data-head tabindex="-1">${hit?GOOD[score(hh)-1]:BAD[r-1]}<span class="sr"> ${hit?'Hit':'Miss'}. The card was the ${NAMES[k].toLowerCase()}.</span></h2><button type="button" class="main" data-do="next">${r===5?'See my report':'Next card'}</button></div>`}}
+  const g=T.got(r,me)
+  if(g!==undefined&&!one)return {key:'lock'+r,html:hd(T,sn+' is sending')+`<div class="in">${track(cardsTo(T,r-1),h,r-1)}${back}<h2 class="ln" data-head tabindex="-1">You said ${NAMES[g.g].toLowerCase()}.</h2><p class="cp" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const c=T.cover(me,'You are reading '+sn+'. Eye contact, please.');if(c&&r===1)return c
+  return {key:'ask'+r,html:hd(T,sn+' is sending')+`<div class="in">${track(cardsTo(T,r-1),h,r-1)}${back}<h2 class="ln" data-head tabindex="-1">${ask(sn,r)}</h2>${KEYS('guess')}</div>`}
+ },
+ on:{
+  add(T,i){const d=T.loc.deck;if(d.length<5)d.push(+i);T.paint();T.tell('Card '+d.length+', '+NAMES[+i]);const b=document.querySelector(d.length<5?`[data-do="add:${i}"]`:'[data-do=seal]');if(b)b.focus({preventScroll:true})},
+  undo(T){T.loc.deck.pop();T.paint()},
+  seal(T){const d=T.loc.deck;T.loc.deck=null;T.play(d.map((c,i)=>[i+1,{c}]),T.st.s)},
+  guess(T,i){if(T.step==='solo')return soloGuess(T,+i);const r=T.at;T.play([[r,{g:+i}]],T.mode==='one'?T.st.r:T.me)},
+  take(T){T.set(st=>{st.s=T.me;st.g=(st.g||1)+1},true)},
+  swap(T){const s=T.st.s,r=T.st.r;T.again(st=>{if(T.mode==='one'){st.s=r;st.r=nextOf(T,r)}else st.s=nextOf(T,s)})},
+  send(){sendReport()},
+  solo(T){solo.start(T)},redo(T){solo.start(T)},
+  dare(T){T.share(`${T.who} scored ${score(solo.hits)} out of 5. ${TITLES[score(solo.hits)]}. Can you beat it?`,location.origin+location.pathname+'#'+solo.seed)},
+  snext(T){solo.r++;solo.g=null;if(solo.r>4)job=deal();T.paint()},
+  keep(){put('espReturn',{seed:solo.seed||'00000000',score:rep?rep.score:null,at:Date.now()});location.assign('/?espJoin=1')}
+ },
+ solo:T=>solo.draw(T),soloDone:()=>solo.r>4,
+ boot(T){const h=/^#([0-9a-f]{8})$/.exec(location.hash);let back=null;try{back=sessionStorage.getItem('espReturn')}catch{};if(h&&T.step==='name'&&!T.join&&!back)solo.start(T,h[1])},
+ member(T){const k=take('espReturn');if(k&&Number.isInteger(k.score)&&k.score>=0&&k.score<=5&&Date.now()-k.at<9e5){record(k.score);savedNote='Last score saved: '+k.score+' out of 5.'}}
+}
+function ask(n,r){return ['Shape one. '+n+' is thinking of it. Which?','Second card. First instinct.','Halfway. Ignore the humming.',n+' looks smug. Hold steady.','Last card. Make it count.'][r-1]}
+function deal(){return JOBS[crypto.getRandomValues(new Uint32Array(1))[0]%JOBS.length]}
+/* member scores stay on this phone, as before */
+function put(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch{}}
+function take(k){try{const v=JSON.parse(sessionStorage.getItem(k));sessionStorage.removeItem(k);return v}catch{return null}}
+const book=()=>{const m=T.member();try{return m?(JSON.parse(localStorage.getItem('rd-esp-v1-'+m.no)||'[]')).filter(n=>Number.isInteger(n)&&n>=0&&n<=5):[]}catch{return []}}
+function record(n){const m=T.member();if(m)try{localStorage.setItem('rd-esp-v1-'+m.no,JSON.stringify([n,...book()].slice(0,20)))}catch{}}
+function kept(n,id){const m=T.member();if(!m)return window.RDAuth&&RDAuth.signedIn()?'':'<button type="button" class="u" data-do="keep">Join free and keep this score</button>'
+ let was='';try{was=sessionStorage.getItem('esp-kept')}catch{}
+ if(was!==id){record(n);try{sessionStorage.setItem('esp-kept',id)}catch{}}
+ return `<p class="cp" style="text-align:center">Saved on this phone. Your best is ${Math.max(n,...book())} out of 5.</p>`}
+function reportHTML(n,line,first,more){return `<div class="in rep"><div class="sc"><b aria-hidden="true">${n}</b><span><span class="sr">${n} </span>out of 5<br>${line}</span></div><h2 class="st" data-head tabindex="-1">${TITLES[n]}</h2><p class="cp">${REPORT[n]}</p><div class="job"><h2>Your secret job at dinner</h2><p>${job}</p></div><div class="fill"></div>${first}<div class="duo">${more}</div><p class="cp" data-note style="overflow-wrap:anywhere"></p>`}
+function ending(T){
+ const st=T.st,one=T.mode==='one',sending=!one&&st.s===T.me,sn=them(T,st.s),nx=one?st.r:nextOf(T,st.s),two=T.here().length<3
+ const lab=T.fresh?'Next test is ready. Sit down':(two?'Swap over, ':'Next up, ')+(!one&&nx===T.me?'you send':them(T,nx)+(two?'’s turn':' sends'))
+ const id=T.code+st.g
+ if(sending){
+  const l=readers(T).map(s=>({s,n:score(hitsOf(T,s,5))})).sort((a,b)=>b.n-a.n)
+  return {key:'end'+st.g,html:hd(T,'Test complete')+`<div class="in rep"><h2 class="st" data-head tabindex="-1">${l[0]&&l[0].n>=3?'You are an open book':'Nothing got out'}</h2><ul class="rd">${l.map(x=>`<li><span>${them(T,x.s)}<small>${TITLES[x.n]}</small></span><b>${x.n} / 5</b></li>`).join('')}</ul><p class="cp">Top score picks the next film. Bottom score gets the electric shock, or the dishes.</p><div class="fill"></div><button type="button" class="main" data-do="swap" data-l="a"></button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`,live:{a:lab}}
+ }
+ const me=one?st.r:T.me,h=hitsOf(T,me,5),n=score(h);if(repFor!==id||!job){repFor=id;job=deal();draw(them2(T,me),n,cardsTo(T,5),h)}
+ return {key:'end'+st.g,html:hd(T,'Test complete')+reportHTML(n,them(T,me)+', reading '+sn,'<button type="button" class="main" data-do="swap" data-l="a"></button>','<button type="button" data-do="send">Send my report</button><button type="button" data-do="exit">Back to movie night</button>')+`<div data-l="k"></div></div>`,live:{a:lab,k:one?'':kept(n,id)}}
+}
+const them2=(T,s)=>T.name(s,false)
+
+/* on your own: five cards dealt from the link, so a mate can sit the very same test */
+const solo={r:0,hits:[],g:null,seed:'',deck:[],
+ start(T,seed){this.seed=seed||crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0');let x=parseInt(this.seed,16);this.deck=[];for(let i=0;i<5;i++){x=(Math.imul(x,1664525)+1013904223)>>>0;this.deck.push(Math.floor(x/4294967296*5))}
+  T.who=(T.typed||(document.getElementById('nm')||{}).value||(T.member()&&T.member().name)||'').trim()||'Volunteer';this.r=0;this.hits=[];this.g=null;this.n=(this.n||0)+1;T.step='solo';history.replaceState(null,'','#'+this.seed);if(document.getElementById('g').firstChild)T.paint()},
+ draw(T){
+  const r=this.r,d=this.deck,n=score(this.hits)
+  if(r>4){const id='solo'+this.seed+this.n;if(repFor!==id){repFor=id;draw(T.who,n,d,this.hits)}
+   return {key:'sr'+this.n,html:hd(T,'Test complete')+reportHTML(n,T.esc(T.who)+', solo','<button type="button" class="main" data-do="dare">Dare a friend to beat it</button>','<button type="button" data-do="send">Send my report</button><button type="button" data-do="redo">New deck</button>')+`<div data-l="k"></div><button type="button" class="u" data-do="exit">Back to movie night</button></div>`,live:{k:kept(n,id)}}}
+  if(this.g===null)return {key:'s'+this.n+r,html:hd(T,'Solo test')+`<div class="in">${track(d,this.hits,r)}${back}<h2 class="ln" data-head tabindex="-1">${['Five hidden cards. Which shape is the first?','Second card. First instinct.','Halfway. Ignore the humming.','Voltage unstable. Hold steady.','Last card. Make it count.'][r]}</h2>${KEYS('guess')}</div>`}
+  const hit=this.hits[r];return {key:'so'+this.n+r,html:hd(T,'Solo test')+`<div class="in">${track(d,this.hits,r)}${face(d[r],hit)}<h2 class="ln" data-head tabindex="-1">${hit?GOOD[n-1]:BAD[r]}<span class="sr"> ${hit?'Hit':'Miss'}. The card was the ${NAMES[d[r]].toLowerCase()}.</span></h2><button type="button" class="main" data-do="snext">${r===4?'See my report':'Next card'}</button></div>`}
+ }}
+function soloGuess(T,i){if(solo.g!==null)return;solo.g=i;solo.hits.push(i===solo.deck[solo.r]);T.paint()}
+
+/* the report as a picture to send */
+let blob=null
+async function draw(name,n,cards,hits){
+ blob=null;rep={name,score:n};try{await Promise.all(['40px Righteous','500 30px Oswald','600 30px Oswald','30px "Courier Prime"'].map(f=>document.fonts.load(f)))}catch{}
+ const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const c=cv.getContext('2d'),I='#1c1c20'
+ const t=(s,x,y,f,k,a)=>{c.fillStyle=k||I;c.font=f;c.textAlign=a||'left';c.fillText(s,x,y)}
+ c.fillStyle='#f6f4ea';c.fillRect(0,0,1080,1350);c.fillStyle=I;c.fillRect(0,0,1080,200);t('ESP TEST',64,136,'112px Righteous','#a8e25c');t('Ghostbusters',1016,132,'500 38px Oswald','#dddcd2','right')
+ c.save();c.beginPath();c.rect(0,200,1080,36);c.clip();c.fillStyle='#facc2c';c.fillRect(0,200,1080,36);c.fillStyle=I;for(let x=-40;x<1120;x+=64){c.beginPath();c.moveTo(x+25,200);c.lineTo(x+57,200);c.lineTo(x+32,236);c.lineTo(x,236);c.fill()}c.restore()
+ t(String(n),64,490,'270px Righteous');t('out of 5',1016,416,'600 52px Oswald',I,'right');let z=52;c.font=z+'px Oswald';while(c.measureText(name).width>620&&z>24)c.font='600 '+(z-=2)+'px Oswald';t(name,1016,484,'600 '+z+'px Oswald',I,'right')
+ c.fillRect(64,524,952,8)
+ for(let i=0;i<5;i++){c.save();c.translate(64+i*195,572);c.fillStyle=hits[i]?'#a8e25c':'#f0c9c4';c.fillRect(0,0,172,172);c.strokeStyle=I;c.lineWidth=5;c.strokeRect(0,0,172,172);c.translate(26,26);c.scale(1.2,1.2);c.lineWidth=9;c.lineJoin='round';c.stroke(new Path2D(PATHS[cards[i]]));c.restore();t(hits[i]?'HIT':'MISS',150+i*195,796,'600 38px Oswald',hits[i]?'#276b1e':'#c41e22','center')}
+ c.save();c.translate(64,900);c.rotate(-.03);c.font='64px Righteous';const w=c.measureText(TITLES[n]).width;c.strokeStyle='#c41e22';c.lineWidth=8;c.strokeRect(4,-66,w+56,96);t(TITLES[n],32,4,'64px Righteous','#c41e22');c.restore()
+ let y=1012,l='';c.font='42px "Courier Prime"';for(const q of REPORT[n].split(' ')){if(c.measureText(l+q).width>940){t(l,64,y,'42px "Courier Prime"');y+=56;l=''}l+=q+' '}t(l,64,y,'42px "Courier Prime"')
+ t('reeldinner.com',64,1300,'500 34px Oswald');t('Back off. Everyone here is a scientist.',1016,1300,'30px "Courier Prime"',I,'right')
+ window.espReport=cv;cv.toBlob(b=>{blob=b},'image/png')
+}
+async function sendReport(){
+ if(!blob)return T.tell('Still printing. Try again.');const f=new File([blob],'esp-report.png',{type:'image/png'})
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.download=f.name;a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);T.tell('Report saved.');const n=document.querySelector('[data-note]');if(n)n.textContent='Report saved.'
+}
+const T=RDTable(GAME)
+</script></body></html>

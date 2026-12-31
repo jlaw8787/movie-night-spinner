@@ -105,3 +105,15 @@ window.SIGKITS[KEY]={
   photo:U("whole-kit.webp"),photoAlt:SPEC.alt.whole,inside:SPEC.inside,groups:G,lowInk:true,pieces:PIECES,tips:[],
   cast:SPEC.cast,invite:{draw:inviteDraw,w:1080,h:1920,bulbs:false},fit};
 })();
+
+/* Beta-only phone entry. Reattach on subsequent table kit opens. */
+;(()=>{
+ const add=()=>{
+ const title=document.querySelector('dialog.kit[aria-label="Table kit: Ghostbusters"] .kit-box h3');
+ if(!title || title.parentElement.querySelector('.esp-link'))return;
+ const a=document.createElement('a');a.href='esp.html';a.target='_blank';a.rel='noopener';a.className='esp-link';a.textContent='Play the ESP test on your phone →';
+ a.style.cssText='display:block;background:#163229;color:#cdf49d;padding:14px 12px;text-align:center;font:bold 16px system-ui;border-radius:7px;margin:12px 0';
+ title.after(a);
+ };
+ add(); new MutationObserver(add).observe(document.body,{childList:true});
+})();

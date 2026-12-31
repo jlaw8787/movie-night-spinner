@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Dream Job • Reel Dinner</title><meta name="theme-color" content="#eef1f4">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Libre Franklin';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-franklin-4ecfec3955.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-franklin-cfaf56855c.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/libre-franklin-cfaf56855c.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/files/libre-franklin-cfaf56855c.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-7ee4547691.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#eef1f4;--ink:#1c2430;--body:'Libre Franklin',sans-serif;--ring:#2a5bd7;--grain:.05;--exitR:8px;--line:#cfd6df;--headFont:800 30px/1.05 'Libre Franklin',sans-serif;--ac:#2a5bd7;--mainR:8px;--mainFont:800 18px/1 'Libre Franklin',sans-serif;--numFont:800 28px/1 'Libre Franklin',sans-serif}
+h1{font:800 clamp(25px,8vw,31px)/1.06 'Libre Franklin',sans-serif}
+.tag{font:700 13px 'Courier Prime',monospace;letter-spacing:2px;text-transform:uppercase;color:#2a5bd7}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.job{font:700 26px 'Courier Prime',monospace;background:#fff;border:2px dashed #1c2430;border-radius:8px;padding:16px;text-align:center;margin:8px 0}
+.in{width:100%;font:400 20px 'Courier Prime',monospace;padding:12px;border:2px solid #1c2430;border-radius:8px;background:#fff;color:inherit}
+.poly{background:#fffdf4;border:1px solid #cfd6df;border-radius:8px;height:90px;margin:8px 0;overflow:hidden}
+.poly svg{width:100%;height:100%;display:block}.poly path{fill:none;stroke:#c0392b;stroke-width:2}
+.poly .g{stroke:#e3e7ee;stroke-width:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.two button{min-height:62px;border:2px solid #1c2430;border-radius:8px;background:#fff;font:800 20px 'Libre Franklin',sans-serif;color:inherit}
+.two .y{background:#1c2430;color:#fff}
+.pips{display:flex;gap:6px;padding:4px 0}.pips i{flex:1;height:8px;border-radius:4px;background:#cfd6df}.pips i.on{background:#2a5bd7}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:600 17px 'Libre Franklin',sans-serif;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const RD=[['Your dream job','A real job you would love.'],['Your worst job','A job you would be terrible at.'],['A strict father would approve','A job that would impress a very strict father.']]
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TURNS=T=>RD.length*ppl(T).length,wr=(T,k)=>ppl(T)[k%ppl(T).length],gs=(T,k)=>ppl(T)[(k+1)%ppl(T).length],rd=(T,k)=>RD[Math.floor(k/ppl(T).length)%RD.length]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.g]!=null)p[x.g]+=x.p;return p}
+/* the needle: a calm line with a jump where each answer went in */
+const needle=(n,seed)=>{let d='M0 45',x=0,r=seed*7+3;while(x<300){x+=6;r=(r*9301+49297)%233280;const big=n.some(t=>Math.abs(t*60+40-x)<10);d+=` L${x} ${45+(r/233280-.5)*(big?70:8)}`}return `<div class="poly" aria-hidden="true"><svg viewBox="0 0 300 90" preserveAspectRatio="none">${[20,45,70].map(y=>`<path class="g" d="M0 ${y}H300"/>`).join('')}<path d="${d}"/></svg></div>`}
+const T=RDTable({id:'dream-job',film:'Meet the Parents',title:'Dream Job',min:2,oneMin:2,pace:()=>1200,over:T=>(T.st.k||0)>=TURNS(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
+ how:'One of you types a secret job. The other asks two yes or no questions out loud, then has a guess. Answer on the phone and the needle jumps. Three guesses. Right first time scores three, second scores two, third scores one. Three rounds: your dream job, your worst job, and one a strict father would approve of.',
+ eg:["Your secret job: lighthouse keeper. Dan asks: do you work outside? You tap yes and the needle jumps.", "Dan asks: is it near water? Yes. Dan guesses lifeguard. Wrong. Two more questions, then guess two."],
+ invite:'a secret job and a lie detector. Two questions, then guess.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TURNS(T))return end(T)
+  const w=wr(T,k),g=gs(T,k),[rt,rs]=rd(T,k),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Job '+(k+1)+' of '+TURNS(T)
+  if(!st.ph){if(!one&&w!==T.me)return {key:'w'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${rt}</p><h1 data-head tabindex="-1">${nm(w)} is writing a secret job</h1><p class="sub">${g===T.me?'You ask the questions. Get them ready.':'Watch the needle.'}</p><div class="fill"></div>${sc}</div>`}
+   return {key:'e'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${rt}${one?', '+nm(w)+' only':''}</p><h1 data-head tabindex="-1">Your secret job</h1><p class="sub">${rs} ${nm(g)} will try to guess it.</p><input class="in" data-job type="text" maxlength="40" autocomplete="off" placeholder="Type a job"><div style="height:12px"></div><button type="button" class="main" data-do="job">${one?'Lock it and hand it to '+nm(g):'Lock it in'}</button></div>`}}
+  const q=st.q||[],gu=st.gu||0,ans=one||w===T.me,step=q.length<2*(gu+1)?'ask':'guess'
+  return {key:'a'+k+'-'+q.length+'-'+gu,html:T.bar(who)+`<div class="pg"><p class="tag">${rt}</p><h1 data-head tabindex="-1">${step==='ask'?nm(g)+' asks question '+(q.length%2+1):nm(g)+' has a guess'}</h1>${ans?`<div class="job">${T.esc(st.job)}</div>`:''}${needle(q.map((_,i)=>i),k)}<div class="pips" aria-label="Guess ${gu+1} of 3">${[0,1,2].map(i=>`<i class="${i<gu?'on':''}"></i>`).join('')}</div>${ans?(step==='ask'?`<p class="sub">Answer out loud and tap it. The needle does not lie.</p><div class="two"><button type="button" class="y" data-do="qa:1">Yes</button><button type="button" data-do="qa:0">No</button></div>`:`<p class="sub">Guess ${gu+1} of 3. Did ${nm(g)} get it?</p><div class="two"><button type="button" class="y" data-do="gu:1">Got it</button><button type="button" data-do="gu:0">Wrong</button></div>`):`<p class="sub">${q.length?'Answers so far: '+q.map(x=>x?'yes':'no').join(', ')+'.':'Ask a yes or no question out loud.'}</p>`}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{job(T){const e=document.querySelector('[data-job]'),v=e?e.value.trim().slice(0,40):'',k=T.st.k||0;if(e&&!v){T.tell('Type a job first');e.focus();return}T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.job=v||'a job';s.q=[];s.gu=0})},
+  qa(T,v){const k=T.st.k||0,n=(T.st.q||[]).length;T.set(s=>{if(s.ph!==1||(s.k||0)!==k||(s.q||[]).length!==n)return false;s.q=(s.q||[]).concat(+v)})},
+  gu(T,v){const k=T.st.k||0,gu=T.st.gu||0,g=gs(T,k);T.set(s=>{if(s.ph!==1||(s.k||0)!==k||(s.gu||0)!==gu)return false;if(+v||gu>=2){s.log=(s.log||[]).concat({k,g,p:+v?3-gu:0,job:s.job});s.last=s.job;s.k=k+1;s.ph=0}else s.gu=gu+1})},
+  again(T){T.again(st=>{st.k=0;st.ph=0;st.log=[];st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Background check complete')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><ul class="res">${(T.st.log||[]).map(x=>`<li>${T.esc(x.job)}<b>${x.p}</b><span>${T.esc(T.name(x.g,false))}</span></li>`).join('')}</ul><p class="sum">Now give dinner its cats, out of five. Somebody will check.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New jobs on file. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

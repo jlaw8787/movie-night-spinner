@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Dice Baseball • Reel Dinner</title><meta name="theme-color" content="#2f6b33">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Graduate';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/graduate-7b80a668bc.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#2f6b33;--ink:#f6f1e3;--body:'Barlow Condensed',sans-serif;--ring:#ffd54a;--grain:.06;--exitR:6px;--line:#3f8044;--headFont:400 26px/1.08 'Graduate',serif;--ac:#ffd54a;--acInk:#1f1a03;--mainR:6px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 26px/1 'Graduate',serif}
+body{background:repeating-linear-gradient(90deg,#2f6b33 0 30px,#357539 30px 60px)}
+h1{font:400 clamp(22px,7vw,27px)/1.1 'Graduate',serif;color:#ffd54a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#cfe8c7}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.dm{position:relative;width:220px;height:220px;margin:8px auto}
+.dm .in{position:absolute;inset:40px;background:#b8875a;transform:rotate(45deg);border-radius:6px}
+.dm .bs{position:absolute;width:26px;height:26px;background:#f6f1e3;transform:translate(-50%,-50%) rotate(45deg);border:2px solid #1f1a03}
+.dm .bs.on{background:#ffd54a;box-shadow:0 0 10px #ffd54a}
+.ln{width:100%;border-collapse:collapse;font:700 15px 'Barlow Condensed',sans-serif;background:#1d3f20;margin:8px 0}
+.ln th,.ln td{border:1px solid #3f8044;padding:3px 2px;text-align:center}.ln td:first-child,.ln th:first-child{text-align:left;padding-left:6px}
+.ln td.now{background:#3f8044}
+.dice{display:flex;gap:8px;justify-content:center}.dice i{width:40px;height:40px;border-radius:8px;background:#f6f1e3;color:#1f1a03;font:700 26px/40px 'Barlow Condensed',sans-serif;font-style:normal;text-align:center}
+.res2{text-align:center;font:400 20px/1.2 'Graduate',serif;color:#ffd54a;min-height:28px;padding:6px 0}
+.outs{text-align:center;font-weight:700;font-size:18px}.outs i{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #f6f1e3;margin:0 3px;vertical-align:-2px}.outs i.on{background:#e0453a;border-color:#e0453a}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const CH={2:['Over the fence. Home run, ball gone','hr'],3:['Triple',3],4:['Strike out','o'],5:['Single',1],6:['Ground out','o'],7:['Fly out','o'],8:['Single',1],9:['Pop up. Out','o'],10:['Double',2],11:['Walk','w'],12:['Home run','hr']}
+const INN=9,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),two=T=>ppl(T).slice(0,2)
+const runs=(T,t)=>((T.st.rn||[[],[]])[t]||[]).reduce((a,b)=>a+(b||0),0)
+const fin=T=>(T.st.h||0)>=INN*2
+/* move the runners for a hit of n bases. Returns runs scored */
+function adv(b,n){let r=0;if(n==='hr'){r=1+b.filter(Boolean).length;return [[0,0,0],r]}if(n==='w'){const nb=b.slice();if(nb[0]){if(nb[1]){if(nb[2])r=1;nb[2]=1}nb[1]=1}nb[0]=1;return [nb,r]}const nb=[0,0,0];for(let i=2;i>=0;i--)if(b[i]){const t=i+n;if(t>=3)r++;else nb[t]=1}nb[n-1]=1;return [nb,r]}
+const T=RDTable({id:'dice-baseball',film:'The Sandlot',title:'Dice Baseball',min:2,oneMin:2,pace:()=>900,over:fin,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.h=0;st.o=0;st.b=[0,0,0];st.rn=[[],[]];st.last=''},
+ how:'Nine innings for two. Take turns at bat, three outs an inning. Tap roll and the dice do the pitching: two is over the fence, twelve is a home run, sevens and sixes are mostly outs. The runners move round the diamond by themselves. Most runs after nine picks the film.',
+ eg:["You roll a 10. Double. Your runner on first comes round to third.", "You roll a 4. Strike out. That is three. Swap ends."],
+ invite:'nine innings of dice baseball. Bring your best swing.',
+ draw(T){
+  const st=T.st,[A,B]=two(T),nm=s=>T.esc(T.name(s,false)),h=st.h||0;if(fin(T))return end(T)
+  const t=h%2,bat=t?B:A,one=T.mode==='one',mine=one||bat===T.me,b=st.b||[0,0,0],inn=Math.floor(h/2)
+  const bs=[[176,110],[110,44],[44,110]].map(([x,y],i)=>`<span class="bs${b[i]?' on':''}" style="left:${x}px;top:${y}px"></span>`).join('')+`<span class="bs" style="left:110px;top:176px;background:#fff"></span>`
+  const tbl=`<table class="ln"><tr><th></th>${Array.from({length:INN},(_,i)=>`<th>${i+1}</th>`).join('')}<th>R</th></tr>${[A,B].map((s,k)=>`<tr><td>${nm(s)}</td>${Array.from({length:INN},(_,i)=>`<td class="${i===inn&&k===t?'now':''}">${(st.rn[k]||[])[i]!=null?st.rn[k][i]:i<inn||(i===inn&&k<t)?0:''}</td>`).join('')}<td>${runs(T,k)}</td></tr>`).join('')}</table>`
+  return {key:'h'+h+'-'+(st.n||0),html:T.bar((t?'Bottom':'Top')+' of the '+(inn+1))+`<div class="pg"><p class="tag">${nm(bat)} at bat</p><h1 data-head tabindex="-1">${mine?'Step up and roll':nm(bat)+' is batting'}</h1><div class="dm" role="img" aria-label="Runners on ${b.map((x,i)=>x?['first','second','third'][i]:'').filter(Boolean).join(', ')||'no bases'}"><div class="in"></div>${bs}</div><p class="outs">Outs ${[0,1,2].map(i=>`<i class="${i<(st.o||0)?'on':''}"></i>`).join('')}</p><p class="res2" role="status">${st.last||''}</p>${tbl}<div class="fill"></div>${mine?'<button type="button" class="main" data-do="roll">Roll the dice</button>':''}</div>`}
+ },
+ on:{roll(T){const h=T.st.h||0,n=T.st.n||0,a=1+Math.floor(Math.random()*6),c=1+Math.floor(Math.random()*6),[txt,res]=CH[a+c];T.set(s=>{if((s.h||0)!==h||(s.n||0)!==n)return false;s.n=n+1;const t=h%2,inn=Math.floor(h/2);s.rn=s.rn||[[],[]];s.rn[t]=s.rn[t].slice();s.rn[t][inn]=s.rn[t][inn]||0;let msg=a+' and '+c+'. '+txt+'.'
+   if(res==='o'){s.o=(s.o||0)+1;if(s.o>=3){s.h=h+1;s.o=0;s.b=[0,0,0];msg+=' Three out. Swap ends.'}}else{const [nb,r]=adv(s.b||[0,0,0],res);s.b=nb;s.rn[t][inn]+=r;if(r)msg+=' '+r+' run'+(r>1?'s':'')+' in.'}s.last=msg})},
+  again(T){T.again(st=>{st.h=0;st.o=0;st.b=[0,0,0];st.rn=[[],[]];st.last='';st.n=0})}}})
+function end(T){const [A,B]=two(T),a=runs(T,0),b=runs(T,1),w=a===b?[A,B]:a>b?[A]:[B],pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Final')+`<div class="pg"><h1 data-head tabindex="-1">${a===b?'A tie. Share the pick':T.esc(T.name(w[0]))+(pl?' pick':' picks')+' the film'}</h1><ul class="res"><li>${T.esc(T.name(A))}<b>${a}</b><span>runs</span></li><li>${T.esc(T.name(B))}<b>${b}</b><span>runs</span></li></ul><p class="sum">Now give dinner its s'mores, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another nine innings. Get in':'Play nine more'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

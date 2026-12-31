@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>The Stepping Stones • Reel Dinner</title><meta name="theme-color" content="#2a2420">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bevan';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bevan-6069a3d0e3.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#2a2420;--ink:#efe6d2;--body:'Barlow Condensed',sans-serif;--ring:#e0b14a;--grain:.1;--exitR:6px;--line:#4a3f36;--headFont:400 32px/1.05 'Bevan',serif;--ac:#e0b14a;--acInk:#21180a;--mainR:6px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Bevan',serif}
+h1{font:400 clamp(26px,8.4vw,34px)/1.05 'Bevan',serif;color:#e0b14a}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#a99a83}
+.sub{font-size:17px;line-height:1.3;padding:4px 0 8px;font-weight:500}
+.wd{display:flex;gap:6px;justify-content:center;padding:6px 0 10px}.wd i{font:400 22px/40px 'Bevan',serif;font-style:normal;width:34px;text-align:center;border-bottom:3px solid #6b5d4f;color:#6b5d4f}.wd i.on{color:#e0b14a;border-color:#e0b14a}
+.top{text-align:center;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e0b14a;padding-bottom:6px}
+.fl{display:grid;gap:6px;padding:8px;background:#151110;border-radius:8px;box-shadow:inset 0 0 30px #000}
+.rw{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.st{aspect-ratio:1;border:0;border-radius:24% 30% 26% 34%;background:radial-gradient(circle at 35% 30%,#c9b994,#8f7f60);color:#3a2f24;font:400 clamp(18px,6.4vw,26px)/1 'Bevan',serif;box-shadow:0 3px 0 #4d4232}
+.st:nth-child(2n){border-radius:32% 22% 30% 24%}.st:nth-child(3n){border-radius:26% 34% 22% 30%}
+.st.on{background:radial-gradient(circle at 35% 30%,#ffe39a,#e0b14a);box-shadow:0 0 14px #e0b14a}
+.st.gone{background:#151110;box-shadow:inset 0 0 12px #000;color:transparent}
+.st.next{outline:2px dashed #a99a83;outline-offset:2px}
+.clk{font:400 30px/1 'Bevan',serif;text-align:center;padding:10px 0 4px}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const WORDS=['IEHOVA','KNIGHT','FATHER','BERLIN','VENICE','CASTLE','SALLAH','MARCUS','TEMPLE'],C=6,FALL=5000,NEED=3,AB='ABCDEFGHIKLMNOPRSTUVWY'
+const rnd=s=>()=>(s=(s*9301+49297)%233280)/233280
+const order=g=>{const r=rnd(g*131+7),a=WORDS.map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const word=(T,r)=>WORDS[order(T.st.g||1)[(r-1)%WORDS.length]]
+/* one stone per row carries the right letter, each one up or one to the side of the last */
+function floor(T,r){const w=word(T,r),R=rnd((T.st.g||1)*977+r*31),g=[];let c=Math.floor(R()*C)
+ for(let a=0;a<w.length;a++){if(a)c=Math.max(0,Math.min(C-1,c+Math.floor(R()*3)-1));const row=[];for(let b=0;b<C;b++){if(b===c){row.push(w[a]);continue}let x;do x=AB[Math.floor(R()*AB.length)];while(x===w[a]);row.push(x)}g.push(row)}return g}
+const ppl=T=>T.seats.map(x=>x.s),fmt=ms=>(ms/1000).toFixed(1)+'s'
+const wins=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;const t=ppl(T).filter(s=>T.got(r,s)!=null);if(!t.length)continue;const m=Math.min(...t.map(s=>T.got(r,s)));for(const s of t)if(T.got(r,s)===m)p[s]++}return p}
+const champ=(T,r)=>{const p=wins(T,r);return ppl(T).filter(s=>p[s]>=NEED)}
+const T=RDTable({id:'stepping-stones',film:'Indiana Jones and the Last Crusade',title:'The Stepping Stones',min:1,oneMin:2,rounds:99,
+ over:T=>champ(T,T.at).length>0,
+ how:'A floor of letter stones and one word. Start on the bottom row and climb one row at a time, straight up or one stone to the side, spelling the word. Step on the wrong letter and the stone falls away: back to the bottom, plus five seconds. Fastest crossing wins the word. First to three words picks the film.',
+ eg:["The word is KNIGHT. Tap the K on the bottom row, then the N above it or one to the side.", "You tap an M by mistake. It drops. Back to the bottom with five seconds added."],
+ invite:'one word, a floor of stones. Fastest across picks the film.',
+ draw(T){
+  const r=T.at,done=champ(T,r-1);if(done.length||r>99)return end(T)
+  if(T.open>=r)return shown(T,r)
+  const a=T.actor(r),p=wins(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}</span>`).join('')}</div>`
+  if(!a)return {key:'wt'+r,html:T.bar('Word '+r)+`<div class="pg"><h1 data-head tabindex="-1">Across in ${fmt(T.got(r,T.me)||0)}</h1><p class="sub">Waiting for the others to cross.</p><p class="wait" role="status" data-l="w"></p>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,'Your crossing. The clock starts when you see the floor.');if(cv)return cv
+  const L=T.loc.k===r+'-'+a?T.loc:(T.loc={k:r+'-'+a,t0:T.now(),path:[],gone:[],falls:0}),w=word(T,r),g=floor(T,r),n=L.path.length,pc=n?L.path[n-1]:null
+  return {key:'p'+r+'-'+a+'-'+n+'-'+L.gone.length,html:T.bar('Word '+r)+`<div class="pg"><p class="tag">${T.mode==='one'?T.esc(T.name(a))+' crosses':'Spell it from the bottom'}${w==='IEHOVA'?'. In Latin it starts with an I':''}</p><h1 data-head tabindex="-1">${w}</h1><div class="wd" aria-hidden="true">${[...w].map((x,i)=>`<i class="${i<n?'on':''}">${x}</i>`).join('')}</div><p class="top">THE GRAIL IS PAST THE TOP ROW</p><div class="fl">${g.map((row,ri)=>({row,ri})).reverse().map(({row,ri})=>`<div class="rw">${row.map((x,c)=>{const on=L.path[ri]===c&&ri<n,gone=L.gone.includes(ri+'-'+c),nx=ri===n&&(pc==null||Math.abs(c-pc)<=1)&&!gone;return `<button type="button" class="st${on?' on':''}${gone?' gone':''}${nx?' next':''}" data-do="s:${ri}-${c}" aria-label="Row ${ri+1}, ${x}${gone?', fallen':''}" ${gone?'disabled':''}>${x}</button>`}).join('')}</div>`).join('')}</div><p class="clk" data-clock aria-hidden="true"></p><p class="sub" style="text-align:center">${L.falls?L.falls+' fall'+(L.falls>1?'s':'')+', +'+L.falls*5+'s':'Fingers only. Choose wisely.'}</p></div>`}
+ },
+ after(T){tick(T)},
+ on:{s(T,x){const r=T.at,a=T.actor(r),L=T.loc;if(!a||L.k!==r+'-'+a)return;const [ri,c]=x.split('-').map(Number),w=word(T,r),g=floor(T,r),n=L.path.length,pc=n?L.path[n-1]:null
+   if(ri!==n){T.tell(ri>n?'One row at a time':'Already past that row');return}
+   if(pc!=null&&Math.abs(c-pc)>1){T.tell('Straight up or one to the side');return}
+   if(g[ri][c]!==w[ri]){L.gone.push(ri+'-'+c);L.falls++;L.path=[];T.tell('It fell away. Back to the bottom, plus five seconds');return T.paint()}
+   L.path.push(c);if(L.path.length===w.length){const ms=Math.round(T.now()-L.t0)+L.falls*FALL;T.loc={};T.play([[r,ms]],a)}else T.paint()},
+  again(T){T.loc={};T.again()}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||!T.loc.t0)return;el.textContent=fmt(T.now()-T.loc.t0+T.loc.falls*FALL);clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),100)}
+function shown(T,r){const t=ppl(T).filter(s=>T.got(r,s)!=null).sort((a,b)=>T.got(r,a)-T.got(r,b)),p=wins(T,r),c=champ(T,r)
+ return {key:'s'+r,html:T.bar('Word '+r)+`<div class="pg"><p class="tag">${word(T,r)}</p><h1 data-head tabindex="-1">${T.esc(T.list(t.filter(s=>T.got(r,s)===T.got(r,t[0])).map(s=>T.name(s))))} crossed first</h1><ul class="res">${t.map(s=>`<li>${T.esc(T.name(s))}<b>${fmt(T.got(r,s))}</b><span>${p[s]} of ${NEED}</span></li>`).join('')}</ul><div class="fill"></div><button type="button" class="main" data-do="next">${c.length?'Who found the Grail':'Next word'}</button></div>`}}
+function end(T){const p=wins(T,T.at),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('The Grail')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>words</span></li>`).join('')}</ul><p class="sum">Now give dinner its grails, out of five. Choose wisely.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new floor is down. Get in':'Cross again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

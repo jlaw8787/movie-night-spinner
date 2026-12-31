@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Who Said It First? • Reel Dinner</title><meta name="theme-color" content="#020a04">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/share-tech-mono-ea30f8dd25.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#020a04;--ink:#c8f7d2;--body:'Barlow Condensed',sans-serif;--ring:#39ff6a;--grain:.04;--exitR:2px;--line:#123a1d;--headFont:400 28px/1.05 'Share Tech Mono',monospace;--ac:#39ff6a;--acInk:#021006;--mainR:2px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Share Tech Mono',monospace}
+body{background:repeating-linear-gradient(#020a04 0 3px,#03100a 3px 4px)}
+h1{font:400 clamp(23px,7.4vw,29px)/1.08 'Share Tech Mono',monospace;color:#39ff6a;text-shadow:0 0 8px #39ff6a66}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.ls{list-style:none;margin:0;padding:0}
+.ls li{padding:10px 0;border-bottom:1px solid #123a1d}
+.ls .q{font:400 18px/1.25 'Share Tech Mono',monospace;color:#e6ffe9;padding-bottom:6px}
+.nm{display:flex;flex-wrap:wrap;gap:5px}
+.nm button,.nm span{min-height:38px;padding:4px 10px;border:1px solid #2a7a40;border-radius:2px;background:transparent;color:inherit;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:1px;display:inline-flex;align-items:center}
+.nm button[aria-pressed=true]{background:#39ff6a;color:#021006;border-color:#39ff6a}
+.nm span.ok{background:#39ff6a;color:#021006}.nm span.no{border-color:#ff4f4f;color:#ff8f8f}
+.seen{margin-top:6px;min-height:40px;width:100%;border:1px dashed #2a7a40;background:transparent;color:inherit;font:700 15px 'Barlow Condensed',sans-serif;border-radius:2px}
+.seen[aria-pressed=true]{border-style:solid;color:#39ff6a}
+.say{font-size:17px;min-height:40px;padding:2px 0 8px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=10797562"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,Q=[['"I know kung fu."','Neo'],['"Ignorance is bliss."','Cypher'],['"Dodge this."','Trinity'],['"There is no spoon."','Spoon Boy'],['"Welcome to the real world."','Morpheus'],['"Not like this."','Switch'],['"Guns. Lots of guns."','Neo'],['"Never send a human to do a machine\'s job."','Smith'],['"Free your mind."','Morpheus'],['"Whoa. Déjà vu."','Neo']]
+const WHO=['Neo','Trinity','Morpheus','Smith','Cypher','Switch','Spoon Boy']
+const picks=(T,s)=>(T.got(1,s)||{}).b,right=(b,h)=>b?h.filter(i=>b[i]===Q[i][1]).length:0
+const T=RDTable({id:'who-said-it',film:'The Matrix',title:'Who Said It First?',min:1,show:true,pace:()=>4000,
+ how:'Ten lines from the film. Before it starts, pick who you think says each one first. Locked when you press play. Tap a line when you hear it and the phone shows who really said it. A point a line. Ten out of ten and you are the One. Most points picks the next film.',
+ eg:["You put Neo on the spoon line. It is the kid. No point.", "You put Trinity on dodge this. Right. One point."],
+ invite:'ten lines, seven names. Lock your guesses before the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1)
+  if(a){const c=T.cover(a,'Pick who says each line first. Then pass it on.');if(c)return c
+   const b=T.loc.b||(T.loc.b=Array(10).fill(null)),left=b.filter(x=>x==null).length
+   return {key:'c'+T.st.g+'-'+a,html:T.bar('Before the film')+`<div class="pg"><h1 data-head tabindex="-1">Who says it first?</h1><p class="sub">No changing once you press play.</p><ul class="ls">${Q.map(([q],i)=>`<li><p class="q">${T.esc(q)}</p><div class="nm">${WHO.map(w=>`<button type="button" data-do="b:${i}~${w}" aria-pressed="${b[i]===w}">${w}</button>`).join('')}</div></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' lines to go':'Lock it in'}</button></div>`}}
+  const me=T.mode==='many'?picks(T,T.me):null,h=T.st.h||[]
+  return {key:'w'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${me?right(me,h)+' called right':h.length+' of 10 heard'}</h1><p class="say" role="status">${T.loc.say||'Tap a line when you hear it. Any phone can.'}</p><ul class="ls">${Q.map(([q,w],i)=>`<li><p class="q">${T.esc(q)}</p>${h.includes(i)?`<div class="nm"><span class="ok">${w}</span>${me&&me[i]!==w?`<span class="no">You said ${me[i]}</span>`:''}</div>`:me?`<div class="nm"><span>You said ${me[i]}</span></div>`:''}<button type="button" class="seen" data-do="h:${i}" aria-pressed="${h.includes(i)}">${h.includes(i)?'Heard. Tap to undo':'Just heard it'}</button></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div>${F.credits(T,'Credits rolling. Count the points?')}</div>`}
+ },
+ on:{...F.on,b(T,x){const [i,w]=x.split('~');T.loc.b[+i]=w;T.paint()},lock(T){const b=T.loc.b;if(!b||b.some(x=>x==null))return;T.loc={};T.play([[1,{b}]],T.actor(1))},
+  h(T,i){i=+i;const on=!(T.st.h||[]).includes(i);T.loc.say=on?Q[i][1]+' said it.':'Taken back.';T.set(st=>{const h=st.h=st.h||[];const k=h.indexOf(i);if(k<0)h.push(i);else h.splice(k,1)})}}})
+function end(T){const a=F.seats(T,1).filter(s=>picks(T,s)),all=Q.map((_,i)=>i),p={};for(const s of a)p[s]=right(picks(T,s),all);a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[]
+ return {key:'end'+T.st.g,html:T.bar('Unplugged')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'No guesses locked':a.length<2?p[a[0]]+' of 10':F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${p[s]===10?'the One':'right'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<a.length?F.does(T,lo,'take','takes')+' the blue pill and '+(lo.length>1||T.name(lo[0])==='You'?'do':'does')+' the dishes.':''} Now give dinner its pills, out of five.</p>${F.foot(T,'Plug back in')}</div>`}}
+</script></body></html>

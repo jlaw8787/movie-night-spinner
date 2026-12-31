@@ -64,20 +64,21 @@ def back(p,k,c):
     p.block(0,0,CW,118,TEAL,low=0);p.text(56,62,"Tonight you're",'Yellowtail',72,p.on(WHITE),'lm');p.text(CW-56,64,c['n'].upper(),'BowlbyOne',68,p.on(MUST),'rm',640)
     if p.low:p.lines([(56,118,CW-56,118)],TONER,6)
     job(p,c,60,166,1060);p.text(60,500,'League business. Keep it off the scoreboard.','Oswald',34,ORANGE,'ls',wt=500)
-FR=['The rug gets ruined','Somebody has the wrong Lebowski','A ball gets licked','A gun comes out over a foul','There is a marmot in the bath','A small toe turns up','The wrong car gets smashed','A dream bowls through some dancers','A car catches fire','The wind changes']
+# in no order on purpose, so the sheet never gives away what is next
+FR=['A car catches fire','A ball gets licked','The wind changes','There is a marmot in the bath','The rug gets ruined','A small toe turns up','A gun comes out over a foul','The wrong car gets smashed','Somebody has the wrong Lebowski','A dream bowls through some dancers']
 def card(p,n):
     p.block(0,0,GW,400,(ORANGE,TEAL)[n],low=0)
     if not p.low:p.draw(lambda d:(star(d,1470,190,130),star(d,1290,90,50),star(d,1310,318,40)),MUST)
     p.text(100,196,'Score sheet','Yellowtail',220,p.on(WHITE),'ls',1100);p.text(104,320,'THE BIG LEBOWSKI, TEN FRAMES','Oswald',66,p.on(WHITE),'ls',wt=600,sp=2)
     p.text(100,486,'BOWLER','Oswald',48,TONER,'ls',wt=600);p.lines([(290,490,1560,490)])
-    p.para(100,524,'Call a frame before it happens: strike, 10. Spot it as it happens: spare, 5. Miss it: gutter, nothing.','CourierPrime-Regular',42,1460)
+    p.para(100,524,'See one? Yell. First to yell: strike, 10. Yell within a minute: spare, 5. Miss it: gutter, nothing.','CourierPrime-Regular',42,1460)
     y=668;h=118
     for i,t in enumerate(FR):
         yy=y+i*h;p.block(100,yy,200,yy+h-14,TEAL if n==0 else ORANGE,low=5);p.text(150,yy+53,str(i+1),'BowlbyOne',58,p.on(WHITE),'mm');p.box(200,yy,1560,yy+h-14,TONER,4)
-        p.text(230,yy+54,t,'Oswald',58,TONER,'lm',930,500);p.lines([(1230,yy,1230,yy+h-14),(1395,yy,1395,yy+h-14)],TONER,4);p.text(1312,yy+20,'CALLED',"Oswald",24,TONER,'mm',wt=500);p.text(1477,yy+20,'SCORE',"Oswald",24,TONER,'mm',wt=500)
+        p.text(230,yy+54,t,'Oswald',58,TONER,'lm',930,500);p.lines([(1230,yy,1230,yy+h-14),(1395,yy,1395,yy+h-14)],TONER,4);p.text(1312,yy+20,'MARK',"Oswald",24,TONER,'mm',wt=500);p.text(1477,yy+20,'SCORE',"Oswald",24,TONER,'mm',wt=500)
     y=1886;p.text(100,y+56,'TOTAL','BowlbyOne',72,TONER,'ls');p.box(420,y-20,760,y+84,TONER,6);p.text(800,y+18,'Top score picks the next film.','CourierPrime-Regular',40,TONER,'ls');p.text(800,y+68,'Bottom score rinses the glasses.','CourierPrime-Regular',40,TONER,'ls')
     p.lines([(100,1988,1560,1988)],TONER,8);p.text(1560,2024,'THE FOOD, OUT OF FIVE','Oswald',36,TONER,'rm',wt=600);rate(p,sys.modules[__name__],1530,128)
-    p.lines([(100,2142,1560,2142),(100,2236,1560,2236)],TONER,3);p.text(GW/2,2322,'Foot over the line and you lose the frame.','CourierPrime-Regular',38,TONER,'ms')
+    p.lines([(100,2142,1560,2142),(100,2236,1560,2236)],TONER,3);p.text(GW/2,2322,'X for a strike, / for a spare. Dead heat? Walter decides.','CourierPrime-Regular',38,TONER,'ms')
 IST=[45,40,6,22,43,33];ICR=[(.42,.0,1,1),(.45,.0,1,1),(.28,.0,.72,.9),(.1,0,.9,1),(.35,.0,1,1),(.0,.0,1,1)];IG=[1.35,1.1,1.25,1.2,1.05,1.]
 INT=['wear the good dressing gown','watch the line','you will catch up','bring nothing beige','purple is fine','take the long way round']
 def invite(k):
@@ -89,5 +90,5 @@ def invite(k):
     p.lines([(64,1786,1016,1786)],BROWN,3);p.hand(64,1864,'dinner and a movie. '+INT[k],size=70,rot=.5,seed=k,w=940);return p
 c_up=str.upper
 TABLE=(96, 58, 40);ORDER='double-double|brisket|wings|taquitos'
-META={'host': 'lane one', 'door': ('Door sign: league night house rules', 'League night. Shoes off at the door. The Big Lebowski tonight, with dinner.'), 'show': ('The missing rug notice', 'A missing rug notice with two photos, scribbles in red pen and tear off tabs along the bottom'), 'place': ('Place cards with a secret job', 'Six bowling shirt name cards to cut and fold, a photo on the front and a secret job on the back'), 'game': ('Ten frame score sheets', 'A bowling score sheet for the film. Call ten moments, add it up, score the food'), 'whole': 'The Big Lebowski kit laid out flat: the league night door sign, the missing rug notice, name cards, a score sheet and a phone invite', 'inside': ['A league night door sign with house rules', 'The missing rug notice, tear off tabs and all', 'A bowling shirt name card and a secret job for each guest', 'A ten frame score sheet each: call it before it happens', 'A phone invite for each guest']}
+META={'host': 'lane one', 'door': ('Door sign: league night house rules', 'League night. Shoes off at the door. The Big Lebowski tonight, with dinner.'), 'show': ('The missing rug notice', 'A missing rug notice with two photos, scribbles in red pen and tear off tabs along the bottom'), 'place': ('Place cards with a secret job', 'Six bowling shirt name cards to cut and fold, a photo on the front and a secret job on the back'), 'game': ('Ten frame score sheets', 'A bowling score sheet for the film. Spot ten moments, add it up, score the food'), 'whole': 'The Big Lebowski kit laid out flat: the league night door sign, the missing rug notice, name cards, a score sheet and a phone invite', 'inside': ['A league night door sign with house rules', 'The missing rug notice, tear off tabs and all', 'A bowling shirt name card and a secret job for each guest', 'A ten frame score sheet each: see it first for a strike', 'A phone invite for each guest']}
 if __name__=='__main__':run(sys.modules[__name__])

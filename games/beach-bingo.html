@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Beach Bingo • Reel Dinner</title><meta name="theme-color" content="#081a2c">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:Bevan;font-display:swap;src:url(/assets/fonts/files/bevan-6069a3d0e3.woff2) format('woff2')}
+:root{--bg:#081a2c;--ink:#e8dfc4;--body:Oswald,sans-serif;--ring:#f2c84b;--grain:.1;--line:#7f93a6;--headFont:400 40px/1.1 Bevan,serif}
+.top{padding:16px 16px 14px;display:flex;justify-content:space-between;align-items:flex-end}
+.top h1{font:400 40px/1 Bevan,serif;color:#f2c84b}.top div{font-size:17px;font-weight:500;line-height:1.35;text-align:right}.top b{font:400 34px/1 Bevan,serif;color:#f2c84b}
+.grid{margin:0 12px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #3d5a75;border-left:2px solid #3d5a75}
+.grid button{position:relative;height:clamp(92px,13.8svh,116px);padding:4px;border:0;border-right:2px solid #3d5a75;border-bottom:2px solid #3d5a75;background:#081a2c;font:500 clamp(15px,4.4vw,17px)/1.22 Oswald,sans-serif;overflow:hidden}
+.grid button.d{background:#0f2a43}.grid button.w{background:#f2c84b}
+.grid button:focus-visible{outline-offset:-5px}
+.grid svg{display:none;position:absolute;inset:0;margin:auto;width:min(86px,96%);height:auto;aspect-ratio:1}
+.grid [aria-pressed=true] svg{display:block}.grid [aria-pressed=true] span{opacity:0}
+.grid .pop svg{animation:ring .25s ease-out}@keyframes ring{from{transform:scale(1.7) rotate(-50deg);opacity:0}}
+.say{flex:1;margin:0 16px;padding:14px 0 max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:4px}
+.say h2{font:400 23px/1.2 Bevan,serif;color:#f2c84b}.say p{font-size:18px;font-weight:500;line-height:1.35}
+@media (max-height:700px){.top{padding:10px 16px 8px}.top h1{font-size:30px}.top h1 br{display:none}.top div br{display:none}.top b{font-size:28px}.grid button{height:clamp(84px,14svh,100px)}}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=10797562"></script>
+<script>
+const S=['Kids with a cardboard fin','Chum over the side','Men compare scars','The billboard gets a fin','Nails down a blackboard','A yellow barrel goes under','Cards for one','A jacket with anchors on it','A bigger boat','The radio gets smashed','The wrong shark','A kid copies his dad','Everyone sings','Two notes of music','A cup gets crushed','They blame a boat']
+/* the six cards from the paper kit */
+const CARDS=[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[7,5,8,10,0,13,2,14,3,6,4,9,11,1,15,12],[8,11,13,9,2,4,0,6,14,12,15,7,5,1,10,3],[6,1,5,12,14,10,13,9,11,2,4,8,0,3,7,15],[6,2,5,13,8,3,14,12,1,15,0,4,11,10,7,9],[8,3,11,13,9,12,0,14,5,10,2,1,4,7,15,6]]
+const L=[];for(let i=0;i<4;i++){L.push([0,1,2,3].map(j=>i*4+j),[0,1,2,3].map(j=>j*4+i))}L.push([0,5,10,15],[3,6,9,12])
+const RING='<svg aria-hidden="true" viewBox="0 0 86 86" fill="none"><circle cx="43" cy="43" r="34" stroke="#d9cfb2" stroke-width="13"/><circle cx="43" cy="43" r="34" stroke="#b5342a" stroke-width="13" stroke-dasharray="26.7 26.7"/></svg>'
+const best=on=>Math.max(...L.map(l=>l.filter(i=>on.includes(i)).length))
+const mine=T=>T.got(1,T.me)||{on:[]}
+let tapped=-1
+function lines(T){
+ const m=mine(T),on=m.on,b=best(on),all=T.seats.map(x=>({n:T.name(x.s,false),s:x.s,...(T.got(1,x.s)||{on:[]})})),won=all.filter(x=>x.w).sort((a,z)=>a.w-z.w),first=won[0],others=all.filter(x=>x.s!==T.me),solo=!others.length
+ const call=on.length===16?'Full card. No dishes for you.':b===4?'Four in a row. Out of the water.':b===3?'One more for a row.':'Tap it when you see it.'
+ let sub
+ if(solo)sub=b===4?'Next film is picked from this end of the couch.':'Shout it when you get it. Then stay out of the water.'
+ else if(first&&first.s===T.me)sub='You pick the next film. The table has been told.'
+ else if(first)sub=first.n+' got there first and picks the next film. A full card still gets you out of the dishes.'
+ else{const o=others.map(x=>({n:x.n,b:best(x.on)})).sort((a,z)=>z.b-a.b),t=[];const c=o.filter(x=>x.b===3),d=o.filter(x=>x.b===2)
+  if(c.length)t.push(c.length>1?T.list(c.map(x=>x.n))+' are one away.':c[0].n+' is one away from a row.')
+  if(d.length&&t.length<2)t.push(d[0].n+' has two and a cramp.')
+  sub=t.join(' ')||'Nobody is close. Shout it when you get it.'}
+ return {call,sub:T.esc(sub)}
+}
+const T=RDTable({id:'beach-bingo',film:'Jaws',title:'Beach Bingo',min:1,show:true,oneMin:1,
+ how:'Sixteen things to spot in the film. Four in a row picks the next one. A full card gets out of the dishes.',
+ eg:["Somebody crushes a cup. Tap that square.", "Get three more in the same line and you pick the next film."],
+ oneHead:'One card on the coffee table.',oneText:'Everybody shouts, somebody taps. The whole couch wins or nobody does.',
+ invite:'we are watching Jaws. Here is your Beach Bingo card.',
+ pace:()=>4000,over:T=>mine(T).on.length===16,
+ draw(T){
+  const c=CARDS[(T.me-1)%6],x=lines(T)
+  return {key:'card'+T.me,html:T.bar('Dimmed for the film')+`<div class="top"><h1 data-head tabindex="-1">Beach <br>Bingo</h1><div><b data-l="n"></b> <br>spotted</div></div><div class="grid" role="group" aria-label="Your bingo card, four by four">${c.map((s,i)=>`<button type="button" data-do="tap:${i}" class="${(i%4+(i>>2))%2?'d':''}">${RING}<span>${S[s]}</span></button>`).join('')}</div><div class="say" role="status"><h2 data-l="c"></h2><p data-l="s"></p></div>`,live:{n:mine(T).on.length,c:x.call,s:x.sub}}
+ },
+ after(T,el){const on=mine(T).on,win=new Set(L.filter(l=>l.every(i=>on.includes(i))).flat());el.querySelectorAll('.grid button').forEach((b,i)=>{b.setAttribute('aria-pressed',on.includes(i));b.classList.toggle('w',win.has(i));b.classList.toggle('pop',i===tapped)})},
+ on:{tap(T,i){i=+i;const m=mine(T),on=m.on.includes(i)?m.on.filter(x=>x!==i):[...m.on,i],d={on};tapped=on.includes(i)?i:-1;if(best(on)===4)d.w=m.w||Math.round(T.now());T.play([[1,d]],T.me)}}
+})
+</script></body></html>

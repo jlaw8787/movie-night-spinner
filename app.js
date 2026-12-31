@@ -373,7 +373,7 @@ let kbSpin=false,lastKey=false;
 addEventListener("keydown",e=>{if(!e.altKey&&!e.ctrlKey&&!e.metaKey)lastKey=true},true);
 addEventListener("pointerdown",()=>{lastKey=false},true);
 function announceFilm(f,focus){const h=$("nowShowing");if(!h)return;h.textContent="Now showing: "+f.title+" ("+f.year+")";if(focus)h.focus({preventScroll:true});kbSpin=false}
-document.getElementById("skipLink").addEventListener("click",e=>{e.preventDefault();const v=!$("viewShop").hidden?"viewShop":!$("viewCrave").hidden?"viewCrave":null;
+document.getElementById("skipLink").addEventListener("click",e=>{e.preventDefault();const v=!$("viewShop").hidden?"viewShop":!$("viewCrave").hidden?"viewCrave":!$("viewGames").hidden?"viewGames":null;
   const t=v?$(v).querySelector("input,button,select"):$("spin");if(t){t.focus();t.scrollIntoView({block:"center"})}});
 /* touch screens say Tap, mouse screens say Click */
 const isTouch=()=>matchMedia("(pointer:coarse), (hover:none), (max-width:700px)").matches;
@@ -4553,34 +4553,36 @@ function craveOpen(f,spun){addHistory(f);goView("wheel",true);if(tab!=="menu")se
 $("craveGrid").addEventListener("click",e=>{const t=e.target.closest(".tape");if(t){e.preventDefault();const f=FILMS.find(x=>x.id===t.dataset.id);if(f)craveOpen(f)}});
 $("craveSpin").addEventListener("click",()=>{const tapes=[...$("craveGrid").querySelectorAll(".tape")];if(!tapes.length)return;const p=tapes[Math.floor(Math.random()*tapes.length)];buzz([20,40,20]);tapes.forEach(t=>t.classList.remove("picked"));p.classList.add("picked");p.scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"});setTimeout(()=>{p.classList.remove("picked");const f=FILMS.find(x=>x.id===p.dataset.id);if(f)craveOpen(f,true)},reduce?0:700)});
 function setView(v){
-  const shop=v==="shop",crave=v==="crave";$("viewShop").hidden=!shop;$("viewCrave").hidden=!crave;$("viewWheel").hidden=shop||crave;
+  const shop=v==="shop",crave=v==="crave",games=v==="games";$("viewShop").hidden=!shop;$("viewCrave").hidden=!crave;$("viewGames").hidden=!games;$("viewWheel").hidden=shop||crave||games;
   /* the wheel canvas can be sized while its view is hidden (0 wide), so size it again once the box office shows */
-  if(!shop&&!crave)requestAnimationFrame(()=>{if(canvas.width<2||canvas.width!==Math.round(canvas.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)))size()});
-  $("viewShopBtn").setAttribute("aria-selected",shop);$("viewCraveBtn").setAttribute("aria-selected",crave);$("viewWheelBtn").setAttribute("aria-selected",!shop&&!crave);
+  if(!shop&&!crave&&!games)requestAnimationFrame(()=>{if(canvas.width<2||canvas.width!==Math.round(canvas.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)))size()});
+  $("viewShopBtn").setAttribute("aria-selected",shop);$("viewCraveBtn").setAttribute("aria-selected",crave);$("viewGamesBtn").setAttribute("aria-selected",games);$("viewWheelBtn").setAttribute("aria-selected",!shop&&!crave&&!games);
+  document.body.classList.toggle("in-games",games);document.body.classList.toggle("in-crave",crave);if(games)document.dispatchEvent(new Event("rd-games"));
   if(crave){renderCrave();renderSnacks()}
   document.body.classList.toggle("in-shop",shop);
   try{localStorage.setItem("mns-view",v)}catch(e){}
   if(shop&&!window.__inShop){sfx.chime();const sh=$("viewShop");sh.classList.remove("lightson");void sh.offsetWidth;sh.classList.add("lightson")}window.__inShop=shop;
   if(shop){if(!shopBuilt){const ds=[...new Set(FILMS.map(f=>f.year.slice(0,3)))].sort();$("shopDecade").innerHTML='<option value="">Any decade</option>'+ds.map(d=>`<option value="${d}">${d}0s</option>`).join("");shopBuilt=true}renderShop()}
-  else if(!crave)scalePreview();
+  else if(!crave&&!games)scalePreview();
 }
 /* getting about: each tab lands at its own top, Back steps back through tabs and pop-ups, and every way into a film lands on its menu */
 const topH=()=>{const t=document.querySelector(".top");return t?t.getBoundingClientRect().height:0};
 function toEl(el){if(!el||!el.getBoundingClientRect)return;const y=el.getBoundingClientRect().top+scrollY-topH()-8;try{window.scrollTo({top:Math.max(0,y),behavior:reduce?"auto":"smooth"})}catch(e){window.scrollTo(0,Math.max(0,y))}}
 function toMenu(){const fp=$("fmtPhone");toEl(fp&&!fp.hidden&&fp.innerHTML?fp:$("theatre"))}
-const curView=()=>!$("viewShop").hidden?"shop":!$("viewCrave").hidden?"crave":"wheel";
-const VIEW_EL={wheel:"viewWheel",shop:"viewShop",crave:"viewCrave"};
+const curView=()=>!$("viewShop").hidden?"shop":!$("viewCrave").hidden?"crave":!$("viewGames").hidden?"games":"wheel";
+const VIEW_EL={games:"viewGames",wheel:"viewWheel",shop:"viewShop",crave:"viewCrave"};
 function goView(v,noScroll){const was=curView();setView(v);try{if(was!==v&&history.pushState)history.pushState({v},"",location.pathname+location.search+(v==="wheel"?"":"#"+v))}catch(e){}if(!noScroll)toEl($(VIEW_EL[v]))}
 try{history.replaceState(Object.assign({},history.state||{},{v:curView()}),"")}catch(e){}
 addEventListener("popstate",e=>{
   if(window.__ignorePop>0){window.__ignorePop--;return}
   const top=[...document.querySelectorAll("dialog[open]")].pop();
   if(top&&top._hist){top._popped=true;dismissModal(top);return}
-  const v=(e.state&&e.state.v)||(location.hash==="#shop"?"shop":location.hash==="#crave"?"crave":"wheel");if(v!==curView()){setView(v);toEl($(VIEW_EL[v]))}
+  const v=(e.state&&e.state.v)||(location.hash==="#shop"?"shop":location.hash==="#crave"?"crave":location.hash==="#games"?"games":"wheel");if(v!==curView()){setView(v);toEl($(VIEW_EL[v]))}
 });
 $("viewWheelBtn").addEventListener("click",()=>goView("wheel"));
 $("viewShopBtn").addEventListener("click",()=>goView("shop"));
 $("viewCraveBtn").addEventListener("click",()=>goView("crave"));
+$("viewGamesBtn").addEventListener("click",()=>goView("games"));
 ["shopSearch","shopDecade","shopUnwatched"].forEach(id=>$(id).addEventListener(id==="shopSearch"?"input":"change",renderShop));
 document.addEventListener("rd-search",()=>{if(!$("viewShop").hidden&&$("shopSearch").value.trim())renderShop()});
 $("shopAisles").addEventListener("click",e=>{const b=e.target.closest("[data-try]");if(!b)return;const s=$("shopSearch");s.value=b.dataset.try;s.dispatchEvent(new Event("input"))});
@@ -5647,7 +5649,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"&&!globalThis.REEL_
  let visits=+get("mns-visits")||0;try{if(!sessionStorage.getItem("mns-visit-on")){sessionStorage.setItem("mns-visit-on","1");visits++;set("mns-visits",String(visits))}}catch(e){}
  const busy=()=>!!document.querySelector("dialog[open],.welcome,[aria-modal=true]:not([hidden])")||$("viewWheel").hidden||document.visibilityState!=="visible";
  const offer=()=>{
-  if(shown||globalThis.REEL_APP||installed()||get(A2HS)||visits<2||!get("mns-welcome")||!(ask||ios))return;
+  if(shown||globalThis.REEL_APP||installed()||get(A2HS)||visits<2||!(ask||ios))return;
   if(busy())return void setTimeout(offer,4000);
   shown=true;
   const n=document.createElement("aside");n.className="a2hs";n.setAttribute("aria-label","Add Reel Dinner to your home screen");
@@ -5693,9 +5695,8 @@ setKidsUI();if(kidsMode)setList();
 /* back from Google: finish the sign-in. Otherwise the usual pull for a signed-in member or an old PIN card. */
 if(globalThis.RDAuth&&RDAuth.fromGoogle()){try{localStorage.removeItem("rd-join")}catch(e){}afterSignIn().then(welcomeMember)}else pullSync();
 if(globalThis.RD_AUTH_ERROR){try{const j=localStorage.getItem("rd-join");localStorage.removeItem("rd-join");if(j){const st=$("shopCount");if(st)st.textContent="Google sign-in didn't finish. Try again, or use the email code."}}catch(e){}}
-/* 22 Dec: someone who tapped through to a film (Google, Instagram, a mate) gets the film, not the welcome card (26 Dec: the same for a shared score, quiz, match or friend link). The card waits for their first plain visit */
-try{if(!localStorage.getItem("mns-welcome")&&!/[?&](film|play|quiz|match|invite|mystery)=/.test(location.search))setTimeout(()=>{const w=document.getElementById("walkin");if(w&&!w.hidden)document.addEventListener("walkin-done",()=>setTimeout(showWelcome,300),{once:true});else showWelcome()},400)}catch(e){}
-/* a shared film link always opens on its menu, whatever tab was open last */try{const v=new URLSearchParams(location.search).get("film")?"wheel":localStorage.getItem("mns-view");if(location.hash==="#shop"||v==="shop")setView("shop");else if(location.hash==="#crave"||v==="crave")setView("crave")}catch(e){}
+/* 29 Dec: no welcome card on arrival (Josh). It opens from How it works at the foot of the page */
+/* a shared film link always opens on its menu, whatever tab was open last */try{const v=new URLSearchParams(location.search).get("film")?"wheel":localStorage.getItem("mns-view");if(location.hash==="#shop"||v==="shop")setView("shop");else if(location.hash==="#games"||/[?&]games=1/.test(location.search))setView("games");else if(location.hash==="#crave"||v==="crave")setView("crave")}catch(e){}
 document.fonts.ready.then(draw);
 const initialFilmId=new URLSearchParams(window.location.search).get("film");
 const startId=initialFilmId||(week&&week.id)||hist[0];
@@ -6490,7 +6491,7 @@ function openWalkin(){
     document.removeEventListener("keydown",key);
     const close=()=>{w.hidden=true;w.classList.remove("going");document.body.style.overflow="";document.dispatchEvent(new Event("walkin-done"));
       /* you are through the door now: land at the counter, past the shopfront photo you just walked through */
-      {const fr=$("svFront");if(fr&&!$("viewShop").hidden)window.scrollTo({top:fr.getBoundingClientRect().bottom+scrollY-8,behavior:"auto"})}const b=document.getElementById("viewShopBtn");try{(b||prev).focus({preventScroll:true})}catch(e){}};
+      {const fr=$("svFront");if(fr&&!$("viewShop").hidden)window.scrollTo({top:fr.getBoundingClientRect().bottom+scrollY-topH()-8,behavior:"auto"})}const b=document.getElementById("viewShopBtn");try{(b||prev).focus({preventScroll:true})}catch(e){}};
     if(walk){try{sfx.chime()}catch(e){}if(reduce){close();return}w.classList.add("going");setTimeout(close,900)}else close();
   };
   const key=e=>{if(e.key==="Escape"){e.preventDefault();done(false)}else if(e.key==="Tab"){const f=[document.getElementById("wiIn"),document.getElementById("wiSkip")];const i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?f.length-1:1))%f.length].focus()}};
