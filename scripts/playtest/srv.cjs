@@ -12,5 +12,5 @@ http.createServer((q,r)=>{const u=new URL(q.url,'http://x');const m=u.pathname.m
   if((m[1]==='table_set'||m[1]==='table_move')&&v===false)fs.appendFileSync('/home/claude/bench/false.log',m[1]+' '+b.length+'\n')
   r.writeHead(200,{'content-type':'application/json'});r.end(JSON.stringify(v))}catch(e){fs.appendFileSync('/home/claude/bench/sqlerr.log',m[1]+' '+e.message+' '+b.slice(0,300)+'\n');r.writeHead(400);r.end(JSON.stringify({e:e.message}))}});return}
  if(u.pathname==='/'){r.writeHead(200,{'content-type':'text/html'});return r.end('home')}let p=u.pathname.startsWith('/games/')?path.join(GAMES,decodeURIComponent(u.pathname.slice(7))):path.join(ROOT,decodeURIComponent(u.pathname));if(!p.startsWith(ROOT)&&!p.startsWith(GAMES)){r.writeHead(403);return r.end()}
- fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);return r.end('no')}r.writeHead(200,{'content-type':MT[p.split('.').pop()]||'application/octet-stream'});r.end(d)})
+ fs.readFile(p,(e,d)=>{if(e){r.writeHead(404);return r.end('no')}r.writeHead(200,{'content-type':MT[p.split('.').pop()]||'application/octet-stream'});r.end(/ten-frames.html$/.test(p)?d+'<script>window.T=RD</script>':d)})
 }).listen(+process.env.PORT||4190,()=>console.log('up'))

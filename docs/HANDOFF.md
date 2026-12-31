@@ -3046,3 +3046,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 ## 31 Dec 2026, evening: games play-test (beta 9cd03300, NOT live)
 - Read docs/games-playtest.md. 70 newer games played on one and four phones, faults fixed on beta. It has the rules every new game must follow.
 - Live unchanged (74edc434 site files). TO DEPLOY on Josh's word: as in docs/games-room-review.md, plus games/table.js, table.css, every games page, esp.html and join.html from beta, with noindex stripped and live's sw.js kept.
+
+## 31 Dec 2026, late: all 174 games fixed and replayed (beta a87bf773, NOT live)
+- Read docs/games-playtest.md. Live still has the faults listed there, including 11 games that get stuck on separate phones.
+- games/table.js changed, so its ?v= changed in every game page, esp.html and join.html. TO DEPLOY: as in the entry above.
