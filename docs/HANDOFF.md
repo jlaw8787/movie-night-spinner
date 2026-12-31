@@ -3041,3 +3041,4 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Database: table_ functions and tables were already on (supabase/table-games.sql).
 - Ripple: guest and member the same, saves only an open table for 12 hours, iPhone app build does not carry games/ yet (scripts/build-app.cjs).
 - TO DEPLOY on Josh's word: 1. copy the four changed Big Lebowski pictures (game, game-k, s-game, whole-kit) from beta assets/kits to jlaw8787/reel-dinner-kits. 2. fast-forward main to deploy/games. 3. run Publish site. 4. check live. Roll back: main 40af297a.
+- DEPLOYED on Josh's go (31 Dec, about 3pm Brisbane): main 40af297a to 74edc434, Publish site run 52904974590 passed, kits repo d6ceda4 (Big Lebowski score sheet). Live check: every file matches, all 104 games open, five games played with four phones, no noindex. Next: beta fdb2d75 holds 40 more kits and games (batches 12 to 15), not tested for live.
