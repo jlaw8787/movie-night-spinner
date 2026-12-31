@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Which Fork? • Reel Dinner</title><meta name="theme-color" content="#f7f2ea">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-0cb4a757b2.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-8d8cd4aad3.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-8d8cd4aad3.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-7bf50609f3.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+:root{--bg:#f7f2ea;--ink:#1d1a17;--body:'Jost',sans-serif;--ring:#9c1f2e;--grain:.05;--exitR:30px;--line:#e2d9ca;--headFont:700 32px/1.05 'Bodoni Moda',serif;--ac:#9c1f2e;--mainR:30px;--mainFont:500 18px/1 'Jost',sans-serif;--numFont:700 30px/1 'Bodoni Moda',serif}
+body[data-k=dim]{--bg:#141210;--ink:#e9e1d3;--line:#2e2a25}
+h1{font:700 clamp(28px,9vw,36px)/1.05 'Bodoni Moda',serif}
+.tag{font:500 12px 'Jost',sans-serif;letter-spacing:4px;text-transform:uppercase;color:#9c1f2e}
+body[data-k=dim] .tag{color:#e08a95}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.set{background:#fff;border-radius:16px;margin:6px 0 10px;border:1px solid var(--line)}
+body[data-k=dim] .set{background:#1e1b18}
+.set svg{display:block;width:100%;height:auto}
+.set .u{fill:none;stroke:#8a8078;stroke-width:2;stroke-linecap:round}
+.set .sp{fill:#9c1f2e}.set .sp.ok{fill:#2f7a4a}.set .sp.no{fill:#b5b0a8}
+.set text{font:700 13px 'Jost',sans-serif;fill:#fff;text-anchor:middle}
+.ut{list-style:none;margin:0;padding:0}
+.ut li{padding:8px 0;border-bottom:1px solid var(--line)}
+.ut p{font:500 18px 'Jost',sans-serif;padding-bottom:6px;display:flex;justify-content:space-between}
+.ut p b{font-weight:700;color:#9c1f2e}
+.nums{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.nums button{height:40px;border:1px solid currentColor;border-radius:20px;background:transparent;color:inherit;font:700 16px 'Jost',sans-serif;padding:0}
+.nums button[aria-pressed=true]{background:#9c1f2e;border-color:#9c1f2e;color:#fff}
+.nums button.taken{opacity:.35}
+.say{font-size:17px;min-height:24px;padding:4px 0}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,U=['Salad fork','Dinner fork','Dinner knife','Soup spoon','Oyster fork','Dessert spoon','Water glass','Wine glass']
+/* spot numbers, left to right then across the top, and the right utensil for each */
+const SP=[[38,150,'f'],[70,150,'f'],[160,40,'s'],[238,40,'g'],[272,58,'g'],[250,150,'k'],[282,150,'s'],[314,150,'f']]
+/* ANS[u] is the spot for utensil u */
+const RIGHT=[0,1,5,6,7,2,3,4]
+const picks=(T,s)=>(T.got(1,s)||{}).b,score=b=>b?b.filter((v,u)=>v===RIGHT[u]).length:0
+const tool=(x,y,t)=>t==='f'?`<path class="u" d="M${x} ${y+40}V${y-30}M${x-6} ${y-50}v14q0 8 6 8q6 0 6-8v-14M${x} ${y-50}v14"/>`:t==='k'?`<path class="u" d="M${x} ${y+40}V${y-50}q8 6 0 30"/>`:t==='s'?`<path class="u" d="M${x} ${y+40}V${y-24}"/><ellipse class="u" cx="${x}" cy="${y-34}" rx="6" ry="10"/>`:`<path class="u" d="M${x-10} ${y-20}h20l-3 26h-14z"/>`
+const svg=(mark)=>`<svg viewBox="0 0 340 210" role="img" aria-label="A place setting with eight numbered spots"><circle cx="160" cy="150" r="52" fill="none" stroke="#c9bfb0" stroke-width="2"/><circle cx="160" cy="150" r="36" fill="none" stroke="#e2d9ca" stroke-width="2"/>${SP.map(([x,y,t],i)=>t==='s'&&i===2?`<path class="u" d="M${x-26} ${y}H${x+20}"/><ellipse class="u" cx="${x+30}" cy="${y}" rx="10" ry="6"/>`:tool(x,y,t)).join('')}${SP.map(([x,y],i)=>`<circle class="sp ${mark?mark(i):''}" cx="${x+(i===2?2:0)}" cy="${i<2||i>4?y+58:y+22}" r="11"/><text x="${x+(i===2?2:0)}" y="${(i<2||i>4?y+58:y+22)+4.5}">${i+1}</text>`).join('')}</svg>`
+const T=RDTable({id:'which-fork',film:'Pretty Woman',title:'Which Fork?',min:1,show:true,pace:()=>4000,
+ how:'Before the film, put each of the eight pieces at its number on the place setting. Your answers lock when you press play. When the manager gives the lesson in the film, tap the button and the right places come up. A point for each one right. Most points picks the next film.',
+ eg:["You put the oyster fork at 1. It lives on the far right, at 8. No point.", "You put the water glass at 4. Right above the knife. One point."],
+ invite:'eight pieces, one place setting. Know your forks before the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1)
+  if(a){const c=T.cover(a,'Set your table. Then pass it on.');if(c)return c
+   const b=T.loc.b||(T.loc.b=Array(8).fill(null)),left=b.filter(x=>x==null).length
+   return {key:'c'+T.st.g+'-'+a,html:T.bar('Before the film')+`<div class="pg"><p class="tag">The lesson, before the big dinner</p><h1 data-head tabindex="-1">Where does it go?</h1><div class="set">${svg()}</div><ul class="ut">${U.map((u,i)=>`<li><p>${u}<b>${b[i]!=null?b[i]+1:''}</b></p><div class="nums">${[0,1,2,3,4,5,6,7].map(k=>`<button type="button" data-do="b:${i}-${k}" aria-pressed="${b[i]===k}" class="${b[i]!==k&&b.includes(k)?'taken':''}" aria-label="${u} at ${k+1}">${k+1}</button>`).join('')}</div></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to place':'Lock my table'}</button></div>`}}
+  const me=T.mode==='many'?picks(T,T.me):null,rev=!!T.st.rev
+  return {key:'w'+T.st.g+rev,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg"><p class="tag">${rev?'The lesson is in':'Wait for the lesson'}</p><h1 data-head tabindex="-1">${rev?me?score(me)+' of 8 right':'The right places':'Your table is set'}</h1><div class="set">${svg(rev?(i=>me?(me[RIGHT.indexOf(i)]===i?'ok':'no'):'ok'):null)}</div>${rev?`<ul class="ut">${U.map((u,i)=>`<li><p>${u}<b>${RIGHT[i]+1}${me?' (you said '+(me[i]+1)+')':''}</b></p></li>`).join('')}</ul>`:`<p class="sub">When the manager starts the lesson in the film, any phone taps this.</p><button type="button" class="main" data-do="rev">The lesson is on</button>`}<div class="fill" style="min-height:14px"></div>${F.credits(T,'Credits rolling. Count the forks?')}</div>`}
+ },
+ on:{...F.on,b(T,x){const [i,k]=x.split('-').map(Number),b=T.loc.b,o=b.indexOf(k);if(o>=0&&o!==i)b[o]=null;b[i]=b[i]===k?null:k;T.paint()},lock(T){const b=T.loc.b;if(!b||b.some(x=>x==null))return;T.loc={};T.play([[1,{b}]],T.actor(1))},
+  rev(T){T.set(st=>{if(st.rev)return false;st.rev=1})}}})
+function end(T){const a=F.seats(T,1).filter(s=>picks(T,s)),p={};for(const s of a)p[s]=score(picks(T,s));a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[]
+ return {key:'end'+T.st.g,html:T.bar('Dessert')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'No tables set':a.length<2?p[a[0]]+' of 8':F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>right</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<a.length?F.does(T,lo,'use','uses')+' the wrong fork for dessert.':''} Now give dinner its stars, out of five.</p>${F.foot(T,'Set it again')}</div>`}}
+</script></body></html>

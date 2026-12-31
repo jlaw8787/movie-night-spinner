@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Take It Literally • Reel Dinner</title><meta name="theme-color" content="#f4efe2">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Lobster';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/lobster-ad48a33b26.woff2) format('woff2')}
+@font-face{font-family:'Michroma';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/michroma-35094eac63.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+:root{--bg:#f4efe2;--ink:#1d2747;--body:'Josefin Sans',sans-serif;--ring:#c8322b;--grain:.07;--exitR:3px;--line:#b9b19c;--headFont:400 44px/1.05 Lobster,cursive;--ac:#c8322b;--mainR:3px;--mainFont:700 20px/1.1 'Josefin Sans',sans-serif;--numFont:400 30px/1 Michroma,sans-serif}
+.str{height:22px;background:linear-gradient(#c8322b 0 7px,#f4efe2 7px 9px,#e0742a 9px 14px,#f4efe2 14px 16px,#1d2747 16px)}
+h1{font:400 clamp(36px,11vw,46px)/1.02 Lobster,cursive;color:#c8322b}
+.lab{font:400 12px Michroma,sans-serif;letter-spacing:2px;color:#1d2747;text-transform:uppercase}
+.sub{font-size:19px;line-height:1.35;padding:8px 0 14px;font-weight:600}
+.card{background:#fff;border:2px solid #1d2747;border-radius:10px;padding:18px 16px;position:relative;margin:4px 0 12px;box-shadow:0 3px 0 #1d2747}
+.card .lab{padding-bottom:10px}
+.q{font:700 clamp(28px,8.6vw,36px)/1.15 'Josefin Sans',sans-serif;color:#1d2747}
+.cover2{min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;font-size:18px;font-weight:600}
+.cover2 button{min-height:56px;border:2px dashed #1d2747;background:transparent;border-radius:8px;font:700 19px 'Josefin Sans',sans-serif}
+.res3{display:grid;gap:10px}
+.res3 button{min-height:62px;border:2px solid #1d2747;border-radius:8px;background:#fff;text-align:left;padding:8px 14px;font:700 20px/1.15 'Josefin Sans',sans-serif}
+.res3 button small{display:block;font-weight:400;font-size:16px;padding-top:3px}
+.res3 button.laugh{background:#c8322b;border-color:#c8322b;color:#fff}
+.sign{margin:auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.sign div{background:#1d2747;color:#ffd35a;border-radius:12px;padding:18px 22px;font:400 16px/1.3 Michroma,sans-serif;letter-spacing:2px;box-shadow:0 0 0 6px #e7dfca,0 0 30px #ffd35a55;animation:glow 1.6s ease-in-out infinite}
+.sign svg{width:46px;height:46px;display:block;margin:0 auto 8px}
+@keyframes glow{50%{box-shadow:0 0 0 6px #e7dfca,0 0 8px #ffd35a22}}
+.sc{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:17px;font-weight:700;padding-top:12px}
+.verdict{font:400 30px/1.1 Lobster,cursive;color:#1d2747;padding:6px 0}
+.fish{display:flex;gap:4px}.fish svg{width:34px;height:22px}
+.sum{font-size:18px;font-weight:600;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const QS=['What is your sign?','How did you find dinner?','Do you have the time?','Can you give me a hand?','What is up?','Shall I take your coat?','How do you take your coffee?','Can you hold, please?','Is this seat taken?','What is the matter?','Can I get a lift?','Will you make a toast?']
+const R=12,STR='<div class="str" aria-hidden="true"></div>'
+const BELT='<svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#ffd35a" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="9" r="5"/><path d="M16 44V24q0-6 8-6t8 6v20M12 30l24 6"/></svg>'
+/* the deck is shuffled the same way on every phone, from the game number */
+const deck=g=>{const a=QS.map((_,i)=>i);let x=g*9301+49297;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const ppl=T=>T.seats.map(x=>x.s),asker=(T,r)=>ppl(T)[(r-1)%ppl(T).length],answerer=(T,r)=>ppl(T)[r%ppl(T).length]
+/* a move is 2 if the asker laughed (point to the answerer), 1 if nobody did, 0 if the answerer cracked */
+function pts(T,upto){const p={},kept={};for(const s of ppl(T))p[s]=kept[s]=0
+ for(let r=1;r<=upto;r++){const v=T.got(r,asker(T,r));if(v==null)continue;const b=answerer(T,r);if(v===2)p[b]++;if(v>0)kept[b]++}return {p,kept}}
+const FISH='<svg viewBox="0 0 36 22" aria-hidden="true" fill="none" stroke="#e0742a" stroke-width="2.4"><path d="M4 11q10-10 22 0q-12 10-22 0zM26 11l7-6v12z"/><circle cx="10" cy="10" r="1.6" fill="#e0742a"/></svg>'
+const T=RDTable({id:'take-it-literally',film:'Airplane!',title:'Take It Literally',min:2,oneMin:2,rounds:R,
+ needs:(T,r)=>[asker(T,r)],
+ how:'Take turns. One of you asks a question off your phone. The other answers it as literally as possible, with a completely straight face. If the asker laughs, the answerer scores. If the answerer laughs, nobody does.',
+ eg:["You ask: Can you make me a sandwich? Bex says: Certainly. You are a sandwich.", "You laugh, so Bex scores. Bex laughs first? Nobody does."],
+ invite:'I will ask you a simple question. Answer it literally. Do not laugh.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const a=asker(T,r),b=answerer(T,r),q=QS[deck(T.st.g||1)[r-1]],nm=s=>T.esc(T.name(s)),{p}=pts(T,r-1)
+  const sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Question '+r+' of '+R
+  if(T.open>=r)return shown(T,r)
+  if(T.mode==='many'&&a!==T.me)return {key:'sign'+r,html:STR+T.bar(who)+`<div class="pg"><p class="lab">Flight RD${100+r}</p><h1 data-head tabindex="-1">${b===T.me?nm(a)+' is asking you':nm(a)+' is asking '+nm(b)}</h1><p class="sub">${b===T.me?'Answer it literally. Do not laugh. They are watching your mouth.':'Watch their faces. Say nothing helpful.'}</p><div class="sign"><div>${BELT}FASTEN<br>STRAIGHT FACE</div></div><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{d:T.gone(r)}}
+  const c=T.cover(a,'You ask the next one. '+nm(b)+' answers. Hold the phone so they cannot see.');if(c)return c
+  return {key:'ask'+r+'-'+(T.loc.peek?1:0),html:STR+T.bar(who)+`<div class="pg"><p class="lab">Flight RD${100+r}</p><h1 data-head tabindex="-1">Ask ${nm(b)}</h1><div class="card"><p class="lab">Read this out, word for word</p>${T.loc.peek?`<p class="q">${q}</p>`:`<div class="cover2"><p>Hold the phone where ${nm(b)} cannot see it.</p><button type="button" data-do="peek">Show me the question</button></div>`}</div>${T.loc.peek?`<p class="lab" style="padding-bottom:8px">Then, who laughed?</p><div class="res3"><button type="button" class="laugh" data-do="go:2">I laughed<small>A point to ${nm(b)}</small></button><button type="button" data-do="go:1">Nobody laughed<small>A straight face kept, no point</small></button><button type="button" data-do="go:0">${nm(b)} cracked<small>No point for anybody</small></button></div>`:''}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{peek(T){T.loc.peek=1;T.paint()},go(T,v){T.loc.peek=0;T.play([[T.at,+v]],asker(T,T.at))},again(T){T.again()}}})
+function shown(T,r){
+ const a=asker(T,r),b=answerer(T,r),v=T.got(r,a),nm=s=>T.esc(T.name(s)),q=QS[deck(T.st.g||1)[r-1]],{p}=pts(T,r)
+ const t=v===2?[nm(a)+' laughed',`A point to ${nm(b)}.`]:v===1?['Straight faces all round','Very professional. No point.']:[nm(b)+' cracked','Nobody scores. Please return your face to its upright position.']
+ return {key:'show'+r,html:STR+T.bar('Question '+r+' of '+R)+`<div class="pg"><p class="lab">The question was</p><p class="verdict">${q}</p><h1 data-head tabindex="-1">${t[0]}</h1><p class="sub">${t[1]}</p><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'Land the plane':'Next question'}</button></div>`}
+}
+function end(T){
+ const {p,kept}=pts(T,R),o=ppl(T).sort((x,y)=>p[y]-p[x]),w=o.filter(s=>p[s]===p[o[0]]),nm=s=>T.esc(T.name(s)),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:STR+T.bar('We have landed')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${you?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${nm(s)}<b>${p[s]}</b><span>${kept[s]} straight ${kept[s]===1?'face':'faces'} kept</span></li>`).join('')}</ul><p class="sum">Now fish for the food, out of five. We recommend the steak.</p><div class="fish">${FISH.repeat(5)}</div><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are boarding again. Get in':'Another flight'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

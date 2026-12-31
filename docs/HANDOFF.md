@@ -3031,3 +3031,13 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - kits.reeldinner.com/check/: 2,080 of 2,080 loaded first try and matched (228 MB, 55s).
 - assets/kits/ out of git and in .gitignore (local copies stay on disk for kit builds). build-data with no local pictures: no file changed, so KIT_VER stamps hold. All tests but dialogs pass, ripple 0 gaps.
 - Published site goes from about 609 MB to about 381 MB. Goes live only on Josh's deploy word: fast-forward main, run Publish site, then check a kit on live.
+
+## 31 Dec 2026: header and film games launch (branch deploy/games off main 40af297a, NOT live)
+- Josh: the new header launches together with the games. Taken from beta ca8df1f: header with tabs and search, Games tab with 104 film games, table codes (join.html), Galaxy Video tapes first, no welcome pop-up.
+- Left on beta: noindex, the empty sw.js, robots.txt, CNAME, marquee.html, the five newest kits (no games for them yet), the extra ESP link in the Ghostbusters kit.
+- Added for live: Film games section in privacy.html, visit counting on the game pages (games/table.js), qrcode kept offline in sw.js, tests/games.test.cjs. Three tests that wanted the welcome card now check it stays off.
+- Fixed here and on beta (b40a446): Bad Jokes opened to a dead page, Mother Says threw an error on a late tap.
+- Tested at phone size: all 104 on one phone, all 104 with four phones on the real table service.
+- Database: table_ functions and tables were already on (supabase/table-games.sql).
+- Ripple: guest and member the same, saves only an open table for 12 hours, iPhone app build does not carry games/ yet (scripts/build-app.cjs).
+- TO DEPLOY on Josh's word: 1. copy the four changed Big Lebowski pictures (game, game-k, s-game, whole-kit) from beta assets/kits to jlaw8787/reel-dinner-kits. 2. fast-forward main to deploy/games. 3. run Publish site. 4. check live. Roll back: main 40af297a.

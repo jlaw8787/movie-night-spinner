@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Objection! • Reel Dinner</title><meta name="theme-color" content="#fbe3ec">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-226df3c3ce.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-7bf50609f3.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+:root{--bg:#fbe3ec;--ink:#2b1b24;--body:'Jost',sans-serif;--ring:#d6337a;--grain:.05;--exitR:20px;--line:#f0bfd2;--headFont:900 32px/1.05 'Playfair Display',serif;--ac:#d6337a;--mainR:24px;--mainFont:700 19px/1 'Jost',sans-serif;--numFont:900 30px/1 'Playfair Display',serif}
+h1{font:900 clamp(27px,8.6vw,34px)/1.05 'Playfair Display',serif;color:#2b1b24}
+.tag{font:700 12px 'Jost',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d6337a}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px}
+.case{background:#fff;border-radius:16px;padding:16px;font:italic 400 24px/1.2 'Playfair Display',serif;text-align:center;margin:6px 0 10px;border:2px solid #f0bfd2}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;font:500 16px 'Jost',sans-serif}
+.sides div{background:#fff;border-radius:12px;padding:8px 10px}.sides div.on{outline:3px solid #d6337a}
+.sides b{display:block;font:700 12px 'Jost',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d6337a}
+.clk{font:900 64px/1 'Playfair Display',serif;text-align:center;padding:10px 0;color:#d6337a}.clk.p{color:#9a8590}
+.obj{width:100%;min-height:72px;border:0;border-radius:36px;background:#2b1b24;color:#fbe3ec;font:900 26px 'Playfair Display',serif;letter-spacing:1px;margin-top:6px}
+.obj[disabled]{opacity:.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.two button{min-height:60px;border:2px solid #2b1b24;border-radius:30px;background:#fff;font:700 18px 'Jost',sans-serif;color:inherit}
+.alert{background:#2b1b24;color:#fbe3ec;border-radius:14px;padding:12px;text-align:center;font:900 22px 'Playfair Display',serif;margin:8px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:700 17px 'Jost',sans-serif;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const CASES=['Pink goes with everything','Dogs belong at the dinner table','Socks with sandals are fine','Cereal is a soup','Breakfast for dinner is the best dinner','The window seat is the best seat','A hot dog is a sandwich','Dessert should come first','Everyone needs a signature colour','Pineapple belongs on pizza','Cats are better than dogs','Christmas songs in November are fine']
+const SEC=30000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),n=T=>ppl(T).length,nn=v=>isNaN(+v)?v:+v,TOT=T=>n(T)<4?6:n(T)
+const cs=(T,k)=>{const a=CASES.map((_,i)=>i);let x=(T.st.g||1)*389+11;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return CASES[a[k%a.length]]}
+/* the judge, then the player on their left argues for, the one on their right against */
+const role=(T,k)=>{const a=ppl(T),j=k%a.length;return {j:a[j],f:a[(j+1)%a.length],g:a[(j+a.length-1)%a.length]}}
+const wins=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const w of T.st.log||[])if(p[w]!=null)p[w]++;return p}
+const T=RDTable({id:'objection',film:'Legally Blonde',title:'Objection!',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.k||0)>=TOT(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[];st.ob=[]},
+ how:'Take turns being the judge. The judge reads the case. The player on their left argues for it, the one on their right against, thirty seconds each. Each may object once, with a reason. The clock stops. The judge says sustained or overruled, then rules for one side. Most cases won picks the film.',
+ eg:["The case: cereal is a soup. Dan argues for it. You argue against.", "Dan says milk is a stock. You hit Objection: milk is not a stock. Sustained. The judge rules for you."],
+ invite:'take a case, argue it, object once. The judge decides.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TOT(T))return end(T)
+  const {j,f,g}=role(T,k),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',w=wins(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${w[s]}</span>`).join('')}</div>`,who='Case '+(k+1)+' of '+TOT(T)
+  const sides=`<div class="sides"><div class="${st.ph===1?'on':''}"><b>For</b>${nm(f)}</div><div class="${st.ph===2?'on':''}"><b>Against</b>${nm(g)}</div></div>`,cH=`<div class="case">${T.esc(cs(T,k))}</div>`
+  if(!st.ph)return {key:'i'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(j)} is the judge</p><h1 data-head tabindex="-1">${one?'Judge, read the case':j===T.me?'Read the case out':'All rise'}</h1>${cH}${sides}<p class="sub">Thirty seconds each. One objection each, with a reason.</p><div class="fill"></div>${sc}<div style="height:12px"></div>${one||j===T.me?'<button type="button" class="main" data-do="speak">Start the clock for '+nm(f)+'</button>':''}</div>`}
+  if(st.ph===3){const can=one||j===T.me
+   return {key:'v'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(j)} rules</p><h1 data-head tabindex="-1">${can?'Who won the case?':'The judge is deciding'}</h1>${cH}${can?`<div class="two"><button type="button" data-do="rule:${f}">${nm(f)}, for</button><button type="button" data-do="rule:${g}">${nm(g)}, against</button></div>`:''}<div class="fill"></div>${sc}</div>`}}
+  const sp=st.ph===1?f:g,op=st.ph===1?g:f,ob=st.ob||[],pend=st.pend!=null
+  if(pend){const can=one||j===T.me
+   return {key:'o'+k+'-'+st.ph+'-'+ob.length,html:T.bar(who)+`<div class="pg"><div class="alert">Objection from ${nm(nn(st.pend))}</div>${sides}<p class="clk p">${Math.ceil(st.left/1000)}</p><p class="sub">${can?'Hear the reason, then rule.':'The judge is ruling.'}</p>${can?'<div class="two"><button type="button" data-do="ob:1">Sustained</button><button type="button" data-do="ob:0">Overruled</button></div>':''}<div class="fill"></div>${sc}</div>`}}
+  const mayObj=s=>s!==j&&(s===f||s===g)&&!ob.includes(s)
+  return {key:'a'+k+'-'+st.ph+'-'+ob.length+'-'+(st.dl||0),html:T.bar(who)+`<div class="pg"><p class="tag">${nm(sp)} argues ${st.ph===1?'for':'against'}</p><h1 data-head tabindex="-1">${T.esc(cs(T,k))}</h1>${sides}<p class="clk" data-clock>30</p>${one?[f,g].filter(mayObj).map(s=>`<button type="button" class="obj" data-do="obj:${s}">Objection, ${nm(s)}</button>`).join(''):mayObj(T.me)?'<button type="button" class="obj" data-do="obj:'+T.me+'">Objection!</button>':''}<div class="fill"></div>${one||j===T.me||sp===T.me?'<button type="button" class="u" data-do="done">Finished early</button>':''}${sc}</div>`}
+ },
+ after(T){tick(T)},
+ on:{speak(T){const k=T.st.k||0,now=Math.round(T.now());T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.dl=now+SEC;s.ob=[];s.pend=null})},
+  obj(T,x){const s0=nn(x),k=T.st.k||0,ph=T.st.ph,now=Math.round(T.now());T.set(s=>{if((s.k||0)!==k||s.ph!==ph||s.pend!=null||(s.ob||[]).includes(s0))return false;s.ob=(s.ob||[]).concat(s0);s.pend=s0;s.left=Math.max(0,s.dl-now)})},
+  ob(T,v){const k=T.st.k||0,ph=T.st.ph,now=Math.round(T.now());T.set(s=>{if((s.k||0)!==k||s.ph!==ph||s.pend==null)return false;const cut=+v?5000:0;s.pend=null;s.dl=now+Math.max(1000,s.left-cut)});T.tell(+v?'Sustained. Five seconds off the clock':'Overruled')},
+  done(T){const k=T.st.k||0,ph=T.st.ph;T.set(s=>{if((s.k||0)!==k||s.ph!==ph||s.pend!=null)return false;if(ph===1){s.ph=2;s.dl=Math.round(T.now())+SEC}else s.ph=3})},
+  rule(T,x){const k=T.st.k||0;T.set(s=>{if((s.k||0)!==k||s.ph!==3)return false;s.log=(s.log||[]).concat(nn(x));s.k=k+1;s.ph=0;s.ob=[];s.pend=null})},
+  again(T){T.again(st=>{st.k=0;st.ph=0;st.log=[];st.ob=[];st.pend=null;st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]'),st=T.st;if(!el||!(st.ph===1||st.ph===2)||st.pend!=null)return;const left=st.dl-T.now();el.textContent=Math.max(0,Math.ceil(left/1000))
+ if(left<-300){const k=st.k||0,ph=st.ph;T.set(s=>{if((s.k||0)!==k||s.ph!==ph||s.pend!=null)return false;if(ph===1){s.ph=2;s.dl=Math.round(T.now())+SEC}else s.ph=3});return}
+ clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),200)}
+function end(T){const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),pl=top.length>1||T.name(top[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Court is adjourned')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>cases won</span></li>`).join('')}</ul><p class="sum">The rest owe the winner a manicure. Now give dinner its chihuahuas, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Court is back in session. Get in':'New cases'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Jungle Run • Reel Dinner</title><meta name="theme-color" content="#143222">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/luckiest-guy-f3dff7c50e.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#143222;--ink:#f3ecd6;--body:'Barlow Condensed',sans-serif;--ring:#ffd24a;--grain:.1;--exitR:3px;--line:#3d6b4c;--headFont:400 32px/1.05 'Luckiest Guy',cursive;--ac:#e8a23a;--acInk:#1b1205;--mainR:30px;--mainFont:400 22px/1.1 'Luckiest Guy',cursive;--numFont:400 30px/1 'Luckiest Guy',cursive}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60px 22px at 10% 8%,#2c5e3a 60%,transparent 62%),radial-gradient(ellipse 70px 24px at 90% 14%,#2c5e3a 60%,transparent 62%),radial-gradient(ellipse 80px 26px at 6% 92%,#2c5e3a 60%,transparent 62%),radial-gradient(ellipse 60px 22px at 95% 86%,#2c5e3a 60%,transparent 62%)}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(26px,8vw,34px)/1.05 'Luckiest Guy',cursive;color:#ffd24a;letter-spacing:1px}
+.bd{display:grid;grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);aspect-ratio:1;gap:2px;margin:8px 0}
+.sq{background:#e6d6a8;border-radius:3px;position:relative;font:700 10px/1 'Barlow Condensed',sans-serif;color:#3a2e1a;display:flex;align-items:flex-start;justify-content:flex-start;padding:2px;overflow:hidden}
+.sq.ev{background:#c9542e;color:#fff4e0}
+.sq.ev[data-n="29"]{background:#7a5a2e}.sq.ev[data-n="21"]{background:#2e7ac9}.sq.ev[data-n="38"]{background:#5b2e7a}
+.sq.go{background:#ffd24a}
+.sq .tk{position:absolute;width:44%;height:44%;border-radius:50%;border:2px solid #1b1205;bottom:6%}
+.sq .tk.a{background:#ff5d3a;left:6%}.sq .tk.b{background:#46c4ff;right:6%}
+.mid{grid-column:2/11;grid-row:2/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:8px}
+.dice{display:flex;gap:12px}
+.die{width:52px;height:52px;background:#fffaf0;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;box-shadow:0 3px 0 #8a7a50}
+.die i{width:9px;height:9px;border-radius:50%;background:#1b1205;place-self:center}
+.die.roll{animation:tumble .5s ease-out}
+@keyframes tumble{0%{transform:rotate(-200deg) scale(.6)}100%{transform:none}}
+.msg{font:600 17px/1.25 'Barlow Condensed',sans-serif;max-width:94%}
+.msg b{display:block;font:400 22px/1.05 'Luckiest Guy',cursive;color:#ffd24a;letter-spacing:1px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl div{border:3px solid var(--c);border-radius:10px;padding:8px 10px;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.pl div.on{background:var(--c);color:#1b1205}
+.pl small{display:block;font-weight:500;font-size:14px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px;font-weight:500}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+/* the jungle squares from the kit card */
+const EV={3:['Mosquitoes','Back 2'],7:['Monkeys','Back 3'],11:['Vines','Miss a turn'],14:['The lion','Back to 9'],18:['Stampede','Both back 3'],21:['Pelican','Swap places'],25:['Monsoon','Back 2'],29:['Quicksand','Wait for a 5'],32:['Spiders','Back 4'],35:['Crocodile','Back 3'],38:['Van Pelt','Miss 2 turns']}
+const COLS=['#ff5d3a','#46c4ff'],TK=['a','b']
+/* square n (1 to 40) sits round the edge of an 11 by 11 board, clockwise from the top left */
+const cell=n=>{const i=n-1;if(i<=10)return [1,i+1];if(i<=20)return [i-9,11];if(i<=30)return [11,31-i];return [41-i,1]}
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}
+const die=(n,r)=>`<div class="die${r?' roll':''}" aria-hidden="true">${[0,1,2,3,4,5,6,7,8].map(k=>PIPS[n].includes(k)?'<i></i>':'<span></span>').join('')}</div>`
+const pl=T=>(T.st.p&&T.st.p.length===2?T.st.p:T.seats.slice(0,2).map(x=>x.s))
+let lastRoll=0
+const T=RDTable({id:'jungle-run',film:'Jumanji',title:'The Jungle Run',min:2,oneMin:2,pace:()=>1500,over:T=>!!T.st.win,
+ begin(st,T){st.p=(T.here?T.here():T.seats).slice(0,2).map(x=>x.s);st.pos={};st.miss={};st.qs={};st.t=0;st.n=0},
+ how:'A race round the jungle for two. Roll both dice and move clockwise. Doubles get another go. Land on a jungle square and do what it says. Pass square 40 and step into the middle to win.',
+ eg:["You roll a 3 and a 4 and land on 7. Monkeys. Back 3.", "You roll two 5s. Move ten, then roll again."],
+ invite:'roll the dice. The jungle is waiting. Two players.',
+ draw(T){
+  const st=T.st,p=pl(T),nm=s=>T.esc(T.name(s,false)),pos=st.pos||{}
+  if(st.win)return end(T)
+  const turn=p[st.t||0],mine=T.mode==='one'||turn===T.me,L=st.last
+  let g=''
+  for(let n=1;n<=40;n++){const [r,c]=cell(n),e=EV[n];g+=`<div class="sq${e?' ev':''}" data-n="${n}" style="grid-row:${r};grid-column:${c}" title="${n}${e?' '+e[0]+': '+e[1]:''}">${n}${p.map((s,i)=>pos[s]===n?`<span class="tk ${TK[i]}"></span>`:'').join('')}</div>`}
+  const fresh=L&&L.k!==lastRoll;if(L)lastRoll=L.k
+  return {key:'b'+(st.g||1),html:T.bar('Square 40 wins')+`<div class="pg"><h1 data-head tabindex="-1">${mine?(T.mode==='one'?nm(turn)+', roll':'Your roll'):nm(turn)+' is rolling'}</h1><div class="pl">${p.map((s,i)=>`<div class="${(st.t||0)===i?'on':''}" style="--c:${COLS[i]}">${nm(s)}<small>${pos[s]?'square '+pos[s]:'at the start'}${(st.miss||{})[s]?', stuck in the vines':''}${(st.qs||{})[s]?', in quicksand':''}</small></div>`).join('')}</div><div class="bd" role="img" aria-label="Board. ${p.map(s=>nm(s)+' on '+(pos[s]||'the start')).join(', ')}">${g}<div class="mid">${L?`<div class="dice">${die(L.d[0],fresh)}${die(L.d[1],fresh)}</div><p class="msg" role="status">${L.m}</p>`:'<p class="msg"><b>The jungle</b>Roll to begin. First past 40 wins.</p>'}</div></div><div class="fill"></div><button type="button" class="main" data-do="roll" ${mine?'':'disabled'}>${mine?'Roll the dice':'Waiting for '+nm(turn)}</button></div>`}
+ },
+ on:{
+  roll(T){const p=pl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return
+   const rnd=()=>1+crypto.getRandomValues(new Uint8Array(1))[0]%6,d=[rnd(),rnd()]
+   T.set(st=>{if(st.win)return false;const p=st.p,s=p[st.t||0],o=p[1-(st.t||0)],nm=x=>T.name(x,false),pos=st.pos=st.pos||{},miss=st.miss=st.miss||{},qs=st.qs=st.qs||{};let m='',again=d[0]===d[1]
+    st.n=(st.n||0)+1
+    if(miss[s]){miss[s]--;m=`<b>Stuck</b>${nm(s)} misses this turn.`;again=false}
+    else if(qs[s]&&d[0]!==5&&d[1]!==5){m=`<b>Quicksand</b>No 5. ${nm(s)} sinks a little.`;again=false}
+    else{if(qs[s]){qs[s]=0;m='Out of the quicksand. '}
+     const to=(pos[s]||0)+d[0]+d[1];if(to>40){st.win=s;st.last={d,k:st.n,m:`<b>Out of the jungle</b>${nm(s)} steps into the middle.`};return}
+     pos[s]=to;const e=EV[to];m+=`${nm(s)} moves to ${to}.`
+     if(e){m=`<b>${e[0]}</b>${nm(s)} lands on ${to}. ${e[1]}.`
+      if(to===14)pos[s]=9;else if(to===11)miss[s]=1;else if(to===38)miss[s]=2;else if(to===29)qs[s]=1
+      else if(to===21){const x=pos[o]||0;pos[o]=to;pos[s]=x}
+      else if(to===18){pos[s]=Math.max(0,to-3);pos[o]=Math.max(0,(pos[o]||0)-3)}
+      else pos[s]=Math.max(0,to-+e[1].replace(/\D/g,''))
+      if(to===11||to===38||to===29)again=false}
+     if(again)m+=' Doubles, go again.'}
+    st.last={d,k:st.n,m};if(!again)st.t=(st.t||0)?0:1})},
+  again(T){T.again(st=>{st.pos={};st.miss={};st.qs={};st.t=0;delete st.win;st.last=null;st.p=pl(T)})}}})
+function end(T){
+ const w=T.st.win,p=pl(T),o=p.find(s=>s!==w),nm=s=>T.esc(T.name(s)),you=T.name(w)==='You'
+ return {key:'end'+T.st.g,html:T.bar('Out of the jungle')+`<div class="pg"><h1 data-head tabindex="-1">${nm(w)} ${you?'make':'makes'} it out and ${you?'pick':'picks'} the film</h1><p class="sum">${nm(o)} got as far as square ${(T.st.pos||{})[o]||0}. Now give dinner jungle drums, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are rolling again. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

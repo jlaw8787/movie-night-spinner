@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Moving Day • Reel Dinner</title><meta name="theme-color" content="#bfe3f7">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/luckiest-guy-f3dff7c50e.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-2dcffba418.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+:root{--bg:#bfe3f7;--ink:#1d2a44;--body:'Nunito',sans-serif;--ring:#e33a2c;--grain:.04;--exitR:14px;--line:#9ccbe6;--headFont:400 32px/1.05 'Luckiest Guy',cursive;--ac:#e33a2c;--mainR:14px;--mainFont:700 19px/1 'Nunito',sans-serif;--numFont:400 30px/1 'Luckiest Guy',cursive}
+body{background:radial-gradient(ellipse 60px 26px at 20% 30%,#fff 98%,transparent) 0 0/220px 160px,radial-gradient(ellipse 50px 22px at 70% 70%,#fff 98%,transparent) 0 0/260px 180px,#bfe3f7}
+h1{font:400 clamp(28px,9vw,36px)/1.05 'Luckiest Guy',cursive;color:#e33a2c;letter-spacing:.5px}
+.tag{font:700 13px 'Nunito',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#2e5b8a}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.bx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.bx div{aspect-ratio:1;background:#c99a5b;border:2px solid #7a5428;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;font:700 15px/1.15 'Nunito',sans-serif;color:#2a1a08;position:relative}
+.bx div:before{content:'';position:absolute;left:0;right:0;top:44%;height:10px;background:#e8c98f66}
+.bx.tp div{color:transparent}.bx.tp div:after{content:'';position:absolute;left:44%;width:12%;top:0;bottom:0;background:#e8d9b0}
+.clk{font:400 40px/1 'Luckiest Guy',cursive;text-align:center;color:#1d2a44}
+.ta{width:100%;min-height:220px;font:400 18px/1.5 'Nunito',sans-serif;padding:12px;border:3px solid #1d2a44;border-radius:14px;background:#fff;color:inherit}
+.got{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}.got span{background:#fff;border-radius:10px;padding:3px 10px;font-weight:700}.got span.x{background:transparent;color:#5d7a94;text-decoration:line-through}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const BOX=[[['Woody','woody'],['Buzz Lightyear','buzz|lightyear'],["Bo Peep's sheep",'sheep'],['Slinky','slinky'],['Rex','rex'],['Hamm','ham'],["Mr Potato Head's ears",'potato|ears'],['Etch','etch'],['Troll','troll'],['Barrel of Monkeys','monkey'],['Magic 8 Ball','8|eight|magic'],['RC','rc'],['Lenny','lenny'],['Bucket of army men','army|soldier'],['Baby monitor','monitor']],
+ [['Mr Spell','spell'],['Rocky','rocky'],['Snake','snake'],['Robot','robot'],['Hockey puck','puck'],['Space Rangers poster','poster'],["Andy's crayons",'crayon'],['Birthday cake','cake'],['Lunchbox','lunch'],['Bed sheets','sheet'],['Battleship','battleship'],['Combat Carl','carl|combat'],['Babyface','babyface|baby face'],['The Big One','big one'],["Woody's hat",'hat']]]
+const LOOK=60000,WRITE=120000,ppl=T=>T.seats.map(x=>x.s),set=T=>BOX[((T.st.g||1)+1)%2]
+const score=(T,txt)=>{const t=(txt||'').toLowerCase();return set(T).map(([,k])=>k.split('|').some(w=>new RegExp('\\b'+w.replace(/ /g,'\\s+')).test(t)))}
+const T=RDTable({id:'moving-day',film:'Toy Story',title:'Moving Day',min:1,oneMin:2,rounds:1,
+ how:'Everything in the room goes into boxes tomorrow. Study the fifteen boxes for one minute. Then the tape goes on, and you have two minutes to type every box you can remember, one per line. The phone checks your list. A point a box. Most points picks the film.',
+ eg:["You remember Woody, Rex, the slinky, the cake and something with crayons. Five points.", "You type piggy bank. There was no piggy bank in this set. No point."],
+ invite:'fifteen boxes, one minute to look. Then the tape goes on.',
+ draw(T){
+  const nm=s=>T.esc(T.name(s,false)),B=set(T)
+  if(T.open>=1)return end(T)
+  const a=T.actor(1)
+  if(!a)return {key:'w',html:T.bar('Packed')+`<div class="pg"><h1 data-head tabindex="-1">List handed in</h1><p class="sub">Waiting for the others to finish packing.</p><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(1),d:T.gone(1)}}
+  const cv=T.cover(a,'Your boxes. One minute to look, starting now.');if(cv)return cv
+  const L=T.loc.k===a?T.loc:(T.loc={k:a,t0:T.now(),ph:0})
+  if(!L.ph)return {key:'look'+a,html:T.bar('One minute to look')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' is looking':'Study them'}</p><p class="clk" data-clock>60</p><div class="bx">${B.map(([b])=>`<div>${b}</div>`).join('')}</div><button type="button" class="u" data-do="tape">I'm ready, tape them up</button></div>`}
+  return {key:'wr'+a,html:T.bar('Two minutes to remember')+`<div class="pg"><p class="clk" data-clock>2:00</p><div class="bx tp" aria-hidden="true">${B.map(()=>'<div>.</div>').join('')}</div><textarea class="ta" data-l placeholder="One box per line" autocomplete="off"></textarea><div style="height:12px"></div><button type="button" class="main" data-do="send">Hand in my list</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{again(T){T.loc={};T.again()},tape(T){T.loc.ph=1;T.loc.t1=T.now();T.paint()},send(T){const e=document.querySelector('[data-l]'),a=T.actor(1);T.loc={};T.play([[1,e?e.value.slice(0,800):'']],a)}},
+})
+function tick(T){const el=document.querySelector('[data-clock]'),L=T.loc;if(!el||!L.t0)return;if(!L.ph){const left=LOOK-(T.now()-L.t0);el.textContent=Math.max(0,Math.ceil(left/1000));if(left<=0){L.ph=1;L.t1=T.now();return T.paint()}}else{const left=WRITE-(T.now()-L.t1),s=Math.max(0,Math.ceil(left/1000));el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(left<=0){const e=document.querySelector('[data-l]'),a=T.actor(1);T.loc={};T.play([[1,e?e.value.slice(0,800):'']],a);return}}clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),250)}
+function end(T){const B=set(T),o=ppl(T).filter(s=>T.got(1,s)!=null),sc=s=>score(T,T.got(1,s)).filter(Boolean).length;o.sort((a,b)=>sc(b)-sc(a));const w=o.filter(s=>sc(s)===sc(o[0])),pl=w.length>1||T.name(w[0])==='You',me=T.mode==='many'&&T.got(1,T.me)!=null?score(T,T.got(1,T.me)):o.length===1?score(T,T.got(1,o[0])):null
+ return {key:'end'+T.st.g,html:T.bar('Unpacked')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?(o.length?sc(o[0]):0)+' of 15 boxes':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${sc(s)}</b><span>boxes</span></li>`).join('')}</ul>${me?`<div class="got">${B.map(([b],i)=>`<span class="${me[i]?'':'x'}">${b}</span>`).join('')}</div>`:''}<p class="sum">Now give dinner its little green aliens, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New boxes. Get in':'Pack again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

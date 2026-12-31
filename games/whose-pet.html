@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Whose Pet Is Whose • Reel Dinner</title><meta name="theme-color" content="#e6d3a1">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/archivo-black-1f96570960.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#e6d3a1;--ink:#231d14;--body:'Courier Prime',monospace;--ring:#b1261f;--grain:.12;--exitR:2px;--line:#8f7a4e;--headFont:400 34px/1.05 'Archivo Black',sans-serif;--ac:#b1261f;--mainR:2px;--mainFont:400 20px/1.1 'Archivo Black',sans-serif;--numFont:400 26px/1 'Archivo Black',sans-serif}
+h1{font:400 clamp(28px,8.6vw,36px)/1.04 'Archivo Black',sans-serif;color:#231d14;text-transform:uppercase}
+.tab{display:inline-block;background:#d1bb82;border:2px solid #231d14;border-bottom:0;padding:4px 12px 2px;font:700 14px 'Courier Prime',monospace;letter-spacing:2px;margin-top:2px}
+.file{background:#f6eccf;border:2px solid #231d14;padding:12px 12px 14px;box-shadow:3px 3px 0 #231d1433;position:relative}
+.stamp{position:absolute;right:10px;top:8px;transform:rotate(6deg);border:3px solid #b1261f;color:#b1261f;font:400 13px/1.1 'Archivo Black',sans-serif;padding:3px 6px;letter-spacing:1px;opacity:.85}
+.sub{font-size:17px;line-height:1.32;padding:6px 0 10px;font-weight:700}
+.clues{margin:6px 0 0;padding:0 0 0 22px;font-size:16px;line-height:1.35}.clues li{padding:3px 0}.clues li::marker{font-weight:700;color:#b1261f}
+.clock{font:400 20px 'Archivo Black',sans-serif;color:#b1261f}
+.gt{font:400 15px 'Archivo Black',sans-serif;letter-spacing:1px;padding:14px 0 6px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:minmax(98px,1.3fr) repeat(4,1fr);border:2px solid #231d14;background:#fffaf0}
+.grid>*{min-height:48px;border-right:1px solid #8f7a4e;border-bottom:1px solid #8f7a4e;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;text-align:center;padding:2px;overflow-wrap:anywhere;line-height:1.1}
+.grid .rh{justify-content:flex-start;padding-left:8px;text-align:left;text-transform:capitalize}
+.grid .ch{background:#231d14;color:#f6eccf;font:400 13px 'Archivo Black',sans-serif;min-height:34px}
+.grid button{border:0;border-right:1px solid #8f7a4e;border-bottom:1px solid #8f7a4e;background:transparent;font:400 24px/1 'Archivo Black',sans-serif;min-width:0}
+.grid button[data-v="1"]{color:#8f7a4e}.grid button[data-v="2"]{color:#fff;background:#2f7a5a}
+.grid button.bad{animation:flee .6s ease-in both;background:#b1261f}
+@keyframes flee{50%{transform:translateX(30px) rotate(10deg)}100%{transform:none;background:transparent}}
+.say{font-size:16px;font-weight:700;padding:10px 0 0;min-height:40px}
+.board{list-style:none;margin:10px 0;padding:0}
+.board li{display:flex;justify-content:space-between;gap:10px;min-height:46px;align-items:center;border-bottom:1px dashed #8f7a4e;font-size:19px;font-weight:700;overflow-wrap:anywhere}
+.board li b{font:400 20px 'Archivo Black',sans-serif}
+.ansl{list-style:none;margin:6px 0;padding:0;font-size:17px;font-weight:700}.ansl li{padding:6px 0;border-bottom:1px dashed #8f7a4e}
+.sum{font-size:17px;font-weight:700;line-height:1.35;padding-top:12px}
+.paws{display:flex;gap:6px;padding-top:8px}.paws svg{width:26px;height:26px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+/* two cases from the card. Same case on every phone, a different one each new game */
+const CASES=[{pets:['parrot','iguana','raccoon','penguin'],spots:['wardrobe','bathtub','fridge','under the bed'],
+ clues:['The penguin is not in Flat 1 or Flat 4.','The parrot lives one flat below the penguin.','The iguana is in the bathtub.','Flat 4 hides its pet under the bed.','The parrot is not in the fridge.','Nothing in Flat 2 is in the fridge.'],
+ pa:[1,0,3,2],sa:[1,0,2,3]},
+ {pets:['cat','dog','monkey','tortoise'],spots:['laundry basket','linen cupboard','under the sink','behind the couch'],
+ clues:['The monkey is in Flat 2 or Flat 3.','The monkey hides in the linen cupboard.','The dog lives two flats above the cat.','Nothing in Flat 1 is under the sink, and neither is the tortoise.','The cat sleeps in the laundry basket.','The tortoise is not in Flat 4.'],
+ pa:[3,0,2,1],sa:[3,0,1,2]}]
+/* pa[f] and sa[f]: which pet, and which spot, lives in flat f+1 */
+const PAW='<svg viewBox="0 0 24 24" aria-hidden="true" fill="#231d14"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="5.5" cy="10" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="18.5" cy="10" r="2.3"/></svg>'
+const C=T=>CASES[((T.st.g||1)-1)%2],sec=ms=>{const s=Math.max(0,Math.round(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+const done=(T,s)=>T.got(1,s),solved=T=>F2(T).filter(s=>done(T,s))
+const F2=T=>T.mode==='one'?[T.seats[0].s]:T.here().map(x=>x.s)
+let bad=[]
+setInterval(()=>{const n=document.querySelector('[data-clock]');if(n&&window.T0)n.textContent=sec(Date.now()-window.T0+(window.PEN||0))},500)
+const T=RDTable({id:'whose-pet',film:'Ace Ventura: Pet Detective',title:'Whose Pet Is Whose',min:1,oneMin:1,show:true,
+ oneHead:'One case for the whole table.',oneText:'Crack it together, out loud. The clock is running.',
+ how:'Mr Shickadance says no pets. Four flats are hiding one each anyway. Use the clues to work out which pet lives in which flat, and where it hides. Same case on every phone. First to crack it picks the film.',
+ eg:["The iguana is in the bathtub. Tick iguana and bathtub in the same flat.", "Wrong ticks escape back down the hall when you knock, and cost you twenty seconds."],
+ invite:'four flats, four pets, one landlord who says no pets. First to crack the case picks the film.',pace:()=>3000,
+ over:T=>!!T.st.end||F2(T).length>0&&F2(T).every(s=>done(T,s)),
+ begin(st,T){st.t0=T.now()},
+ draw(T){
+  if(T.st.end||F2(T).every(s=>done(T,s)))return end(T)
+  const me=T.mode==='one'?T.seats[0].s:T.me,c=C(T)
+  window.T0=(T.st.t0||Date.now())-T.skew;window.PEN=(T.loc.pen||0)*1000
+  if(done(T,me)){const sv=solved(T)
+   return {key:'wait'+T.st.g,html:T.bar('Case closed')+`<div class="pg"><h1 data-head tabindex="-1">Case closed, Mr Shickadance</h1><p class="sub">You cracked it in ${sec(done(T,me).t)}. Now look smug and wait.</p><ul class="board">${F2(T).map(s=>`<li>${T.esc(T.name(s))}<b>${done(T,s)?sec(done(T,s).t):'still knocking'}</b></li>`).join('')}</ul><div class="fill"></div><div>${T.gone()}</div>${sv.length?'<button type="button" class="u" data-do="sure">Stop the clock for everyone</button>':''}${T.loc.sure?'<button type="button" class="main" data-do="wrap">Yes, close every case</button>':''}</div>`}}
+  const m=T.loc.m||(T.loc.m={p:Array(16).fill(0),s:Array(16).fill(0)})
+  const grid=(k,rows)=>`<div class="grid" role="grid" aria-label="${k==='p'?'Pets':'Hiding places'} by flat"><div class="ch"></div>${[1,2,3,4].map(f=>`<div class="ch">Flat ${f}</div>`).join('')}${rows.map((r,i)=>`<div class="rh">${r}</div>`+[0,1,2,3].map(f=>{const v=m[k][i*4+f];return `<button type="button" data-do="cell:${k}${i*4+f}" data-v="${v}" class="${bad.includes(k+(i*4+f))?'bad':''}" aria-label="${r}, Flat ${f+1}: ${['blank','no','yes'][v]}">${['','✕','✓'][v]}</button>`}).join('')).join('')}</div>`
+  bad=[]
+  return {key:'case'+T.st.g,html:T.bar('<span class="clock" data-clock>0:00</span>')+`<div class="pg"><span class="tab">CASE FILE No. ${((T.st.g||1)-1)%2+1}</span><div class="file"><span class="stamp">NO PETS</span><h1 data-head tabindex="-1">Whose pet is whose?</h1><p class="sub">Tap a square once for no, twice for yes.</p><ol class="clues">${c.clues.map(x=>`<li>${x}</li>`).join('')}</ol></div><p class="gt">Pets</p>${grid('p',c.pets)}<p class="gt">Hiding places</p>${grid('s',c.spots)}<p class="say" role="status">${T.loc.say||'One yes for each flat in both grids, then knock.'}</p><div class="fill"></div><button type="button" class="main" data-do="knock">Knock on the doors</button></div>`}
+ },
+ on:{
+  cell(T,x){const k=x[0],i=+x.slice(1),m=T.loc.m;m[k][i]=(m[k][i]+1)%3;T.loc.say='';T.paint()},
+  knock(T){const c=C(T),m=T.loc.m;let wrong=0,miss=0
+   for(const [k,a] of [['p',c.pa],['s',c.sa]])for(let f=0;f<4;f++){const yes=[0,1,2,3].filter(i=>m[k][i*4+f]===2);if(yes.length!==1)miss++;for(const i of yes)if(i!==a[f]){m[k][i*4+f]=0;bad.push(k+(i*4+f));wrong++}}
+   if(wrong){T.loc.pen=(T.loc.pen||0)+20;T.loc.say=(wrong===1?'One pet':wrong+' pets')+' escaped back down the hall. Plus twenty seconds.';return T.paint()}
+   if(miss){T.loc.say='Every flat needs one yes in each grid before you knock.';return T.paint()}
+   const t=Math.round(T.now()-(T.st.t0||T.now()))+(T.loc.pen||0)*1000,me=T.mode==='one'?T.seats[0].s:T.me;T.play([[1,{t}]],me)},
+  sure(T){T.loc.sure=!T.loc.sure;T.paint()},
+  wrap(T){T.set(st=>{if(st.end)return false;st.end=1})},
+  again(T){T.loc={};T.again(st=>{delete st.end;st.t0=T.now()})}}})
+function end(T){
+ const c=C(T),sv=solved(T).sort((a,b)=>done(T,a).t-done(T,b).t),w=sv[0],nm=s=>T.esc(T.name(s)),rest=F2(T).filter(s=>!done(T,s))
+ return {key:'end'+T.st.g,html:T.bar('Case closed')+`<div class="pg"><h1 data-head tabindex="-1">${w?(T.mode==='one'?'Cracked in '+sec(done(T,w).t):nm(w)+(T.name(w)==='You'?' crack':' cracks')+' it and '+(T.name(w)==='You'?'pick':'picks')+' the film'):'The pets win this one'}</h1><ul class="board">${sv.map(s=>`<li>${nm(s)}<b>${sec(done(T,s).t)}</b></li>`).join('')}${rest.map(s=>`<li>${nm(s)}<b>still knocking</b></li>`).join('')}</ul><p class="gt">Who lives where</p><ul class="ansl">${[0,1,2,3].map(f=>`<li>Flat ${f+1}: the ${c.pets[c.pa[f]]}, ${c.spots[c.sa[f]]==='under the bed'||c.spots[c.sa[f]].startsWith('under')||c.spots[c.sa[f]].startsWith('behind')?c.spots[c.sa[f]]:'in the '+c.spots[c.sa[f]]}</li>`).join('')}</ul><p class="sum">Now rate the food in paw prints, out of five.</p><div class="paws">${PAW.repeat(5)}</div><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new case is open. Get in':'Open the next case'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

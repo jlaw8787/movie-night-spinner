@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Undercover Report • Reel Dinner</title><meta name="theme-color" content="#f7f7f4">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+@font-face{font-family:'Covered By Your Grace';font-weight:400;font-display:swap;src:url(/assets/fonts/files/covered-by-your-grace-46ef71eb3a.woff2) format('woff2')}
+:root{--bg:#f7f7f4;--ink:#111;--body:'Courier Prime',monospace;--ring:#b3201c;--grain:.2;--exitR:0;--headFont:600 42px/1.05 Oswald,sans-serif;--ac:#111;--mainR:0;--mainFont:600 23px/1.1 Oswald,sans-serif;--numFont:600 34px/1 Oswald,sans-serif;--ordFont:600 20px/1 Oswald,sans-serif;--cell:1px solid #111}
+body[data-k=dim]{--bg:#121315;--ink:#e6e6e0;--ring:#e6e6e0;--cell:1px solid #83837c;--line:#5a5a55;--ac:#e6e6e0;--acInk:#111}html:has([data-k=dim]){background:#121315}
+.hd{background:#111;color:#f7f7f4;margin:12px 18px 0;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}.hd h1{font:600 clamp(25px,7.6vw,31px)/1.05 Oswald,sans-serif;text-transform:uppercase}.hd p{font:500 14px/1.3 Oswald,sans-serif;text-align:right;flex:none}
+[data-k=dim] .hd{border:1px solid #83837c}
+.sec{display:flex;align-items:center;gap:10px;font:600 21px/1.2 Oswald,sans-serif;text-transform:uppercase;margin:6px 0 8px}.sec i{background:var(--ac);color:var(--acInk,#fff);width:30px;height:30px;display:grid;place-items:center;font-style:normal;flex:none}
+.sub{font-size:17px;font-weight:700;line-height:1.35;padding-bottom:8px}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mk img{display:block;width:100%;height:auto;border:2px solid #111}
+.mk select{width:100%;height:50px;border:2px solid #111;border-top:0;border-radius:0;background:#fff;color:#111;font:700 17px 'Courier Prime',monospace;padding:0 8px}
+.wv{display:block;font-size:17px;font-weight:700;padding-top:18px}.wv input{width:100%;height:54px;border:0;border-bottom:2px solid #111;background:transparent;font:400 27px 'Covered By Your Grace',cursive;border-radius:0}
+.g9{border:1px solid currentColor}.g9 [aria-pressed=true]:after{content:'';position:absolute;inset:8px;background:linear-gradient(to top right,transparent calc(50% - 2px),currentColor calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)),linear-gradient(to top left,transparent calc(50% - 2px),currentColor calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px))}
+.g9 .w{background:#e6e6e0;color:#111}
+.dare{border:2px dashed currentColor;padding:12px 14px;font-size:18px;font-weight:700;line-height:1.35}
+.pen{font:400 26px/1.15 'Covered By Your Grace',cursive;display:block;padding-top:4px}.res li span{font-size:15px}
+.ans{font-size:16px;font-weight:700;line-height:1.5;margin:0;padding-left:26px}
+
+.ord{list-style:none;margin:6px 0 14px;padding:0}
+.ord button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line,currentColor);background:transparent;text-align:left;font-size:19px;font-weight:600;line-height:1.25}
+.ord i{flex:none;width:38px;height:38px;border:2px solid currentColor;display:grid;place-items:center;font:var(--ordFont);font-style:normal}
+.ord [aria-pressed=true] i{background:var(--ac);color:var(--acInk,#fff);border-color:var(--ac)}
+
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap,0);margin:14px 0}
+.g9 button{min-height:clamp(96px,15svh,124px);padding:6px;border:var(--cell);background:transparent;font-size:17px;font-weight:600;line-height:1.2;position:relative;overflow-wrap:break-word;hyphens:auto}
+.g9 [aria-pressed=true] span{opacity:var(--off,.65)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,MASK=['Nixon','Carter','Reagan','Johnson'],OPT=['Carter','Ford','Johnson','Kennedy','Nixon','Reagan']
+const S=['Pappas puts in a lunch order','Johnny jumps with no parachute','Johnny meets Pappas at the pool','The raid on the wrong house','The whole crew goes skydiving','Tyler drags Johnny out of the surf'],REAL=[2,5,3,0,4,1]
+const N=['Petrol pump used as a flame&shy;thrower','Football on the beach','Surfing in the dark','A dog gets thrown','A bow tie','Pappas reads the comics','Someone shoots at the sky','Bodhi talks about the storm','A badge hits the water']
+const DARE=['Order lunch for the table. Loudly. Two of them.','Talk like you live on the beach until the next wave.','Paddle out. On the rug. Ten strokes.','Wear your jumper backwards until somebody asks.','Shake hands with everyone and thank them for banking here.','Describe tonight’s dinner as if it were a swell.']
+const on=(T,s)=>(T.got(2,s||F.me(T))||{on:[]}).on,rep=(T,s)=>T.got(1,s)||{m:[],o:[],w:''}
+const masks=(T,s)=>MASK.filter((x,i)=>rep(T,s).m[i]===x).length,order=(T,s)=>REAL.filter((x,i)=>rep(T,s).o[i]===x).length
+const hd=p=>`<div class="hd"><h1 data-head tabindex="-1">Undercover report</h1><p>Page ${p} of 3<br>Form 1991</p></div>`
+const T=RDTable({id:'undercover-report',film:'Point Break',title:'Undercover Report',min:1,show:true,oneMin:1,
+ how:'Name four masks, put six scenes in order, then file what you see as you watch. Most right picks the next film.',
+ eg:["Somebody surfs in the dark. Cross it off. Three in a row and you hand out a dare.", "Every mask, scene and sighting you get right is a point."],
+ oneHead:'One report between you.',oneText:'No conferring with suspects. Conferring with the couch is fine.',
+ invite:'you are going in. File your report before the film starts.',pace:()=>4000,over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  if(!T.got(1,F.me(T))){
+   const m=T.loc.m||(T.loc.m=['','','','']),n=(T.loc.o||[]).length
+   if(!T.loc.two)return {key:'masks'+T.st.g,html:T.bar('Before the film')+hd(1)+`<div class="pg"><h2 class="sec"><i>1</i>Name the suspects</h2><p class="sub">Masks count.</p><div class="mk">${MASK.map((_,i)=>`<div><img src="/games/img/mask-${i+1}.webp" width="226" height="185" alt="Suspect ${i+1}, a bank robber in a rubber mask of a president"><select data-m="${i}" aria-label="Suspect ${i+1}"><option value="">Who?</option>${OPT.map(o=>`<option>${o}</option>`).join('')}</select></div>`).join('')}</div><p class="cr">Point Break (1991), 20th Century Fox. Stills via TMDB.</p><label class="wv">My one last wave would be<input id="wave" maxlength="40" autocomplete="off" enterkeyhint="done"></label><div class="fill"></div><button type="button" class="main" style="margin-top:20px" data-do="two">Next page</button></div>`}
+   return {key:'order'+T.st.g,html:T.bar('Before the film')+hd(2)+`<div class="pg"><h2 class="sec"><i>2</i>What happened first?</h2><p class="sub">Tap them in order, 1 to 6.</p>${F.order(T,S)}<div class="fill"></div><button type="button" class="main" data-do="lock" ${n<6?'disabled':''}>${n<6?6-n+' to go':'File it'}</button></div>`}
+  }
+  const m=on(T),w=F.row(m),o=F.seats(T,1,2).filter(s=>s!==T.me&&F.best(on(T,s))===2)
+  return {key:'spot'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+hd(3)+`<div class="pg"><h2 class="sec"><i>3</i>Did you see it?</h2><p class="sub" role="status">${w.length?'Three in a row.':'Three in a row and you hand out a dare.'}${o.length&&T.mode==='many'?' '+F.does(T,o,'are','is')+' one away.':''}</p>${w.length?`<p class="dare">Pick somebody. ${DARE[(F.me(T)+T.st.g+w.length)%6]}</p>`:''}<div class="g9" role="group" aria-label="Nine things to see">${N.map((t,i)=>`<button type="button" data-do="tap:${i}" aria-pressed="${m.includes(i)}" class="${w.some(l=>l.includes(i))?'w':''}"><span>${t}</span></button>`).join('')}</div><div class="fill"></div>${F.credits(T,'Close the case and open the answers?')}</div>`}
+ },
+ after(T,el){el.querySelectorAll('select').forEach((s,i)=>{if(T.loc.m)s.value=T.loc.m[i]});const w=document.getElementById('wave');if(w&&T.loc.w&&!w.value)w.value=T.loc.w},
+ input(T,t){if(t.dataset.m)T.loc.m[+t.dataset.m]=t.value;if(t.id==='wave')T.loc.w=t.value},
+ on:{...F.on,two(T){T.loc.two=1;T.paint()},lock(T){T.play([[1,{m:T.loc.m,o:T.loc.o,w:(T.loc.w||'').trim().slice(0,40)}]],F.me(T))},tap(T,i){i=+i;const m=on(T);T.play([[2,{on:m.includes(i)?m.filter(x=>x!==i):[...m,i]}]],F.me(T))}}})
+function end(T){
+ const a=F.seats(T,1,2),p={};for(const s of a)p[s]=masks(T,s)+order(T,s)+on(T,s).length;a.sort((x,y)=>p[y]-p[x]);const w=F.top(a,s=>p[s])
+ return {key:'end'+T.st.g,html:T.bar('Case closed')+`<div class="hd"><h1 data-head tabindex="-1">${a.length<2?p[a[0]]+' out of 19':F.does(T,w,'pick','picks')+' the next film'}</h1></div><div class="pg"><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${masks(T,s)} ${masks(T,s)===1?'mask':'masks'}, ${order(T,s)} in order, ${on(T,s).length} seen${rep(T,s).w?`<i class="pen">${T.esc(rep(T,s).w)}</i>`:''}</span></li>`).join('')}</ul><h2 class="sec" style="margin-top:24px"><i>1</i>The suspects</h2><p class="sub">${T.list(MASK)}, left to right and down.</p><h2 class="sec"><i>2</i>What happened first</h2><ol class="ans">${REAL.map(x=>`<li>${S[x]}</li>`).join('')}</ol>${F.foot(T,'Reopen the case')}</div>`}
+}
+</script></body></html>

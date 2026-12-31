@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Order • Reel Dinner</title><meta name="theme-color" content="#eef2e6">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-7ee4547691.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#eef2e6;--ink:#141414;--body:'Barlow Condensed',sans-serif;--ring:#1f5e3a;--grain:.06;--exitR:4px;--line:#c8d2bf;--headFont:400 30px/1.05 'Alfa Slab One',serif;--ac:#1f5e3a;--mainR:4px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Alfa Slab One',serif}
+.hat{height:16px;background:#141414;border-bottom:4px solid #1f5e3a}
+h1{font:400 clamp(25px,8vw,32px)/1.05 'Alfa Slab One',serif}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#1f5e3a}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.chk{background:#fff;border:2px solid #1f5e3a;border-radius:4px;margin:8px 0}
+.chk p{background:#1f5e3a;color:#eef2e6;font:700 15px 'Barlow Condensed',sans-serif;letter-spacing:2px;padding:6px 10px}
+.chk ol{margin:0;padding:6px 10px 8px 34px;font:400 18px/1.5 'Courier Prime',monospace}
+.chk ol small{color:#6b7a63;font-size:14px}
+.hid{background:#fff;border:2px dashed #1f5e3a;border-radius:4px;padding:20px;text-align:center;font:400 22px 'Alfa Slab One',serif;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.two button{min-height:60px;border:2px solid #141414;border-radius:4px;background:#fff;font:700 19px 'Barlow Condensed',sans-serif;color:inherit}.two .y{background:#1f5e3a;color:#fff;border-color:#1f5e3a}
+.in{width:100%;font:400 20px 'Courier Prime',monospace;padding:12px;border:2px solid #141414;border-radius:4px;background:#fff;color:inherit}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}.sc s{opacity:.5}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const START=[['four fried chickens and a Coke','the first brother'],['dry white toast','the second brother']]
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),out=T=>T.st.out||[],alive=T=>ppl(T).filter(s=>!out(T).includes(s))
+const spk=T=>{const a=ppl(T),o=out(T);for(let j=0;j<a.length;j++){const s=a[((T.st.k||0)+j)%a.length];if(!o.includes(s))return s}return a[0]}
+const fin=T=>!!T.st.ph&&alive(T).length<2
+const T=RDTable({id:'the-order',film:'The Blues Brothers',title:'The Order',min:2,oneMin:2,pace:()=>900,over:fin,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.ord=[];st.out=[]},
+ how:'The order starts with four fried chickens and a Coke, then dry white toast. Going round the table, each person says the whole order so far, word for word and in order, then adds one dish of their own. The phone keeps the order hidden from whoever is speaking. Miss a dish, swap two round or stall for five seconds and you are out. Last one standing picks the film.',
+ eg:["You say: four fried chickens and a Coke, dry white toast, and a lemon tart. You add the tart.", "Dan says the chickens, the tart, then the toast. Wrong order. Dan is out."],
+ invite:'four fried chickens and a Coke. Then it gets harder.',
+ draw(T){
+  const st=T.st,nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',hb='<div class="hat" aria-hidden="true"></div>'
+  if(fin(T))return end(T)
+  const sp=spk(T),ord=START.concat((st.ord||[]).map(o=>[o.d,T.name(o.by,false)])),sc=`<div class="sc">${ppl(T).map(s=>out(T).includes(s)?`<s>${nm(s)}</s>`:`<span>${nm(s)}</span>`).join('')}</div>`
+  const list=`<div class="chk"><p>SOUL FOOD CAFE. THE ORDER SO FAR</p><ol>${ord.map(([d,by])=>`<li>${T.esc(d)} <small>${T.esc(by)}</small></li>`).join('')}</ol></div>`
+  if(!st.ph)return {key:'r',html:hb+T.bar('The order')+`<div class="pg"><p class="tag">For the whole table</p><h1 data-head tabindex="-1">Take the order</h1>${list}<p class="sub">Each turn, say the whole order, then add one dish. The speaker cannot see the list.</p><div class="fill"></div><button type="button" class="main" data-do="go">Start with ${nm(sp)}</button></div>`}
+  if(st.ph===2){const mine=one||sp===T.me
+   return {key:'add'+st.k,html:hb+T.bar(ord.length+' dishes')+`<div class="pg"><p class="tag">${nm(sp)} got it all</p><h1 data-head tabindex="-1">${mine?'Add your dish':nm(sp)+' is adding a dish'}</h1>${mine?'<input class="in" data-d type="text" maxlength="40" autocomplete="off" placeholder="One more dish"><div style="height:12px"></div><button type="button" class="main" data-do="add">Add it to the order</button>':''}<div class="fill"></div>${sc}</div>`}}
+  if(!one&&sp===T.me)return {key:'me'+st.k+'-'+ord.length,html:hb+T.bar(ord.length+' dishes')+`<div class="pg"><p class="tag">Your turn</p><h1 data-head tabindex="-1">Say the whole order</h1><div class="hid">${ord.length} dishes. From memory.</div><p class="sub">Then the table taps whether you got it.</p><div class="fill"></div>${sc}</div>`}
+  return {key:'ck'+st.k+'-'+ord.length,html:hb+T.bar(ord.length+' dishes')+`<div class="pg"><p class="tag">${nm(sp)} is saying it</p><h1 data-head tabindex="-1">${one?'Keep it away from '+nm(sp)+'. Check it':'Check it'}</h1>${list}<div class="two"><button type="button" class="y" data-do="ok:1">All of it, in order</button><button type="button" data-do="ok:0">Missed one. Out</button></div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{go(T){T.set(s=>{if(s.ph)return false;s.ph=1})},
+  ok(T,v){const k=T.st.k||0,sp=spk(T);T.set(s=>{if(s.ph!==1||(s.k||0)!==k)return false;if(+v)s.ph=2;else{s.out=(s.out||[]).concat(sp);s.k=k+1}})},
+  add(T){const e=document.querySelector('[data-d]'),v=e?e.value.trim().slice(0,40):'',k=T.st.k||0,sp=spk(T);if(e&&!v){T.tell('Type a dish first');e.focus();return}T.set(s=>{if(s.ph!==2||(s.k||0)!==k)return false;s.ord=(s.ord||[]).concat({d:v||'a mystery dish',by:sp});s.ph=1;s.k=k+1})},
+  again(T){T.again(st=>{st.k=0;st.ph=0;st.ord=[];st.out=[];st.p=ppl(T)})}}})
+function end(T){const w=alive(T),o=out(T),first=o[0]
+ return {key:'end'+T.st.g,html:'<div class="hat" aria-hidden="true"></div>'+T.bar('Order up')+`<div class="pg"><h1 data-head tabindex="-1">${w.length?T.esc(T.name(w[0]))+(T.name(w[0])==='You'?' pick':' picks')+' the film':'Everyone is out'}</h1><ul class="res">${w.concat(o.slice().reverse()).map((s,i)=>`<li>${T.esc(T.name(s))}<b>${i?i+1:'1'}</b><span>${i?'out':'last standing'}</span></li>`).join('')}</ul><p class="sum">${(T.st.ord||[]).length+2} dishes long. ${first!=null?T.esc(T.name(first))+(T.name(first)==='You'?' were':' was')+' out first, so '+(T.name(first)==='You'?'you wash':T.esc(T.name(first))+' washes')+' up.':''} Now give dinner its toast, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New order going in. Get in':'Order again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

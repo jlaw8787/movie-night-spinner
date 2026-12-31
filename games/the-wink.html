@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Wink • Reel Dinner</title><meta name="theme-color" content="#0d0d0f">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-e30aae05f7.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/files/cormorant-garamond-b61f1c3b81.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/cormorant-garamond-74db058fe0.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cormorant-garamond-74db058fe0.woff2) format('woff2')}
+:root{--bg:#0d0d0f;--ink:#ece4d0;--body:'Cormorant Garamond',serif;--ring:#c9a24a;--grain:.06;--exitR:2px;--line:#2b2924;--headFont:700 30px/1.1 'Cinzel',serif;--ac:#c9a24a;--acInk:#17120a;--mainR:2px;--mainFont:700 18px/1 'Cinzel',serif;--numFont:700 28px/1 'Cinzel',serif}
+h1{font:700 clamp(24px,7.6vw,30px)/1.1 'Cinzel',serif;color:#c9a24a;letter-spacing:1px}
+.tag{font:700 13px 'Cinzel',serif;letter-spacing:3px;color:#8a8272}
+.sub{font-size:20px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.role{border:1px solid #c9a24a;padding:20px 16px;text-align:center;margin:10px 0;background:linear-gradient(#17161a,#0d0d0f)}
+.role .c{font:700 64px/1 'Cinzel',serif;color:#c9a24a}.role .c.r{color:#b0313a}
+.role b{display:block;font:700 22px 'Cinzel',serif;padding:8px 0 4px}.role p{font-size:19px;line-height:1.3}
+.flap{min-height:130px;width:100%;border:1px dashed #c9a24a;background:#17161a;color:#8a8272;font:700 16px 'Cinzel',serif;letter-spacing:2px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.coin{display:inline-block;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d58a,#a87f2a);vertical-align:-3px;margin-right:4px}
+.gl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gl li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2b2924;padding:8px 0;font:500 20px 'Cormorant Garamond',serif}
+.gl li.x{color:#5d584e;text-decoration:line-through}
+.gl button{min-height:44px;padding:4px 14px;border:1px solid #c9a24a;background:transparent;color:#c9a24a;font:700 14px 'Cinzel',serif;border-radius:2px}
+.out{width:100%;min-height:62px;border:1px solid #b0313a;background:#2a1013;color:#f1d6d6;font:700 18px 'Cinzel',serif;margin-top:8px;border-radius:2px}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:700 19px 'Cormorant Garamond',serif;padding-top:10px}
+.sum{font-size:20px;line-height:1.3;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const DEALS=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+/* deal d: who holds the ace and the king, the same on every phone */
+const deal=(T,d)=>{const a=ppl(T).map((_,i)=>i);let x=(T.st.g||1)*613+d*97+5;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return {ace:ppl(T)[a[0]],king:ppl(T)[a[1]]}}
+const role=(T,s)=>{const d=deal(T,T.st.d||0);return s===d.ace?'ace':s===d.king?'king':'guest'}
+const coins=T=>{const c={};for(const s of ppl(T))c[s]=0;for(const r of T.st.log||[]){c[r.ace]+=r.out;if(r.right)c[r.king]+=3}return c}
+const over=T=>(T.st.d||0)>=DEALS
+const T=RDTable({id:'the-wink',film:'John Wick',title:'The Wink',min:4,oneMin:4,pace:()=>1500,over,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.d=0;st.out=[];st.acc=null;st.log=[]},
+ how:'The phones deal the parts. One of you is the Baba Yaga and catches guests with a wink. One is the concierge, who has to name the Baba Yaga before three guests are out. Everyone else is a guest. If you are winked at, count to five, put down your fork and tap yourself out. The Baba Yaga scores a coin for each guest out. The concierge scores three for a right name.',
+ eg:["You are a guest. Dan winks at you over the potatoes. You count to five, put down your fork and tap out.", "The concierge names Dan. Right. Three coins to the concierge, and the deal ends."],
+ invite:'gold coins, a deck of cards and one very dangerous wink.',
+ draw(T){
+  if(over(T))return end(T)
+  const st=T.st,d=st.d||0,D=deal(T,d),out=st.out||[],nm=s=>T.esc(T.name(s,false)),c=coins(T),sc=`<div class="sc">${ppl(T).map(s=>`<span><i class="coin"></i>${nm(s)} ${c[s]}</span>`).join('')}</div>`,who='Deal '+(d+1)+' of '+DEALS
+  const R={ace:['A','&spades;','The Baba Yaga','Wink at a guest when only they can see. Catch three before the concierge names you.'],king:['K','&hearts;','The concierge','Watch the table. Name the Baba Yaga before three guests are out. One go only.'],guest:['','','A guest','If you are winked at, count to five, put down your fork, and tap out.']}
+  if(st.acc!=null||out.length>=3){const right=st.acc!=null&&nn(st.acc)===D.ace
+   return {key:'dn'+d,html:T.bar(who)+`<div class="pg"><p class="tag">The ace of spades was</p><h1 data-head tabindex="-1">${nm(D.ace)}</h1><p class="sub">${st.acc!=null?nm(D.king)+' named '+nm(nn(st.acc))+'. '+(right?'Right. Three coins to the concierge.':'Wrong.'):'Three guests out before the concierge spoke.'} ${out.length} out, ${out.length} coin${out.length===1?'':'s'} to the Baba Yaga.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="deal">${d+1>=DEALS?'Count the coins':'Deal again'}</button></div>`}}
+  if(T.mode==='one'){
+   if((T.loc.seen||0)<ppl(T).length&&T.loc.dd===d||T.loc.dd!==d){if(T.loc.dd!==d){T.loc.dd=d;T.loc.seen=0;T.loc.peek=0}
+    const s=ppl(T)[T.loc.seen],r=R[role(T,s)]
+    return {key:'see'+d+'-'+T.loc.seen+'-'+T.loc.peek,html:T.bar(who)+`<div class="pg"><p class="tag">Pass it round, face down</p><h1 data-head tabindex="-1">${nm(s)}, your card</h1>${T.loc.peek?`<div class="role"><div class="c ${role(T,s)==='king'?'r':''}">${r[0]}${r[1]}</div><b>${r[2]}</b><p>${r[3]}</p></div><button type="button" class="main" data-do="seen">Hide it and pass it on</button>`:`<button type="button" class="flap" data-do="peek">Tap to see your card. Nobody else looks</button>`}</div>`}}
+   return {key:'tb'+d+'-'+out.length,html:T.bar(who)+`<div class="pg"><p class="tag">Phone in the middle of the table</p><h1 data-head tabindex="-1">${out.length} of 3 out</h1><p class="sub">Winked at? Count to five, then tap yourself out. The concierge taps Name to accuse.</p><ul class="gl">${ppl(T).map(s=>`<li class="${out.includes(s)?'x':''}">${nm(s)}${out.includes(s)?'<span>out</span>':`<button type="button" data-do="out:${s}">I'm out</button>`}</li>`).join('')}</ul><p class="tag" style="padding-top:14px">Concierge only</p><ul class="gl">${ppl(T).filter(s=>!out.includes(s)).map(s=>`<li>${nm(s)}<button type="button" data-do="name:${s}">Name</button></li>`).join('')}</ul><div class="fill"></div>${sc}</div>`}}
+  const me=T.me,rl=role(T,me),r=R[rl],isOut=out.includes(me),peek=T.loc.pk===d
+  return {key:'m'+d+'-'+out.length+'-'+peek,html:T.bar(who)+`<div class="pg"><p class="tag">${out.length} of 3 out</p><h1 data-head tabindex="-1">${isOut?'You are out':'Keep your screen down'}</h1>${peek?`<div class="role"><div class="c ${rl==='king'?'r':''}">${r[0]}${r[1]}</div><b>${r[2]}</b><p>${r[3]}</p></div><button type="button" class="u" data-do="hide">Hide my card</button>`:`<button type="button" class="flap" data-do="pk">Tap to see your card</button>`}${rl==='guest'&&!isOut?'<button type="button" class="out" data-do="out:'+me+'">I was winked at. I\'m out</button>':''}${rl==='king'?`<p class="tag" style="padding-top:14px">Name the Baba Yaga. One go</p><ul class="gl">${ppl(T).filter(s=>s!==me&&!out.includes(s)).map(s=>`<li>${nm(s)}<button type="button" data-do="name:${s}">Name</button></li>`).join('')}</ul>`:''}<ul class="gl" style="padding-top:10px">${out.map(s=>`<li class="x">${nm(s)}</li>`).join('')}</ul><div class="fill"></div>${sc}</div>`}
+ },
+ on:{peek(T){T.loc.peek=1;T.paint()},seen(T){T.loc.seen++;T.loc.peek=0;T.paint()},pk(T){T.loc.pk=T.st.d||0;T.paint()},hide(T){T.loc.pk=-1;T.paint()},
+  out(T,s){s=nn(s);const d=T.st.d||0;if(role(T,s)!=='guest')return;T.set(st=>{if((st.d||0)!==d||st.acc!=null)return false;st.out=st.out||[];if(st.out.includes(s)||st.out.length>=3)return false;st.out.push(s)})},
+  name(T,s){s=nn(s);const d=T.st.d||0;T.set(st=>{if((st.d||0)!==d||st.acc!=null||(st.out||[]).length>=3)return false;st.acc=s})},
+  deal(T){const d=T.st.d||0,D=deal(T,d);T.set(st=>{if((st.d||0)!==d)return false;st.log=(st.log||[]).concat({ace:D.ace,king:D.king,out:(st.out||[]).length,right:st.acc!=null&&nn(st.acc)===D.ace});st.d=d+1;st.out=[];st.acc=null});T.loc={}},
+  again(T){T.loc={};T.again(st=>{st.d=0;st.out=[];st.acc=null;st.log=[];st.p=ppl(T)})}}})
+function end(T){const c=coins(T),o=ppl(T).slice().sort((a,b)=>c[b]-c[a]),w=o.filter(s=>c[s]===c[o[0]]),pl=w.length>1||T.name(w[0])==='You',k=(T.st.log||[]).slice(-1)[0]
+ return {key:'end'+T.st.g,html:T.bar('Settled in gold')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${c[s]}</b><span>coins</span></li>`).join('')}</ul><p class="sum">${k?T.esc(T.name(k.king))+(T.name(k.king)==='You'?' were':' was')+' the last concierge, so '+(T.name(k.king)==='You'?'you serve':'serves')+' dessert.':''} Now give dinner its dog bones, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Cards are being dealt. Get in':'Deal a new game'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

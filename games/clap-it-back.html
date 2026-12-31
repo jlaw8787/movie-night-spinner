@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clap It Back • Reel Dinner</title><meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/permanent-marker-f5617a0f08.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1a1a1a;--ink:#f4f1e8;--body:'Barlow Condensed',sans-serif;--ring:#ffcc00;--grain:.07;--exitR:6px;--line:#333;--headFont:400 32px/1.05 'Permanent Marker',cursive;--ac:#ffcc00;--acInk:#1a1a1a;--mainR:6px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Permanent Marker',cursive}
+.amp{height:18px;background:repeating-linear-gradient(90deg,#2b2b2b 0 4px,#111 4px 8px);border-bottom:3px solid #ffcc00}
+h1{font:400 clamp(28px,9vw,36px)/1.05 'Permanent Marker',cursive;color:#ffcc00}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9e9a8e}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.kit button{min-height:86px;border:0;border-radius:14px;color:#1a1a1a;font:400 22px 'Permanent Marker',cursive;box-shadow:0 5px 0 #0008;transition:transform .05s}
+.kit button:active,.kit button.hit{transform:translateY(4px);box-shadow:0 1px 0 #0008}
+.kit button:nth-child(5){grid-column:span 2}
+.k0{background:#ffcc00}.k1{background:#ff6b4a}.k2{background:#4ad0ff}.k3{background:#9cff6b}.k4{background:#f4f1e8}
+.bars{display:flex;gap:4px;flex-wrap:wrap;min-height:22px;padding:6px 0}.bars i{width:18px;height:18px;border-radius:4px;background:#333}.bars i.on{background:#ffcc00}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const SND=['Clap','Snap','Tap the table','Knee slap','Hey!'],RNDS=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s))
+const pair=(T,r)=>{const a=ppl(T);return [a[r%a.length],a[(r+1)%a.length]]}
+const wins=T=>{const w={};for(const s of ppl(T))w[s]=0;for(const x of T.st.rw||[])if(w[x.w]!=null)w[x.w]++;return w}
+let AC=null
+function beep(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,g=AC.createGain();g.connect(AC.destination)
+ if(k<3){const n=AC.sampleRate*.12,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,[6,10,3][k]);const s=AC.createBufferSource(),f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=[1400,3200,300][k];s.buffer=b;s.connect(f);f.connect(g);g.gain.value=[1.4,1,1.8][k];s.start(t)}
+ else{const o=AC.createOscillator();o.type=k===3?'sine':'sawtooth';o.frequency.setValueAtTime(k===3?140:330,t);o.frequency.exponentialRampToValueAtTime(k===3?60:440,t+.15);o.connect(g);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.22)}}catch(e){}}
+const T=RDTable({id:'clap-it-back',film:'School of Rock',title:'Clap It Back',min:2,oneMin:2,pace:()=>800,over:T=>(T.st.r||0)>=RNDS,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.pat=[];st.ph='build';st.rw=[]},
+ how:'Five sounds on the phone: clap, snap, tap, knee slap and hey. One of you starts with two sounds. The other copies them exactly from memory, then adds one more. Back and forth, one more each turn. Miss one and the round goes to the other player. Best of three picks the film.',
+ eg:["Bex taps clap, hey. You copy clap, hey, then add snap.", "Bex copies clap, hey, snap, then adds knee slap. You get the order wrong. Round to Bex."],
+ invite:'a rhythm game. Copy my pattern, then add one.',
+ draw(T){
+  const st=T.st,r=st.r||0;if(r>=RNDS)return end(T)
+  const [a,b]=pair(T,r),pat=st.pat||[],who=st.ph==='build'?a:st.cur,other=who===a?b:a,nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',w=wins(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${w[s]}</span>`).join('')}</div>`,amp='<div class="amp" aria-hidden="true"></div>'
+  const last=st.last?`<p class="sub">${nm(st.last.l)} missed at ${st.last.n} sounds. Round to ${nm(st.last.w)}.</p>`:''
+  if(one&&T.held!==who)return {key:'cv'+r+'-'+pat.length+'-'+st.ph,html:amp+T.bar('Round '+(r+1)+' of '+RNDS)+`<div class="pg">${last}<h1 data-head tabindex="-1">Pass it to ${nm(who)}</h1><p class="sub">${st.ph==='build'?'Start the pattern with two sounds.':'Copy the '+pat.length+' sounds '+nm(other)+' just played, then add one.'}</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="hold:${who}">I'm ${nm(who)}</button></div>`}
+  const mine=one||who===T.me,i=T.loc.k===r+'-'+pat.length+'-'+st.ph?T.loc.i:(T.loc={k:r+'-'+pat.length+'-'+st.ph,i:0,b:[]}).i
+  const copying=st.ph==='copy'&&i<pat.length,need=st.ph==='build'?2-T.loc.b.length:copying?pat.length-i:1
+  const head=!mine?nm(who)+(st.ph==='build'?' is starting':' is copying'):st.ph==='build'?'Start it: two sounds':copying?'Copy it: '+(pat.length-i)+' to go':'Now add one'
+  return {key:'p'+r+'-'+pat.length+'-'+st.ph+'-'+i+'-'+T.loc.b.length,html:amp+T.bar('Round '+(r+1)+' of '+RNDS)+`<div class="pg"><p class="tag">${nm(a)} versus ${nm(b)}</p><h1 data-head tabindex="-1">${head}</h1><div class="bars" aria-label="${pat.length} sounds in the pattern">${pat.map((_,j)=>`<i class="${st.ph==='copy'&&j<i?'on':''}"></i>`).join('')}</div>${mine?`<div class="kit">${SND.map((t,k)=>`<button type="button" class="k${k}" data-do="s:${k}">${t}</button>`).join('')}</div><p class="sub">${st.ph==='build'?need+' more':copying?'From memory. No peeking at anyone.':'One new sound on the end.'}</p>`:`<p class="sub">Watch and listen. ${pat.length} sounds so far.</p>`}${last}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{s(T,k){k=+k;beep(k);const st=T.st,r=st.r||0,pat=st.pat||[],[a,b]=pair(T,r),L=T.loc,who=st.ph==='build'?a:st.cur
+  if(st.ph==='build'){L.b.push(k);if(L.b.length<2)return T.paint();const p=L.b.slice();T.set(s=>{if((s.r||0)!==r||s.ph!=='build')return false;s.pat=p;s.ph='copy';s.cur=b});return}
+  if(L.i<pat.length){if(pat[L.i]!==k){const n=L.i,wn=who===a?b:a;T.set(s=>{if((s.r||0)!==r||(s.pat||[]).length!==pat.length)return false;s.rw=(s.rw||[]).concat({w:wn});s.last={l:who,w:wn,n:pat.length};s.r=r+1;s.pat=[];s.ph='build';s.cur=null});return}L.i++;return T.paint()}
+  const np=pat.concat(k),nx=who===a?b:a;T.set(s=>{if((s.r||0)!==r||(s.pat||[]).length!==pat.length)return false;s.pat=np;s.cur=nx})},
+  again(T){T.loc={};T.again(st=>{st.r=0;st.pat=[];st.ph='build';st.rw=[];st.last=null;st.cur=null;st.p=ppl(T)})}}})
+function end(T){const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),pl=top.length>1||T.name(top[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="amp" aria-hidden="true"></div>'+T.bar('Encore')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>rounds</span></li>`).join('')}</ul><p class="sum">Now give dinner its guitar picks, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The band is back. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

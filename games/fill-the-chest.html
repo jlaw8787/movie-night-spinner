@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fill the Chest • Reel Dinner</title><meta name="theme-color" content="#1e1812">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Pirata One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/pirata-one-c374e15f38.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1e1812;--ink:#f1e6cf;--body:'Barlow Condensed',sans-serif;--ring:#f2c14e;--grain:.08;--exitR:6px;--line:#3a2f24;--headFont:400 40px/1 'Pirata One',cursive;--ac:#f2c14e;--acInk:#1e1406;--mainR:6px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 34px/1 'Pirata One',cursive}
+body[data-k=dim]{--bg:#0f0c09;--ink:#c9bea8}
+h1{font:400 clamp(36px,11vw,46px)/1 'Pirata One',cursive;color:#f2c14e}
+.say{font-size:17px;min-height:42px;padding:2px 0 8px}
+.chest{position:relative;height:120px;margin:4px auto 10px;width:220px}
+.chest .bx{position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(#7a4b25,#5a3418);border:3px solid #2a1a0c;border-radius:6px}
+.chest .lid{position:absolute;bottom:64px;left:-4px;right:-4px;height:30px;background:linear-gradient(#8b5a2e,#6b4020);border:3px solid #2a1a0c;border-radius:30px 30px 4px 4px;transform-origin:left bottom;transform:rotate(-14deg)}
+.chest .gold{position:absolute;bottom:6px;left:8px;right:8px;display:flex;flex-wrap:wrap-reverse;gap:2px;justify-content:center;max-height:80px;overflow:hidden}
+.chest .gold i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a0,#c8901c);border:1px solid #7a5410}
+.mo{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mo button{width:100%;min-height:52px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border:1px solid #4a3c2d;background:#241d16;border-radius:6px;text-align:left;padding:6px 10px;font:500 17px/1.15 'Barlow Condensed',sans-serif;color:inherit}
+.mo button em{font-style:normal;font:400 20px 'Pirata One',cursive;color:#f2c14e}
+.mo button.got{border-color:var(--c);background:#2e251b}
+.mo small{display:block;font-size:14px;color:#a8977c}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:16px;font-weight:700;padding-top:10px}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,MO=[['Someone earns their way through the gate',1],['A statue loses something small',1],['A map comes out of its frame',1],['Somebody meets the wrong thing in the freezer',2],['A full confession, with a blender',2],['Coins come up out of a wishing well',1],['One of the gadgets does what it should',2],['A wrong note takes out the floor',3],['The water slides',2],['A pirate comes down a sail',3]]
+const COL=['#f2c14e','#7fd1ff','#ff8a7a','#a6f08f','#d6a8ff','#ffb0d9','#f2f2f2','#8ff0e0'],TOTAL=MO.reduce((a,m)=>a+m[1],0)
+const taps=(T,s)=>(T.got(2,s)||{}),ppl=T=>T.seats.map(x=>x.s)
+/* first tap on a moment claims its coins */
+function claims(T){const c={};for(let i=0;i<MO.length;i++){let b=null;for(const s of ppl(T)){const t=taps(T,s)[i];if(t&&(!b||t<b.t))b={s,t}}if(b)c[i]=b.s}return c}
+const coins=(T,c)=>{const f={};for(const s of ppl(T))f[s]=0;for(const i in c)f[c[i]]+=MO[i][1];return f}
+const T=RDTable({id:'fill-the-chest',film:'The Goonies',title:'Fill the Chest',min:1,oneMin:1,show:true,pace:()=>2500,
+ oneHead:'One chest for the whole table.',oneText:'Tap each moment as it happens and fill it together.',
+ how:'Ten moments in the film, each worth one, two or three gold coins. Tap a moment the second it happens. The first phone to tap it gets the coins, and once claimed they are gone for everyone else. Most gold when the credits roll picks the next film.',
+ eg:["A pirate comes down a sail. You tap it first. Three coins in your chest.", "Dan taps it a second later. Too slow. That gold is yours."],
+ invite:'ten moments, a chest of gold. Spot them first during the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const c=claims(T),f=coins(T,c),me=F.me(T),cs=ppl(T).map((s,i)=>[s,COL[i%COL.length]]),cc=Object.fromEntries(cs),tot=Object.values(f).reduce((a,b)=>a+b,0)
+  return {key:'ch'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?tot+' of '+TOTAL+' coins':f[me]+' coins in your chest'}</h1><div class="chest" role="img" aria-label="${T.mode==='one'?tot:f[me]} coins"><div class="bx"></div><div class="gold">${'<i></i>'.repeat(T.mode==='one'?tot:f[me])}</div><div class="lid"></div></div><p class="say" role="status">${T.loc.say||'Tap a moment the second it happens. First phone gets the gold.'}</p><ol class="mo">${MO.map(([t,v],i)=>{const w=c[i];return `<li><button type="button" data-do="tap:${i}" class="${w?'got':''}" style="${w?'--c:'+cc[w]:''}" aria-label="${t}, ${v} coin${v>1?'s':''}${w?', taken by '+T.esc(T.name(w)):''}">${t}${w&&T.mode==='many'?`<small>${T.esc(T.name(w))}</small>`:''}<em>${v}</em></button></li>`}).join('')}</ol>${T.mode==='many'?`<div class="key">${cs.filter(([s])=>T.seat(s)&&!T.seat(s).x).map(([s,col])=>`<span style="--c:${col}">${T.esc(T.name(s))} ${f[s]}</span>`).join('')}</div>`:''}<div class="fill" style="min-height:12px"></div>${F.credits(T,'Credits rolling. Count the gold?')}</div>`}
+ },
+ on:{...F.on,
+  tap(T,i){i=+i;const me=F.me(T),c=claims(T);if(c[i]&&c[i]!==me){T.loc.say=T.esc(T.name(c[i]))+' already has that gold.';return T.paint()}
+   const m={...taps(T,me)};if(m[i]){delete m[i];T.loc.say='Put back.'}else{m[i]=Math.round(T.now());T.loc.say=MO[i][0]+'. '+MO[i][1]+' coin'+(MO[i][1]>1?'s':'')+' to you.'}T.play([[2,m]],me)}}})
+function end(T){const c=claims(T),f=coins(T,c),o=ppl(T).filter(s=>T.got(2,s)||!T.seat(s).x).sort((a,b)=>f[b]-f[a]),w=F.top(o,s=>f[s]),tot=Object.values(f).reduce((a,b)=>a+b,0)
+ return {key:'end'+T.st.g,html:T.bar('Treasure counted')+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?tot+' of '+TOTAL+' coins':F.does(T,w,'pick','picks')+' the next film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${f[s]}</b><span>coins</span></li>`).join('')}</ul><p class="sum">${tot===TOTAL?'Every coin found. The whole table is rich.':TOTAL-tot+' coins still down there somewhere.'} Now give dinner its doubloons, out of five.</p>${F.foot(T,'Hunt again')}</div>`}}
+</script></body></html>

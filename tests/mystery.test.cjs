@@ -11,7 +11,7 @@ let inv = 1, b = MUL, e = P - 2; while (e) { if (e & 1) inv = Number(BigInt(inv)
 const seen = new Set(); for (let i = 0; i < D.length; i++) for (let fl = 0; fl < 4; fl++) for (const salt of [0, 1, 249]) { const n = i + 1000 * fl + 4000 * salt, m = (n + 7) * MUL % P; assert.ok(m < 32 ** 4); assert.equal(m * inv % P - 7, n); assert.ok(!seen.has(m)); seen.add(m) }
 assert.ok(js.includes('Math.max(1, 3 - (c == null ? T.course : c) - T.peeks.length)'), 'scoring is 3, 2, 1, less a peek, never under 1');
 assert.ok(!/addEventListener\('pointerdown'/.test(js), 'a tap on a match would do nothing in Safari');
-assert.ok(/\|mystery\)=/.test(app), 'the welcome card covers an invite'); assert.ok(!/openMystery|mns-mystery/.test(app) && !rd('index.html').includes('dialog.mystery'), 'the old Mystery night is back');
+assert.ok(!/else showWelcome\(\)/.test(app), 'the welcome card covers an invite'); assert.ok(!/openMystery|mns-mystery/.test(app) && !rd('index.html').includes('dialog.mystery'), 'the old Mystery night is back');
 assert.ok(/<script src="mystery\.js\?v=/.test(rd('index.html')) && /mystery\|/.test(rd('sw.js')) && /DATA_V\.mystery/.test(app), 'not on the page or not kept offline');
 assert.ok(/Your Mystery night/.test(rd('privacy.html')), 'privacy page does not mention it');
 for (const c of js.match(/count\([^)]*\)/g)) assert.ok(!/title|R\.id|T\.id/.test(c), 'a film name goes to the visitor counts: ' + c);

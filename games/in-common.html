@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Six Things in Common • Reel Dinner</title><meta name="theme-color" content="#eaf2f7">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/luckiest-guy-f3dff7c50e.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-2dcffba418.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/nunito-76388dbfe3.woff2) format('woff2')}
+:root{--bg:#eaf2f7;--ink:#1d2a3a;--body:'Nunito',sans-serif;--ring:#ef6a2a;--grain:.05;--exitR:14px;--line:#cddbe6;--headFont:400 32px/1.05 'Luckiest Guy',cursive;--ac:#ef6a2a;--mainR:14px;--mainFont:700 19px/1 'Nunito',sans-serif;--numFont:400 30px/1 'Luckiest Guy',cursive}
+.bunk{height:16px;background:repeating-linear-gradient(90deg,#8a5a34 0 8px,transparent 8px 60px),linear-gradient(#0000 6px,#8a5a34 6px 10px,#0000 10px)}
+h1{font:400 clamp(28px,9vw,36px)/1.05 'Luckiest Guy',cursive;color:#ef6a2a;letter-spacing:.5px}
+.tag{font:700 13px 'Nunito',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#4a6a86}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.clk{font:400 58px/1 'Luckiest Guy',cursive;text-align:center;color:#1d2a3a}.clk.low{color:#ef6a2a}
+.tp{display:grid;gap:8px}
+.tp button{min-height:62px;border:3px solid #1d2a3a;border-radius:14px;background:#fff;color:inherit;font:700 18px/1.2 'Nunito',sans-serif;padding:8px 12px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tp button small{font-size:14px;color:#4a6a86;white-space:nowrap}
+.tp button.all{background:#1d2a3a;color:#fff}.tp button.all small{color:#ffcf9e}
+.tp button.me{border-color:#ef6a2a}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const TRY=[['your favourite dinosaur','your best karate move','your worst job interview','a song you would sing at karaoke','your dream job','a food you would fight over'],['top bunk or bottom bunk','a sandwich you could eat every day','the best holiday you ever had','your first concert','a talent nobody knows about','a film you can quote']]
+const SEC=120000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),tops=T=>TRY[((T.st.g||1)+1)%2],nn=v=>isNaN(+v)?v:+v
+const ag=(T,i)=>((T.st.ag||{})[i]||[]),full=(T,i)=>T.mode==='one'?ag(T,i).length>0:ppl(T).every(s=>ag(T,i).includes(s)||(T.seat(s)||{}).x),count=T=>tops(T).filter((_,i)=>full(T,i)).length
+const T=RDTable({id:'in-common',film:'Step Brothers',title:'Six Things in Common',min:2,oneMin:2,pace:()=>1000,over:T=>!!T.st.end,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.ph=0;st.ag={}},
+ how:'Two minutes on the clock. Six things to find in common. Talk it out: your favourite dinosaur, your best karate move, and so on. When you find an answer you all share, everyone taps agree on that one. Six before the timer and you just became best friends, so you pick the film together.',
+ eg:["Favourite dinosaur. You both say triceratops. You both tap agree. One down.", "Karaoke song. You cannot agree. Move on and come back to it."],
+ invite:'two minutes to find six things in common.',
+ draw(T){
+  const st=T.st,nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',bk='<div class="bunk" aria-hidden="true"></div>'
+  if(st.end)return end(T)
+  if(!st.ph)return {key:'r',html:bk+T.bar('Six things')+`<div class="pg"><p class="tag">Everyone at once</p><h1 data-head tabindex="-1">Find six in common</h1><p class="sub">Two minutes. Talk fast. When an answer is the same for everyone, ${one?'tap it':'everyone taps agree on their own phone'}.</p><div class="tp">${tops(T).map(t=>`<button type="button" disabled>${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div><div class="fill" style="min-height:12px"></div><button type="button" class="main" data-do="go">Start the two minutes</button></div>`}
+  const c=count(T)
+  return {key:'p'+c+'-'+JSON.stringify(st.ag||{}),html:bk+T.bar(c+' of 6')+`<div class="pg"><p class="clk" data-clock>2:00</p><h1 data-head tabindex="-1" style="text-align:center">${c} of 6 in common</h1><div class="tp">${tops(T).map((t,i)=>{const a=ag(T,i),f=full(T,i),me=!one&&a.includes(T.me);return `<button type="button" data-do="ag:${i}" class="${f?'all':me?'me':''}" aria-pressed="${f||me}">${t[0].toUpperCase()+t.slice(1)}<small>${f?'In common':one?'Tap if it matches':me?'You agreed, waiting':a.length?a.length+' agreed':'Agree'}</small></button>`}).join('')}</div><div class="fill" style="min-height:12px"></div><button type="button" class="u" data-do="stop">We are done</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{go(T){const now=Math.round(T.now());T.set(s=>{if(s.ph)return false;s.ph=1;s.dl=now+SEC;s.ag={}})},
+  ag(T,i){const me=T.mode==='one'?1:T.me;T.set(s=>{if(s.ph!==1||s.end)return false;const g=s.ag=s.ag||{},a=g[i]=(g[i]||[]).slice(),k=a.indexOf(me);if(k<0)a.push(me);else a.splice(k,1);g[i]=a;if(count({...T,st:s})>=6)s.end=1})},
+  stop(T){T.set(s=>{if(s.end)return false;s.end=1})},
+  again(T){T.again(st=>{st.ph=0;st.ag={};st.end=0;st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||T.st.ph!==1||T.st.end)return;const left=T.st.dl-T.now(),s=Math.max(0,Math.ceil(left/1000));el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');el.classList.toggle('low',left<20000)
+ if(left<-300){T.set(x=>{if(x.end)return false;x.end=1});return}clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),250)}
+function end(T){const c=count(T),win=c>=6
+ return {key:'end'+T.st.g,html:'<div class="bunk" aria-hidden="true"></div>'+T.bar('Time')+`<div class="pg"><h1 data-head tabindex="-1">${win?'You just became best friends':c+' of 6. So close'}</h1><ul class="res">${tops(T).map((t,i)=>`<li>${t[0].toUpperCase()+t.slice(1)}<b>${full(T,i)?'Yes':'No'}</b><span></span></li>`).join('')}</ul><p class="sum">${win?'Six in common, so you pick the film together.':'Fewer than six. Try again at dessert, and the host picks the film for now.'} Now give dinner its bunk beds, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another two minutes. Get in':'Try again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

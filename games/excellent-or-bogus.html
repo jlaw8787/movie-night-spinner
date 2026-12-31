@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Excellent or Bogus • Reel Dinner</title><meta name="theme-color" content="#151033">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bungee-5ec5c9e8c0.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#151033;--ink:#f4f0ff;--body:'Barlow Condensed',sans-serif;--ring:#2ff3e0;--grain:.06;--exitR:3px;--line:#4b3f8a;--headFont:400 34px/1.05 Bungee,sans-serif;--ac:#ff3ea5;--mainR:3px;--mainFont:400 19px/1.1 Bungee,sans-serif;--numFont:400 30px/1 Bungee,sans-serif}
+body:after{content:'';position:fixed;left:0;right:0;bottom:0;height:42vh;pointer-events:none;z-index:0;background:linear-gradient(#151033,#0000 30%),repeating-linear-gradient(90deg,#2ff3e033 0 2px,transparent 2px 44px),repeating-linear-gradient(#ff3ea533 0 2px,transparent 2px 30px);transform:perspective(300px) rotateX(55deg);transform-origin:bottom}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(28px,8.8vw,36px)/1.05 Bungee,sans-serif;color:#2ff3e0;text-shadow:3px 3px 0 #ff3ea5}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#ff3ea5;text-transform:uppercase}
+.sub{font-size:19px;line-height:1.3;padding:6px 0 12px;font-weight:500}
+.line{background:#f4f0ff;color:#151033;border-radius:4px;padding:16px;margin:6px 0 12px;box-shadow:6px 6px 0 #ff3ea5}
+.line .yr{font:400 18px Bungee,sans-serif;color:#7a2cff}
+.line p{font:700 clamp(24px,7.4vw,30px)/1.2 'Barlow Condensed',sans-serif;padding-top:6px}
+.line .key{font-size:16px;font-weight:700;color:#5a5080;padding-top:10px;border-top:2px dashed #c8c0e6;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;max-height:260px}
+.two button{border:0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:400 clamp(20px,6.4vw,26px)/1 Bungee,sans-serif;padding:10px}
+.two button svg{width:64px;height:64px}
+.two .ex{background:#2ff3e0;color:#151033}.two .bo{background:#ff3ea5;color:#fff}
+.two button:active{transform:scale(.97)}
+.verdict{font:400 clamp(30px,9vw,40px)/1.05 Bungee,sans-serif;padding:8px 0}
+.verdict.ok{color:#2ff3e0}.verdict.no{color:#ff3ea5}
+.fix{background:#241c52;border:2px solid #4b3f8a;border-radius:4px;padding:12px;font-size:18px;font-weight:700;margin:10px 0;display:grid;gap:10px}
+.fix button{min-height:50px;border:2px solid #2ff3e0;background:transparent;border-radius:3px;font:400 16px Bungee,sans-serif;color:#2ff3e0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.wait{font-size:18px;padding-top:8px}
+.sum{font-size:18px;font-weight:500;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+/* sixteen lines from the two kit cards: year, the line, true or not, and the fix if it is bogus */
+const Q=[['1805','Bill and Ted first pick up Napoleon in Austria.',1,''],['1879','Billy the Kid is collected from New Mexico.',1,''],['410 BC','Socrates is collected from Rome.',0,'Greece'],['1901','Sigmund Freud is collected from Vienna.',1,''],['1429','Joan of Arc is collected from Paris.',0,'Orleans'],['1209','Genghis Khan is collected from Mongolia.',1,''],['1863','Abraham Lincoln is collected from the White House.',1,''],['2688','Rufus comes from the year 2001.',0,'2688'],
+ ['1770','Beethoven was born in Bonn, in Germany.',1,''],['1769','Napoleon was born on the island of Corsica.',1,''],['400s BC','Socrates wrote many famous books.',0,'he wrote none'],['1429','Joan of Arc was a teenager when she led the French army.',1,''],['1861','Abraham Lincoln was the first president of the United States.',0,'the sixteenth'],['1206','Genghis Khan founded the Mongol Empire.',1,''],['1859','Billy the Kid was born in New York City.',1,''],['1856','Sigmund Freud was born in Paris.',0,'Moravia']]
+const R=16,ppl=T=>T.seats.map(x=>x.s),reader=(T,r)=>ppl(T)[(r-1)%ppl(T).length],guess=(T,r)=>ppl(T)[r%ppl(T).length]
+const deck=g=>{const a=Q.map((_,i)=>i);let x=g*4421+3;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=(T,r)=>Q[deck(T.st.g||1)[r-1]],ans=(T,r)=>T.got(r,T.mode==='one'?reader(T,r):guess(T,r))
+const GUIT='<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 24L56 8M50 6l8 8"/><path d="M38 26c-6-4-14-2-16 4-8 0-14 6-14 14 0 10 10 14 18 10 6-2 8-8 6-12 6-2 10-10 6-16z"/><circle cx="26" cy="40" r="4"/></svg>'
+const DOWN='<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M22 10h22c4 0 6 3 5 7l-5 18c-1 3-3 5-6 5H30l4 12c1 4-2 7-5 6l-11-18V14c0-2 2-4 4-4zM8 12h10v26H8z"/></svg>'
+function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){const a=ans(T,r);if(a==null)continue;const x=q(T,r),g=guess(T,r);if(a===x[2])p[g]++;if(!x[2]&&a===0&&(T.st.fx||{})[r])p[g]++}return p}
+const T=RDTable({id:'excellent-or-bogus',film:"Bill & Ted's Excellent Adventure",title:'Excellent or Bogus',min:2,oneMin:2,rounds:R,
+ needs:(T,r)=>[T.mode==='one'?reader(T,r):guess(T,r)],
+ how:'Take turns reading a history line out loud. Your partner answers with a pose: air guitar for excellent, it is true, or thumbs down for bogus, it is false. Right answer, one point. If it is bogus and they can fix it, one more.',
+ eg:["You read: Socrates is collected from Rome. Dan goes thumbs down. Bogus, right. A point.", "Dan says it was Greece. That fixes it, so one more point."],
+ invite:'history is about to get excellent. Come to dinner.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  if(T.open>=r)return shown(T,r)
+  const a=reader(T,r),b=guess(T,r),x=q(T,r),nm=s=>T.esc(T.name(s)),p=pts(T,r-1),who='Line '+r+' of '+R
+  const sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`
+  const btns=(lab)=>`<div class="two"><button type="button" class="ex" data-do="go:1">${GUIT}${lab?'Air guitar':'Excellent'}</button><button type="button" class="bo" data-do="go:0">${DOWN}${lab?'Thumbs down':'Bogus'}</button></div>`
+  if(T.mode==='one'){const c=T.cover(a,'You read the next line to '+nm(b)+'.');if(c)return c
+   return {key:'one'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(a)} reads to ${nm(b)}</p><h1 data-head tabindex="-1">Read it out</h1><div class="line"><p class="yr">${x[0]}</p><p>${x[1]}</p></div><p class="sub">What pose did ${nm(b)} strike?</p>${btns(1)}<div class="fill"></div>${sc}</div>`}}
+  if(T.me===a)return {key:'read'+r,html:T.bar(who)+`<div class="pg"><p class="tag">You read to ${nm(b)}</p><h1 data-head tabindex="-1">Read it out</h1><div class="line"><p class="yr">${x[0]}</p><p>${x[1]}</p><p class="key">For your eyes only: ${x[2]?'it is true. Excellent.':'it is bogus. The fix: '+T.esc(x[3])+'.'}</p></div><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  if(T.me===b)return {key:'pose'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(a)} is reading to you</p><h1 data-head tabindex="-1">Strike a pose</h1><p class="sub">Listen to ${nm(a)}, then pick. Do the pose for real.</p>${btns(0)}<div class="fill"></div>${sc}</div>`}
+  return {key:'watch'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(a)} reads to ${nm(b)}</p><h1 data-head tabindex="-1">Stand by</h1><p class="sub">Watch the pose. Judge the air guitar.</p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{d:T.gone(r)}}
+ },
+ on:{go(T,v){const r=T.at;T.play([[r,+v]],T.mode==='one'?reader(T,r):guess(T,r))},
+  fixed(T){const r=T.at;T.set(st=>{st.fx=st.fx||{};if(st.fx[r])return false;st.fx[r]=1})},
+  again(T){T.again(st=>{st.fx={}})}}})
+function shown(T,r){
+ const x=q(T,r),a=ans(T,r),b=guess(T,r),rd=reader(T,r),ok=a===x[2],nm=s=>T.esc(T.name(s)),p=pts(T,r),fx=(T.st.fx||{})[r],can=!x[2]&&ok&&(T.mode==='one'||T.me===rd)
+ return {key:'show'+r+(fx?'f':''),html:T.bar('Line '+r+' of '+R)+`<div class="pg"><p class="tag">${nm(b)} said ${a?'excellent':'bogus'}</p><p class="verdict ${ok?'ok':'no'}">${ok?'Most excellent':'Bogus call'}</p><div class="line"><p class="yr">${x[0]}</p><p>${x[1]}</p><p class="key">${x[2]?'True. Excellent.':'Bogus. The fix: '+T.esc(x[3])+'.'}</p></div>${!x[2]&&ok?`<div class="fix">${fx?nm(b)+' fixed it. One more point.':can?`Did ${nm(b)} fix it?<button type="button" data-do="fixed">Yes, a bonus point</button>`:'If '+nm(b)+' fixed it, '+nm(rd)+' gives the bonus.'}</div>`:''}<div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'Add it up':'Next line'}</button></div>`}
+}
+function end(T){
+ const p=pts(T,R),o=ppl(T).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('History is made')+`<div class="pg"><h1 data-head tabindex="-1">${w.length>1?'A tie. Settle it with air guitar':T.esc(T.name(w[0]))+(you?' pick':' picks')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Be excellent to each other, and rate dinner in air guitars, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are going again. Get in':'Go again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

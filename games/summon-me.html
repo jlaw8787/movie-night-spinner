@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Summon Me • Reel Dinner</title><meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/limelight-b567295604.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-a50b0f7926.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-967e40d3a7.woff2) format('woff2')}
+:root{--bg:#f2eee4;--ink:#1c1a1f;--body:'IM Fell English',serif;--ring:#4b2a6b;--grain:.1;--exitR:0;--line:#9b93a3;--headFont:400 40px/1.05 Limelight,serif;--ac:#4b2a6b;--mainR:0;--mainFont:400 22px/1.1 Limelight,serif;--numFont:400 34px/1 Limelight,serif}
+.stp{height:26px;background:repeating-linear-gradient(90deg,#1c1a1f 0 20px,#f2eee4 20px 40px);border-bottom:3px solid #1c1a1f}
+h1{font:400 clamp(32px,10vw,42px)/1.04 Limelight,serif;color:#4b2a6b}
+.sub{font-size:20px;line-height:1.35;padding:8px 0 12px}
+.ticket{display:inline-flex;align-items:center;gap:10px;background:#e2742a;color:#1c1a1f;font:400 15px Limelight,serif;padding:6px 12px;letter-spacing:1px;margin-bottom:8px}
+.ticket b{background:#1c1a1f;color:#f2eee4;padding:2px 8px;font-weight:400}
+.wd{display:grid;gap:10px}
+.wd button{min-height:58px;border:2px solid #1c1a1f;background:#fff;font:400 26px/1 'IM Fell English',serif;text-align:left;padding:0 16px}
+.wd button:active{background:#4b2a6b;color:#fff}
+.own{display:flex;gap:8px;margin-top:4px}.own input{flex:1;min-width:0;height:56px;border:2px solid #1c1a1f;background:#fff;font:400 24px 'IM Fell English',serif;padding:0 12px}.own button{border:0;background:#1c1a1f;color:#f2eee4;font:400 18px Limelight,serif;padding:0 14px}
+.or{font-style:italic;padding:14px 0 6px;font-size:18px}
+.flap{position:relative;margin:4px 0 14px;border:2px dashed #1c1a1f;min-height:92px;display:grid;place-items:center;background:#fff;overflow:hidden}
+.flap button{position:absolute;inset:0;border:0;background:repeating-linear-gradient(45deg,#4b2a6b 0 14px,#5c3780 14px 28px);color:#f2eee4;font:400 20px Limelight,serif;transition:transform .25s ease;transform-origin:top}
+.flap.open button{transform:perspective(500px) rotateX(-82deg)}
+.flap span{font:400 clamp(30px,9vw,40px)/1 'IM Fell English',serif;font-style:italic}
+.gs{list-style:none;margin:0;padding:0;border-top:2px solid #1c1a1f}
+.gs li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;min-height:66px;border-bottom:2px solid #1c1a1f;font-size:22px;overflow-wrap:anywhere}
+.gs li.sm{background:#1c1a1f;color:#f2eee4;margin:0 -18px;padding:0 18px}
+.box3{display:flex;gap:5px}.box3 i{width:22px;height:22px;border:2px solid currentColor}.box3 i.on{background:#e2742a;border-color:#e2742a}
+.gs button.add{min-width:64px;min-height:50px;border:2px solid currentColor;background:transparent;font:400 18px Limelight,serif}
+.gs button.un{border:0;background:transparent;font:italic 16px 'IM Fell English',serif;text-decoration:underline;min-height:44px;padding:0 4px}
+.call{background:#1c1a1f;color:#f2eee4;padding:16px;margin:0 0 14px;animation:shake .5s;border-left:10px solid #e2742a}
+.call h2{font:400 28px/1.1 Limelight,serif;color:#e2742a}.call p{font-size:19px;padding-top:6px}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.say{font-size:18px;padding:10px 0;min-height:44px}
+.sum{font-size:19px;line-height:1.35;padding-top:12px}
+.wl{list-style:none;padding:0;margin:8px 0;font-size:19px}.wl li{display:flex;justify-content:space-between;min-height:40px;align-items:center;border-bottom:1px solid #9b93a3;gap:10px}.wl em{font-style:italic;color:#4b2a6b}
+.cat{font:400 15px Limelight,serif;letter-spacing:1px;padding:16px 0 4px;color:#4b2a6b}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,STP='<div class="stp" aria-hidden="true"></div>'
+const POOL=['honestly','actually','seriously','delicious','tomorrow','weekend','weather','ridiculous','basically','apparently','obviously','dessert','traffic','definitely','yesterday','salt','perfect','amazing','kitchen','tired','money','holiday','again','pretty']
+const ppl=T=>T.seats.map(x=>x.s),word=(T,s)=>(T.got(1,s)||{}).w,ticks=(T,c)=>(T.got(2,c)||{t:{}}).t
+const offer=(T,s)=>{const a=POOL.slice();let x=((T.st.g||1)*31+s)*2654435761%233280;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)}
+/* who has summoned whom: three ticks from one catcher on one guest */
+const sums=T=>{const o=[];for(const c of ppl(T))for(const g in ticks(T,c))if(ticks(T,c)[g]>=3)o.push({c,g:+g});return o}
+const box=n=>`<span class="box3" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`
+const T=RDTable({id:'summon-me',film:'Beetlejuice',title:'Summon Me',min:2,oneMin:3,show:true,pace:()=>2500,
+ how:'You get a secret word. During dinner, get the other guests to say it without knowing. Every time somebody says it, tap their name. Three times and they are summoned: stand up and tell them.',
+ eg:["Your word is weekend. You ask Dan what he is up to on Saturday. He says the weekend. Tap Dan.", "Three taps on Dan and his phone tells him he has been summoned."],
+ invite:'say it three times. That is all it takes. Come to dinner.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const nm=s=>T.esc(T.name(s)),a=T.actor(1)
+  if(a){const c=T.cover(a,'Pick your secret word. Nobody else looks.');if(c)return c
+   return {key:'pick'+T.st.g+'-'+a,html:STP+T.bar('The waiting room')+`<div class="pg"><span class="ticket">TAKE A NUMBER <b>${String(a).padStart(3,'0')}</b></span><h1 data-head tabindex="-1">${T.mode==='one'?nm(a)+', pick your word':'Pick your word'}</h1><p class="sub">Something people say over dinner without trying. Too easy and the table will smell it.</p><div class="wd">${offer(T,a).map(w=>`<button type="button" data-do="w:${w}">${w}</button>`).join('')}</div><p class="or">Or bring your own</p><div class="own"><label class="sr" for="ow">Your own word</label><input id="ow" maxlength="20" autocomplete="off" autocapitalize="off" placeholder="One word"><button type="button" data-do="mine">Use it</button></div></div>`}}
+  const S=sums(T)
+  if(T.mode==='one')return {key:'board1'+T.st.g,html:STP+T.bar('Dinner')+`<div class="pg"><h1 data-head tabindex="-1">Say it three times</h1><p class="sub">Caught somebody? Find your name, then tap theirs. Do it quietly.</p>${ppl(T).map(c=>`<p class="cat">${nm(c)}'s word catches</p><ul class="gs">${ppl(T).filter(g=>g!==c).map(g=>{const n=ticks(T,c)[g]||0;return `<li class="${n>=3?'sm':''}">${nm(g)}${box(n)}<button type="button" class="add" data-do="tk:${c}-${g}" ${n>=3?'disabled':''} aria-label="${nm(c)} caught ${nm(g)}, ${n} of 3">${n>=3?'Up':'+1'}</button></li>`}).join('')}</ul>`).join('')}<p class="say" role="status">${T.loc.say||''}</p><div class="fill"></div>${F.credits(T,'Dinner is over. Count the summonings?')}</div>`}
+  const me=T.me,mine=word(T,me),hit=S.filter(x=>x.g===me),w=T.todo(1).filter(s=>s!==me)
+  return {key:'board'+T.st.g,html:STP+T.bar('Dinner')+`<div class="pg">${hit.length?`<div class="call" role="alert"><h2>You have been summoned</h2><p>${T.esc(T.list(hit.map(x=>T.name(x.c))))} got you to say ${hit.map(x=>'<i>'+T.esc(word(T,x.c))+'</i>').join(' and ')} three times. Stand up. Take a bow.</p></div>`:''}<h1 data-head tabindex="-1">Say it three times</h1><div class="flap${T.loc.peek?' open':''}"><span>${T.esc(mine)}</span><button type="button" data-do="peek" aria-label="Peek at your word for three seconds">Your word, under the flap</button></div><ul class="gs">${ppl(T).filter(g=>g!==me&&(!T.seat(g).x||ticks(T,me)[g])).map(g=>{const n=ticks(T,me)[g]||0;return `<li class="${n>=3?'sm':''}">${nm(g)}${box(n)}${n>=3?'<span>Summoned</span>':`<button type="button" class="add" data-do="tk:${me}-${g}" aria-label="${nm(g)} said it. ${n} of 3 so far">+1</button>`}</li>`}).join('')}</ul><p class="say" role="status">${T.loc.say||(w.length?F.names(T,w)+(w.length>1?' are':' is')+' still picking a word.':'Tap a name each time they say your word.')}</p><div class="fill"></div>${T.loc.last?`<button type="button" class="u" data-do="un">Take back that last tap</button>`:''}${F.credits(T,'Dinner is over. Count the summonings?')}</div>`}
+ },
+ on:{...F.on,
+  w(T,w){T.play([[1,{w}]],T.actor(1))},
+  mine(T){const v=(document.getElementById('ow').value||'').trim().split(/\s+/)[0].slice(0,20);if(v.length<2)return;T.play([[1,{w:v.toLowerCase()}]],T.actor(1))},
+  peek(T){T.loc.peek=1;T.paint();clearTimeout(T.loc.pt);T.loc.pt=setTimeout(()=>{T.loc.peek=0;T.paint()},3000)},
+  tk(T,x){const [c,g]=x.split('-').map(Number),t={...ticks(T,c)};t[g]=Math.min(3,(t[g]||0)+1);T.loc.last=[c,g];T.loc.say=t[g]>=3?T.esc(T.name(g))+' is summoned. Stand up and tell them.':T.esc(T.name(g))+', '+t[g]+' of 3.';T.play([[2,{t}]],c)},
+  un(T){const [c,g]=T.loc.last||[];if(!c)return;const t={...ticks(T,c)};t[g]=Math.max(0,(t[g]||0)-1);T.loc.last=null;T.loc.say='Taken back.';T.play([[2,{t}]],c)},
+  again(T){T.loc={};T.again(st=>{delete st.end})}}})
+function end(T){
+ const S=sums(T),p={},got={};for(const s of ppl(T))p[s]=got[s]=0;for(const x of S){p[x.c]++;got[x.g]++}
+ const o=ppl(T).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),mx=Math.max(...o.map(s=>got[s])),d=o.filter(s=>got[s]===mx&&mx>0),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:STP+T.bar('The afterlife')+`<div class="pg"><h1 data-head tabindex="-1">${p[o[0]]?L(w)+' pick'+(pl(w)?'':'s')+' the next film':'Nobody summoned anybody'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${p[s]===1?'person summoned':'people summoned'}</span></li>`).join('')}</ul><p class="sum">${d.length?L(d)+(pl(d)?' were':' was')+' summoned the most. '+(pl(d)?'You are':'That is')+' on the dishes. Sorry.':'Nobody got summoned, so nobody has to do the dishes. Suspicious.'}</p><p class="cat">The secret words</p><ul class="wl">${ppl(T).filter(s=>word(T,s)).map(s=>`<li>${T.esc(T.name(s))}<em>${T.esc(word(T,s))}</em></li>`).join('')}</ul><p class="sum">Now give dinner stripes, out of five.</p>${F.foot(T,'Play again')}</div>`}
+}
+</script></body></html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TPS Report • Reel Dinner</title><meta name="theme-color" content="#cfe0ee">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Courier Prime';font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
+@font-face{font-family:'Courier Prime';font-weight:700;font-display:swap;src:url(/assets/fonts/files/courier-prime-ce1bcc36ae.woff2) format('woff2')}
+:root{--bg:#cfe0ee;--ink:#14181f;--body:'Courier Prime',monospace;--ring:#14181f;--grain:.13;--exitR:0;--headFont:600 44px/1.05 Oswald,sans-serif;--ac:#14181f;--acInk:#cfe0ee;--mainR:0;--mainFont:600 23px/1.1 Oswald,sans-serif;--numFont:600 34px/1 Oswald,sans-serif}
+body[data-k=dim]{--bg:#12161c;--ink:#c6d6e4;--ring:#c6d6e4;--line:#465363;--ac:#c6d6e4;--acInk:#12161c}html:has([data-k=dim]){background:#12161c}
+.hd h1{font:600 clamp(35px,11vw,45px)/1 Oswald,sans-serif;text-transform:uppercase}
+.ln{border-bottom:1px solid currentColor;padding:12px 0}.ln h3{margin:0;font:600 24px/1.1 Oswald,sans-serif;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ln small{font:700 16px 'Courier Prime',monospace;text-transform:none}
+.nm{display:flex;flex-wrap:wrap;gap:8px;padding-top:9px}.nm button{min-height:46px;padding:4px 14px;border:2px solid currentColor;background:transparent;font-size:18px;font-weight:700;overflow-wrap:anywhere}.nm [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.memo{border:2px solid currentColor;padding:18px 16px;margin:auto 0;background:#fff8;transform:rotate(-1deg)}.memo p{font-size:20px;font-weight:700;line-height:1.4;padding:10px 0}
+.memo button.bx2{display:flex;gap:10px;align-items:center;min-height:52px;border:0;background:transparent;font-size:19px;font-weight:700;padding:0}.memo i{width:26px;height:26px;border:2px solid currentColor;display:inline-grid;place-items:center}.memo svg{width:22px}
+.out{border-bottom:2px solid currentColor;padding:12px 0}.out small{font-size:17px;font-weight:700}.out b{display:block;font:600 33px/1.1 Oswald,sans-serif;overflow-wrap:anywhere;padding-bottom:4px}
+
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 18px 10px}.hd .bx{border:2px solid currentColor;padding:6px 9px;font:600 15px/1.35 Oswald,sans-serif;flex:none}
+.im{margin:0 18px}.im img{display:block;width:100%;height:auto;border:2px solid var(--ink);mix-blend-mode:multiply}[data-k=dim] .im{display:none}
+.sec{background:var(--ink);color:var(--bg);font:600 20px/1.2 Oswald,sans-serif;text-transform:uppercase;padding:7px 10px;display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 4px}.sec small{font:700 15px 'Courier Prime',monospace;text-transform:none}
+.sub{font-size:17px;font-weight:700;line-height:1.35;padding:8px 0}
+.tk{list-style:none;margin:0;padding:0}
+.tk button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;border:0;border-bottom:1px solid var(--line,currentColor);background:transparent;text-align:left;font-size:18px;font-weight:700;line-height:1.2;padding:4px 0}
+.tk i{flex:none;width:26px;height:26px;border:2px solid currentColor;display:grid;place-items:center}.tk svg{width:22px;display:none}.tk [aria-pressed=true] svg{display:block}.tk [aria-pressed=true] span{opacity:.6}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm
+const TICK='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4"><path d="M3 13L9 20L21 3"/></svg>'
+const on=(T,s)=>(T.got(2,s||F.me(T))||{on:[]}).on
+const tick=(T,l)=>`<ul class="tk">${l.map((t,i)=>`<li><button type="button" data-do="tap:${i}" aria-pressed="${on(T).includes(i)}"><i>${TICK}</i><span>${t}</span></button></li>`).join('')}</ul>`
+const tap=(T,i)=>{i=+i;const m=on(T);T.play([[2,{on:m.includes(i)?m.filter(x=>x!==i):[...m,i]}]],F.me(T))}
+const L=['The other lane moves first','An old man beats the traffic','The door handle bites','Somebody mentions the memo','The printer wants a letter','Milton loses his stapler','Milton gets no cake','Peter guts a fish at his desk','A cubicle wall comes down','Tom shows off his mat','The printer goes to a field','Joanna quits']
+const JOB=[['p','Promote','picks the next film'],['k','Keep','stays where they are'],['l','Let go','washes up']]
+/* you can name yourself only when there are not enough other people to go round */
+const pool=(T,a)=>{const h=T.here().map(x=>x.s);return h.length>3?h.filter(s=>s!==a):h}
+const jobs=(T,a)=>pool(T,a).length>2?JOB:JOB.filter(j=>j[0]!=='k')
+const hd=(t,n)=>`<div class="hd"><h1 data-head tabindex="-1">${t||'TPS report'}</h1><div class="bx">${n||'Memo received<br>☐ Yes&nbsp; ☐ Yes'}</div></div>`
+const done=T=>T.st.end&&!T.todo(3).length
+const T=RDTable({id:'tps-report',film:'Office Space',title:'TPS Report',min:2,show:true,
+ how:'Tick twelve things while you watch. When the credits roll you are the consultants, and somebody is getting let go.',
+ eg:["Milton loses his stapler. Tick it.", "After the film you promote Bex and let Dan go. Most votes to promote picks the next film. Most votes to go washes up."],
+ invite:'yeah, I am going to need you to fill in one of these.',pace:T=>T.st.end?1500:4000,over:done,
+ draw(T){
+  if(done(T))return end(T)
+  if(T.st.end)return vote(T)
+  const n=on(T).length,o=F.seats(T,2).filter(s=>s!==F.me(T)).map(s=>[s,on(T,s).length]).sort((a,b)=>b[1]-a[1])[0]
+  return {key:'tick'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+hd()+`<div class="pg" style="padding-top:4px"><h2 class="sec">1. Tick it when it happens<small>${n} of 12</small></h2>${tick(T,L)}<p class="sub" role="status">${n===12?'A full report. That is worrying.':T.mode==='many'&&o&&o[1]>n?T.esc(T.name(o[0]))+' has '+o[1]+'. We are not a team, apparently.':'A point each.'}</p><div class="fill"></div>${F.credits(T,'Call the table in for a review?')}</div>`}
+ },
+ on:{...F.on,tap,
+  who(T,x){const [j,s]=x.split('-'),v=T.loc.v||(T.loc.v={});for(const k in v)if(v[k]===+s)delete v[k];v[j]=+s;T.paint()},
+  hand(T){T.loc.memo=1;T.paint()},yes(T){T.loc.yes=1;T.paint()},
+  file(T){const v=T.loc.v,a=T.actor(3);T.loc={};T.play([[3,v]],a)}}})
+function vote(T){
+ const a=T.actor(3)
+ if(!a)return {key:'wait'+T.st.g,html:T.bar('Performance review')+hd('Filed','Memo received<br>☑ Yes&nbsp; ☑ Yes')+`<div class="im"><img src="/games/img/tps.webp" width="982" height="359" alt="The two consultants behind their desk"></div><div class="pg"><p class="sub" role="status" data-l="w"></p><p class="sub">Somebody will be with you shortly.</p><div data-l="d"></div></div>`,live:{w:T.waiting(3),d:T.gone(3)}}
+ const c=T.cover(a,'You are the consultants now. Vote in private.');if(c)return c
+ const v=T.loc.v||{},J=jobs(T,a),ok=J.every(j=>v[j[0]])
+ if(T.loc.memo)return {key:'memo'+a,html:T.bar('Performance review')+`<div class="pg"><div class="memo"><h1 data-head tabindex="-1" style="font:600 32px/1.1 Oswald,sans-serif">This did not go through.</h1><p>It needs the new cover sheet. There was a memo. Did you see the memo?</p><button type="button" class="bx2" data-do="yes" aria-pressed="${!!T.loc.yes}"><i>${T.loc.yes?TICK:''}</i>Yes</button><button type="button" class="bx2" data-do="yes" aria-pressed="${!!T.loc.yes}"><i>${T.loc.yes?TICK:''}</i>Also yes</button></div><button type="button" class="main" data-do="file" ${T.loc.yes?'':'disabled'}>Hand it in again</button></div>`}
+ return {key:'vote'+a,html:T.bar('Performance review')+hd()+`<div class="im"><img src="/games/img/tps.webp" width="982" height="359" alt="The two consultants behind their desk"></div><div class="pg" style="padding-top:12px"><h2 class="sec">2. Review the table<small>you are the consultants</small></h2>${J.map(j=>`<div class="ln"><h3>${j[1]}<small>${j[2]}</small></h3><div class="nm" role="group" aria-label="${j[1]}">${pool(T,a).map(s=>`<button type="button" data-do="who:${j[0]}-${s}" aria-pressed="${v[j[0]]===s}">${T.esc(T.mode==='one'&&s===a?T.name(s)+' (you)':T.name(s))}</button>`).join('')}</div></div>`).join('')}<div class="fill"></div><button type="button" class="main" style="margin-top:18px" data-do="hand" ${ok?'':'disabled'}>${ok?'Hand it in':'A name on each line'}</button></div>`}
+}
+function end(T){
+ const seats=F.seats(T,2,3),t={p:{},k:{},l:{}};for(const s of seats){const v=T.got(3,s)||{};for(const k in v)if(t[k])t[k][v[k]]=(t[k][v[k]]||0)+1}
+ const best=k=>{const a=Object.keys(t[k]).map(Number);return a.length?F.top(a,s=>t[k][s]):[]},p=best('p'),l=best('l'),k=best('k'),both=p.length===1&&l.length===1&&p[0]===l[0],o=[...seats].sort((a,b)=>on(T,b).length-on(T,a).length)
+ return {key:'end'+T.st.g,html:T.bar('Votes counted')+hd('The results','Memo received<br>☑ Yes&nbsp; ☑ Yes')+`<div class="pg" style="padding-top:4px"><div class="out"><small>Promoted. ${p.length>1?'Level, so you pick the film together.':'Picks the next film.'}</small><b>${F.names(T,p)}</b></div>${k.length?`<div class="out"><small>Kept. Stays right where they are.</small><b>${F.names(T,k)}</b></div>`:''}<div class="out"><small>Let go. ${l.length>1?'One washes, one dries.':'Washes up.'}</small><b>${F.names(T,l)}</b></div>${both?'<p class="sub">Promoted and let go in one review. Straight into management.</p>':''}${T.mode==='many'?`<h2 class="sec" style="margin-top:22px">Things ticked<small>a point each</small></h2><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${on(T,s).length}</b></li>`).join('')}</ul>`:`<p class="sub">The table ticked ${on(T).length} of 12.</p>`}${F.foot(T,'Fill in another one')}<p class="cr">Office Space (1999), 20th Century Fox. Still via TMDB.</p></div>`}
+}
+</script></body></html>

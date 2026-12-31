@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What Really Happened First? • Reel Dinner</title><meta name="theme-color" content="#f6ead0">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Yellowtail';font-weight:400;font-display:swap;src:url(/assets/fonts/files/yellowtail-9f39f63af4.woff2) format('woff2')}
+@font-face{font-family:'Alfa Slab One';font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
+:root{--bg:#f6ead0;--ink:#2c2423;--body:Oswald,sans-serif;--ring:#0b5c59;--grain:.14;--exitR:22px;--headFont:400 40px/1.1 'Alfa Slab One',serif;--ac:#b51f4d;--mainR:30px;--mainFont:400 21px/1.1 'Alfa Slab One',serif;--numFont:400 34px/1 'Alfa Slab One',serif;--line:#8b7a62;--ordFont:400 20px/1 'Alfa Slab One',serif;--gap:7px;--off:1;--cell:2px solid #8b7a62}
+body[data-k=dim]{--bg:#1d1113;--ink:#f3dfc2;--ring:#5fd3cc;--line:#6d4d4a;--cell:2px solid #6d4d4a}html:has([data-k=dim]){background:#1d1113}
+.hd{background:#c4265a;color:#fff;margin-top:12px;padding:4px 18px 10px;text-align:center}.hd p:first-child{font:400 46px/1.2 Yellowtail,cursive}.hd p+p{font-size:16px;font-weight:600;color:#ffe9a8}
+[data-k=dim] .hd{background:#64142f}
+.chk{height:14px;background:conic-gradient(#151515 25%,#fff 0 50%,#151515 0 75%,#fff 0) 0 0/14px 14px}[data-k=dim] .chk{opacity:.45}
+h1{font:400 clamp(27px,7.8vw,33px)/1.12 'Alfa Slab One',serif}
+.sub{font-size:18px;font-weight:500;line-height:1.35;padding:8px 0 4px}
+.ord i{border-radius:50%}
+.g9 button{border-radius:7px}.g9 [aria-pressed=true]{background:#0f6b67;color:#fff;border-color:#0f6b67}.g9 [aria-pressed=true] span{text-decoration:line-through}.g9 .w{background:#b51f4d;border-color:#b51f4d}
+.ans{margin:0;padding:0;list-style:none}.ans li{display:flex;gap:12px;align-items:center;min-height:48px;border-bottom:1px solid #8b7a62;font-size:18px;font-weight:500;line-height:1.25;padding:5px 0}.ans b{font:400 22px/1 'Alfa Slab One',serif;width:24px;flex:none;color:#b51f4d}.ans em{font-style:normal;margin-left:auto;font-size:16px;font-weight:600;white-space:nowrap}
+h2{font:400 21px/1.2 'Alfa Slab One',serif;margin:22px 0 6px}
+
+.ord{list-style:none;margin:6px 0 14px;padding:0}
+.ord button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:8px 0;border:0;border-bottom:1px solid var(--line,currentColor);background:transparent;text-align:left;font-size:19px;font-weight:600;line-height:1.25}
+.ord i{flex:none;width:38px;height:38px;border:2px solid currentColor;display:grid;place-items:center;font:var(--ordFont);font-style:normal}
+.ord [aria-pressed=true] i{background:var(--ac);color:var(--acInk,#fff);border-color:var(--ac)}
+
+.g9{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap,0);margin:14px 0}
+.g9 button{min-height:clamp(96px,15svh,124px);padding:6px;border:var(--cell);background:transparent;font-size:17px;font-weight:600;line-height:1.2;position:relative;overflow-wrap:break-word;hyphens:auto}
+.g9 [aria-pressed=true] span{opacity:var(--off,.65)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,S=['Two robbers stand up in a coffee shop','Jules and Vincent collect a briefcase','Mia and Vincent hit the dance floor','A captain hands a boy a gold watch','Butch and Fabienne leave by chopper','The Wolf turns up in a dinner suit'],REAL=[3,1,5,0,2,4]
+const N=['The glow','Red Apple smokes','Big Kahuna bag','A square drawn in the air','The gold watch','Samurai sword','Banana Slugs tee','Bare feet','A toilet door closing']
+const on=(T,s)=>(T.got(2,s||F.me(T))||{on:[]}).on,right=(T,s)=>{const o=(T.got(1,s)||{o:[]}).o;return REAL.filter((x,i)=>o[i]===x).length}
+const hd=`<div class="hd"><p>Jack Rabbit Slim’s</p><p>Guest check no. 1994</p></div><div class="chk"></div>`
+let tapped=-1
+const T=RDTable({id:'what-happened-first',film:'Pulp Fiction',title:'What Really Happened First?',min:1,show:true,oneMin:1,
+ how:'The film is out of order. Put six scenes back the way they really happened, then spot nine things while you watch.',
+ eg:["Think the dance came first? Tap it first and it gets a 1. Every scene in its right place is two points.", "Then, during the film, you see bare feet. Cross them off for a point."],
+ oneHead:'One check for the booth.',oneText:'Agree on the order, then everybody spots.',
+ invite:'the film is out of order. Bet you cannot fix it.',pace:()=>4000,over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  if(!T.got(1,F.me(T))){const n=(T.loc.o||[]).length;return {key:'order'+T.st.g,html:T.bar('Before the film')+hd+`<div class="pg"><h1 data-head tabindex="-1">What really happened first?</h1><p class="sub">Tap them in the order they really happened, not the order you see them.</p>${F.order(T,S)}<div class="fill"></div><button type="button" class="main" data-do="lock" ${n<6?'disabled':''}>${n<6?6-n+' to go':'Lock it in'}</button></div>`}}
+  const m=on(T),w=F.row(m),b=F.best(m),o=F.seats(T,1,2).filter(s=>s!==T.me&&F.row(on(T,s)).length)
+  return {key:'spot'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+hd+`<div class="pg"><h1 data-head tabindex="-1">Spot it, cross it off</h1><p class="sub" role="status">${w.length?'Three in a row. Somebody owes you a refill.':b===2?'One more for a refill.':'Three in a row wins a refill.'}${o.length&&T.mode==='many'?' '+F.does(T,o,'have','has')+' one already.':''}</p><div class="g9" role="group" aria-label="Nine things to spot">${N.map((t,i)=>`<button type="button" data-do="tap:${i}" aria-pressed="${m.includes(i)}" class="${w.some(l=>l.includes(i))?'w':''}"><span>${t}</span></button>`).join('')}</div><div class="fill"></div>${F.credits(T,'Show the real order and add up the checks?')}</div>`}
+ },
+ on:{...F.on,lock(T){T.play([[1,{o:T.loc.o}]],F.me(T))},tap(T,i){i=+i;const m=on(T);T.play([[2,{on:m.includes(i)?m.filter(x=>x!==i):[...m,i]}]],F.me(T))}}})
+function end(T){
+ const a=F.seats(T,1,2),p={};for(const s of a)p[s]=right(T,s)*2+on(T,s).length;a.sort((x,y)=>p[y]-p[x]);const w=F.top(a,s=>p[s]),me=(T.got(1,F.me(T))||{o:[]}).o
+ return {key:'end'+T.st.g,html:T.bar('The check')+hd+`<div class="pg"><h1 data-head tabindex="-1">${a.length<2?right(T,a[0])+' of 6 in the right spot':F.does(T,w,'pick','picks')+' the next film'}</h1><p class="sub">Two points for every scene in its right place, one for everything spotted.</p><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${right(T,s)} in order, ${on(T,s).length} spotted${F.row(on(T,s)).length?', owed a refill':''}</span></li>`).join('')}</ul><h2>How it really went</h2><ol class="ans">${REAL.map((x,i)=>`<li><b>${i+1}</b>${S[x]}<em>${me.length?me[i]===x?'Got it':'You said '+(me.indexOf(x)+1):''}</em></li>`).join('')}</ol><p class="sum">So the film ends about two thirds of the way through.</p>${F.foot(T,'Start again')}</div>`}
+}
+</script></body></html>

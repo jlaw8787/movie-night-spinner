@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Twelve Word Review • Reel Dinner</title><meta name="theme-color" content="#fbf6ec">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#fbf6ec;--ink:#222;--body:'Barlow Condensed',sans-serif;--ring:#c8471f;--grain:.06;--exitR:3px;--line:#cdbfa6;--headFont:400 36px/1.05 'DM Serif Display',serif;--ac:#c8471f;--mainR:3px;--mainFont:700 20px/1.1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'DM Serif Display',serif}
+h1{font:400 clamp(30px,9.4vw,38px)/1.05 'DM Serif Display',serif;color:#222}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#c8471f;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.dish{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dish button{min-height:52px;border:2px solid #222;background:#fff;border-radius:3px;font:700 18px/1.1 'Barlow Condensed',sans-serif;padding:4px 8px}
+.dish button[aria-pressed=true]{background:#222;color:#fff}.dish button:disabled{opacity:.3;text-decoration:line-through}
+.wb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.wb input{min-width:0;height:46px;border:0;border-bottom:2px solid #222;background:#fff;font:400 19px 'DM Serif Display',serif;padding:0 6px;text-align:center}
+.rev{background:#fff;border:1px solid #cdbfa6;padding:16px;font:400 clamp(22px,6.8vw,28px)/1.3 'DM Serif Display',serif;margin:6px 0 12px;box-shadow:0 2px 0 #cdbfa6}
+.rev small{display:block;font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:2px;color:#c8471f;padding-bottom:6px}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.wait{font-size:18px;padding-top:8px}.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:400 clamp(30px,9vw,40px)/1.1 'DM Serif Display',serif;color:#c8471f;padding:6px 0}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const BOARD=['Cubano','Medianoche','Yuca fries','Arroz con pollo','Grilled cheese','Aglio e olio','Beignets',"Po' boy",'Smoked brisket','Chocolate lava cake','Kettle corn']
+const ppl=T=>T.seats.map(x=>x.s),n=T=>ppl(T).length,R=T=>n(T)*2,critic=(T,r)=>ppl(T)[Math.floor((r-1)/2)%n(T)],guesser=(T,r)=>ppl(T)[(Math.floor((r-1)/2)+1)%n(T)]
+/* odd rounds the critic writes, even rounds the guesser guesses. A guess move is how many tries it took, 0 for none */
+function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r+=2){const v=T.got(r,guesser(T,r));if(v)p[guesser(T,r)]+=4-v}return p}
+const T=RDTable({id:'twelve-words',film:'Chef',title:'Twelve Word Review',min:2,oneMin:2,rounds:16,
+ needs:(T,r)=>r>R(T)?[]:[r%2?critic(T,r):guesser(T,r)],over:T=>T.at>R(T),
+ how:'Secretly pick a dish off the board and review it in twelve words or fewer, without naming it. Your partner gets three guesses: right first time is 3 points, then 2, then 1. Then swap. Be harsh, be kind, but be a critic.',
+ eg:["You pick beignets and write: powdered snow avalanche, river breeze, fried pillow, jazz plays, napkin required.", "Dan guesses beignets first go. Three points to Dan."],
+ invite:'I am reviewing dinner. Guess what I am writing about.',
+ draw(T){
+  const r=T.at;if(r>R(T))return end(T)
+  const c=critic(T,r),g=guesser(T,r),nm=s=>T.esc(T.name(s)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Review '+Math.ceil(r/2)+' of '+n(T)
+  if(r%2){if(T.open>=r)return T.next(),this.draw(T)
+   const a=T.actor(r);if(!a||T.mode==='many'&&c!==T.me)return {key:'w'+r,html:T.bar(who)+`<div class="pg"><p class="tag">The critic is writing</p><h1 data-head tabindex="-1">${nm(c)} is reviewing a dish</h1><p class="sub">Twelve words. No names. Pure poison or pure love.</p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{d:T.gone(r)}}
+   const cv=T.cover(c,'Pick a dish and write the review. Nobody else looks.');if(cv)return cv
+   const d=T.loc.d,w=T.loc.w||(T.loc.w=Array(12).fill(''))
+   return {key:'write'+r+'-'+(d==null?'x':d),html:T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(c)+', you are the critic':'You are the critic'}</p><h1 data-head tabindex="-1">${d==null?'Pick a dish':'Twelve words, no more'}</h1>${d==null?`<div class="dish">${BOARD.map((x,i)=>`<button type="button" data-do="d:${i}">${T.esc(x)}</button>`).join('')}</div>`:`<p class="sub">Reviewing: <b>${T.esc(BOARD[d])}</b>. One word a box. No naming it, or its city.</p><div class="wb">${w.map((x,i)=>`<input id="w${i}" maxlength="18" autocomplete="off" autocapitalize="off" aria-label="Word ${i+1}" value="${T.esc(x)}">`).join('')}</div><div class="fill"></div><button type="button" class="main" data-do="file" data-l="go" ${w.some(x=>x.trim())?'':'disabled'}>Send it to ${nm(g)}</button><button type="button" class="u" data-do="nod">Pick another dish</button>`}<div class="fill"></div>${sc}</div>`}}
+  if(T.open>=r)return shown(T,r)
+  const m=T.got(r-1,c),tried=T.loc.t||[]
+  if(T.mode==='many'&&g!==T.me)return {key:'gw'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(g)} is guessing</p><div class="rev"><small>THE REVIEW, BY ${nm(c).toUpperCase()}</small>${T.esc(m.w.join(' '))}</div><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{d:T.gone(r)}}
+  return {key:'g'+r+'-'+tried.length,html:T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(g)+' guesses':'Your guess'}, ${3-tried.length} left</p><div class="rev"><small>THE REVIEW, BY ${nm(c).toUpperCase()}</small>${T.esc(m.w.join(' '))}</div><h1 data-head tabindex="-1">Which dish?</h1><div class="dish">${BOARD.map((x,i)=>`<button type="button" data-do="g:${i}" ${tried.includes(i)?'disabled':''}>${T.esc(x)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ input(T,el){const k=/^w(\d+)$/.exec(el.id);if(!k||!T.loc.w)return;T.loc.w[+k[1]]=el.value.trim().split(/\s+/)[0]||'';if(/\s/.test(el.value.trim()))el.value=T.loc.w[+k[1]];const b=document.querySelector('[data-l=go]');if(b)b.disabled=!T.loc.w.some(x=>x)},
+ on:{d(T,i){T.loc.d=+i;T.paint()},nod(T){T.loc.d=null;T.paint()},
+  file(T){const w=T.loc.w.filter(x=>x).slice(0,12);if(!w.length)return;const r=T.at,d=T.loc.d;T.loc={};T.play([[r,{d,w}]],critic(T,r))},
+  g(T,i){i=+i;const r=T.at,m=T.got(r-1,critic(T,r)),t=T.loc.t=(T.loc.t||[]).concat(i);if(i===m.d){T.loc={};return T.play([[r,t.length]],guesser(T,r))}if(t.length>=3){T.loc={};return T.play([[r,0]],guesser(T,r))}T.tell('Not that one.');T.paint()},
+  again(T){T.loc={};T.again()}}})
+function shown(T,r){const c=critic(T,r),g=guesser(T,r),m=T.got(r-1,c),v=T.got(r,g),nm=s=>T.esc(T.name(s)),p=pts(T,r)
+ return {key:'s'+r,html:T.bar('Review '+r/2+' of '+n(T))+`<div class="pg"><p class="tag">It was</p><p class="big">${T.esc(BOARD[m.d])}</p><h1 data-head tabindex="-1">${v?nm(g)+' got it, '+(4-v)+(4-v>1?' points':' point'):'Three wrong guesses'}</h1><div class="rev"><small>THE REVIEW</small>${T.esc(m.w.join(' '))}</div><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r>=R(T)?'Add it up':'Next critic'}</button></div>`}}
+function end(T){const p=pts(T,R(T)),o=ppl(T).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Last orders')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">${w.length===o.length?'All square. Everybody cleans the flat top.':L(lo)+(pl(lo)?' clean':' cleans')+' the flat top.'} Now review dinner. Twelve words.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The kitchen is open again. Get in':'Review again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Guess the Year • Reel Dinner</title><meta name="theme-color" content="#101a2b">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Monoton';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/monoton-d340e6ae02.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/share-tech-mono-ea30f8dd25.woff2) format('woff2')}
+:root{--bg:#101a2b;--ink:#eef3fb;--body:'Barlow Condensed',sans-serif;--ring:#ff4f9a;--grain:.05;--exitR:6px;--line:#26385a;--headFont:700 30px/1.05 'Barlow Condensed',sans-serif;--ac:#ff4f9a;--acInk:#24071a;--mainR:6px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 34px/1 'Share Tech Mono',monospace}
+.mast{font:400 clamp(26px,9vw,36px)/1 'Monoton',cursive;color:#ff4f9a;text-align:center;padding:8px 0 0;letter-spacing:2px}
+h1{font:700 clamp(24px,7.6vw,30px)/1.1 'Barlow Condensed',sans-serif;color:#eef3fb}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#53d6ff}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px}
+.dial{display:grid;grid-template-columns:repeat(2,52px) 1fr repeat(2,52px);gap:6px;align-items:center;margin:14px 0}
+.dial button{height:56px;border:2px solid #53d6ff;border-radius:6px;background:transparent;color:#53d6ff;font:700 18px 'Barlow Condensed',sans-serif}
+.dial output{font:400 56px/1 'Share Tech Mono',monospace;text-align:center;color:#ffd84f;text-shadow:0 0 10px #ffd84f88;background:#070d18;border-radius:6px;padding:10px 0}
+.yr{font:400 70px/1 'Share Tech Mono',monospace;text-align:center;color:#ffd84f;text-shadow:0 0 12px #ffd84f88;padding:10px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const QA=[[['Lethal Weapon opens in cinemas',1987],['The Sydney Harbour Bridge opens',1932],['Mad Max opens in cinemas',1979],["Australia II wins the America's Cup",1983],['Neighbours goes to air for the first time',1985],['The $1 coin replaces the $1 note',1984],['Expo 88 opens in Brisbane',1988],['The first call on a handheld mobile phone',1973],['The Apple Macintosh goes on sale',1984],['Die Hard opens in cinemas',1988],['The Berlin Wall comes down',1989],["Halley's Comet comes past",1986]],
+ [['The Sydney Opera House opens',1973],['Crocodile Dundee opens in Australia',1986],['The first Sony Walkman goes on sale',1979],['The first CDs go on sale, in Japan',1982],['Back to the Future opens in cinemas',1985],['The $2 coin arrives',1988],['Medicare starts',1984],["The Rubik's Cube is invented",1974],["The first McDonald's in Australia opens",1971],['Top Gun opens in cinemas',1986],['Lethal Weapon 2 opens in cinemas',1989],['Mel Gibson is born',1956]]]
+const R=12,ppl=T=>T.seats.map(x=>x.s),q=(T,r)=>QA[((T.st.g||1)+1)%2][r-1],gain=(g,y)=>g===y?3:Math.abs(g-y)<=2?1:0
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;for(const s of ppl(T)){const g=T.got(r,s);if(g!=null)p[s]+=gain(g,q(T,r)[1])}}return p}
+const mast='<p class="mast" aria-hidden="true">1987</p>'
+const T=RDTable({id:'guess-the-year',film:'Lethal Weapon',title:'Guess the Year',min:1,oneMin:2,rounds:R,
+ how:'Twelve things from the 70s and 80s, and one from long before. Dial in the year you think it happened. Spot on scores three. Within two years scores one. Everyone locks in, then the real year drops. Highest score picks the film.',
+ eg:["Expo 88 opens in Brisbane. You dial 1988. Spot on, three points.", "Medicare starts. You dial 1982. Two years out, one point."],
+ invite:'twelve years to guess. Spot on scores three.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const x=q(T,r),p=pts(T,r-1),nm=s=>T.esc(T.name(s,false)),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who=r+' of '+R
+  if(T.open>=r){const pp=pts(T,r)
+   return {key:'s'+r,html:mast+T.bar(who)+`<div class="pg"><p class="tag">${x[0]}</p><p class="yr">${x[1]}</p><ul class="res">${ppl(T).filter(s=>T.got(r,s)!=null).map(s=>`<li>${T.esc(T.name(s))}<b>${T.got(r,s)}</b><span>${['no points','one point','','three points'][gain(T.got(r,s),x[1])]}</span></li>`).join('')}</ul><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${pp[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'The final tally':'Next year'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:mast+T.bar(who)+`<div class="pg"><p class="tag">You dialled ${T.got(r,T.me)}</p><h1 data-head tabindex="-1">${x[0]}</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,'Dial in your year. Nobody else looks.');if(cv)return cv
+  if(T.loc.k!==r+'-'+a)T.loc={k:r+'-'+a,y:T.loc.y||1980}
+  return {key:'d'+r+'-'+a,html:mast+T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' dials':'What year?'}</p><h1 data-head tabindex="-1">${x[0]}</h1><div class="dial"><button type="button" data-do="y:-10" aria-label="Back ten years">-10</button><button type="button" data-do="y:-1" aria-label="Back one year">-1</button><output data-y aria-live="polite">${T.loc.y}</output><button type="button" data-do="y:1" aria-label="On one year">+1</button><button type="button" data-do="y:10" aria-label="On ten years">+10</button></div><p class="sub">Spot on scores three. Within two years scores one.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="lock">Lock in the year</button></div>`}
+ },
+ on:{y(T,d){T.loc.y=Math.max(1900,Math.min(2026,T.loc.y+ +d));const el=document.querySelector('[data-y]');if(el)el.textContent=T.loc.y;else T.paint()},
+  lock(T){const r=T.at;T.play([[r,T.loc.y]],T.actor(r))},again(T){T.loc={};T.again()}}})
+function end(T){const p=pts(T,R),o=ppl(T).filter(s=>T.got(1,s)!=null).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:mast+T.bar('The final tally')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?(o.length?p[o[0]]:0)+' points':L(w)+' pick'+(pl(w)?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' blow':' blows')+' out the candles and '+(pl(lo)?'cut':'cuts')+' the cake.':''} Now give dinner its badges, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another twelve years. Get in':'Play the other twelve'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

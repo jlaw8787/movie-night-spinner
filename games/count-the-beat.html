@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Count the Beat • Reel Dinner</title><meta name="theme-color" content="#f7d9c4">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Yellowtail';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/yellowtail-9f39f63af4.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+:root{--bg:#f7d9c4;--ink:#2b1a24;--body:'Josefin Sans',sans-serif;--ring:#c2185b;--grain:.07;--exitR:24px;--line:#c99a86;--headFont:400 48px/1 Yellowtail,cursive;--ac:#c2185b;--mainR:30px;--mainFont:700 21px/1.1 'Josefin Sans',sans-serif;--numFont:700 32px/1 'Josefin Sans',sans-serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(70% 45% at 50% 100%,#f39ab4aa,transparent 70%)}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(44px,14vw,58px)/1 Yellowtail,cursive;color:#c2185b}
+.sub{font-size:19px;line-height:1.35;padding:6px 0 12px;font-weight:600}
+.lab{font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#8a4b5c}
+.floor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;min-height:300px}
+.ring{width:min(68vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#fff6ef 0 55%,#f3b7a0 56% 58%,transparent 59%);position:relative}
+.ring:before{content:'';position:absolute;inset:0;border-radius:50%;border:6px solid #c2185b;transform:scale(.86);opacity:0}
+.ring.p:before{animation:pulse .5s ease-out}
+@keyframes pulse{from{transform:scale(.86);opacity:1}to{transform:scale(1.08);opacity:0}}
+.ring b{font:700 clamp(28px,9vw,38px)/1.1 'Josefin Sans',sans-serif;max-width:80%;overflow-wrap:anywhere}
+.ring small{display:block;font-size:15px;font-weight:600;color:#8a4b5c;padding-top:6px;letter-spacing:2px}
+.prev{min-height:76px;font-size:19px;font-weight:600}
+.prev em{display:block;font:400 40px/1.1 Yellowtail,cursive;color:#c2185b;font-style:normal}
+.miss{min-height:64px;width:100%;border:3px solid #2b1a24;border-radius:32px;background:#fff6ef;font:700 21px 'Josefin Sans',sans-serif}
+.miss:disabled{opacity:.35}
+.line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;padding:4px 0}
+.line span{padding:6px 12px;border-radius:18px;background:#fff6ef;font-weight:700;font-size:16px}
+.line span.x{background:transparent;text-decoration:line-through;color:#8a4b5c}
+.line span.on{background:#2b1a24;color:#fff6ef}
+.tg{display:flex;align-items:center;gap:12px;min-height:52px;font-size:18px;font-weight:600;border-top:1px solid #c99a86;margin-top:8px}
+.tg button{margin-left:auto;min-width:76px;min-height:42px;border:2px solid #2b1a24;border-radius:21px;background:transparent;font:700 16px 'Josefin Sans',sans-serif}
+.tg button[aria-pressed=true]{background:#2b1a24;color:#fff6ef}
+.tally{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:17px;font-weight:700;padding-top:10px;justify-content:center}
+.ex{background:#fff6ef;border-radius:14px;padding:12px 14px;font-size:17px;line-height:1.4;margin:6px 0}
+.ex b{color:#c2185b}
+.mel{display:flex;gap:4px;justify-content:center;padding-top:8px}.mel svg{width:40px;height:28px}
+.sum{font-size:18px;font-weight:600;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+/* one count, kept by the shared clock, so every phone at the table is on the same beat */
+const gap=i=>Math.max(700,1500-i*22),WIN=3
+const call=(n,hard)=>{const s=String(n),m=n%3===0||s.includes('3'),g=hard&&s.includes('7');return m&&g?'Mambo merengue':m?'Mambo':g?'Merengue':String(n)}
+const players=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)).filter(s=>T.seat(s)&&!T.seat(s).x||T.mode==='one')
+/* walk the beats so far: whose go each one was, who is out, who is left */
+function walk(T,now){const st=T.st,P=players(T),outs=st.o||[];if(!st.t0)return null
+ let t=st.t0,i=0;const act=P.slice();let pos=0;const who=[]
+ const stop=act.length<=1
+ while(true){if(act.length<=1)break;const d=gap(i);if(now<t+d||i>2000)break;who[i]=act[pos];if(outs.includes(i)){act.splice(pos,1);if(pos>=act.length)pos=0}else pos=(pos+1)%act.length;t+=d;i++}
+ const live=act.length>1&&now>=st.t0
+ return {i,act,who,cur:live?act[pos]:0,prev:i>0?{n:i,s:who[i-1],out:outs.includes(i-1)}:null,start:now<st.t0,left:Math.ceil((st.t0-now)/1000),done:act.length<=1,next:t}}
+const wins=T=>{const w={};for(const s of players(T))w[s]=0;for(const s of T.st.w||[])if(w[s]!=null)w[s]++;return w}
+const over=T=>Object.values(wins(T)).some(v=>v>=WIN)
+let lastBeat=-1,ctx=null,mute=false
+function tick(hi){if(mute)return;try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hi?1320:880;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.08);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.09)}catch(e){}}
+const MEL='<svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 4h36A18 18 0 0 1 2 4z" fill="#3c8a3a"/><path d="M5 4h30A15 15 0 0 1 5 4z" fill="#f05a6e"/><g fill="#2b1a24"><circle cx="14" cy="10" r="1.3"/><circle cx="20" cy="14" r="1.3"/><circle cx="26" cy="10" r="1.3"/></g></svg>'
+const T=RDTable({id:'count-the-beat',film:'Dirty Dancing',title:'Count the Beat',min:2,oneMin:2,pace:T=>T.st.t0?1000:2000,
+ how:'Go round the table counting up from one, a number each, on the beat. Any number with a 3 in it, or that three goes into, you say mambo instead. Miss it, or say mambo when you should not, and you sit out the round. Last one counting wins it.',
+ eg:["One, two, mambo, four, five, mambo, seven, eight, mambo, ten.", "Bex says thirteen. The phone shows the right call was mambo. Tap Bex missed it and she sits down."],
+ invite:'counting, but on the beat. Bring your feet.',over,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.w=[];st.o=[];st.t0=0;st.h=0},
+ draw(T){
+  if(over(T))return end(T)
+  const st=T.st,nm=s=>T.esc(T.name(s,false)),P=players(T),w=wins(T)
+  const tally=`<div class="tally">${P.map(s=>`<span>${nm(s)} ${'&#9679;'.repeat(w[s])||'0'}</span>`).join('')}</div>`
+  const W=walk(T,T.now())
+  if(!W||W.done&&!W.start){const champ=W&&W.done?W.act[0]:0
+   return {key:'ready'+(st.w||[]).length+'-'+(st.t0||0),html:T.bar('Kellerman\'s')+`<div class="pg"><p class="lab">The dance studio</p><h1 data-head tabindex="-1">${champ?nm(champ)+' wins the round':'Count the beat'}</h1>${champ?`<p class="sub">Still counting when everybody else sat down. First to ${WIN} rounds picks the film.</p>`:`<p class="sub">The phone keeps the beat and says whose go it is. It shows the right call just after each beat, so the table can judge.</p><div class="ex">One, two, <b>mambo</b>, four, five, <b>mambo</b>, seven, eight, <b>mambo</b>, ten.</div>`}<div class="line">${P.map(s=>`<span>${nm(s)}</span>`).join('')}</div>${tally}<div class="fill"></div><div class="tg">Harder: merengue on any 7<button type="button" data-do="hard" aria-pressed="${!!st.h}">${st.h?'On':'Off'}</button></div><div class="tg">Beat sound<button type="button" data-do="snd" aria-pressed="${!mute}">${mute?'Off':'On'}</button></div><div style="height:12px"></div><button type="button" class="main" data-do="go">${champ?'Next round':'Start the count'}</button></div>`}}
+  return {key:'play'+st.t0,html:T.bar('Round '+((st.w||[]).length+1))+`<div class="pg"><div class="floor"><div class="ring" data-ring><div><b data-who>${W.start?'Ready':''}</b><small data-sm>${W.start?'starting in '+W.left:''}</small></div></div><div class="prev" role="status" data-prev></div><div class="line" data-line></div></div><button type="button" class="miss" data-do="miss" data-mb disabled>Somebody missed it</button>${tally}</div>`}
+ },
+ after(T,el){if(!el.querySelector('[data-ring]'))return;frame(T)},
+ on:{
+  go(T){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}lastBeat=-1;T.set(st=>{if(st.t0&&!walk(T,T.now()).done)return false;st.t0=Math.round(T.now()+3000);st.o=[]})},
+  hard(T){T.set(st=>{st.h=st.h?0:1})},snd(T){mute=!mute;T.paint()},
+  miss(T){const W=walk(T,T.now());if(!W||!W.prev||W.prev.out)return;const b=W.prev.n-1;T.tell(T.name(W.prev.s,false)+' sits down.');T.set(st=>{st.o=st.o||[];if(st.o.includes(b))return false;st.o.push(b)})}}})
+/* the beat moves between refreshes, so these few bits are drawn here and not in draw() */
+function frame(T){
+ const el=document.getElementById('g');if(!el.querySelector('[data-ring]'))return
+ const W=walk(T,T.now()),nm=s=>T.esc(T.name(s,false)),q=x=>el.querySelector('[data-'+x+']')
+ if(!W)return
+ if(W.done&&!W.start){if(T.st.wk!==T.st.t0){const champ=W.act[0];T.set(st=>{if(st.wk===st.t0)return false;st.wk=st.t0;st.w=(st.w||[]).concat(champ)})}else T.paint();return}
+ if(W.start){q('who').textContent='Ready';q('sm').textContent='starting in '+W.left}
+ else{if(W.i!==lastBeat){lastBeat=W.i;tick(W.i%4===0);const r=q('ring');r.classList.remove('p');void r.offsetWidth;r.classList.add('p')}
+  q('who').textContent=T.name(W.cur,false);q('sm').textContent='YOUR GO, BEAT '+(W.i+1)
+  const p=W.prev,mb=q('mb')
+  q('prev').innerHTML=p?`${nm(p.s)} had ${p.n}${p.out?', and sat down':''}<em>${call(p.n,T.st.h)}</em>`:''
+  if(mb){mb.disabled=!p||p.out;mb.textContent=p&&!p.out?T.name(p.s,false)+' missed it':'Somebody missed it'}
+  q('line').innerHTML=players(T).map(s=>`<span class="${!W.act.includes(s)?'x':s===W.cur?'on':''}">${nm(s)}</span>`).join('')}
+ clearTimeout(window.FR);window.FR=setTimeout(()=>frame(T),80)
+}
+function end(T){
+ const w=wins(T),P=players(T).sort((a,b)=>w[b]-w[a]),top=P[0],lo=P.filter(s=>w[s]===w[P[P.length-1]]),nm=s=>T.esc(T.name(s)),you=T.name(top)==='You'
+ return {key:'end'+T.st.g,html:T.bar('Last dance')+`<div class="pg"><h1 data-head tabindex="-1">${nm(top)} ${you?'pick':'picks'} the film</h1><ul class="res">${P.map(s=>`<li>${nm(s)}<b>${w[s]}</b><span>${w[s]===1?'round won':'rounds won'}</span></li>`).join('')}</ul><p class="sum">${T.esc(T.list(lo.map(s=>T.name(s))))} ${lo.length>1||T.name(lo[0])==='You'?'carry':'carries'} the watermelon. Now give dinner slices, out of five.</p><div class="mel">${MEL.repeat(5)}</div><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The band is back. Get in':'Dance again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

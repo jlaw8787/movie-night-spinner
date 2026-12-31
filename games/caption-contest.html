@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caption Contest • Reel Dinner</title><meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Abril Fatface';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/abril-fatface-ceed38b5f7.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-franklin-4ecfec3955.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-franklin-cfaf56855c.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/libre-franklin-cfaf56855c.woff2) format('woff2')}
+@font-face{font-family:'Libre Franklin';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/files/libre-franklin-cfaf56855c.woff2) format('woff2')}
+:root{--bg:#f4f1ea;--ink:#111;--body:'Libre Franklin',sans-serif;--ring:#c4161c;--grain:.06;--exitR:2px;--line:#d8d1c3;--headFont:400 32px/1.02 'Abril Fatface',serif;--ac:#c4161c;--mainR:2px;--mainFont:800 17px/1 'Libre Franklin',sans-serif;--numFont:400 28px/1 'Abril Fatface',serif}
+.mast{font:400 30px/1 'Abril Fatface',serif;text-align:center;border-bottom:3px double #111;padding:10px 0 6px;letter-spacing:1px}
+h1{font:400 clamp(26px,8.4vw,33px)/1.04 'Abril Fatface',serif}
+.tag{font:800 11px 'Libre Franklin',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c4161c}
+.sub{font-size:16px;line-height:1.45;padding:6px 0 10px}
+.ph{background:#222;color:#e9e4d8;padding:22px 16px;font:italic 400 18px/1.4 'Libre Franklin',sans-serif;margin:8px 0;border:6px solid #fff;box-shadow:0 2px 6px #0003}
+.ph b{display:block;font:800 11px 'Libre Franklin',sans-serif;letter-spacing:3px;color:#9a9486;font-style:normal;padding-bottom:6px}
+.in{width:100%;font:400 22px 'Abril Fatface',serif;padding:12px;border:0;border-bottom:3px solid #111;background:#fff;color:inherit;text-transform:uppercase}
+.hl{display:grid;gap:8px}.hl button{min-height:60px;border:1px solid #111;border-radius:2px;background:#fff;font:400 19px/1.15 'Abril Fatface',serif;color:inherit;padding:8px 12px;text-align:left;text-transform:uppercase}.hl button[disabled]{opacity:.35}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:600 16px 'Libre Franklin',sans-serif;padding-top:10px}
+.sum{font-size:17px;line-height:1.45;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const PH=['A man in a red and blue suit hangs upside down from a fire escape, eating a hot dog.','A photographer asleep at a desk, surrounded by unpaid bills and a very angry note.','A city bus stopped dead, with a web stretched across the front like a tennis net.','A masked figure on a rooftop at night, holding a cat that clearly did not want rescuing.','A newspaper editor shouting into two phones at once while the coffee boils over.','A crowd on a street looking up. Everyone is pointing in a different direction.']
+const N=4,R=N*2,ppl=T=>T.seats.map(x=>x.s),nn=v=>isNaN(+v)?v:+v,ph=(T,r)=>PH[(Math.ceil(r/2)-1+(T.st.g||1)*2)%PH.length]
+const order=(T,r)=>{const a=ppl(T).filter(s=>T.got(r-1,s));let x=(T.st.g||1)*97+r*13;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const votes=(T,r)=>{const v={};for(const s of ppl(T))v[s]=0;if(T.mode==='one'){const w=T.got(r,ppl(T)[0]);if(w!=null&&v[w]!=null)v[w]++}else for(const s of ppl(T)){const w=T.got(r,s);if(w!=null&&v[w]!=null)v[w]++}return v}
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r+=2){if(T.open<r)break;const v=votes(T,r);for(const s in v)p[s]+=v[s]}return p}
+const T=RDTable({id:'caption-contest',film:'Spider-Man',title:'Caption Contest',min:3,oneMin:3,rounds:R,
+ needs:(T,r)=>r%2||T.mode==='many'?ppl(T):[ppl(T)[0]],
+ how:'A photo lands on the editor\'s desk. Everyone writes the headline the paper would print over it, in capitals, in secret. Then the headlines come up with no names, and everyone votes for the front page. Not your own. Four photos. Most votes picks the film.',
+ eg:["The photo: a man in a suit hanging upside down, eating a hot dog. You write: MENACE HAS LUNCH ON THE CITY.", "Three votes. Front page. You score three."],
+ invite:'write the headline. The table picks the front page.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const nm=s=>T.esc(T.name(s,false)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Photo '+Math.ceil(r/2)+' of '+N,ms='<p class="mast" aria-hidden="true">THE DAILY DINNER</p>',pic=`<div class="ph"><b>PHOTO, NO CAPTION</b>${ph(T,r)}</div>`
+  if(r%2&&T.open>=r)return {key:'g'+r,html:ms+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Copy is in</h1>${pic}<div class="fill"></div><button type="button" class="main" data-do="next">Vote for the front page</button></div>`}
+  if(r%2){const a=T.actor(r)
+   if(!a)return {key:'w'+r,html:ms+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Filed</h1>${pic}<p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+   const cv=T.cover(a,'Write your headline. Nobody else looks.');if(cv)return cv
+   return {key:'h'+r+'-'+a,html:ms+T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' writes':'Your headline'}</p>${pic}<input class="in" data-h type="text" maxlength="60" autocomplete="off" placeholder="HEADLINE"><div style="height:12px"></div><button type="button" class="main" data-do="file">File it</button><div class="fill"></div>${sc}</div>`}}
+  const o=order(T,r)
+  if(T.open>=r){const v=votes(T,r),top=o.filter(s=>v[s]&&v[s]===Math.max(...o.map(x=>v[x])))
+   return {key:'s'+r,html:ms+T.bar(who)+`<div class="pg"><p class="tag">Front page</p><h1 data-head tabindex="-1">${top.length?T.esc(T.got(r-1,top[0])).toUpperCase():'No front page'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.got(r-1,s))}<b>${v[s]}</b><span>${T.esc(T.name(s))}</span></li>`).join('')}</ul><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${pts(T,r)[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r>=R?'Final edition':'Next photo'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'vw'+r,html:ms+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Vote in</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  return {key:'v'+r+'-'+a,html:ms+T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?'On three, point. Tap the winner':'Pick the front page'}</p>${pic}<div class="hl">${o.map(s=>`<button type="button" data-do="v:${s}" ${T.mode==='many'&&s===T.me?'disabled':''}>${T.esc(T.got(r-1,s))}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{file(T){const e=document.querySelector('[data-h]'),r=T.at,v=e?e.value.trim().slice(0,60):'';if(e&&!v){T.tell('Write a headline first');e.focus();return}T.play([[r,v||'NO COMMENT']],T.actor(r))},v(T,s){const r=T.at;T.play([[r,nn(s)]],T.actor(r))},again(T){T.again()}}})
+function end(T){const p=pts(T,R),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<p class="mast" aria-hidden="true">THE DAILY DINNER</p>'+T.bar('Final edition')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>votes</span></li>`).join('')}</ul><p class="sum">The rest are back on photo duty. Now give dinner its webs, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New photos on the desk. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

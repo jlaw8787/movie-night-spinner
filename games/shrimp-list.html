@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Shrimp List • Reel Dinner</title><meta name="theme-color" content="#e9f1f5">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Patua One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/patua-one-f6ab3eff1f.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#e9f1f5;--ink:#15283a;--body:'Barlow Condensed',sans-serif;--ring:#d4462e;--grain:.07;--exitR:20px;--line:#9fb4c4;--headFont:400 38px/1.05 'Patua One',serif;--ac:#d4462e;--mainR:26px;--mainFont:400 21px/1.1 'Patua One',serif;--numFont:400 32px/1 'Patua One',serif}
+body:after{content:'';position:fixed;left:0;right:0;bottom:0;height:24vh;pointer-events:none;z-index:0;background:radial-gradient(120% 40px at 50% 0,transparent 60%,#bcd6e480 61%) 0 0/120px 40px repeat-x,linear-gradient(#bcd6e480,#9cc2d6aa)}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(32px,10vw,42px)/1.04 'Patua One',serif;color:#15283a}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#d4462e;text-transform:uppercase}
+.sub{font-size:19px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.turn{text-align:center;padding:8px 0}
+.turn b{display:block;font:400 clamp(38px,12vw,52px)/1 'Patua One',serif;color:#d4462e;overflow-wrap:anywhere}
+.clock{height:16px;border-radius:8px;background:#c9dbe5;overflow:hidden;margin:10px 0}
+.clock i{display:block;height:100%;background:linear-gradient(90deg,#d4462e,#f08a5d);border-radius:8px;transform-origin:left}
+.secs{font:400 46px/1 'Patua One',serif;text-align:center;color:#15283a}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin:10px 0}
+.two button{min-height:70px;border:3px solid #15283a;border-radius:35px;font:400 20px/1.1 'Patua One',serif;background:#fff}
+.two .ok{background:#15283a;color:#fff}
+.seats2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.seats2 span{padding:6px 12px;border-radius:16px;background:#fff;font-size:17px;font-weight:700}
+.seats2 .x{text-decoration:line-through;background:transparent;color:#7a8c9b}.seats2 .on{background:#d4462e;color:#fff}
+.jot{display:flex;gap:8px;margin-top:10px}.jot input{flex:1;min-width:0;height:50px;border:2px solid #15283a;border-radius:25px;padding:0 16px;font:500 19px 'Barlow Condensed',sans-serif;background:#fff}
+.jot button{border:0;border-radius:25px;background:#15283a;color:#fff;font:400 16px 'Patua One',serif;padding:0 16px}
+.said{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0 0;font-size:16px;font-weight:700}.said span{background:#fff;border-radius:12px;padding:4px 10px}
+.said span.dup{background:#d4462e;color:#fff}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:12px;justify-content:center}
+.sum{font-size:18px;line-height:1.35;padding-top:12px;font-weight:500}
+.ex{background:#fff;border-radius:14px;padding:12px 14px;font-size:18px;line-height:1.35;margin:6px 0}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+/* rounds take turns between the two lists on the kit card */
+const TOP=['Ways to cook shrimp','Things you can buy for a dollar'],EX=['Barbecued, boiled, in a gumbo, on a skewer.','A pack of gum, a postcard, a lemon, a pencil.']
+const SEC=5000,GOAL=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s))
+const wins=T=>{const w={};for(const s of ppl(T))w[s]=0;for(const s of T.st.w||[])if(w[s]!=null)w[s]++;return w}
+const won=T=>ppl(T).find(s=>wins(T)[s]>=GOAL)
+const nextOf=(st,s)=>{const p=st.p,a=p.filter(x=>!st.o.includes(x));if(!a.length)return 0;let i=p.indexOf(s);for(let k=1;k<=p.length;k++){const c=p[(i+k)%p.length];if(!st.o.includes(c))return c}return a[0]}
+function out(st,s){st.o.push(s);const left=st.p.filter(x=>!st.o.includes(x));if(left.length<=1){st.on=0;st.w=(st.w||[]).concat(left[0]||s);st.last=left[0]||s}else{st.c=nextOf(st,s);st.dl=st.now+SEC}}
+const T=RDTable({id:'shrimp-list',film:'Forrest Gump',title:'The Shrimp List',min:2,oneMin:2,pace:T=>T.st.on?1000:2000,over:T=>!!won(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.w=[];st.on=0;st.r=0},
+ how:'Go round the table. Each person names a way to cook shrimp, anything real. No repeats. The phone gives everyone five seconds and keeps the list. Stall or repeat and you are out of the round. Last one talking wins it. Next round, things you can buy for a dollar.',
+ eg:["Ann says barbecued, Bob says shrimp kebab, Cat stalls. Cat is out.", "Bob repeats barbecued. The list shows it, so Bob is out too. Ann wins the round."],
+ invite:'name every way to cook shrimp. Bet you run out before me.',
+ draw(T){
+  if(won(T))return end(T)
+  const st=T.st,nm=s=>T.esc(T.name(s,false)),w=wins(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${w[s]}</span>`).join('')}<span>first to ${GOAL}</span></div>`,top=TOP[(st.r||0)%2]
+  if(!st.on)return {key:'rest'+(st.r||0)+'-'+(st.w||[]).length,html:T.bar('The boat')+`<div class="pg"><p class="tag">Round ${(st.r||0)+1}</p><h1 data-head tabindex="-1">${st.last?nm(st.last)+' wins that one':top}</h1>${st.last?`<p class="sub">Next up: ${top.toLowerCase()}.</p>`:`<p class="sub">Five seconds each, round the table. No repeats.</p>`}<div class="ex">${EX[(st.r||0)%2]}</div>${sc}<div class="fill"></div><button type="button" class="main" data-do="go">Start the round</button></div>`}
+  const said=st.s||[],low=said.map(x=>x.toLowerCase())
+  return {key:'on'+st.t0,html:T.bar(top)+`<div class="pg"><div class="turn"><p class="tag">${top}</p><b data-cur>${nm(st.c)}</b></div><div class="clock" aria-hidden="true"><i data-bar></i></div><p class="secs" data-secs aria-live="off">5</p><div class="two"><button type="button" class="ok" data-do="said">Said one</button><button type="button" data-do="out">Repeat or stall</button></div><div class="seats2">${ppl(T).map(s=>`<span class="${st.o.includes(s)?'x':s===st.c?'on':''}">${nm(s)}</span>`).join('')}</div><div class="jot"><label class="sr" for="jt">Jot it down</label><input id="jt" maxlength="30" autocomplete="off" placeholder="Jot it down (optional)"><button type="button" data-do="jot">Add</button></div><div class="said">${said.map((x,i)=>`<span class="${low.indexOf(x.toLowerCase())<i?'dup':''}">${T.esc(x)}</span>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ after(T,el){tick(T)},
+ on:{
+  go(T){const now=Math.round(T.now());T.set(st=>{if(st.on)return false;st.on=1;st.o=[];st.s=[];st.last=0;st.t0=now;st.c=st.p[(st.r||0)%st.p.length];st.dl=now+SEC+1500})},
+  said(T){const now=Math.round(T.now()),c=T.st.c;T.set(st=>{if(!st.on||st.c!==c)return false;st.c=nextOf(st,c);st.dl=now+SEC})},
+  out(T){const c=T.st.c;T.tell(T.name(c,false)+' is out');T.set(st=>{if(!st.on||st.c!==c)return false;st.now=Math.round(T.now());out(st,c);if(!st.on)st.r=(st.r||0)+1})},
+  jot(T){const i=document.getElementById('jt'),v=(i&&i.value||'').trim().slice(0,30);if(!v)return;i.value='';T.set(st=>{st.s=(st.s||[]).concat(v)})},
+  again(T){T.again(st=>{st.w=[];st.on=0;st.r=0;st.last=0;st.p=ppl(T)})}}})
+/* the clock runs between refreshes. Out of time and any phone at the table puts them out */
+function tick(T){const el=document.querySelector('[data-secs]');if(!el||!T.st.on)return;const left=T.st.dl-T.now()
+ el.textContent=Math.max(0,Math.ceil(left/1000));const b=document.querySelector('[data-bar]');if(b)b.style.transform='scaleX('+Math.max(0,Math.min(1,left/SEC))+')'
+ if(left<-400){const c=T.st.c,dl=T.st.dl;T.set(st=>{if(!st.on||st.c!==c||st.dl!==dl)return false;st.now=Math.round(T.now());out(st,c);if(!st.on)st.r=(st.r||0)+1});return}
+ clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),100)}
+function end(T){
+ const w=wins(T),P=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=P[0],you=T.name(top)==='You'
+ return {key:'end'+T.st.g,html:T.bar('Back on dry land')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.name(top))} ${you?'pick':'picks'} the film</h1><ul class="res">${P.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>${w[s]===1?'round won':'rounds won'}</span></li>`).join('')}</ul><p class="sum">That is a lot of shrimp. Now rate dinner in shrimp, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The boat is going out again. Get in':'Go again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

@@ -24,7 +24,8 @@
       <div class="gv-intro"><div class="gv-stripes" aria-hidden="true"></div><p>The video store inside the cinema. Walk the aisles, grab a tape, take the menu home.</p></div>`;
     shop.insertBefore(hero,shop.firstChild);
 
-    const front=$("svFront");if(front&&!front.querySelector(".gv-open")){front.classList.add("gv-neon");const t=doc.createElement("span");t.className="gv-open";t.setAttribute("aria-hidden","true");t.textContent="OPEN LATE";front.appendChild(t)}
+    /* the shopfront is at the foot of the shop now, so its sound button moves up to the logo */
+    const front=$("svFront"),mute=front&&front.querySelector(".quick-mute");if(mute)hero.appendChild(mute);if(front&&!front.querySelector(".gv-open")){front.classList.add("gv-neon");const t=doc.createElement("span");t.className="gv-open";t.setAttribute("aria-hidden","true");t.textContent="OPEN LATE";front.appendChild(t)}
 
     const deck=doc.createElement("div");deck.className="gv-walk";deck.id="gvWalk";
     deck.innerHTML=`<h3 class="gv-h">Walk the aisles</h3><p class="gv-sub">Swipe through the shop, tap an aisle to walk down it.</p><div class="gv-deck" id="gvDeck"></div>`;

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who Bears It • Reel Dinner</title><meta name="theme-color" content="#1c1a14">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Uncial Antiqua';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/uncial-antiqua-697347a149.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/eb-garamond-881f113650.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/eb-garamond-5f1a1f1750.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/eb-garamond-5f1a1f1750.woff2) format('woff2')}
+:root{--bg:#1c1a14;--ink:#efe5c8;--body:'EB Garamond',serif;--ring:#d9a92b;--grain:.08;--exitR:4px;--line:#3a3526;--headFont:400 28px/1.1 'Uncial Antiqua',cursive;--ac:#d9a92b;--acInk:#1c1406;--mainR:4px;--mainFont:600 18px/1 'EB Garamond',serif;--numFont:400 26px/1 'Uncial Antiqua',cursive}
+.band{height:16px;background:radial-gradient(ellipse at 50% 50%,transparent 5px,#d9a92b 6px 8px,transparent 9px) 0 0/40px 16px}
+h1{font:400 clamp(23px,7.4vw,29px)/1.12 'Uncial Antiqua',cursive;color:#d9a92b}
+.tag{font:600 13px 'EB Garamond',serif;letter-spacing:3px;text-transform:uppercase;color:#a89c7c}
+.sub{font-size:19px;line-height:1.35;padding:6px 0 10px}
+.role{border:1px solid #d9a92b;padding:18px 14px;text-align:center;margin:10px 0;background:#26231b}
+.role b{display:block;font:400 22px 'Uncial Antiqua',cursive;color:#d9a92b;padding-bottom:8px}.role p{font:italic 400 20px/1.35 'EB Garamond',serif}
+.flap{min-height:120px;width:100%;border:1px dashed #d9a92b;background:#26231b;color:#a89c7c;font:600 17px 'EB Garamond',serif;margin:10px 0}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:54px;border:1px solid #efe5c8;border-radius:4px;background:transparent;color:inherit;font:600 18px 'EB Garamond',serif}.vt button[aria-pressed=true]{background:#d9a92b;color:#1c1406;border-color:#d9a92b}
+.sum{font-size:19px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const TL=['Look over your shoulder at the door, for no reason.','Put your hand in your pocket whenever someone says ring.','Refuse to pass one thing, then pass it after a pause.','Go quiet whenever jewellery comes up.','Ask, very casually, if anyone has seen your pocket.','Offer to hold something for someone. Hold it too long.']
+const CO=['the starter','the main','pudding'],ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const bearer=T=>{let x=(T.st.g||1)*421+17;x=(x*9301+49297)%233280;return ppl(T)[Math.floor(x/233280*ppl(T).length)]}
+const tell=(T,c,s)=>TL[((T.st.g||1)+c*2+(s===bearer(T)?0:ppl(T).indexOf(s)+1))%TL.length]
+const acc=(T,c)=>((T.st.acc||{})[c]||{}),done=(T,c)=>ppl(T).every(s=>acc(T,c)[s]!=null||(T.seat(s)||{}).x)
+const pts=T=>{const b=bearer(T),p={};for(const s of ppl(T))p[s]=0;for(let c=0;c<3;c++)for(const s in acc(T,c))if(nn(s)!==b&&nn(acc(T,c)[s])===b)p[s]++;if(!Object.keys(acc(T,2)).some(s=>nn(s)!==b&&nn(acc(T,2)[s])===b))p[b]+=2;return p}
+const T=RDTable({id:'who-bears-it',film:'The Lord of the Rings: The Fellowship of the Ring',title:'Who Bears It',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.c||0)>=3,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.c=0;st.acc={}},
+ how:'The phones pick one guest in secret to bear the ring. The bearer gets a tell to do during each course. Everyone else gets a tell too, if they want to throw people off. At the end of each course, everyone names who they think has it, in secret. A point for every right guess. The bearer gets two if nobody has it right by pudding.',
+ eg:["You are the bearer. Your tell this course: go quiet whenever jewellery comes up.", "Dan keeps looking at the door. Dan is only doing a decoy tell. Probably."],
+ invite:'a ring is hidden at this table. Work out who bears it.',
+ draw(T){
+  const st=T.st,c=st.c||0;if(c>=3)return end(T)
+  const nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',b=bearer(T),bd='<div class="band" aria-hidden="true"></div>',a=acc(T,c)
+  const card=s=>`<div class="role"><b>${s===b?'You bear the ring':'You do not have it'}</b><p>${s===b?'Your tell for '+CO[c]+': ':'A decoy tell, if you like: '}${tell(T,c,s)}</p></div>`
+  if(one){const L=T.loc.c===c?T.loc:(T.loc={c,i:0,peek:0}),todo=ppl(T)
+   if(L.i<todo.length&&L.ph!=='acc'){const s=todo[L.i]
+    return {key:'pk'+c+'-'+L.i+'-'+L.peek,html:bd+T.bar('Before '+CO[c])+`<div class="pg"><p class="tag">Pass it round, screen down</p><h1 data-head tabindex="-1">${nm(s)}, your tell</h1>${L.peek?card(s)+'<button type="button" class="main" data-do="seen">Hide it and pass it on</button>':'<button type="button" class="flap" data-do="peek">Tap to read it. Nobody else looks</button>'}</div>`}}
+   if(L.ph!=='acc')return {key:'eat'+c,html:bd+T.bar(CO[c][0].toUpperCase()+CO[c].slice(1))+`<div class="pg"><h1 data-head tabindex="-1">Eat. Watch everyone</h1><p class="sub">Phone face down until ${CO[c]} is finished. Then everyone names a guest, in secret.</p><div class="fill"></div><button type="button" class="main" data-do="toacc">${CO[c][0].toUpperCase()+CO[c].slice(1)} is finished</button></div>`}
+   const s=ppl(T).find(x=>a[x]==null);if(T.held!==s)return {key:'ac'+c+'-'+s,html:bd+T.bar('Who has it?')+`<div class="pg"><h1 data-head tabindex="-1">Pass it to ${nm(s)}</h1><p class="sub">Name who you think bears the ring. Nobody else looks.</p><div class="fill"></div><button type="button" class="main" data-do="hold:${s}">I'm ${nm(s)}</button></div>`}
+   return {key:'av'+c+'-'+s,html:bd+T.bar('Who has it?')+`<div class="pg"><p class="tag">${nm(s)}, in secret</p><h1 data-head tabindex="-1">Who bears it?</h1><div class="vt">${ppl(T).filter(x=>x!==s).map(x=>`<button type="button" data-do="acc:${x}">${nm(x)}</button>`).join('')}</div></div>`}}
+  const me=T.me,mine=a[me]
+  return {key:'m'+c+'-'+(mine!=null)+'-'+(T.loc.pk===c)+'-'+Object.keys(a).length,html:bd+T.bar(CO[c][0].toUpperCase()+CO[c].slice(1))+`<div class="pg"><p class="tag">Course ${c+1} of 3</p><h1 data-head tabindex="-1">${mine!=null?'Named. Waiting on the table':'Keep your screen down'}</h1>${T.loc.pk===c?card(me)+'<button type="button" class="u" data-do="hide">Hide it</button>':'<button type="button" class="flap" data-do="pk">Tap to read your tell</button>'}${mine==null?`<p class="tag" style="padding-top:12px">When ${CO[c]} is finished, name who has it</p><div class="vt">${ppl(T).filter(x=>x!==me).map(x=>`<button type="button" data-do="acc:${x}">${nm(x)}</button>`).join('')}</div>`:`<p class="sub">${Object.keys(a).length} of ${ppl(T).length} have named someone.</p>`}</div>`}
+ },
+ on:{peek(T){T.loc.peek=1;T.paint()},seen(T){T.loc.i++;T.loc.peek=0;T.paint()},toacc(T){T.loc.ph='acc';T.paint()},pk(T){T.loc.pk=T.st.c||0;T.paint()},hide(T){T.loc.pk=-1;T.paint()},
+  acc(T,x){x=nn(x);const c=T.st.c||0,me=T.mode==='one'?T.held:T.me;T.held=0;T.set(s=>{if((s.c||0)!==c)return false;const A=s.acc=s.acc||{},m=A[c]=Object.assign({},A[c]||{});if(m[me]!=null)return false;m[me]=x;A[c]=m;if(done({...T,st:s},c))s.c=c+1})},
+  again(T){T.loc={};T.again(st=>{st.c=0;st.acc={};st.p=ppl(T)})}}})
+function end(T){const b=bearer(T),p=pts(T),o=ppl(T).slice().sort((x,y)=>p[y]-p[x]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="band" aria-hidden="true"></div>'+T.bar('The ring is revealed')+`<div class="pg"><p class="tag">The bearer was</p><h1 data-head tabindex="-1">${T.esc(T.name(b))}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${s===b?'the bearer':[0,1,2].map(c=>nn(acc(T,c)[s])===b?'yes':'no').join(', ')}</span></li>`).join('')}</ul><p class="sum">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film. The bearer now puts the ring on the table and walks away from it, if they can. Now give dinner its points out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new ring is hidden. Get in':'Hide it again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

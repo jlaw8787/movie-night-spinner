@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aztec Gold • Reel Dinner</title><meta name="theme-color" content="#0f1a1c">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Pirata One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/pirata-one-c374e15f38.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-a50b0f7926.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-967e40d3a7.woff2) format('woff2')}
+:root{--bg:#0f1a1c;--ink:#efe4c8;--body:'IM Fell English',serif;--ring:#e8b84a;--grain:.1;--exitR:2px;--line:#6f6a55;--headFont:400 46px/1.02 'Pirata One',serif;--ac:#d9a441;--acInk:#1a1206;--mainR:3px;--mainFont:400 28px/1 'Pirata One',serif;--numFont:400 38px/1 'Pirata One',serif}
+body:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(120% 70% at 50% 0,#1f3a3b 0,transparent 60%),radial-gradient(90% 50% at 50% 110%,#3a2a0f 0,transparent 70%)}
+h1{font:400 clamp(38px,12vw,50px)/1 'Pirata One',serif;color:#e8b84a;text-shadow:0 2px 0 #000}
+.sub{font-size:19px;line-height:1.32;padding:6px 0 12px;font-style:italic}
+.purse{display:flex;flex-wrap:wrap;gap:6px 14px;padding:4px 0 10px;border-bottom:1px solid #6f6a55;margin-bottom:12px}
+.purse div{display:flex;align-items:center;gap:6px;font-size:17px;overflow-wrap:anywhere}
+.cn{display:inline-block;width:var(--z,22px);height:var(--z,22px);border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff2b8 0,#e8b84a 30%,#a5701e 75%,#6e4612 100%);box-shadow:inset 0 0 0 2px #6e4612,inset 0 0 0 4px #e8b84a,inset 0 0 0 5px #8a5a18,0 2px 3px #0008;position:relative}
+.cn:after{content:'';position:absolute;inset:30%;border-radius:50%;border:2px dashed #6e461299}
+.cn.x{background:transparent;box-shadow:inset 0 0 0 2px #6f6a55}.cn.x:after{display:none}
+.fists{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;align-content:start}
+.fists button{min-height:118px;border:2px solid #6f6a55;background:#152325;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#efe4c8;font:400 30px/1 'Pirata One',serif}
+.fists button span{display:flex;gap:4px;min-height:34px;align-items:center}.fists button span:empty:before{content:'empty';font:italic 18px 'IM Fell English',serif;color:#a99f84}
+.fists button:active,.fists button:focus-visible{border-color:#e8b84a;background:#1f3235}
+.held{display:flex;justify-content:center;gap:10px;margin:22px 0}.held .cn{--z:64px}
+.held.none{font:italic 22px 'IM Fell English',serif;color:#a99f84;min-height:64px;align-items:center}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.pad button{min-height:66px;border:2px solid #e8b84a;background:transparent;border-radius:50%;aspect-ratio:1;color:#e8b84a;font:400 34px/1 'Pirata One',serif}
+.pad button:disabled{border-color:#3d4540;color:#4c554f;text-decoration:line-through}
+.pad button:not(:disabled):active{background:#e8b84a;color:#1a1206}
+.calls{list-style:none;margin:8px 0;padding:0}
+.calls li{display:flex;justify-content:space-between;align-items:center;min-height:46px;border-bottom:1px dashed #6f6a55;font-size:20px;overflow-wrap:anywhere;gap:10px}
+.calls li b{font:400 32px/1 'Pirata One',serif;color:#e8b84a}.calls li.me{color:#e8b84a}
+.calls li.no{color:#a99f84;font-style:italic}
+.open{list-style:none;margin:6px 0;padding:0}
+.open li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid #6f6a55;font-size:20px;overflow-wrap:anywhere}
+.open li span{display:flex;gap:4px;flex-wrap:wrap;grid-column:1/3;min-height:28px;align-items:center}
+.open li span .cn{animation:drop .5s cubic-bezier(.3,1.5,.6,1) both;animation-delay:calc(var(--i)*120ms + 200ms)}
+.open li span:empty:before{content:'Empty fist';font-style:italic;color:#a99f84;font-size:17px}
+.open li em{font-style:normal;color:#a99f84}.open li.win{color:#e8b84a}.open li.win em{color:#e8b84a}
+@keyframes drop{from{transform:translateY(-40px) scale(.4);opacity:0}}
+.tot{text-align:center;font:400 96px/1 'Pirata One',serif;color:#e8b84a;text-shadow:0 3px 0 #000;margin:4px 0 0}
+.tot small{display:block;font:italic 18px 'IM Fell English',serif;color:#efe4c8}
+.wait{font-size:19px;font-style:italic;padding-top:10px}
+.sum{font-size:19px;line-height:1.35;padding-top:12px;font-style:italic}
+.pg{position:relative;z-index:1}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const START=3,coin=n=>Array.from({length:n},(_,i)=>`<i class="cn" style="--i:${i}"></i>`).join('')
+/* hand h: everybody hides coins (the round's move), then everybody calls a total in turn (kept in the shared state, so the calls are seen) */
+const order=(T,h)=>{const a=T.seats.filter(x=>!x.x).map(x=>x.s),k=(h-1)%a.length;return a.slice(k).concat(a.slice(0,k))}
+const calls=(T,h)=>((T.st.c||{})[h]||[])
+const total=(T,h)=>T.seats.reduce((a,x)=>a+(T.got(h,x.s)||0),0)
+/* walk the hands that are finished: who won each one, and who has the gold */
+function walk(T,upto){const c={},log=[];let champ=0;for(const x of T.seats)c[x.s]=START
+ for(let h=1;h<=upto&&!champ;h++){if(T.open<h)break;const o=order(T,h),cs=calls(T,h);if(cs.length<o.length)break
+  const t=total(T,h),w=(cs.find(x=>x.n===t)||{}).s||0;log.push({h,t,w});if(w){if(c[w]===0)champ=w;else c[w]--}}
+ return {c,log,champ}}
+const purse=(T,c)=>`<div class="purse">${T.seats.filter(x=>!x.x).map(x=>`<div>${T.esc(T.name(x.s))} ${coin(c[x.s])}${Array.from({length:START-c[x.s]},()=>'<i class="cn x"></i>').join('')}</div>`).join('')}</div>`
+const T=RDTable({id:'aztec-gold',film:'Pirates of the Caribbean',title:'Aztec Gold',min:2,oneMin:2,rounds:99,
+ how:'Three coins each. Hide none, some or all of them in your fist. Then take turns calling how many coins are in all the fists together. No calling a number already called. Call it right and you play on with one coin fewer. Win a hand with an empty fist and the gold is yours.',
+ eg:["You hide 2, Bex hides 1. You call 3. Right on the gold, so you drop to two coins.", "Bex had already called 3? Then you cannot. Call 2 or 4 and hope."],
+ invite:'three coins each and a lot of lying. Parley at my table.',
+ over:T=>!!walk(T,T.at).champ,
+ draw(T){
+  const h=T.at,{c,champ}=walk(T,h-1);if(champ||h>99)return end(T)
+  const who='Hand '+h
+  if(T.open<h){
+   const a=T.actor(h)
+   if(!a)return {key:'hid'+h,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Fist closed</h1>${purse(T,c)}<div class="held${T.got(h,T.me)?'':' none'}">${T.got(h,T.me)?coin(T.got(h,T.me)):'An empty fist'}</div><p class="sub">Keep it shut. Keep your face shut too.</p><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(h),d:T.gone(h)}}
+   const cv=T.cover(a,'Hide your coins. Nobody else looks.');if(cv)return cv
+   return {key:'hide'+h+'-'+a,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?T.esc(T.name(a))+', hide your gold':'Hide your gold'}</h1>${purse(T,c)}<p class="sub">How many go in your fist? You have ${c[a]===1?'one coin':c[a]?['no','one','two','three'][c[a]]+' coins':'no coins left. Win this hand and the gold is yours'}.</p><div class="fists">${Array.from({length:c[a]+1},(_,n)=>`<button type="button" data-do="hide:${n}" aria-label="${n} in my fist"><span>${coin(n)}</span>${n}</button>`).join('')}</div></div>`}
+  }
+  const o=order(T,h),cs=calls(T,h),next=o.find(s=>!cs.some(x=>x.s===s)),max=Object.values(c).reduce((a,b)=>a+b,0)
+  if(next){
+   const mine=T.mode==='one'||next===T.me,list=`<ul class="calls">${o.map(s=>{const k=cs.find(x=>x.s===s);return `<li class="${s===T.me&&T.mode==='many'?'me':''}${k?'':' no'}">${T.esc(T.name(s))}<b>${k?k.n:s===next?'...':''}</b></li>`}).join('')}</ul>`
+   if(!mine)return {key:'calls'+h,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.name(next))} is calling</h1>${purse(T,c)}<p class="sub">Your fist: ${T.got(h,T.me)||'nothing'}. There are ${max} coins at the table, at most.</p>${list}<div class="fill"></div><div>${T.gone()}</div></div>`}
+   return {key:'call'+h+'-'+next+'-'+cs.length,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?T.esc(T.name(next))+', call it':'Call the total'}</h1>${purse(T,c)}<p class="sub">How many coins in all the fists together? ${T.mode==='many'?'Yours has '+(T.got(h,T.me)||'none')+'.':'Say it out loud as you tap it.'}</p>${list}<div class="pad" role="group" aria-label="Your call">${Array.from({length:max+1},(_,n)=>`<button type="button" data-do="call:${n}" ${cs.some(x=>x.n===n)?'disabled aria-label="'+n+', already called"':''}>${n}</button>`).join('')}</div></div>`}
+  }
+  return shown(T,h)
+ },
+ on:{hide(T,n){T.play([[T.at,+n]],T.actor(T.at))},
+  call(T,n){const h=T.at,o=order(T,h);n=+n
+   T.set(st=>{st.c=st.c||{};const cs=st.c[h]=st.c[h]||[];const nx=o.find(s=>!cs.some(x=>x.s===s));if(!nx||(T.mode==='many'&&nx!==T.me)||cs.some(x=>x.n===n))return false;cs.push({s:nx,n})})},
+  again(T){T.again(st=>{st.c={}})}}})
+function shown(T,h){
+ const t=total(T,h),cs=calls(T,h),w=(cs.find(x=>x.n===t)||{}).s,before=walk(T,h-1).c,{c,champ}=walk(T,h),nm=s=>T.esc(T.name(s)),you=w&&T.name(w)==='You'
+ const head=!w?'Nobody hit the gold':champ?nm(w)+(you?' keep':' keeps')+' the gold':nm(w)+(you?' are':' is')+' right on the gold'
+ return {key:'show'+h,html:T.bar('Hand '+h)+`<div class="pg"><h1 data-head tabindex="-1">${head}</h1><p class="tot" aria-label="${t} coins in total">${t}<small>coins in all the fists</small></p><ul class="open">${T.seats.filter(x=>T.got(h,x.s)!=null).map(x=>{const k=cs.find(y=>y.s===x.s);return `<li class="${x.s===w?'win':''}">${nm(x.s)}<em>called ${k?k.n:'nothing'}</em><span>${coin(T.got(h,x.s)||0)}</span></li>`}).join('')}</ul><p class="sum">${!w?'The gold stays cursed. Same purses, go again.':champ?'An empty fist and the right call. The curse is lifted and the film is theirs.':nm(w)+(you?' drop':' drops')+' to '+(c[w]===1?'one coin':c[w]?c[w]+' coins':'an empty fist')+'. '+(before[w]===1?'Win one more with nothing in hand and the gold is '+(you?'yours':'theirs')+'.':'')}</p><div class="fill"></div><button type="button" class="main" data-do="next">${champ?'Count the gold':'Next hand'}</button></div>`}
+}
+function end(T){
+ const {c,log,champ}=walk(T,T.at),nm=s=>T.esc(T.name(s)),you=T.name(champ)==='You',o=T.seats.map(x=>x.s).sort((a,b)=>c[a]-c[b]),most=Math.max(...o.map(s=>c[s])),lo=o.filter(s=>c[s]===most&&s!==champ)
+ return {key:'end'+T.st.g,html:T.bar('The gold')+`<div class="pg"><h1 data-head tabindex="-1">${champ?nm(champ)+(you?' keep':' keeps')+' the gold and '+(you?'pick':'picks')+' the film':'The tide went out'}</h1><p class="sub">${log.length} ${log.length===1?'hand':'hands'} played. ${log.filter(x=>!x.w).length} nobody called right.</p><ul class="res">${o.map(s=>`<li>${nm(s)}<b>${c[s]}</b><span>${s===champ?'Keeps the gold':c[s]===1?'coin still in hand':'coins still in hand'}</span></li>`).join('')}</ul><p class="sum">${lo.length?T.esc(T.list(lo.map(s=>T.name(s))))+(lo.length>1||T.name(lo[0])==='You'?' are':' is')+' still holding the most gold, and that is cursed. Dishes.':'A pirate may change the rules. Within reason. Mostly.'}</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are dealing again. Get in':'Another round of gold'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

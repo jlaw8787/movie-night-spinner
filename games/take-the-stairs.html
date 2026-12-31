@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Take the Stairs • Reel Dinner</title><meta name="theme-color" content="#0c1118">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bebas-neue-1f063bd9a3.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0c1118;--ink:#e9eef4;--body:'Barlow Condensed',sans-serif;--ring:#ffb23f;--grain:.07;--exitR:2px;--line:#2c3644;--headFont:400 42px/1 'Bebas Neue',sans-serif;--ac:#ffb23f;--acInk:#1b1204;--mainR:2px;--mainFont:400 24px/1 'Bebas Neue',sans-serif;--numFont:400 38px/1 'Bebas Neue',sans-serif}
+body[data-k=dim]{--bg:#070a0f;--ink:#b7c1cc}
+h1{font:400 clamp(38px,12vw,48px)/.95 'Bebas Neue',sans-serif;color:#ffb23f;letter-spacing:1px}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.wrap{display:grid;grid-template-columns:92px 1fr;gap:14px;flex:1}
+.tw{position:relative;background:#141b25;border:2px solid #2c3644;border-radius:2px 2px 0 0;display:flex;flex-direction:column-reverse;padding:6px 6px 0;gap:2px;clip-path:polygon(0 4%,22% 0,100% 0,100% 100%,0 100%)}
+.tw i{flex:1;min-height:6px;background:repeating-linear-gradient(90deg,#1f2935 0 8px,#141b25 8px 11px);border-radius:1px}
+.tw i.on{background:repeating-linear-gradient(90deg,var(--c,#ffd57a) 0 8px,#3a2a10 8px 11px);box-shadow:0 0 6px var(--c,#ffb23f)}
+.tw b{position:absolute;left:0;right:0;top:8px;text-align:center;font:400 26px/1 'Bebas Neue',sans-serif;color:#ffb23f;text-shadow:0 1px 3px #000}
+.mo{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.mo button{width:100%;min-height:50px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;border:1px solid #2c3644;background:#121923;border-radius:2px;text-align:left;padding:4px 10px;font:500 17px/1.15 'Barlow Condensed',sans-serif;color:inherit}
+.mo button em{font:400 18px 'Bebas Neue',sans-serif;font-style:normal;color:#8a96a6}
+.mo button.got{border-color:var(--c);background:#1b2330}.mo button.got em{color:var(--c)}
+.mo small{display:block;font-size:14px;color:#8a96a6;padding-top:2px}
+.say{font-size:17px;min-height:42px;padding:2px 0 8px}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:16px;font-weight:700;padding-top:10px}
+.key span:before{content:'';display:inline-block;width:10px;height:10px;background:var(--c);margin-right:6px;border-radius:1px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,MO=[['Somebody makes fists with his toes',2],['A teddy bear in a limousine',2],['Everyone out of their offices',3],['A sweatshirt with a message on it',4],['Somebody lands on a police car',4],['A lift shaft gets a chair',4],['Shoot the what?',3],['A lighter in a vent',3],['A snack cake gets blamed',2],['A fire hose is not long enough',5],['The seventh lock',4],['A watch comes undone',4]]
+/* the twelve moments add up to exactly forty floors */
+const COL=['#ffd57a','#7fd1ff','#ff8a7a','#a6f08f','#d6a8ff','#ffb0d9','#f2f2f2','#8ff0e0','#ffc28a','#b0c4ff','#e8ff8a','#ff9fb0']
+const taps=(T,s)=>(T.got(2,s)||{}),ppl=T=>T.seats.map(x=>x.s)
+/* first tap on a moment claims it */
+function claims(T){const c={};for(let i=0;i<MO.length;i++){let b=null;for(const s of ppl(T)){const t=taps(T,s)[i];if(t&&(!b||t<b.t))b={s,t}}if(b)c[i]=b.s}return c}
+const floors=(T,c)=>{const f={};for(const s of ppl(T))f[s]=0;for(const i in c)f[c[i]]+=MO[i][1];return f}
+const T=RDTable({id:'take-the-stairs',film:'Die Hard',title:'Take the Stairs',min:1,oneMin:1,show:true,pace:()=>2500,
+ oneHead:'One tower for the whole table.',oneText:'Tap each moment as it happens and climb together.',
+ how:'Forty floors, twelve moments. Tap a moment the second it happens and you climb its floors. First phone to tap it gets them. Highest up when the credits roll picks the next film.',
+ eg:["Somebody lands on a police car. You tap it first, so you climb four floors.", "Dan taps it a second later. Too slow, the stairs are yours."],
+ invite:'forty floors, no lift. Race me up during the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const c=claims(T),f=floors(T,c),me=F.me(T),cs=ppl(T).map((s,i)=>[s,COL[i%COL.length]]),cc=Object.fromEntries(cs),tot=Object.values(f).reduce((a,b)=>a+b,0)
+  let lit=[],n=0;for(const i in c)for(let k=0;k<MO[i][1];k++)lit[n++]=cc[c[i]]
+  return {key:'tw'+T.st.g,tone:'dim',html:T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?'Climb it together':'Floor '+f[me]+' and climbing'}</h1><p class="say" role="status">${T.loc.say||'Tap a moment the second it happens. First phone gets the floors.'}</p><div class="wrap"><div class="tw" role="img" aria-label="${tot} of 40 floors lit"><b>${tot}</b>${Array.from({length:40},(_,k)=>`<i class="${lit[k]?'on':''}" style="${lit[k]?'--c:'+lit[k]:''}"></i>`).join('')}</div><ol class="mo">${MO.map(([t,v],i)=>{const w=c[i];return `<li><button type="button" data-do="tap:${i}" class="${w?'got':''}" style="${w?'--c:'+cc[w]:''}" aria-label="${t}, ${v} floors${w?', taken by '+T.esc(T.name(w)):''}">${t}${w?`<small>${T.esc(T.name(w))}</small>`:''}<em>${v}F</em></button></li>`}).join('')}</ol></div>${T.mode==='many'?`<div class="key">${cs.filter(([s])=>T.seat(s)&&!T.seat(s).x).map(([s,col])=>`<span style="--c:${col}">${T.esc(T.name(s))} ${f[s]}</span>`).join('')}</div>`:''}<div class="fill" style="min-height:12px"></div>${F.credits(T,'Credits rolling. Count the floors?')}</div>`}
+ },
+ on:{...F.on,
+  tap(T,i){i=+i;const me=F.me(T),c=claims(T);if(c[i]&&c[i]!==me){T.loc.say=T.esc(T.name(c[i]))+' already took the stairs on that one.';return T.paint()}
+   const m={...taps(T,me)};if(m[i]){delete m[i];T.loc.say='Taken back.'}else{m[i]=Math.round(T.now());T.loc.say=MO[i][0]+'. Up '+MO[i][1]+' floors.'}T.play([[2,m]],me)}}})
+function end(T){
+ const c=claims(T),f=floors(T,c),o=ppl(T).filter(s=>T.got(2,s)||!T.seat(s).x).sort((a,b)=>f[b]-f[a]),w=F.top(o,s=>f[s]),tot=Object.values(f).reduce((a,b)=>a+b,0)
+ return {key:'end'+T.st.g,html:T.bar('The roof')+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?tot+' of 40 floors':F.does(T,w,'pick','picks')+' the next film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${f[s]}</b><span>floors climbed</span></li>`).join('')}</ul><p class="sum">${tot===40?'All forty floors. Welcome to the party.':40-tot+' floors nobody claimed. Lift is still out.'} Now, how did dinner come through?</p>${F.foot(T,'Climb again')}</div>`}
+}
+</script></body></html>

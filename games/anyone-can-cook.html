@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Anyone Can Cook • Reel Dinner</title><meta name="theme-color" content="#f5ecd9">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-226df3c3ce.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-e2fae0366a.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+@font-face{font-family:'Josefin Sans';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
+:root{--bg:#f5ecd9;--ink:#2a1f17;--body:'Josefin Sans',sans-serif;--ring:#8e2b2b;--grain:.07;--exitR:4px;--line:#e0d2b6;--headFont:900 32px/1.05 'Playfair Display',serif;--ac:#8e2b2b;--mainR:4px;--mainFont:700 18px/1 'Josefin Sans',sans-serif;--numFont:900 30px/1 'Playfair Display',serif}
+.awn{height:18px;background:repeating-linear-gradient(90deg,#8e2b2b 0 22px,#f5ecd9 22px 44px);border-bottom:3px solid #2a1f17}
+h1{font:900 clamp(27px,8.6vw,34px)/1.05 'Playfair Display',serif;color:#2a1f17}
+.tag{font:700 12px 'Josefin Sans',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#8e2b2b}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.dish{display:grid;gap:8px;margin:8px 0}
+.dish div{background:#fff;border:1px solid #e0d2b6;border-radius:4px;padding:10px 12px;display:grid;grid-template-columns:42px 1fr;align-items:center;gap:10px}
+.dish i{font:900 30px/1 'Playfair Display',serif;font-style:normal;color:#8e2b2b;text-align:center;border:2px solid #2a1f17;border-radius:8px;padding:4px 0}
+.dish small{display:block;font:700 11px 'Josefin Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8a7a66}
+.dish b{font:italic 400 21px 'Playfair Display',serif}
+.dish.rl div{animation:pop .4s ease-out both}.dish.rl div:nth-child(2){animation-delay:.15s}.dish.rl div:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dish.rl div{animation:none}}
+.ten{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+.ten button{min-height:56px;border:2px solid #2a1f17;border-radius:4px;background:#fff;font:900 22px 'Playfair Display',serif;color:inherit}
+.big{font:900 64px/1 'Playfair Display',serif;color:#8e2b2b;text-align:center;padding:6px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:700 17px 'Josefin Sans',sans-serif;padding-top:10px}
+.sum{font-size:18px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const A=['Leeks','Mushrooms','Eggs','Zucchini','A baguette','A wedge of cheese'],B=['a strawberry','saffron','thyme','garlic','a truffle','rosemary'],C=['as a soup','folded in an omelette','sliced thin and layered','cooked by lightning','in a copper pot','on a stick, on the roof']
+const COL=[['The base',A],['The surprise',B],['How it is cooked',C]]
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TURNS=T=>ppl(T).length*(ppl(T).length===2?3:2),cook=(T,k)=>ppl(T)[k%ppl(T).length],critic=(T,k)=>ppl(T)[(k+1)%ppl(T).length]
+const tot=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.c]!=null)p[x.c]+=x.s;return p}
+const dish=(r,cls)=>`<div class="dish ${cls||''}">${COL.map(([h,L],j)=>`<div><i>${r[j]+1}</i><span><small>${h}</small><b>${L[r[j]]}</b></span></div>`).join('')}</div>`
+const T=RDTable({id:'anyone-can-cook',film:'Ratatouille',title:'Anyone Can Cook',min:2,oneMin:2,pace:()=>1200,over:T=>(T.st.k||0)>=TURNS(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
+ how:'The cook rolls three times: a base, a surprise and how it is cooked. That is the dish. Give it a name worthy of Paris and sell it in one breath. The critic scores it out of ten and has to say why, out loud. Swap. Highest total picks the film.',
+ eg:["You roll mushrooms, a strawberry, on a stick, on the roof. You call it Rooftop Forest Skewers and sell it like your life depends on it.", "The critic gives it a 7. Too much roof, not enough strawberry."],
+ invite:'three rolls, one dish, a very hard critic.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TURNS(T))return end(T)
+  const c=cook(T,k),cr=critic(T,k),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',p=tot(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Dish '+(k+1)+' of '+TURNS(T),aw='<div class="awn" aria-hidden="true"></div>'
+  const last=st.last?`<p class="sub">Last dish: ${nm(st.last.c)} scored <b>${st.last.s}</b> out of ten.</p>`:''
+  if(!st.ph)return {key:'r'+k,html:aw+T.bar(who)+`<div class="pg"><p class="tag">${nm(c)} cooks, ${nm(cr)} judges</p><h1 data-head tabindex="-1">${one?nm(c)+', to the stove':c===T.me?'To the stove':nm(c)+' is cooking'}</h1>${last}<p class="sub">Three rolls make the dish. Then you name it and sell it.</p><div class="fill"></div>${sc}<div style="height:12px"></div>${one||c===T.me?'<button type="button" class="main" data-do="roll">Roll three times</button>':''}</div>`}
+  if(st.ph===1)return {key:'p'+k,html:aw+T.bar(who)+`<div class="pg"><p class="tag">${nm(c)}'s dish</p><h1 data-head tabindex="-1">${one||c===T.me?'Name it and sell it':'Listen to the pitch'}</h1>${dish(st.roll,'rl')}<p class="sub">A name worthy of Paris, and one sentence to sell it. Out loud.</p><div class="fill"></div>${one||c===T.me?'<button type="button" class="main" data-do="serve">Serve it to '+nm(cr)+'</button>':''}</div>`}
+  const can=one||cr===T.me
+  return {key:'j'+k,html:aw+T.bar(who)+`<div class="pg"><p class="tag">${nm(cr)} is the critic</p><h1 data-head tabindex="-1">${can?'Out of ten. Then say why':nm(cr)+' is tasting'}</h1>${dish(st.roll)}${can?`<div class="ten">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-do="score:${n}">${n}</button>`).join('')}</div>`:''}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{roll(T){const k=T.st.k||0,r=[0,1,2].map(()=>Math.floor(Math.random()*6));T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.roll=r})},
+  serve(T){const k=T.st.k||0;T.set(s=>{if(s.ph!==1||(s.k||0)!==k)return false;s.ph=2})},
+  score(T,n){const k=T.st.k||0,c=cook(T,k);T.set(s=>{if(s.ph!==2||(s.k||0)!==k)return false;s.log=(s.log||[]).concat({k,c,s:+n,r:s.roll});s.last={c,s:+n};s.k=k+1;s.ph=0})},
+  again(T){T.again(st=>{st.k=0;st.ph=0;st.log=[];st.last=null;st.p=ppl(T)})}}})
+function end(T){const p=tot(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You',best=(T.st.log||[]).slice().sort((a,b)=>b.s-a.s)[0]
+ return {key:'end'+T.st.g,html:'<div class="awn" aria-hidden="true"></div>'+T.bar('The review is in')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul>${best?`<p class="sub">Dish of the night, a ${best.s}: ${A[best.r[0]].toLowerCase()} with ${B[best.r[1]]}, ${C[best.r[2]]}.</p>`:''}<p class="sum">Not everyone can be a critic. Now give dinner its cheese, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The kitchen is open again. Get in':'Cook again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

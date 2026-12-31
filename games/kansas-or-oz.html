@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kansas or Oz? • Reel Dinner</title><meta name="theme-color" content="#e8dcc4">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/limelight-b567295604.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#e8dcc4;--ink:#3b2f22;--body:'Barlow Condensed',sans-serif;--ring:#1f8a4c;--grain:.12;--exitR:20px;--line:#cbbb9b;--headFont:400 34px/1 'Limelight',serif;--ac:#1f8a4c;--mainR:20px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Limelight',serif}
+body[data-k=dim]{--bg:#17130e;--ink:#dccfb6;--line:#352c21}
+.brick{height:16px;background:repeating-linear-gradient(90deg,#e7c43a 0 26px,#b8952a 26px 28px);border-bottom:2px solid #b8952a}
+h1{font:400 clamp(30px,9.6vw,40px)/1 'Limelight',serif}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.ls{list-style:none;margin:0;padding:0}.ls li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ls .t{font:700 19px/1.2 'Barlow Condensed',sans-serif;padding-bottom:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two button,.two span{min-height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;font:400 16px 'Limelight',serif;border:2px solid currentColor;background:transparent;color:inherit}
+.two button.k[aria-pressed=true],.two span.k.me{background:#8a7356;border-color:#8a7356;color:#f2ead8;filter:grayscale(1)}
+.two button.o[aria-pressed=true],.two span.o.me{background:linear-gradient(90deg,#1f8a4c,#3aa0d8,#d8344a);border-color:#1f8a4c;color:#fff}
+.two span{opacity:.35;border-style:dashed}.two span.me{opacity:1;border-style:solid}.two span.ok{opacity:1;border-style:solid;outline:3px solid #e7c43a}
+.seen{margin-top:6px;width:100%;min-height:42px;border:2px dashed currentColor;border-radius:21px;background:transparent;color:inherit;font:700 16px 'Barlow Condensed',sans-serif}.seen[aria-pressed=true]{border-style:solid}
+.say{font-size:17px;min-height:40px;padding:2px 0 8px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,Q=['Somebody rides past on a bicycle','A farmhand helps out at a pig pen','A fortune is told with a crystal ball','Somebody is handed a lollipop','A horse changes colour','Trees throw apples','Snow falls on a field of flowers','Somebody gets a medal','A balloon leaves without a passenger','Somebody melts']
+const ANS=[0,0,0,1,1,1,1,1,1,1],PL=['Kansas','Oz'],CL=['k','o']
+const picks=(T,s)=>(T.got(1,s)||{}).b,right=(b,h)=>b?h.filter(i=>b[i]===ANS[i]).length:0
+const T=RDTable({id:'kansas-or-oz',film:'The Wizard of Oz',title:'Kansas or Oz?',min:1,show:true,pace:()=>4000,
+ how:'Ten moments. Before the film, drop each one in Kansas or Oz. Locked when you press play. The film tells you as it goes: Kansas is brown and white, Oz is in colour. Tap each moment as it happens. A point for each one right. Most right picks the next film.',
+ eg:["Trees throw apples. You put it in Kansas. It happens in full colour. No point.", "A horse changes colour. You said Oz. One point."],
+ invite:'ten moments. Kansas or Oz? Decide before the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1),br='<div class="brick" aria-hidden="true"></div>'
+  if(a){const c=T.cover(a,'Put all ten in Kansas or Oz. Then pass it on.');if(c)return c
+   const b=T.loc.b||(T.loc.b=Array(10).fill(null)),left=b.filter(x=>x==null).length
+   return {key:'c'+T.st.g+'-'+a,html:br+T.bar('Before the film')+`<div class="pg"><h1 data-head tabindex="-1">Kansas or Oz?</h1><p class="sub">Brown and white, or full colour. Locked once you press the button.</p><ul class="ls">${Q.map((t,i)=>`<li><p class="t">${t}</p><div class="two">${PL.map((p,k)=>`<button type="button" class="${CL[k]}" data-do="b:${i}-${k}" aria-pressed="${b[i]===k}">${p}</button>`).join('')}</div></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to place':'Lock it in'}</button></div>`}}
+  const me=T.mode==='many'?picks(T,T.me):null,h=T.st.h||[]
+  return {key:'w'+T.st.g,tone:'dim',html:br+T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${me?right(me,h)+' right so far':h.length+' of 10 seen'}</h1><p class="say" role="status">${T.loc.say||'Tap a moment as it happens. Any phone can.'}</p><ul class="ls">${Q.map((t,i)=>`<li><p class="t">${t}</p>${h.includes(i)||me?`<div class="two">${PL.map((p,k)=>`<span class="${CL[k]}${me&&me[i]===k?' me':''}${h.includes(i)&&ANS[i]===k?' ok':''}">${p}</span>`).join('')}</div>`:''}<button type="button" class="seen" data-do="h:${i}" aria-pressed="${h.includes(i)}">${h.includes(i)?'Seen. Tap to undo':'It just happened'}</button></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div>${F.credits(T,'Credits rolling. Count them up?')}</div>`}
+ },
+ on:{...F.on,b(T,x){const [i,v]=x.split('-').map(Number);T.loc.b[i]=v;T.paint()},lock(T){const b=T.loc.b;if(!b||b.some(x=>x==null))return;T.loc={};T.play([[1,{b}]],T.actor(1))},
+  h(T,i){i=+i;const on=!(T.st.h||[]).includes(i);T.loc.say=on?Q[i]+'. That is '+PL[ANS[i]]+'.':'Taken back.';T.set(st=>{const h=st.h=st.h||[];const k=h.indexOf(i);if(k<0)h.push(i);else h.splice(k,1)})}}})
+function end(T){const a=F.seats(T,1).filter(s=>picks(T,s)),all=Q.map((_,i)=>i),p={};for(const s of a)p[s]=right(picks(T,s),all);a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[]
+ return {key:'end'+T.st.g,html:'<div class="brick" aria-hidden="true"></div>'+T.bar('Back home')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'No guesses locked':a.length<2?p[a[0]]+' of 10':F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>right</span></li>`).join('')}</ul><p class="sum">Kansas: the bicycle, the pig pen and the crystal ball. Everything else is Oz. ${lo.length&&lo.length<a.length?F.does(T,lo,'click','clicks')+' their heels and '+(lo.length>1||T.name(lo[0])==='You'?'clear':'clears')+' the table.':''} Now say how much heart dinner had, out of five.</p>${F.foot(T,'Play again')}</div>`}}
+</script></body></html>

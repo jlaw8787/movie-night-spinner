@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Explain Yourself • Reel Dinner</title><meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/archivo-black-1f96570960.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/archivo-narrow-7364ccc2d4.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/archivo-narrow-7364ccc2d4.woff2) format('woff2')}
+:root{--bg:#0b0b0c;--ink:#f2f2f2;--body:'Archivo Narrow',sans-serif;--ring:#9ad7ff;--grain:.04;--exitR:2px;--line:#2a2a2e;--headFont:400 28px/1.05 'Archivo Black',sans-serif;--ac:#f2f2f2;--acInk:#0b0b0c;--mainR:2px;--mainFont:700 20px/1 'Archivo Narrow',sans-serif;--numFont:400 28px/1 'Archivo Black',sans-serif}
+h1{font:400 clamp(23px,7.4vw,29px)/1.08 'Archivo Black',sans-serif}
+.tag{font:700 13px 'Archivo Narrow',sans-serif;letter-spacing:4px;text-transform:uppercase;color:#9ad7ff}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px}
+.tg{display:grid;gap:10px;margin:8px 0}
+.tg button,.tg div{min-height:84px;border:2px solid #f2f2f2;border-radius:2px;background:#141416;color:inherit;font:700 20px/1.2 'Archivo Narrow',sans-serif;padding:10px 14px;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.tg i{width:44px;height:44px;border:2px dashed #9ad7ff;border-radius:50%;font-style:normal;display:flex;align-items:center;justify-content:center;font:400 18px 'Archivo Black',sans-serif;color:#9ad7ff}
+.tg small{display:block;font-size:15px;color:#9ad7ff;font-weight:500}
+.vt{display:grid;gap:8px}.vt button{min-height:56px;border:2px solid #f2f2f2;border-radius:2px;background:transparent;color:inherit;font:700 19px 'Archivo Narrow',sans-serif}
+.vt button[disabled]{opacity:.3}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const RO=[['A man arguing with a lamp post','A woman with a toaster under one arm','A child with a library card'],['A pug reading the paper','A pigeon wearing one shoe','A jogger at three in the morning'],['A farmer in a suit two sizes small','A man stirring sugar into water','A tourist with no shadow'],['A cat that will not move','A taxi with no driver','A hot dog cart with no customers'],['A dentist who is very tall','A baby that is already walking','A busker with six hands'],['A man selling sunglasses at night','A lady with a lot of cats','A shop with nothing in it']]
+const R=RO.length*2,ppl=T=>T.seats.map(x=>x.s),nn=v=>isNaN(+v)?v:+v,ro=r=>RO[Math.floor((r-1)/2)]
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r+=2){if(T.open<r)break;if(T.mode==='one'){const w=T.got(r,ppl(T)[0]);if(w!=null&&p[w]!=null)p[w]++}else for(const s of ppl(T)){const v=T.got(r,s);if(v!=null&&p[v]!=null)p[v]++}}return p}
+const T=RDTable({id:'explain-yourself',film:'Men in Black',title:'Explain Yourself',min:3,oneMin:3,rounds:R,
+ needs:(T,r)=>r%2||T.mode==='many'?ppl(T):[ppl(T)[0]],
+ how:'Three people turn up. Pick the one you would stop first, in secret. Everyone shows at once. Then each of you says why, out loud. The table votes on the best reason, not the best answer. A good reason scores even if everyone else picked something sensible. Six rounds. Most votes picks the film.',
+ eg:["You stop the child with a library card. Everyone laughs. You explain: nobody that young reads that much.", "The table votes your reason the best. One point, even though it was the wrong answer."],
+ invite:'pick who to stop first, then explain yourself.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const x=ro(r),nm=s=>T.esc(T.name(s,false)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Test '+Math.ceil(r/2)+' of '+RO.length
+  if(r%2&&T.open<r){const a=T.actor(r)
+   if(!a)return {key:'w'+r,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Choice made</h1><p class="sub">Everyone shows at once.</p><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+   const cv=T.cover(a,'Pick who you would stop first. Nobody else looks.');if(cv)return cv
+   return {key:'p'+r+'-'+a,html:T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+', in secret':'In secret'}</p><h1 data-head tabindex="-1">Who do you stop first?</h1><div class="tg">${x.map((t,i)=>`<button type="button" data-do="pk:${i}"><i>${i+1}</i>${t}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}}
+  if(r%2)return {key:'s'+r,html:T.bar(who)+`<div class="pg"><p class="tag">Everyone at once</p><h1 data-head tabindex="-1">Now explain yourselves</h1><div class="tg">${x.map((t,i)=>{const by=ppl(T).filter(s=>T.got(r,s)===i);return `<div><i>${by.length}</i><span>${t}<small>${by.length?T.esc(T.list(by.map(s=>T.name(s)))):'Nobody'}</small></span></div>`}).join('')}</div><p class="sub">Go round the table. Each of you says why, out loud.</p><div class="fill"></div><button type="button" class="main" data-do="next">Vote on the reasons</button></div>`}
+  if(T.open<r){const a=T.actor(r)
+   if(!a)return {key:'vw'+r,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Vote in</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+   return {key:'v'+r+'-'+a,html:T.bar(who)+`<div class="pg"><p class="tag">The reason, not the answer</p><h1 data-head tabindex="-1">${T.mode==='one'?'Point at the best reason. Tap the winner':'Best reason?'}</h1><div class="vt">${ppl(T).map(s=>`<button type="button" data-do="vt:${s}" ${T.mode==='many'&&s===T.me?'disabled':''}>${nm(s)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}}
+  const q=pts(T,r),got={};for(const s of ppl(T)){const v=T.mode==='one'?(s===T.got(r,ppl(T)[0])?1:0):ppl(T).filter(z=>T.got(r,z)===s).length;got[s]=v}
+  return {key:'vs'+r,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(ppl(T).filter(s=>got[s]&&got[s]===Math.max(...Object.values(got))).map(s=>T.name(s))))} made the best case</h1><ul class="res">${ppl(T).map(s=>`<li>${T.esc(T.name(s))}<b>${got[s]}</b><span>votes</span></li>`).join('')}</ul><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${q[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r>=R?'Final scores':'Next test'}</button></div>`}
+ },
+ on:{pk(T,i){const r=T.at;T.play([[r,+i]],T.actor(r))},vt(T,s){const r=T.at;T.play([[r,nn(s)]],T.actor(r))},again(T){T.again()}}})
+function end(T){const p=pts(T,R),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Test complete')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>votes</span></li>`).join('')}</ul><p class="sum">Now rate dinner out of five, and give a reason.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new test is on. Get in':'Take the test again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

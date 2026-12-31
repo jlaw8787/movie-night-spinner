@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fifty Seconds • Reel Dinner</title><meta name="theme-color" content="#23508f">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Fugaz One';font-display:swap;src:url(/assets/fonts/files/fugaz-one-3e8580696e.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#23508f;--ink:#fff;--body:'Barlow Condensed',sans-serif;--ring:#ffce1f;--grain:.12;--exitR:22px;--headFont:400 45px/1.05 'Fugaz One',sans-serif}
+body{transition:background-color .3s}body[data-k=boom]{--bg:#a5160f}html:has([data-k=boom]){background:#a5160f}
+body:not(.lobby) .bar .who{font-size:20px;font-weight:700}body:not(.lobby) .exit{font-weight:700;font-size:17px}
+.hd{padding:16px 18px 0;min-height:128px}
+.hd p{font-size:21px;font-weight:700}.hd h1{margin:4px 0 0;font:400 clamp(34px,11.4vw,45px)/1.02 'Fugaz One',sans-serif;text-wrap:balance;overflow-wrap:anywhere}
+.dial{position:relative;width:100%;max-width:min(390px,46svh);margin:4px auto 0;aspect-ratio:390/320}
+.dial svg{width:100%;height:100%;display:block}
+#nd{transform-origin:195px 205px;transition:transform 1s linear}
+.boom .dial{animation:shake .1s linear 5}@keyframes shake{25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+.ft{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:8px 18px max(20px,env(safe-area-inset-bottom));gap:12px}
+.ft>p{font-size:22px;font-weight:500;line-height:1.25;text-align:center;text-wrap:balance}
+.main{min-height:96px;border:0;border-radius:12px;background:#ffce1f;color:#15171c;font:400 34px/1.05 'Fugaz One',sans-serif;width:100%;padding:8px 14px}
+.main.stop{min-height:clamp(120px,20svh,166px);background:#15171c;color:#fff;font-size:40px;user-select:none;-webkit-user-select:none}
+.main:active{transform:scale(.98)}
+body:not(.lobby) .u{font:700 20px 'Barlow Condensed',sans-serif}
+.logs{list-style:none;margin:0;padding:14px 18px 0}.logs li{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #ffffff80;padding:10px 0;font-size:24px;font-weight:700;overflow-wrap:anywhere}
+.logs span{font-size:19px;font-weight:500;margin-left:auto;text-align:right}.logs b{font:400 32px/1 'Fugaz One',sans-serif;min-width:62px;text-align:right}
+@media (max-height:720px){.hd{padding-top:8px;min-height:96px}.hd h1{font-size:min(9vw,34px)}.dial{max-width:min(390px,40svh)}.ft{gap:8px}.ft>p{font-size:19px}.main{min-height:72px;font-size:30px}.main.stop{min-height:108px;font-size:34px}}
+@media (max-height:600px){.dial{max-width:36svh}}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const TOPICS=['Bus etiquette','The best road trip snack','Lifts, and why you take the stairs','Your licence photo','Coffee','The worst traffic you have been in','A job you would never do','Why you would be good in a crisis','Airports','Your first car','Keeping calm','The perfect pudding']
+const pick=used=>{let l=TOPICS.map((_,i)=>i).filter(i=>!used.includes(i));if(!l.length)l=TOPICS.map((_,i)=>i).filter(i=>i!==used[used.length-1]);return l[crypto.getRandomValues(new Uint32Array(1))[0]%l.length]}
+/* the dial: 0 straight round to 60, fifty and over in yellow */
+const DIAL=(()=>{let o='';const p=(a,r)=>{const t=(a-90)*Math.PI/180;return (195+r*Math.cos(t)).toFixed(1)+' '+(205+r*Math.sin(t)).toFixed(1)}
+ for(let i=0;i<=60;i+=2){const a=-120+i*4,b=i%10===0,c=i>=50?'#ffce1f':'#f4f4f2';o+=`<path d="M${p(a,160)}L${p(a,b?136:148)}" stroke="${c}" stroke-width="${b?5:2}"/>`;if(b&&i){const [x,y]=p(a,113).split(' ');o+=`<text x="${x}" y="${+y+9}" text-anchor="middle" font-family="Barlow Condensed" font-weight="700" font-size="28" fill="${c}">${i}</text>`}}
+ return `<div class="dial"><svg aria-hidden="true" viewBox="0 0 390 320"><circle cx="195" cy="205" r="182" fill="#15171c"/><circle cx="195" cy="205" r="176" fill="none" stroke="#c9ccd1" stroke-width="4"/>${o}<path d="M${p(80,168)}A168 168 0 0 1 ${p(120,168)}" stroke="#ffce1f" stroke-width="8" fill="none"/><rect id="nd" x="191" y="68" width="8" height="137" rx="4" fill="#ff3b2f" style="transform:rotate(-120deg)"/><circle cx="195" cy="205" r="21" fill="#2c3038" stroke="#c9ccd1" stroke-width="3"/><text id="sec" x="195" y="288" text-anchor="middle" font-family="Fugaz One" font-size="58" fill="#fff">0</text></svg></div>`})()
+let clock=0,wake=null,saidAt=0,ending=0
+const spk=T=>T.st.q[T.st.i]
+const secs=T=>Math.max(0,Math.min(50,Math.floor((T.now()-T.st.t0)/1000)))
+/* on one phone, whoever is up next holds it and listens */
+const ear=T=>{const l=T.here().map(x=>x.s),i=l.indexOf(spk(T));return l[(i+1)%l.length]}
+const T=RDTable({id:'fifty-seconds',film:'Speed',title:'Fifty Seconds',min:2,
+ how:'Talk for fifty seconds. Stop, say um, repeat yourself or wander off and you lose the turn. Far apart? Ring each other first.',
+ eg:["Your subject is coffee. You talk for 31 seconds, then say um. Somebody hits the button.", "You score 31. Highest total picks the film."],
+ invite:'talk for fifty seconds without slowing down. Play Fifty Seconds with me.',
+ begin(st,T){const l=T.here().map(x=>x.s),n=l.length===2?3:l.length<5?2:1;st.q=[];for(let i=0;i<n;i++)st.q.push(...l);st.i=0;st.p='ready';st.used=[];st.laps=[];st.k=pick([])},
+ pace:T=>T.st.p==='run'?900:1200,
+ over:T=>T.st.p==='over',
+ draw(T){
+  const st=T.st;if(!st.q)return {key:'load',html:T.bar('')}
+  if(st.p==='over')return end(T)
+  const s=spk(T),one=T.mode==='one',mine=!one&&s===T.me,n=T.esc(T.name(s)),nm=T.esc(T.name(s,false)),turn='Turn '+(st.i+1)+' of '+st.q.length,away=!one&&!mine&&!(T.seat(s)||{}).on
+  const skip=away?`<button type="button" class="u" data-do="skip">${nm} dropped out. Skip their turn</button>`:''
+  if(st.p==='ready'){
+   const who=one?T.esc(T.name(ear(T)))+' holds the phone':turn
+   return {key:'ready'+st.i+'-'+st.k,html:T.bar(who)+`<div class="hd" data-head tabindex="-1"><p>${mine?'You keep talking about':one?nm+' keeps talking about':nm+' is up, talking about'}</p><h1>${TOPICS[st.k]}</h1></div>${DIAL}<div class="ft"><p>No stopping. No um. No repeating. No wandering off.</p>${mine||one?`<button type="button" class="main" data-do="pull">Pull out</button><button type="button" class="u" data-do="swap">Different subject</button>`:`<p style="font-weight:700">Waiting for ${nm} to pull out. You are listening.</p><div data-l="x"></div>`}</div>`,live:{x:skip}}}
+  if(st.p==='run')return {key:'run'+st.i,html:T.bar(mine?'You are talking':nm+' is talking. You’re listening.')+`<div class="hd" data-head tabindex="-1"><p>Keep talking about</p><h1>${TOPICS[st.k]}</h1></div>${DIAL}<div class="ft"><p id="ln"></p>${mine?'<p style="font-weight:700;padding-bottom:20px">The others have the button.</p>':'<button type="button" class="main stop" data-do="stop">They slowed down</button>'}<div data-l="x"></div></div>`,live:{x:skip}}
+  const made=st.s>=50,nxt=st.q[st.i+1],fin=nxt===undefined
+  return {key:'lap'+st.i,tone:made?'':'boom',html:`<div class="${made?'':'boom'}" style="display:contents">`+T.bar(turn)+`<div class="hd" data-head tabindex="-1"><p>${made?'Fifty seconds':'Lasted '+st.s+(st.s===1?' second':' seconds')}</p><h1>${made?'Everybody off. Safely.':'You had one job, '+nm+'.'}</h1></div>${DIAL}<div class="ft"><p>Highest total picks the film. Lowest does the washing up.</p><button type="button" class="main" data-do="on">${fin?'Final count':!one&&nxt===T.me?'Your turn at the wheel':T.esc(T.name(nxt,false))+' takes the wheel'}</button></div></div>`}
+ },
+ after(T){
+  clearInterval(clock);const st=T.st
+  if(st.p==='run'){tick();clock=setInterval(tick,250);if(!wake&&navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>{wake=w;w.addEventListener('release',()=>{wake=null})}).catch(()=>{})}
+  else{if(wake)wake.release().catch(()=>{});set(st.p==='lap'?st.s:0);saidAt=0}
+ },
+ on:{
+  pull(T){T.set(st=>{if(st.p!=='ready')return false;st.p='run';st.t0=T.now()})},
+  swap(T){T.set(st=>{if(st.p!=='ready')return false;st.used.push(st.k);st.k=pick(st.used)})},
+  stop(T){finish(T,secs(T))},
+  skip(T){T.set(st=>{st.laps.push([st.q[st.i],0]);step(st)})},
+  on(T){T.set(st=>{if(st.p!=='lap')return false;step(st)})},
+  again(T){T.again(st=>{const l=T.here().map(x=>x.s),n=l.length===2?3:l.length<5?2:1;st.q=[];for(let i=0;i<n;i++)st.q.push(...l);st.i=0;st.p='ready';st.laps=[];delete st.t0;delete st.s;st.used=(st.used||[]).slice(-11);st.k=pick(st.used)})}
+ }})
+function step(st){st.used.push(st.k);st.i++;delete st.t0;delete st.s;if(st.i>=st.q.length)st.p='over';else{st.p='ready';st.k=pick(st.used)}}
+function finish(T,s){const i=T.st.i;if(ending===T.st.g*100+i)return;ending=T.st.g*100+i;T.set(st=>{if(st.p!=='run'||st.i!==i)return false;st.p='lap';st.s=s;st.laps.push([st.q[i],s]);st.used=st.used||[]}).then(()=>{ending=0})}
+let needle=null
+function set(s){const n=document.getElementById('nd');if(n){const fresh=n!==needle;needle=n;if(fresh)n.style.transition='none';/* a new dial starts where the clock is, no sweep up from nothing */n.style.transform='rotate('+(-120+s*4)+'deg)';document.getElementById('sec').textContent=s;if(fresh){n.getBoundingClientRect();n.style.transition=''}}}
+function tick(){
+ if(T.st.p!=='run')return clearInterval(clock)
+ const s=secs(T);set(s);const l=document.getElementById('ln'),t=s<15?'Hit it the moment they stop, say um or repeat.':s<35?'Still moving. Listen for the um.':'Nearly at fifty. Do not help them.',m=s<15?'Do not slow down.':s<35?'Still moving. Mind the um.':'Nearly at fifty. Do not look down.'
+ const line=T.mode==='many'&&spk(T)===T.me?m:t;if(l&&l.textContent!==line)l.textContent=line
+ if(s&&s%10===0&&s!==saidAt){saidAt=s;T.tell(s+' seconds')}
+ if(s>=50)finish(T,50)
+}
+function end(T){
+ const tot={};for(const [s,n] of T.st.laps){tot[s]=(tot[s]||0)+n}
+ const o=Object.keys(tot).map(Number).sort((a,b)=>tot[b]-tot[a]),hi=tot[o[0]],lo=tot[o[o.length-1]],w=o.filter(s=>tot[s]===hi),z=o.filter(s=>tot[s]===lo),level=hi===lo
+ const v=w.length>1?T.list(w.map(s=>T.name(s)))+' tie. Flip for the film.':T.name(w[0])+(T.name(w[0])==='You'?' pick':' picks')+' the next film.'
+ return {key:'end'+T.st.g,html:T.bar('End of the line')+`<div class="hd"><p>Everybody off</p><h1 data-head tabindex="-1">${T.esc(v)}</h1></div><ul class="logs">${o.map(s=>`<li>${T.esc(T.name(s))}<span>${!level&&z.includes(s)?'Washing up':T.st.laps.filter(l=>l[0]===s).map(l=>l[1]).join(' + ')}</span><b>${tot[s]}</b></li>`).join('')}</ul><div class="ft"><button type="button" class="main" data-do="again" data-l="a"></button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`,live:{a:T.fresh?'Next bus is here':'Go again'}}
+}
+</script></body></html>

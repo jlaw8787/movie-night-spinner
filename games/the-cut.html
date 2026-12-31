@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Cut • Reel Dinner</title><meta name="theme-color" content="#f5efe2">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'DM Serif Display';font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
+:root{--bg:#f5efe2;--ink:#241c18;--body:Oswald,sans-serif;--ring:#a01c24;--grain:.17;--exitR:2px;--headFont:400 48px/1.05 'DM Serif Display',serif}
+.s{font-family:'DM Serif Display',serif;font-weight:400}
+.top{padding:16px 20px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.top h1{font:400 clamp(52px,17vw,66px)/.95 'DM Serif Display',serif;color:#a01c24;white-space:nowrap}
+.pot{font-size:16px;font-weight:500;line-height:1.3;text-align:right}.pot b{font:400 34px/1 'DM Serif Display',serif}
+.in{flex:1;display:flex;flex-direction:column;padding:18px 20px max(22px,env(safe-area-inset-bottom))}
+.rule{font-size:18px;font-weight:500;line-height:1.4;border-top:2px solid #241c18;padding-top:14px}
+.big{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0;text-align:center}
+.big>p{font-size:18px;font-weight:600}
+.num{font:400 clamp(120px,min(50vw,25svh),196px)/.95 'DM Serif Display',serif;color:#a01c24}
+.mood{font:400 22px/1.3 'DM Serif Display',serif;min-height:58px;margin-top:12px;text-wrap:balance}
+.cash{-webkit-appearance:none;appearance:none;width:100%;height:56px;background:transparent;margin:0;cursor:grab;touch-action:pan-y}
+.cash::-webkit-slider-runnable-track{height:8px;background:#241c18}.cash::-moz-range-track{height:8px;background:#241c18}
+.cash::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;margin-top:-22px;border-radius:50%;background:#a01c24;border:5px solid #f5efe2;box-shadow:0 0 0 2px #a01c24}
+.cash::-moz-range-thumb{width:42px;height:42px;border-radius:50%;background:#a01c24;border:5px solid #f5efe2;box-shadow:0 0 0 2px #a01c24}
+.ends{display:flex;justify-content:space-between;font-size:16px;font-weight:600;margin-bottom:18px}
+.main{min-height:66px;border:0;border-radius:2px;background:#a01c24;color:#fff;font:400 27px/1.1 'DM Serif Display',serif;width:100%;padding:8px 12px}
+.main:active{background:#83141b}
+.note{font-size:16px;font-weight:500;text-align:center;padding-top:14px;line-height:1.35}
+.v{border-top:2px solid #241c18;padding:14px 0 16px;font:400 34px/1.08 'DM Serif Display',serif;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%}
+th{font-size:15px;font-weight:600;padding:0 10px 6px;text-align:right}th:first-child{text-align:left}
+td{height:66px;border-bottom:1px solid #241c18;padding:4px 10px;font:400 30px 'DM Serif Display',serif;text-align:right;width:76px}
+td:first-child{text-align:left;font:600 22px/1.15 Oswald,sans-serif;width:auto;overflow-wrap:anywhere}td small{display:block;font-size:15px;font-weight:500}
+tr.g td{background:#a01c24;color:#fff}tr.g:not(.z) .t{text-decoration:line-through}
+tbody tr{animation:deal .3s ease-out}@keyframes deal{from{transform:translateY(26px);opacity:0}}
+.last{font:400 21px/1.3 'DM Serif Display',serif;padding:18px 0}
+@media (max-height:720px){.top{padding-top:8px}.top h1{font-size:52px}.in{padding-top:12px}.rule{font-size:16px;padding-top:10px;line-height:1.3}.big{padding:4px 0}.num{font-size:clamp(84px,18svh,130px)}.mood{font-size:19px;min-height:26px;margin-top:4px}.ends{margin-bottom:8px}.main{min-height:58px;font-size:24px}.note{padding-top:8px}.v{padding:10px 0 8px;font-size:29px}td{height:54px}.last{font-size:18px;padding:10px 0}}
+@media (max-width:350px){td{width:56px;padding:4px 6px;font-size:26px}th{padding:0 6px 6px}td:first-child{font-size:20px}}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const mood=t=>t===0?'Very generous. Nobody believes it.':t<=20?'Modest. People will remember that.':t<=35?'A fair share. If everyone else is fair.':t<=60?'Somebody at this table is going to notice.':'Straight out of your friends’ pockets.'
+const names=(T,a)=>T.esc(T.list(a.map(s=>T.name(s))))
+const plate=(T,k)=>`<div class="top"><h1>The Cut</h1><div class="pot">${k||'In the pot<br><b>100</b>'}</div></div>`
+/* what happened in a round, and the running totals up to it */
+function count(T,r){
+ const seats=T.seats.filter(x=>!x.x||[1,2,3,4,5,6].some(i=>T.got(i,x.s)!==undefined)).map(x=>x.s),kept={},all={};let now=null
+ for(const s of seats)kept[s]=all[s]=0
+ for(let i=1;i<=r;i++){const took=Object.fromEntries(seats.map(s=>[s,T.got(i,s)==null?null:+T.got(i,s)])),sum=seats.reduce((a,s)=>a+(took[s]||0),0),most=Math.max(...seats.map(s=>took[s]||0)),out=sum>100?seats.filter(s=>took[s]===most):[]
+  for(const s of seats){all[s]+=took[s]||0;if(!out.includes(s))kept[s]+=took[s]||0}
+  now={took,sum,out}}
+ return {seats,kept,all,...now}
+}
+const T=RDTable({id:'the-cut',film:'Goodfellas',title:'The Cut',min:2,rounds:6,
+ how:'A pot of 100 each round. Take what you like in secret. Go over as a table and the greediest gets nothing.',
+ eg:["Dan takes 50, Bex takes 40, you take 20. That adds up to 110, so Dan gets nothing.", "You and Bex keep yours."],
+ invite:'there is a pot of 100 and everybody wants their end. Play The Cut with me.',
+ draw(T){
+  const r=T.at
+  if(r>6)return end(T)
+  if(T.loc.pause)return {key:'pause'+r,html:T.bar('Round '+r+' of 6')+plate(T)+`<div class="in"><div class="v" data-head tabindex="-1">Eat up.</div><p class="rule" style="border:0;padding:0">Round ${r} when the plates are cleared.</p><div class="fill"></div><button type="button" class="main" data-do="pause">Back to the money</button></div>`}
+  if(T.open>=r)return shown(T,r)
+  const a=T.actor(r)
+  if(!a)return {key:'wait'+r,html:T.bar('Round '+r+' of 6')+plate(T)+`<div class="in"><div class="rule" data-head tabindex="-1">Your cut is on the table, face down.</div><div class="big"><p>You took</p><div class="num">${T.got(r,T.me)}</div><div class="mood" role="status" data-l="w"></div></div><div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const c=T.cover(a,'Round '+r+' of 6. Keep your cut to yourself.');if(c)return c
+  if(T.loc.take==null)T.loc.take=25
+  const i=T.here().filter(x=>x.s!==a&&T.got(r,x.s)!==undefined).map(x=>x.s)
+  return {key:'take'+r+'-'+a,html:T.bar('Round '+r+' of 6')+plate(T)+`<div class="in"><div class="rule" data-head tabindex="-1">Take what you like. If the table goes over 100, the greediest gets nothing.</div><div class="big"><p>I'll take</p><div class="num" aria-hidden="true" id="n"></div><div class="mood" id="m"></div></div><input class="cash" id="cash" type="range" min="0" max="100" step="5" value="25" aria-label="How much you take, out of 100"><div class="ends" aria-hidden="true"><span>Nothing</span><span>The lot</span></div><button type="button" class="main" data-do="lock">Slide it over</button><p class="note" data-l="w"></p></div>`,
+   live:{w:T.mode==='one'?'Then pass the phone on.':i.length?names(T,i)+(i.length>1?' are':' is')+' in. Waiting on you.':'Nobody is in yet.'}}
+ },
+ after(T){const c=document.getElementById('cash');if(c&&T.loc.take!=null){if(+c.value!==T.loc.take)c.value=T.loc.take;show(T,c)}},
+ input(T,t){if(t.id==='cash'){T.loc.take=+t.value;show(T,t)}},
+ on:{
+  lock(T){const t=T.loc.take;T.loc.take=null;T.play([[T.at,t]],T.actor(T.at))},
+  pause(T){T.loc.pause=!T.loc.pause;T.paint()},
+  course(T){T.next();T.loc.pause=true;T.paint()},
+  again(T){T.again()}
+ }})
+function show(T,c){const t=T.loc.take;document.getElementById('n').textContent=t;document.getElementById('m').textContent=mood(t);c.setAttribute('aria-valuetext',t+' of the 100')}
+function rows(T,c,note,third){return `<table><thead><tr><th scope="col"><span class="sr">Player</span></th><th scope="col">Took</th><th scope="col">${third||'Total'}</th></tr></thead><tbody>`+c.order.map(s=>{const g=c.red.includes(s);return `<tr class="${g?third?'g z':'g':''}"><td>${T.esc(T.name(s))}<small>${note(s)}</small></td><td class="t">${third?c.all[s]:c.took[s]==null?0:c.took[s]}</td><td>${c.kept[s]}</td></tr>`}).join('')+'</tbody></table>'}
+function shown(T,r){
+ const c=count(T,r);c.red=c.out;c.order=[...c.seats].sort((a,b)=>(c.took[b]||0)-(c.took[a]||0))
+ const v=c.out.length?names(T,c.out)+(c.out.length===2?' both':'')+' got greedy.':'Everybody eats.'
+ return {key:'show'+r,html:T.bar('Round '+r+' of 6')+plate(T,'Table took<br><b>'+c.sum+'</b>')+`<div class="in"><h2 class="v" data-head tabindex="-1">${v}</h2>${rows(T,c,s=>c.out.includes(s)?(T.name(s)==='You'?'Leave with nothing':'Leaves with nothing'):c.took[s]==null?'Missed the round':c.took[s]===0?'Took nothing. Suspicious':T.name(s)==='You'?'Keep it':'Keeps it')}<div class="fill"></div><p class="last">Most kept picks the next film. The greediest player does the dishes.</p><button type="button" class="main" data-do="next">${r===6?'Settle up':'Next round'}</button>${r<6?'<button type="button" class="u" data-do="course">Pause for the next course</button>':''}</div>`}
+}
+function end(T){
+ const c=count(T,6),hi=Math.max(...c.seats.map(s=>c.kept[s])),gr=Math.max(...c.seats.map(s=>c.all[s])),win=c.seats.filter(s=>c.kept[s]===hi),dish=c.seats.filter(s=>c.all[s]===gr)
+ c.red=dish;c.order=[...c.seats].sort((a,b)=>c.kept[b]-c.kept[a])
+ const verb=(a,x,y)=>a.length>1||T.name(a[0])==='You'?x:y
+ const v=win.length>1?names(T,win)+' walk out level.':names(T,win)+verb(win,' pick',' picks')+' the next film.'
+ const d=win.length===1&&dish.length===1&&win[0]===dish[0]?'And took the most, so '+verb(dish,'you are','they are')+' doing the dishes as well.':names(T,dish)+' took the most. '+(dish.length>1?'One washes, one dries.':'Dishes.')
+ return {key:'end'+T.st.g,html:T.bar('All square')+plate(T,'Best cut<br><b>'+hi+'</b>')+`<div class="in"><h2 class="v" data-head tabindex="-1">${v}</h2>${rows(T,c,s=>dish.includes(s)?'Greediest. Rubber gloves':win.includes(s)?'Best cut':'Got out clean','Kept')}<div class="fill"></div><p class="last">${d}</p><button type="button" class="main" data-do="again" data-l="a"></button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`,live:{a:T.fresh?'New pot is out. Get in':'Another six rounds'}}
+}
+</script></body></html>

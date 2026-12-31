@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Say It Without Saying It • Reel Dinner</title><meta name="theme-color" content="#f7eee6">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#f7eee6;--ink:#2b2330;--body:'Barlow Condensed',sans-serif;--ring:#a8323e;--grain:.07;--exitR:18px;--line:#d3c1b3;--headFont:400 36px/1.05 'DM Serif Display',serif;--ac:#a8323e;--mainR:26px;--mainFont:700 20px/1.1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'DM Serif Display',serif}
+.tart{height:18px;background:repeating-linear-gradient(90deg,#a8323e33 0 12px,transparent 12px 24px),repeating-linear-gradient(#1d3b6a33 0 12px,transparent 12px 24px),#e9d6c4}
+h1{font:400 clamp(30px,9.4vw,38px)/1.05 'DM Serif Display',serif;color:#a8323e}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#1d3b6a;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.word{background:#fff;border:2px solid #2b2330;border-radius:18px;padding:26px 16px;text-align:center;font:400 clamp(34px,11vw,46px)/1.05 'DM Serif Display',serif;margin:8px 0;overflow-wrap:anywhere}
+.clock{font:400 54px/1 'DM Serif Display',serif;text-align:center;color:#1d3b6a}
+.clock.low{color:#a8323e}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:8px}
+.two button{min-height:66px;border:3px solid #2b2330;border-radius:33px;background:#fff;font:700 21px 'Barlow Condensed',sans-serif}
+.two .ok{background:#2b2330;color:#fff}
+.got{display:flex;flex-wrap:wrap;gap:6px;padding:8px 0;font-size:16px;font-weight:700}.got span{background:#fff;border-radius:12px;padding:4px 10px}.got span.x{background:transparent;text-decoration:line-through;color:#8a7a70}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const LISTS=[['vacuum cleaner','birthday cake','false teeth','lobster','swimming pool','apron','Golden Gate Bridge','wig'],['teapot','cayenne pepper','dinosaur','bus','salad','shower cap','dance','judge'],['tartan','makeup','sandwich','fire alarm','nanny','dentures','puppet','tea towel'],['face mask','bicycle','restaurant','high heels','pearls','homework','grandmother','jambalaya']]
+const SEC=60000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),turns=T=>ppl(T).length*2
+const who=(T,k)=>ppl(T)[k%ppl(T).length],guesser=(T,k)=>ppl(T)[(k+1)%ppl(T).length],list=(T,k)=>LISTS[(k+((T.st.g||1)-1)*2)%4]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const r of T.st.log||[])if(r.ok){p[r.d]++;p[r.g]++}return p}
+const T=RDTable({id:'say-it',film:'Mrs. Doubtfire',title:'Say It Without Saying It',min:2,oneMin:2,pace:T=>T.st.on?1000:2000,over:T=>(T.st.k||0)>=turns(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.on=0;st.log=[]},
+ how:'One of you describes, the next one guesses. You cannot say the word, any part of it, or what it rhymes with. Sixty seconds on the clock. Any accent you like, dear. Both of you score for every word they get.',
+ eg:["The word is lobster. You say: red, claws, very fancy dinner, sits in a pot. Dan says lobster. A point each.", "You say lob? That is part of the word. Skip it."],
+ invite:'describe the word, do not say it. Any accent you like.',
+ draw(T){
+  const st=T.st,k=st.k||0,nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`
+  if(k>=turns(T))return end(T)
+  const d=who(T,k),g=guesser(T,k),mine=T.mode==='one'||d===T.me,L=list(T,k),i=st.i||0,turn=(st.log||[]).filter(r=>r.k===k)
+  if(!st.on)return {key:'rest'+k,html:'<div class="tart" aria-hidden="true"></div>'+T.bar('Turn '+(k+1)+' of '+turns(T))+`<div class="pg"><p class="tag">${nm(d)} describes, ${nm(g)} guesses</p><h1 data-head tabindex="-1">${T.mode==='one'?'Pass it to '+nm(d):d===T.me?'You describe next':nm(d)+' describes next'}</h1><p class="sub">Sixty seconds. No saying the word, any part of it, or what it rhymes with.</p>${sc}<div class="fill"></div>${mine?'<button type="button" class="main" data-do="go">Start the clock</button>':''}</div>`}
+  return {key:'on'+k+'-'+i,html:'<div class="tart" aria-hidden="true"></div>'+T.bar(nm(d)+' to '+nm(g))+`<div class="pg"><p class="clock" data-clock>60</p>${mine?`<div class="word">${T.esc(L[i])}</div><div class="two"><button type="button" class="ok" data-do="w:1">Got it</button><button type="button" data-do="w:0">Skip</button></div>`:`<h1 data-head tabindex="-1" style="text-align:center">${g===T.me?'Guess out loud':'Listen in'}</h1><p class="sub" style="text-align:center">${nm(d)} is describing. ${turn.filter(r=>r.ok).length} so far.</p>`}<div class="got">${turn.map(r=>`<span class="${r.ok?'':'x'}">${T.esc(L[r.i])}</span>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ after(T){tick(T)},
+ on:{go(T){const now=Math.round(T.now());T.set(st=>{if(st.on)return false;st.on=1;st.dl=now+SEC;st.i=0})},
+  w(T,v){const st=T.st,k=st.k||0,i=st.i||0;T.set(s=>{if(!s.on||(s.k||0)!==k||(s.i||0)!==i)return false;s.log=(s.log||[]).concat({k,i,ok:+v,d:who(T,k),g:guesser(T,k)});s.i=i+1;if(s.i>=8){s.on=0;s.k=k+1}})},
+  again(T){T.again(st=>{st.k=0;st.on=0;st.log=[];st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||!T.st.on)return;const left=T.st.dl-T.now();el.textContent=Math.max(0,Math.ceil(left/1000));el.classList.toggle('low',left<10000)
+ if(left<-300){const k=T.st.k||0;T.set(s=>{if(!s.on||(s.k||0)!==k)return false;s.on=0;s.k=k+1});return}
+ clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),200)}
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="tart" aria-hidden="true"></div>'+T.bar('All done, dear')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${you?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>words</span></li>`).join('')}</ul><p class="sum">Now rate dinner in teacups, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They are going again. Get in':'Go again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

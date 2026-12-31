@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Battle of Wits • Reel Dinner</title><meta name="theme-color" content="#f2e8d5">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-e30aae05f7.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/eb-garamond-881f113650.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/eb-garamond-5f1a1f1750.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/eb-garamond-5f1a1f1750.woff2) format('woff2')}
+:root{--bg:#f2e8d5;--ink:#2a2118;--body:'EB Garamond',serif;--ring:#7b2d43;--grain:.08;--exitR:4px;--line:#d9c8a8;--headFont:700 30px/1.1 'Cinzel',serif;--ac:#7b2d43;--mainR:4px;--mainFont:700 18px/1 'Cinzel',serif;--numFont:700 28px/1 'Cinzel',serif}
+.vine{height:14px;background:radial-gradient(circle at 7px 7px,#7b2d43 3px,transparent 4px) 0 0/28px 14px,linear-gradient(#0000 6px,#6b7d4a 6px 8px,#0000 8px)}
+h1{font:700 clamp(24px,7.6vw,30px)/1.1 'Cinzel',serif;color:#7b2d43}
+.tag{font:600 14px 'EB Garamond',serif;letter-spacing:2px;text-transform:uppercase;color:#7d6a52}
+.sub{font-size:19px;line-height:1.35;padding:6px 0 10px}
+.cups{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 0}
+.cup{border:0;background:transparent;color:inherit;display:grid;justify-items:center;gap:6px;font:700 17px 'Cinzel',serif;padding:8px;border-radius:12px}
+.cup svg{width:110px;height:150px}
+.cup[aria-pressed=true]{background:#7b2d4318;outline:2px solid #7b2d43}
+.cup.bad svg .w{fill:#5b7f3a}.cup.bad b{color:#5b7f3a}
+.cup b{font:700 15px 'Cinzel',serif;min-height:18px}
+.big{font:italic 400 22px/1.3 'EB Garamond',serif;text-align:center;padding:6px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:20px;font-weight:600;padding-top:10px}
+.sum{font-size:19px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const WIN=3,ppl=T=>T.seats.map(x=>x.s),hid=(T,r)=>ppl(T)[(r-1)%ppl(T).length],chs=(T,r)=>ppl(T)[r%ppl(T).length]
+const GOB=(k,fill)=>`<svg viewBox="0 0 110 150" aria-hidden="true"><path class="w" d="M22 22h66c0 34-12 54-33 56C34 76 22 56 22 22z" fill="${fill||'#7b2d43'}"/><path d="M14 12h82c0 46-16 70-41 72C30 82 14 58 14 12z" fill="none" stroke="#2a2118" stroke-width="4"/><path d="M55 84v38M32 134h46M40 122h30" stroke="#2a2118" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M${k?78:26} 30q6 10 0 18" stroke="#f2e8d5" stroke-width="3" fill="none" opacity=".6"/></svg>`
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;const a=T.got(r,hid(T,r)),b=T.got(r,chs(T,r));if(a==null||b==null)continue;p[a===b?hid(T,r):chs(T,r)]++}return p}
+const champ=(T,upto)=>{const p=pts(T,upto);return ppl(T).filter(s=>p[s]>=WIN)}
+const T=RDTable({id:'battle-of-wits',film:'The Princess Bride',title:'A Battle of Wits',min:2,oneMin:2,rounds:99,
+ needs:(T,r)=>[hid(T,r),chs(T,r)],over:T=>champ(T,T.at).length>0,
+ how:'Two goblets. One of you poisons one in secret. Then talk as much as you like about which one a clever person would drink from. The other picks. Both goblets turn over at once. Pick the clean one and you score. Pick the poison and they score. Swap and go again. First to three picks the film.',
+ eg:["You poison the left goblet, then spend a minute explaining why only a fool would trust the right one.", "Dan drinks from the left. A point to you. Dan has fallen for a classic blunder."],
+ invite:'two goblets, one poisoned. Out-think me.',
+ draw(T){
+  const r=T.at;if(champ(T,r-1).length||r>99)return end(T)
+  const h=hid(T,r),c=chs(T,r),nm=s=>T.esc(T.name(s,false)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Round '+r
+  if(T.open>=r){const a=T.got(r,h),b=T.got(r,c),ok=a!==b,q=pts(T,r)
+   return {key:'s'+r,html:'<div class="vine" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><p class="tag">${nm(c)} drank from the ${b?'right':'left'}</p><h1 data-head tabindex="-1">${ok?nm(c)+(T.name(c)==='You'?' live':' lives')+'. A point to '+nm(c):'Poisoned. A point to '+nm(h)}</h1><div class="cups">${[0,1].map(k=>`<div class="cup${a===k?' bad':''}">${GOB(k)}<b>${a===k?'Poisoned':b===k?'Drunk':''}</b></div>`).join('')}</div><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${q[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${champ(T,r).length?'The winner':'Swap and go again'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:'<div class="vine" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><p class="tag">${nm(h)} poisons, ${nm(c)} drinks</p><h1 data-head tabindex="-1">${T.me===h?'Now talk them into the wrong one':T.me===c?'Cup chosen':'Watch the battle of wits'}</h1><p class="sub">${T.me===h?'Talk as long as you like. '+nm(c)+' picks on their phone.':'Both goblets turn over at once.'}</p><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,a===h?'Poison one goblet. Nobody else looks.':'Listen to them, then pick your goblet.');if(cv)return cv
+  const pois=a===h
+  return {key:'p'+r+'-'+a,html:'<div class="vine" aria-hidden="true"></div>'+T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+', only you':pois?'Only you can see this':nm(h)+' poisoned one'}</p><h1 data-head tabindex="-1">${pois?'Poison one goblet':'Which one do you drink?'}</h1><p class="sub">${pois?'Then talk. Make the wrong one sound very wise.':'Hear them out. Then trust your wits.'}</p><div class="cups">${[0,1].map(k=>`<button type="button" class="cup" data-do="pick:${k}">${GOB(k)}<b>${k?'Right':'Left'}</b></button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{pick(T,k){const r=T.at;T.play([[r,+k]],T.actor(r))},again(T){T.again()}}})
+function end(T){const p=pts(T,T.at),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="vine" aria-hidden="true"></div>'+T.bar('Wits settled')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">${lo.length<o.length?L(lo)+(pl(lo)?' have':' has')+' fallen for a classic blunder and '+(pl(lo)?'do':'does')+' the washing up.':'Nobody fell for anything. Everyone washes up.'} Now give dinner its shields, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New goblets poured. Get in':'Pour again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

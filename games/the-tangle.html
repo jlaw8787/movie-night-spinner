@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Tangle • Reel Dinner</title><meta name="theme-color" content="#12291c">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Mountains of Christmas';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/mountains-of-christmas-9166496b56.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#12291c;--ink:#f6efe0;--body:'Barlow Condensed',sans-serif;--ring:#ffcf4a;--grain:.06;--exitR:10px;--line:#2c4a37;--headFont:700 34px/1 'Mountains of Christmas',cursive;--ac:#ffcf4a;--acInk:#231a02;--mainR:10px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:700 30px/1 'Barlow Condensed',sans-serif}
+h1{font:700 clamp(30px,9.6vw,40px)/1 'Mountains of Christmas',cursive;color:#ffcf4a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9cc7a8}
+.sub{font-size:17px;line-height:1.3;padding:4px 0 8px;font-weight:500}
+.box{position:relative;background:#0b1d13;border-radius:12px;padding:4px}
+.box svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.box .w{fill:none;stroke:#2f6b45;stroke-width:3.2;stroke-linecap:round}
+.box .w.on{stroke:var(--c);stroke-width:4.5}
+.box .w.hl{stroke:#f6efe0;stroke-width:4}
+.pl rect{fill:#e8e1cf;stroke:#0b1d13;stroke-width:2}.pl.sel rect{fill:#ffcf4a}.pl text{font:700 15px 'Barlow Condensed',sans-serif;fill:#0b1d13;text-anchor:middle}
+.bl circle{fill:#28382e;stroke:#6f8f7a;stroke-width:2}.bl.on circle{fill:var(--c);stroke:#fff;filter:drop-shadow(0 0 6px var(--c))}.bl text{font:700 13px 'Barlow Condensed',sans-serif;fill:#9cc7a8;text-anchor:middle}
+.box .hit,.bl circle.hit,.pl rect.hit{fill:transparent;stroke:none;filter:none;cursor:pointer}
+.clk{font:700 30px 'Barlow Condensed',sans-serif;text-align:center;padding:8px 0 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const GR=['#3f8a5a','#6aa77c','#2f7048','#86b894','#4d9466','#5f9f72'],RNDS=3,PEN=5000,BC=['#e83a3a','#3bc46a','#ffcf4a','#3d8bff','#ff8a2a','#c35cf0'],W=320,H=440,PX=i=>32+i*51.2
+const rnd=s=>()=>(s=(s*9301+49297)%233280)/233280
+const ppl=T=>T.seats.map(x=>x.s),fmt=ms=>(ms/1000).toFixed(1)+'s'
+/* plug i lights bulb map[i]. Each wire wanders across the box on its way up */
+function tangle(T,r){const R=rnd((T.st.g||1)*733+r*59),m=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(R()*(i+1));[m[i],m[j]]=[m[j],m[i]]}
+ const p=m.map((b,i)=>{const x0=PX(i),x1=PX(b),y0=H-46,y1=46,a=()=>18+R()*(W-36);const c=[a(),a(),a(),a()],ym=[330,250,170,100]
+  return `M${x0} ${y0} C${x0} ${y0-40} ${c[0]} ${ym[0]+30} ${c[0]} ${ym[0]} S${c[1]} ${ym[1]+30} ${c[1]} ${ym[1]} S${c[2]} ${ym[2]+30} ${c[2]} ${ym[2]} S${x1} ${y1+50} ${x1} ${y1}`});return {m,p}}
+const wins=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;const t=ppl(T).filter(s=>T.got(r,s)!=null);if(!t.length)continue;const m=Math.min(...t.map(s=>T.got(r,s)));for(const s of t)if(T.got(r,s)===m)p[s]++}return p}
+const T=RDTable({id:'the-tangle',film:"National Lampoon's Christmas Vacation",title:'The Tangle',min:1,oneMin:2,rounds:RNDS,
+ how:'Six plugs, six bulbs, one very bad box of lights. Trace each wire with your eyes, tap a plug, then tap the bulb you think it lights. Right and it glows. Wrong costs five seconds. All six lit stops your clock. Fastest box wins the round. Three boxes, most wins picks the film.',
+ eg:["You follow plug 3 up through the knot. You tap plug 3, then the fifth bulb. It glows.", "You tap the second bulb for plug 4. Wrong. Five seconds on the clock."],
+ invite:'six plugs, six bulbs, one knot. Race me to light them.',
+ draw(T){
+  const r=T.at;if(r>RNDS)return end(T)
+  const p=wins(T,r-1),nm=s=>T.esc(T.name(s,false)),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Box '+r+' of '+RNDS
+  if(T.open>=r){const t=ppl(T).filter(s=>T.got(r,s)!=null).sort((a,b)=>T.got(r,a)-T.got(r,b)),pp=wins(T,r)
+   return {key:'s'+r,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(t.filter(s=>T.got(r,s)===T.got(r,t[0])).map(s=>T.name(s))))} lit up first</h1><ul class="res">${t.map(s=>`<li>${T.esc(T.name(s))}<b>${fmt(T.got(r,s))}</b><span>${pp[s]} box${pp[s]===1?'':'es'}</span></li>`).join('')}</ul><div class="fill"></div><button type="button" class="main" data-do="next">${r===RNDS?'Light the house':'Next box'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Lit in ${fmt(T.got(r,T.me)||0)}</h1><p class="sub">Waiting for the others to untangle.</p><p class="wait" role="status" data-l="w"></p>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const cv=T.cover(a,'Your box of lights. The clock starts when you see it.');if(cv)return cv
+  const L=T.loc.k===r+'-'+a?T.loc:(T.loc={k:r+'-'+a,t0:T.now(),lit:{},sel:null,pen:0}),tg=tangle(T,r),done=Object.keys(L.lit).length
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Six plugs at the bottom, six bulbs at the top">${tg.p.map((d,i)=>`<path class="w${L.lit[i]!=null?' on':''}${L.sel===i&&L.lit[i]==null?' hl':''}" style="--c:${BC[tg.m[i]]};stroke:${L.lit[i]!=null?BC[tg.m[i]]:L.sel===i?'#f6efe0':GR[i]}" d="${d}"/>`).join('')}
+${[0,1,2,3,4,5].map(b=>{const on=Object.keys(L.lit).some(i=>tg.m[i]===b);return `<g class="bl${on?' on':''}" style="--c:${BC[b]}"><path d="M${PX(b)-5} 22h10v8h-10z" fill="#6f8f7a"/><circle cx="${PX(b)}" cy="44" r="13"/><text x="${PX(b)}" y="16">${b+1}</text><circle class="hit" cx="${PX(b)}" cy="36" r="25" data-do="b:${b}" role="button" aria-label="Bulb ${b+1}${on?', lit':''}"/></g>`}).join('')}
+${[0,1,2,3,4,5].map(i=>`<g class="pl${L.sel===i?' sel':''}"><rect x="${PX(i)-16}" y="${H-46}" width="32" height="30" rx="5"/><text x="${PX(i)}" y="${H-25}">${i+1}</text><rect class="hit" x="${PX(i)-25}" y="${H-54}" width="50" height="50" data-do="p:${i}" role="button" aria-label="Plug ${i+1}${L.lit[i]!=null?', done':''}"/></g>`).join('')}</svg>`
+  return {key:'t'+r+'-'+a+'-'+done+'-'+L.sel+'-'+L.pen,html:T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' untangles':done+' of 6 lit'}</p><h1 data-head tabindex="-1">${L.sel==null?'Tap a plug':'Plug '+(L.sel+1)+': which bulb?'}</h1><div class="box">${svg}</div><p class="clk" data-clock aria-hidden="true"></p><p class="sub" style="text-align:center">${L.pen?L.pen/PEN*5+' seconds added':'No fingers on the glass. Eyes only.'}</p></div>`}
+ },
+ after(T){tick(T)},
+ on:{p(T,i){i=+i;const L=T.loc;if(L.lit&&L.lit[i]!=null)return;L.sel=i;T.paint()},
+  b(T,b){b=+b;const r=T.at,a=T.actor(r),L=T.loc;if(!a||L.k!==r+'-'+a)return;if(L.sel==null){T.tell('Tap a plug first');return}
+   const tg=tangle(T,r);if(Object.keys(L.lit).some(i=>tg.m[i]===b)){T.tell('That bulb is already lit');return}
+   if(tg.m[L.sel]===b){L.lit[L.sel]=b;L.sel=null;T.tell('It lights');if(Object.keys(L.lit).length===6){const ms=Math.round(T.now()-L.t0)+L.pen;T.loc={};T.play([[r,ms]],a);return}}else{L.pen+=PEN;T.tell('Wrong bulb. Five seconds added')}T.paint()},
+  again(T){T.loc={};T.again()}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||!T.loc.t0)return;el.textContent=fmt(T.now()-T.loc.t0+T.loc.pen);clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),100)}
+function end(T){const p=wins(T,RNDS),o=ppl(T).filter(s=>T.got(1,s)!=null).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('The house is lit')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?'All three boxes lit':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>boxes won</span></li>`).join('')}</ul><p class="sum">Now give dinner its bulbs, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'More boxes from the attic. Get in':'Untangle more'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

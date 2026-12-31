@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pub Quiz • Reel Dinner</title><meta name="theme-color" content="#2a1a12">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Abril Fatface';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/abril-fatface-ceed38b5f7.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-baskerville-f61803421c.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-baskerville-b1bcbff310.woff2) format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/libre-baskerville-b1bcbff310.woff2) format('woff2')}
+:root{--bg:#2a1a12;--ink:#f3e7cf;--body:'Libre Baskerville',serif;--ring:#e2b04a;--grain:.1;--exitR:4px;--line:#4a3426;--headFont:400 30px/1.05 'Abril Fatface',serif;--ac:#e2b04a;--acInk:#2a1a12;--mainR:4px;--mainFont:700 17px/1 'Libre Baskerville',serif;--numFont:400 28px/1 'Abril Fatface',serif}
+.wood{height:14px;background:repeating-linear-gradient(90deg,#3d2618 0 40px,#4a2f1e 40px 80px);border-bottom:2px solid #e2b04a}
+h1{font:400 clamp(25px,8vw,32px)/1.08 'Abril Fatface',serif;color:#e2b04a}
+.tag{font:700 12px 'Libre Baskerville',serif;letter-spacing:3px;text-transform:uppercase;color:#b9a27e}
+.sub{font-size:16px;line-height:1.45;padding:6px 0 10px}
+.q{background:#f3e7cf;color:#2a1a12;border-radius:4px;padding:16px;font:700 19px/1.35 'Libre Baskerville',serif;margin:6px 0 10px;box-shadow:3px 3px 0 #0006}
+.in{width:100%;font:400 19px 'Libre Baskerville',serif;padding:12px;border:0;border-bottom:3px solid #e2b04a;background:#3a251a;color:inherit;border-radius:4px 4px 0 0}
+.ans{font:400 17px 'Libre Baskerville',serif;padding:4px 0 8px}.ans b{color:#e2b04a}
+.mk{display:grid;gap:8px}.mk .r{border-bottom:1px solid #4a3426;padding:8px 0}.mk p{font-size:16px;padding-bottom:6px}.mk p b{font:italic 400 19px 'Libre Baskerville',serif;color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button{min-height:52px;border:2px solid #e2b04a;border-radius:4px;background:transparent;color:inherit;font:700 17px 'Libre Baskerville',serif}
+.two button[aria-pressed=true]{background:#e2b04a;color:#2a1a12}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:700 16px 'Libre Baskerville',serif;padding-top:10px}
+.sum{font-size:17px;line-height:1.45;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const QZ=[["What is the name of Shaun and Ed's local?",'The Winchester'],["What colour is Shaun's tie?",'Red'],['How many players make a cricket team?','Eleven'],['How many balls make an over in cricket?','Six'],['What is the most you can score with three darts?','180'],['How many pints are in a gallon?','Eight'],["What is the name of Shaun's mum?",'Barbara'],["What is the name of Shaun's stepdad?",'Philip'],['What does Shaun sell for a living?','Electrical goods'],['Which city is the film set in?','London']]
+const N=QZ.length,R=N*2,ppl=T=>T.seats.map(x=>x.s),nx=(T,s)=>{const a=ppl(T);return a[(a.indexOf(s)+1)%a.length]},qi=r=>Math.ceil(r/2)-1
+/* odd rounds: everyone writes. Even rounds: each marks the person on their left */
+const marks=(T,r)=>{const m={};if(T.mode==='one'){Object.assign(m,T.got(r,ppl(T)[0])||{})}else for(const s of ppl(T)){const v=T.got(r,s);if(v!=null)m[nx(T,s)]=v}return m}
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r+=2){if(T.open<r)break;const m=marks(T,r);for(const s in m)if(m[s]&&p[s]!=null)p[s]++;else if(m[s]&&p[+s]!=null)p[+s]++}return p}
+const T=RDTable({id:'pub-quiz',film:'Shaun of the Dead',title:'Pub Quiz',min:2,oneMin:2,rounds:R,
+ needs:(T,r)=>r%2||T.mode==='many'?ppl(T):[ppl(T)[0]],
+ how:'Ten questions at the pub. Everyone writes an answer on their own phone. Then you each mark the answer of the person on your left, with the real answer in front of you. Be fair. A point for each right one. Most points picks the film. Lowest gets the next round in.',
+ eg:["How many balls make an over? You write 6. Dan marks it right.", "What colour is the tie? You write blue. Dan marks it wrong, and he is enjoying it."],
+ invite:'ten questions down the pub. Mark each other fairly.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const i=qi(r),q=QZ[i],nm=s=>T.esc(T.name(s,false)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Question '+(i+1)+' of '+N,wd='<div class="wood" aria-hidden="true"></div>'
+  if(r%2){if(T.open>=r)return {key:'g'+r,html:wd+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Pens down</h1><div class="q">${q[0]}</div><div class="fill"></div><button type="button" class="main" data-do="next">Swap and mark</button></div>`}
+   const a=T.actor(r)
+   if(!a)return {key:'w'+r,html:wd+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Answer in</h1><div class="q">${q[0]}</div><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+   const cv=T.cover(a,'Write your answer. No conferring.');if(cv)return cv
+   return {key:'a'+r+'-'+a,html:wd+T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' writes':'Write it down'}</p><h1 data-head tabindex="-1">Your answer</h1><div class="q">${q[0]}</div><input class="in" data-a type="text" maxlength="40" autocomplete="off" placeholder="Your answer"><div style="height:12px"></div><button type="button" class="main" data-do="ans">Hand it in</button><div class="fill"></div>${sc}</div>`}}
+  const A=s=>T.esc(T.got(r-1,s)||'(blank)')
+  if(T.open>=r){const m=marks(T,r),pp=pts(T,r)
+   return {key:'s'+r,html:wd+T.bar(who)+`<div class="pg"><p class="tag">The answer</p><h1 data-head tabindex="-1">${q[1]}</h1><ul class="res">${ppl(T).map(s=>`<li>${T.esc(T.name(s))}<b>${m[s]?'Right':'Wrong'}</b><span>${A(s)}</span></li>`).join('')}</ul><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${pp[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r>=R?'Final scores':'Next question'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'mw'+r,html:wd+T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">Marked</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  if(T.mode==='one'){const L=T.loc.k===r?T.loc:(T.loc={k:r,m:{}}),left=ppl(T).filter(s=>L.m[s]==null).length
+   return {key:'mo'+r+'-'+Object.keys(L.m).length+JSON.stringify(L.m),html:wd+T.bar(who)+`<div class="pg"><p class="tag">Quiz master marks</p><h1 data-head tabindex="-1">${q[1]}</h1><div class="mk">${ppl(T).map(s=>`<div class="r"><p>${nm(s)} wrote <b>${A(s)}</b></p><div class="two"><button type="button" data-do="mo:${s}~1" aria-pressed="${L.m[s]===1}">Right</button><button type="button" data-do="mo:${s}~0" aria-pressed="${L.m[s]===0}">Wrong</button></div></div>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="mlock" ${left?'disabled':''}>${left?left+' to mark':'Marks in'}</button></div>`}}
+  const t=nx(T,a)
+  return {key:'m'+r+'-'+a,html:wd+T.bar(who)+`<div class="pg"><p class="tag">Mark ${nm(t)}'s answer</p><h1 data-head tabindex="-1">${nm(t)} wrote: ${A(t)}</h1><p class="ans">The answer: <b>${q[1]}</b></p><div class="two"><button type="button" data-do="mk:1">Right</button><button type="button" data-do="mk:0">Wrong</button></div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{ans(T){const e=document.querySelector('[data-a]'),r=T.at;T.play([[r,e?e.value.trim().slice(0,40):'']],T.actor(r))},mk(T,v){const r=T.at;T.play([[r,+v]],T.actor(r))},
+  mo(T,x){const [s,v]=x.split('~');T.loc.m[isNaN(+s)?s:+s]=+v;T.paint()},mlock(T){const r=T.at;T.play([[r,T.loc.m]],T.actor(r));T.loc={}},again(T){T.loc={};T.again()}}})
+function end(T){const p=pts(T,R),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="wood" aria-hidden="true"></div>'+T.bar('Last orders')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">${lo.length<o.length?L(lo)+(pl(lo)?' get':' gets')+' the next round in.':'All square. Everyone gets a round in.'} Now give dinner its cricket bats, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another quiz night. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

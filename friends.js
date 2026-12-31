@@ -415,16 +415,17 @@
     const f = FR.friends || [], inc = FR.incoming || [], out = FR.outgoing || [];
     const noName = !(member && member.name && member.name.trim());
     body.innerHTML = `${noName ? `<p class="acct-hint">Friends see the name on your member card. <button type="button" class="acct-link" id="acctNameGo">Add your name</button> so they know it's you.</p>` : ''}
-      <div class="acct-acts"><button type="button" class="acct-go" id="acctInvite">Invite a friend</button></div>
+      <div class="acct-acts"><button type="button" class="acct-go" id="acctInvite">Invite a friend</button><button type="button" class="acct-ghost" id="rdGames">Play with friends</button></div>
       <form class="acct-add" id="acctAdd"><label for="acctNo">Or add someone by their member number</label><div><input id="acctNo" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="123 456"><button type="submit" class="acct-ghost">Add</button></div><p class="acct-err" id="acctErr" role="alert"></p></form>
       ${inc.length ? `<h3 class="acct-h">Want to be friends</h3><ul class="acct-cards">${inc.map(p => `<li class="acct-card new"><div class="acct-ct"><b>${ESC(nm(p))}</b><small>${ESC(noFmt(p.no))}</small></div><div class="acct-cb"><button type="button" class="acct-go sm" data-yes="${ESC(p.id)}">Accept</button><button type="button" class="acct-ghost sm" data-no="${ESC(p.id)}">No thanks</button></div></li>`).join('')}</ul>` : ''}
       <h3 class="acct-h">Your friends${f.length ? ` (${f.length})` : ''}</h3>
       ${f.length ? `<ul class="acct-cards">${f.map(p => `<li class="acct-card"><div class="acct-ct"><b>${ESC(nm(p))}</b><small>${ESC(noFmt(p.no))}${p.streak > 1 ? ` · ${p.streak} matches in a row` : ''}</small></div>
-        <div class="acct-cb"><button type="button" class="acct-go sm" data-duelf="${ESC(p.id)}">Send a duel</button><button type="button" class="acct-ghost sm" data-quizf="${ESC(p.id)}">Quiz</button><button type="button" class="acct-ghost sm" data-more="${ESC(p.id)}" aria-expanded="false">More</button></div>
+        <div class="acct-cb"><button type="button" class="acct-go sm" data-esp="${ESC(p.id)}">Play</button><button type="button" class="acct-ghost sm" data-more="${ESC(p.id)}" aria-expanded="false">More</button></div>
         <div class="acct-more" hidden><button type="button" class="acct-ghost sm" data-rm="${ESC(p.id)}">Remove</button><button type="button" class="acct-ghost sm danger" data-block="${ESC(p.id)}">Block</button><small>Blocking removes them and stops their links, requests and duels reaching you.</small></div></li>`).join('')}</ul>`
         : `<p class="acct-wait">No one yet. Send your invite link to the people you have dinner with.</p>`}
       ${out.length ? `<h3 class="acct-h">Waiting to hear back</h3><ul class="acct-cards">${out.map(p => `<li class="acct-card"><div class="acct-ct"><b>${ESC(noFmt(p.no) || nm(p))}</b><small>Asked ${ESC(ago(p.at))}</small></div><div class="acct-cb"><button type="button" class="acct-ghost sm" data-rm="${ESC(p.id)}">Take it back</button></div></li>`).join('')}</ul>` : ''}`;
     const ng = body.querySelector('#acctNameGo'); if (ng) ng.onclick = () => { tab = 'settings'; draw() };
+    body.querySelector('#rdGames').onclick=()=>{dismissModal(box); window.RDPlay.lobby()};
     body.querySelector('#acctInvite').onclick = async e => {
       const b = e.currentTarget; b.disabled = true;
       let r; try { r = await rpc('friend_invite') } catch (x) { b.disabled = false; return toast("Couldn't make a link. Check your connection.") }
@@ -444,8 +445,11 @@
       er.textContent = s === 'notfound' ? "No member with that number. Check it with them." : s === 'self' ? "That's your own number." : s === 'already' ? "You're already friends." : s === 'slow' ? "That's a lot of requests for one day. Try again tomorrow." : "Couldn't send that. Try again.";
     };
     wireRequests(body, () => friends(body));
-    body.querySelectorAll('[data-duelf]').forEach(b => b.onclick = () => { const p = f.find(x => x.id === b.dataset.duelf); dismissModal(box); RDMatch.newDuel({ id: p.id, name: nm(p) }) });
-    body.querySelectorAll('[data-quizf]').forEach(b => b.onclick = () => { const p = f.find(x => x.id === b.dataset.quizf); dismissModal(box); RDQuiz.challenge({ id: p.id, name: nm(p) }) });
+    body.querySelectorAll('[data-esp]').forEach(b => b.onclick = () => {
+      const p=f.find(x=>x.id===b.dataset.esp)
+      if(!p)return
+      dismissModal(box); window.RDPlay.lobby({id:p.id,name:nm(p)})
+    })
     body.querySelectorAll('[data-more]').forEach(b => b.onclick = () => { const m = b.closest('li').querySelector('.acct-more'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)) });
     const arm = (b, label, go) => b.onclick = async () => {
       if (!b.classList.contains('arm')) { const was = b.textContent; b.classList.add('arm'); b.textContent = label; setTimeout(() => { if (b.isConnected) { b.classList.remove('arm'); b.textContent = was } }, 5000); return }
@@ -549,5 +553,378 @@
   let waiting = null; try { waiting = localStorage.getItem('rd-invite') } catch (e) { }
   /* a Google sign-in on its way back finishes first; its rd-signed-in event picks the invite up */
   if (waiting && !(globalThis.RDAuth && RDAuth.fromGoogle())) handleInvite(waiting);
+  if(new URLSearchParams(location.search).get('espJoin')==='1'||globalThis.RDAuth?.fromGoogle()){
+    const back=()=>{let state;try{state=JSON.parse(sessionStorage.getItem('espReturn'))}catch{}
+      if(state&&Date.now()-state.at<900000&&/^[0-9a-f]{8}$/.test(state.seed))location.replace('/esp.html#'+state.seed)
+    }
+    if(globalThis.RDAuth?.fromGoogle())addEventListener('rd-signed-in',back,{once:true})
+    else if(inn())back()
+    else if(typeof openJoin==='function'){
+      addEventListener('rd-signed-in',back,{once:true})
+      setTimeout(openJoin,200)
+    }
+  }
   startPing();
 })();
+
+;/* Shared beta game launcher. No changes to member data or message tables. */
+(()=>{
+const dlg=document.createElement('dialog')
+dlg.id='rdTogether'
+const css=document.createElement('style')
+css.textContent=`
+#rdTogether{background:#23151c;color:#fff3d6;width:min(94vw,470px);border:1px solid #86574b;border-radius:18px;padding:18px;margin:auto;max-height:92dvh;box-sizing:border-box;text-align:left;font:16px/1.4 system-ui;overflow:auto;overscroll-behavior:contain;color-scheme:dark}
+#rdTogether::backdrop{background:#10090ce8}
+#rdTogether .gt{display:flex;align-items:center;justify-content:space-between;font:bold 11px monospace;letter-spacing:2px;color:#ffc370}
+#rdTogether h2{font:700 29px/1.1 Georgia;margin:14px 0;color:#fff2d0;overflow-wrap:anywhere}
+#rdTogether .gt button{width:44px;margin:0}
+#rdTogether button,.rdKitPlay{background:#f8c473;color:#301320;width:100%;font:700 16px/1.25 system-ui;min-height:46px;border:0;border-radius:9px;padding:12px 8px;cursor:pointer;white-space:normal;margin:5px 0}
+#rdTogether .rdSub{background:#412630;color:#fff1cf;border:1px solid #72504d}
+#rdTogether button small{display:block;font:13px/1.4 system-ui;opacity:.86;margin-top:3px}
+#rdTogether .gd{color:#edd7ba;font:15px/1.4 system-ui;margin:10px 0;overflow-wrap:anywhere}
+#rdTogether .gflex{display:flex;gap:6px}
+#rdTogether input{font:16px system-ui;width:100%;box-sizing:border-box;border:1px solid #87625a;border-radius:7px;padding:12px;margin:7px 0;color:#fff8e4;background:#170e12}
+#rdTogether .pg{overflow:auto;max-height:56dvh;background:white;position:relative}
+#rdTogether .holder{position:relative;overflow:hidden}
+#rdTogether canvas.pen{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;z-index:8}
+#rdTogether .slotpage{position:absolute;top:0;left:0;transform-origin:0 0}
+#rdTogether .slotpage .kit-page{display:block!important;margin:0!important}
+`
+document.head.append(css);document.body.append(dlg)
+let friend=null,film=null,peer='',questions,round,points,previous=[],turn=0
+const all=()=>typeof FILMS==='undefined'?[]:typeof kidsMode!=='undefined'&&kidsMode?FILMS.filter(isKidSafe):FILMS
+const key=f=>f.id.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+const find=k=>all().find(f=>key(f)===k)
+const el=(tag,t,cls='',par=dlg)=>{const e=document.createElement(tag);e.className=cls;if(t!=null)e.textContent=t;par.append(e);return e}
+function close(){turn++;dlg.close()}
+function page(t,desc){dlg.setAttribute("aria-label",t);turn++;dlg.replaceChildren();if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+const top=el('div','REEL DINNER   /   PLAY','gt');const x=button('×',close,true,top);x.setAttribute('aria-label','Close');el('h2',t);if(desc)note(desc)}
+const note=t=>el('p',t,'gd')
+function button(t,fn,sub=true,par=dlg,hint){const e=el('button',t,sub?'rdSub':'',par);e.type='button';e.onclick=fn;if(hint)el('small',hint,'',e);return e}
+const go=fn=>()=>{close();fn()}
+async function share(text,url){
+ try{if(navigator.share){await navigator.share({text,url});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url);note('Copied. Paste it into your chat.')}catch{const i=el('input');i.readOnly=true;i.value=url;i.select()}
+}
+function link(f,kind,rows=[]){
+ let u=new URL('/',location.href);u.searchParams.set('table',key(f));u.searchParams.set('game',kind);if(new URLSearchParams(location.search).get('play')==='night')u.searchParams.set('play','night')
+ if(rows.length)u.hash='scores='+encodeURIComponent(JSON.stringify(rows.slice(-8)))
+ return u.href
+}
+function send(f,k,rows=[]){return share((friend?'Hey '+friend.name+', ':'')+'play '+f.title+' with me on Reel Dinner.',link(f,k,rows))}
+/* games made from a table kit card. The film's kit and the Play menu both open them */
+const GAMES={
+ 'ghostbusters-1984':['/esp.html','ESP Test','Read each other’s minds. Science is watching.'],
+ 'the-big-lebowski-1998':['/games/ten-frames.html','Ten Frames','See it first for a strike. Miss it and it’s a gutter.',1],
+ 'pulp-fiction-1994':['/games/what-happened-first.html','What Really Happened First?','Put the film back in order. Then spot nine things.',1],
+ 'the-godfather-1972':['/games/an-offer.html','An Offer They Can’t Refuse','Twenty favours, six prizes, sealed envelopes.'],
+ 'point-break-1991':['/games/undercover-report.html','Undercover Report','Name the masks. File what you see.',1],
+ 'office-space-1999':['/games/tps-report.html','TPS Report','Watch the film, then decide who washes up.',1],
+ 'the-fifth-element-1997':['/games/four-elements.html','Four Elements','Rock, paper, scissors, plus one that beats the lot.'],
+ 'transformers-2007':['/games/sector-7.html','Sector 7 Inspection','One of your friends will not pass.',1],
+ 'jaws-1975':['/games/beach-bingo.html','Beach Bingo','Four in a row picks the next film.',1],
+ 'groundhog-day-1993':['/games/how-many-times.html','How Many Times?','Guess first, then count. Again. And again.',1],
+ 'independence-day-1996':['/games/first-clean-shot.html','First Clean Shot','Lowest number nobody else picked.'],
+ 'clueless-1995':['/games/whatever.html','Whatever, As If, Totally','Scissors, paper, rock, but better dressed.'],
+ 'goodfellas-1990':['/games/the-cut.html','The Cut','A pot of 100. The greediest gets nothing.'],
+ 'speed-1994':['/games/fifty-seconds.html','Fifty Seconds','Talk without slowing down.'],
+ 'a-christmas-story-1983':['/games/dare-ladder.html','The Dare Ladder','Climb all the way to the triple dog dare.'],
+ 'ace-ventura-pet-detective-1994':['/games/whose-pet.html','Whose Pet Is Whose','Four flats, four hidden pets, one landlord.'],
+ 'airplane-1980':['/games/take-it-literally.html','Take It Literally','Answer it literally. Do not laugh.'],
+ 'alien-1979':['/games/last-one-standing.html','Last One Standing','Eight on board. Who leaves first?',1],
+ 'anchorman-the-legend-of-ron-burgundy-2004':['/games/breaking-news.html','Breaking News','Blind words, read live off the autocue.'],
+ 'beetlejuice-1988':['/games/summon-me.html','Summon Me','Get them to say it three times.'],
+ 'big-1988':['/games/wishes.html','Wishes','Make a wish. Guess everyone else’s.'],
+ 'dirty-dancing-1987':['/games/count-the-beat.html','Count the Beat','Mambo on every three. Keep the beat.'],
+ 'gremlins-1984':['/games/multiply.html','Multiply','Dots and boxes. Close one, a critter moves in.'],
+ 'pirates-of-the-caribbean-the-curse-of-the-black-pearl-2003':['/games/aztec-gold.html','Aztec Gold','Three coins each and a lot of lying.'],
+ 'back-to-the-future-1985':['/games/night-in-order.html','Put the Night in Order','Ten moments, knocked out of order. Fix them.',1],
+ 'batman-1989':['/games/bad-jokes.html','Bad Jokes','Terrible jokes. Keep a straight face.'],
+ 'beverly-hills-cop-1984':['/games/detroit-or-bh.html','Detroit or Beverly Hills?','Same street, eight differences. Race.'],
+ 'bill-ted-s-excellent-adventure-1989':['/games/excellent-or-bogus.html','Excellent or Bogus','History, true or totally false.'],
+ 'coming-to-america-1988':['/games/barbershop-debate.html','The Barbershop Debate','Pick a side. Most voices wins.'],
+ 'die-hard-1988':['/games/take-the-stairs.html','Take the Stairs','Forty floors, twelve moments, no lift.',1],
+ 'dodgeball-a-true-underdog-story-2004':['/games/hot-seat.html','The Hot Seat','Dodge three questions in a row.'],
+ 'fight-club-1999':['/games/hidden.html','Hidden','Fourteen words, one grid, race.'],
+ 'forrest-gump-1994':['/games/shrimp-list.html','The Shrimp List','Five seconds each. No repeats.'],
+ 'jumanji-1995':['/games/jungle-run.html','The Jungle Run','Roll, move, survive the jungle squares.'],
+ 'chef-2014':['/games/twelve-words.html','Twelve Word Review','Review a dish in twelve words. Guess it.'],
+ 'crocodile-dundee-1986':['/games/fact-or-bluff.html','Bush Fact or Bluff','Straight-faced bush stories. Call the bluff.'],
+ 'dumb-and-dumber-1994':['/games/one-in-a-million.html','One in a Million','Ten bets, locked before the film.',1],
+ 'elf-2003':['/games/ninny-muggins.html','Ninny Muggins','Three words they must not say.'],
+ 'footloose-1984':['/games/six-steps.html','Six Steps to Kevin Bacon','Link any star in six films or fewer.'],
+ 'galaxy-quest-1999':['/games/find-someone.html','Find Someone Who','Nine squares, a different guest each.'],
+ 'gladiator-2000':['/games/food-bracket.html','The Food Bracket','Eight foods enter. One leaves.',1],
+ 'monsters-inc-2001':['/games/fill-the-canister.html','Fill the Canister','Push your luck. Roll a 1 and lose it all.'],
+ 'mrs-doubtfire-1993':['/games/say-it.html','Say It Without Saying It','Sixty seconds. Any accent you like.'],
+ 'raiders-of-the-lost-ark-1981':['/games/dig-at-tanis.html','Dig at Tanis','Hide the Ark, dodge the snakes.'],
+ 'e-t-the-extra-terrestrial-1982':['/games/build-the-phone.html','Build the Phone','Six parts, one call home.',1],
+ 'ferris-bueller-s-day-off-1986':['/games/excuse.html','Write Your Own Excuse','Thirteen gaps, filled blind.'],
+ 'finding-nemo-2003':['/games/speak-whale.html','Speak Whale','Low, slow, one long breath.'],
+ 'grease-1978':['/games/most-likely.html','Most Likely To','The senior vote, in private.'],
+ 'happy-gilmore-1996':['/games/flick-golf.html','Flick Golf','Nine holes round the table.'],
+ 'home-alone-1990':['/games/who-cops-it.html','Who Cops It?','Ten traps, two burglars.',1],
+ 'indiana-jones-and-the-last-crusade-1989':['/games/stepping-stones.html','The Stepping Stones','Spell it across. Choose wisely.'],
+ 'mean-girls-2004':['/games/mathletes.html','Mathletes Final','Same sum, fastest wins.'],
+ 'ocean-s-eleven-2001':['/games/higher-lower.html','Higher or Lower','Five runs each. Know when to bank.'],
+ 'the-princess-bride-1987':['/games/battle-of-wits.html','A Battle of Wits','Two goblets, one poisoned.'],
+ 'harry-potter-and-the-philosopher-s-stone-2001':['/games/sorting-hat.html','The Sorting Hat','Six questions. The hat decides.'],
+ 'hot-fuzz-2007':['/games/incident-report.html','Incident Report','A crime at this table. Name the culprit.'],
+ 'john-wick-2014':['/games/the-wink.html','The Wink','One wink and you are out.'],
+ 'jurassic-park-1993':['/games/helicopter-list.html','The Helicopter List','Ten people, one helicopter.',1],
+ 'kill-bill-vol-1-2003':['/games/stare-down.html','The Stare Down','Three courses. No blinking.'],
+ 'legally-blonde-2001':['/games/objection.html','Objection!','Argue it, object once, the judge rules.'],
+ 'lethal-weapon-1987':['/games/guess-the-year.html','Guess the Year','Twelve years. Spot on scores three.'],
+ 'national-lampoon-s-christmas-vacation-1989':['/games/the-tangle.html','The Tangle','Six plugs, six bulbs, one knot.'],
+ 'ratatouille-2007':['/games/anyone-can-cook.html','Anyone Can Cook','Three rolls, one dish, a hard critic.'],
+ 'spaceballs-1987':['/games/combination.html','Guess the Combination','Crack it. Never 1 2 3 4 5.'],
+ 'meet-the-parents-2000':['/games/dream-job.html','Dream Job','A secret job and a lie detector.'],
+ 'men-in-black-1997':['/games/explain-yourself.html','Explain Yourself','The reason matters more than the answer.'],
+ 'napoleon-dynamite-2004':['/games/ligers.html','Ligers and Other Mixes','Real animal mixes, then draw your own.'],
+ 'pretty-woman-1990':['/games/which-fork.html','Which Fork?','Eight pieces, one place setting.',1],
+ 'psycho-1960':['/games/mother-says.html','Mother Says','Only if Mother says. Twelve lights each.'],
+ 'rocky-1976':['/games/judges-card.html','Judges\' Scorecard','Score the big fight round by round.',1],
+ 'school-of-rock-2003':['/games/clap-it-back.html','Clap It Back','Copy the pattern, add one.'],
+ 'shaun-of-the-dead-2004':['/games/pub-quiz.html','Pub Quiz','Ten questions down the pub.'],
+ 'star-wars-1977':['/games/trust-your-feelings.html','Trust Your Feelings','Three blind shots at the port.'],
+ 'superbad-2007':['/games/party-hangman.html','Hangman, Party Words','Ten cups. Be cool about it.'],
+ 'notting-hill-1999':['/games/last-brownie.html','The Last Brownie','The saddest story wins it.'],
+ 'planes-trains-and-automobiles-1987':['/games/quick-draw.html','Quick Draw, Travel Words','Twenty seconds to draw it.'],
+ 'reservoir-dogs-1992':['/games/hide-three.html','The Story: Hide Three','Three details hidden in a story.'],
+ 'step-brothers-2008':['/games/in-common.html','Six Things in Common','Two minutes to become best friends.'],
+ 'teenage-mutant-ninja-turtles-1990':['/games/sneak-up.html','Sneak Up','Creep up, freeze when it buzzes.'],
+ 'terminator-2-judgment-day-1991':['/games/judgment-day.html','Judgment Day','Do not take the 29th.'],
+ 'the-goonies-1985':['/games/fill-the-chest.html','Fill the Chest','Spot it first, keep the gold.',1],
+ 'the-shawshank-redemption-1994':['/games/contraband.html','Contraband','Secret values, five minutes to trade.'],
+ 'the-shining-1980':['/games/out-of-the-maze.html','Out of the Maze','Same maze on every phone.'],
+ 'the-silence-of-the-lambs-1991':['/games/anagrams.html','Anagrams','Eight shuffled words from the film.'],
+ 'shrek-2001':['/games/twenty-questions.html','Twenty Questions','Pick a fairy tale character. Twenty to guess it.'],
+ 'spider-man-2002':['/games/caption-contest.html','Caption Contest','Write the headline. The table picks the front page.'],
+ 'stand-by-me-1986':['/games/campfire.html','Would You Rather','Eight campfire questions. Guess theirs.'],
+ 'the-blues-brothers-1980':['/games/the-order.html','The Order','Say the whole order, then add a dish.'],
+ 'the-devil-wears-prada-2006':['/games/real-paint.html','Real Paint or Made Up','Twelve colours. Earn the nod.'],
+ 'the-hangover-2009':['/games/twenty-one.html','Twenty-One Against the House','One die, five hands, no real money.'],
+ 'the-karate-kid-1984':['/games/crane-stance.html','Crane Stance','Answer on one leg.'],
+ 'the-lord-of-the-rings-the-fellowship-of-the-ring-2001':['/games/who-bears-it.html','Who Bears It','A ring is hidden at the table.'],
+ 'the-matrix-1999':['/games/who-said-it.html','Who Said It First?','Ten lines, seven names.',1],
+ 'toy-story-1995':['/games/moving-day.html','Moving Day','Fifteen boxes. One minute to look.'],
+ 'the-breakfast-club-1985':['/games/sit-in-a-circle.html','Sit in a Circle','Two truths and a lie. Fool nobody, do the dishes.'],
+ 'the-lion-king-1994':['/games/last-standing.html','Last One Standing','Get one wrong and you sit down.'],
+ 'the-sandlot-1993':['/games/dice-baseball.html','Dice Baseball','Nine innings. The dice do the pitching.'],
+ 'the-wizard-of-oz-1939':['/games/kansas-or-oz.html','Kansas or Oz?','Ten moments. Brown and white, or colour?',1],
+ 'titanic-1997':['/games/french-portrait.html','Draw Me a Portrait','Draw the guest across. The film adds the rest.',1],
+ 'top-gun-1986':['/games/lock-on.html','Lock On','Lock three targets. Most kills wins.',1],
+ 'wayne-s-world-1992':['/games/categories.html','Categories','One letter, four categories, two minutes.'],
+ 'when-harry-met-sally-1989':['/games/ten-foods.html','Ten Foods','Rank ten foods, then guess theirs.'],
+ 'willy-wonka-the-chocolate-factory-1971':['/games/up-and-down.html','Up and Down','Word ladders. One letter at a time.'],
+ 'zoolander-2001':['/games/pull-a-face.html','Pull a Face','Pull a look, no words. First to five.']}
+function play(k){if(friend)try{sessionStorage.setItem('espFriend',JSON.stringify({name:friend.name,at:Date.now()}))}catch{}location.assign(GAMES[k][0])}
+function games(){close();goView('games')}
+/* the Games room behind the header tab: film games first, then the ones that work for any film */
+function room(){
+ const v=document.getElementById('viewGames');if(!v)return
+ const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
+ const on=k=>{const f=find(k);return f&&GAMES[k]?[k,f,GAMES[k]]:null},l=Object.keys(GAMES).map(on).filter(Boolean)
+ const Q=(f,g)=>E([g[1],f.title,g[2],f.year||''].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,''))
+ const grid=a=>'<ul class="gm-grid">'+a.map(([k,f,g])=>'<li data-q="'+Q(f,g)+'"><a class="gm-c" href="'+g[0]+'"><img src="https://image.tmdb.org/t/p/w342'+TMDB_POSTERS[f.id]+'" alt="" loading="lazy" width="342" height="513"><b>'+E(g[1])+'</b><small>'+E(f.title)+'</small><span>'+E(g[2])+'</span></a></li>').join('')+'</ul>'
+ v.innerHTML='<h2>Games</h2><p class="gm-how">A phone each or pass one round. Nobody has to sign up.</p><form class="gm-code"><input id="gmCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Got a code?" aria-label="Table code" aria-describedby="gmErr"><button type="submit">Join</button></form><p class="gm-err" id="gmErr" role="alert"></p><div class="gm-find"><input type="search" id="gmFind" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Find a game or a film" aria-label="Find a game or a film" aria-describedby="gmFound"><p id="gmFound" class="gm-found" role="status"></p></div><h3>Round the table</h3>'+grid(l.filter(x=>!x[2][3]))+'<h3>While the film is on</h3>'+grid(l.filter(x=>x[2][3]))+'<h3>Any film</h3><ul class="gm-more"></ul>'
+ v.querySelector('form').onsubmit=e=>{e.preventDefault();const c=document.getElementById('gmCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(/^[A-Z]{3}[2-9]$/.test(c))location.assign('/join.html?t='+c);else{document.getElementById('gmErr').textContent='Codes are three letters and a number.';document.getElementById('gmCode').focus()}}
+ const fi=document.getElementById('gmFind'),fo=document.getElementById('gmFound');fi.oninput=()=>{const w=fi.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').split(' ').filter(Boolean);let n=0
+  v.querySelectorAll('.gm-grid').forEach(u=>{let c=0;u.querySelectorAll('li').forEach(li=>{const ok=w.every(x=>li.dataset.q.includes(x));li.hidden=!ok;if(ok)c++});u.hidden=!c;const h=u.previousElementSibling;if(h&&h.tagName==='H3')h.hidden=!c;n+=c})
+  fo.textContent=w.length?(n?n+(n===1?' game':' games')+' found':'No games match that. Try a film title.'):''}
+ const ul=v.querySelector('.gm-more'),add=(t,s,fn)=>{const b=el('button',t,'',el('li',null,'',ul));b.type='button';el('span',s,'',b);b.onclick=()=>{friend=null;fn()}}
+ add('Name that film','Today’s puzzle',()=>RDNameFilm.open())
+ add('Quiz night','Same ten questions',()=>{goView('wheel');document.getElementById('modeQuiz').click()})
+ add('Match night','Swipe to find a film',()=>{goView('wheel');document.getElementById('modeMatch').click()})
+ add('Mystery night','A sealed menu',()=>RDMystery.open())
+ add('Film trivia','Pick any film',pick)
+}
+document.addEventListener('rd-games',room);if(document.body.classList.contains('in-games'))room()
+function lobby(who=null){
+ friend=who;previous=[];film=null
+ page(friend?'Play with '+friend.name:'Play with friends')
+ button('Film night',pick,false,dlg,'Pick a film for trivia or a table card')
+ button('Quiz night',go(()=>RDQuiz.challenge(friend)),true,dlg,'Same ten questions • compare scores')
+ button('Match night',go(()=>RDMatch.newDuel(friend)),true,dlg,'Swipe to find a film together')
+ button('Name that film',()=>{page('Name that film','Share today’s puzzle. Play in the same kids or standard mode before midnight Brisbane time.');button('Send puzzle',()=>share('Who can guess today’s film first?',location.origin+'/?play=film'),false);button('Play now',go(()=>RDNameFilm.open()));back()})
+ button('Mystery night',go(()=>RDMystery.open()),true,dlg,'Choose a menu, then share the sealed invitation')
+ button('Film games',games,true,dlg,'Made from the table kits')
+}
+function back(){button('All games',()=>lobby(friend))}
+function pick(){
+ page('Pick your film');const input=el('input');input.placeholder='Search film titles';input.setAttribute('aria-label',input.placeholder);let box=el('div')
+ function list(){box.replaceChildren();let q=input.value.toLowerCase().trim()
+ let films=all().filter(f=>f.id.toLowerCase().includes(q)).sort((a,b)=>Number(!!window.KIT_VER?.[key(b)])-Number(!!window.KIT_VER?.[key(a)]))
+ for(const f of films.slice(0,12))button(f.id,()=>menu(f),true,box)
+ if(!films.length)el('p','Try another title.','gd',box)}
+ input.oninput=list;list();back()
+}
+function menu(f){previous=[];film=f;page(f.title,'Play on one phone or send the same game to friends.')
+ if(GAMES[key(f)])button('Play '+GAMES[key(f)][1],()=>play(key(f)),false,dlg,GAMES[key(f)][2])
+ button('Three-question challenge',()=>quiz(f),false)
+ button('Invite to trivia',()=>send(f,'quiz'))
+ if(window.KIT_VER?.[key(f)])button('Play the table card',()=>card(f))
+ back()}
+async function quiz(f){
+ film=f;page(f.title,'Dealing questions…');const id=turn
+ try{const data=await fetch('/data/trivia.json').then(r=>r.json());if(id!==turn)return
+ questions=data[f.id];if(!questions?.length)throw Error()
+ round=points=0;question()
+ }catch{if(id===turn){page('Couldn’t load questions');button('Try again',()=>quiz(f),false);back()}}
+}
+function question(){
+ const q=questions[round];page(film.title,'Question '+(round+1)+' of '+questions.length+'   •   '+points+' correct')
+ note(q.q)
+ q.a.forEach((a,i)=>button(a,()=>{
+  if(i===q.c)points++
+  page(i===q.c?'Correct!':'Nearly!','Answer: '+q.a[q.c]);round++
+  button(round===questions.length?'See scores':'Next question',round===questions.length?results:question,false)
+ }))
+}
+function results(){
+ page(points+' / '+questions.length,film.title)
+ for(const [n,s] of previous)note(n+'  ·  '+s+'/3')
+ const inp=el('input');inp.placeholder='Nickname (optional)';inp.maxLength=18;inp.setAttribute('aria-label',inp.placeholder)
+ const rows=()=>[...previous,[inp.value.trim()||'Player '+(previous.length+1),points]].slice(-8)
+ button('Share score & challenge',()=>send(film,'quiz',rows()),false)
+ button('Pass the phone',()=>{previous=rows();round=points=0;page('Next player','Same three questions. Hand over the phone.');button('Start',question,false)})
+ note('Nickname and score travel in the shared link. Share the latest result to keep up to eight players together.');back()
+}
+async function card(f){
+ page(f.title,'Opening the game card…');let id=turn
+ try{
+ const kit=await sigLoad(f);if(id!==turn)return
+ if(!kit)throw Error()
+ let plan=kitPlan(f,kit,{t:kit.pieces.map(x=>x.id)},[],2)
+ const item=plan.find(x=>x.p.id==='game')||plan.find(x=>/game|bingo/i.test(x.p.name))
+ const pg=item?.make()[0];if(!pg)throw Error()
+ const w=+pg.dataset.w,h=+pg.dataset.h
+ page(f.title,'Tap to mark or draw on your card. Send a blank copy to each friend.');id=turn
+ button('Send card to friends',()=>send(f,'card'),false)
+ const pane=el('div',null,'pg'),holder=el('div',null,'holder',pane),layer=el('div',null,'slotpage',holder);layer.append(pg)
+ const pen=el('canvas',null,'pen',holder);pen.width=w;pen.height=h;const ctx=pen.getContext('2d')
+ let zoom=1,draw=false,ink=true,stack=[]
+ function size(){const scale=pane.clientWidth/w*zoom;holder.style.width=w*scale+'px';holder.style.height=h*scale+'px';layer.style.transform='scale('+scale+')'}
+ size();const ro=new ResizeObserver(()=>{if(!pane.isConnected)ro.disconnect();else size()});ro.observe(pane)
+ const coords=e=>{let r=pen.getBoundingClientRect();return [(e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height]}
+ pen.onpointerdown=e=>{if(!ink||draw)return;stack.push(ctx.getImageData(0,0,w,h));if(stack.length>12)stack.shift();pen.setPointerCapture(e.pointerId);draw=true;let [x,y]=coords(e);ctx.fillStyle=ctx.strokeStyle='#d32135';ctx.lineWidth=7;ctx.lineCap='round';ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(x,y)}
+ pen.onpointermove=e=>{if(draw){ctx.lineTo(...coords(e));ctx.stroke()}}
+ pen.onpointerup=pen.onpointercancel=()=>draw=false
+ const bar=el('div',null,'gflex')
+ const z=button('Zoom',()=>{zoom=zoom===1?2:1;z.textContent=zoom===1?'Zoom':'Fit';size()},true,bar)
+ const pan=button('Move',()=>{ink=!ink;pan.textContent=ink?'Move':'Draw';pen.style.touchAction=ink?'none':'auto'},true,bar)
+ button('Undo',()=>{if(stack.length)ctx.putImageData(stack.pop(),0,0)},true,bar)
+ note('Marks stay on this screen. Use Move to scroll the card.');button('Other games',()=>menu(f))
+ await sigReady(kit,[pg]);if(id===turn&&[...pg.querySelectorAll('img')].some(im=>im.complete&&!im.naturalWidth))throw Error()
+ }catch{if(turn===id){page(f.title,'This card couldn’t open here. You can still play trivia.');button('Play trivia',()=>quiz(f),false);back()}}
+}
+window.RDPlay={lobby,menu}
+function attach(){
+ const t=document.querySelector('dialog.kit .kit-box h3')
+ if(!t||t.parentNode.querySelector('.rdKitPlay'))return
+ const f=typeof current!=='undefined'&&current?.title===t.textContent?current:all().find(x=>x.title===t.textContent)
+ if(!f)return
+ const b=document.createElement('button');b.className='rdKitPlay';b.type='button';b.textContent='Play with friends';b.onclick=()=>{friend=null;menu(f)};t.after(b)
+}
+new MutationObserver(records=>{if(records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches("dialog.kit")||n.querySelector("dialog.kit")))))attach()}).observe(document.body,{childList:true,subtree:true});attach()
+const params=new URLSearchParams(location.search),code=params.get('table')
+if(code&&find(code)){
+ const f=find(code)
+ try{const rows=JSON.parse(decodeURIComponent(location.hash.slice(8)));if(location.hash.startsWith('#scores=')&&Array.isArray(rows))previous=rows.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&x[0].length<=18&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<=3).slice(-8)}catch{}
+ if(params.get('game')==='card')card(f);else quiz(f)
+}
+})()
+
+;(()=>{
+if(new URLSearchParams(location.search).get('play')!=='night')return
+function init(){
+ const by=id=>document.getElementById(id)
+ const films=['Ghostbusters (1984)','Pulp Fiction (1994)','Back to the Future (1985)','Jaws (1975)','Ratatouille (2007)'].map(id=>FILMS.find(f=>f.id===id)).filter(Boolean)
+ const look=[['#99d6b6','Firehouse supper','M17 2L7 14H14L11 23L21 10H14Z'],['#ffb168','Late-night diner','M3 9H21Q20 3 12 3Q4 3 3 9ZM3 13L7 11L12 14L17 11L21 13M3 16H21Q21 21 17 21H7Q3 21 3 16Z'],['#99caff','Soda fountain','M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 6V12L17 15'],['#79d6df','Amity Island','M2 18Q7 18 10 15T18 4Q16 11 20 17M2 21Q5 19 8 21T14 21T20 21'],['#ffac9f','Paris kitchen','M6 14C-1 12 3 3 8 6Q12 -1 16 6C21 3 25 12 18 14V21H6ZM6 17H18']]
+ const paths=['M3 11L12 3L21 11V21H15V14H9V21H3Z','M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M12 2V22M2 12H22M5 5L19 19M19 5L5 19','M8 6H16Q20 6 21 12L22 17Q22 22 16 16H8Q2 22 2 17L3 12Q4 6 8 6ZM6 11H10M8 9V13M15 12H15.5M18 10H18.5','M2 5H22V10Q18 12 22 14V19H2V14Q6 12 2 10ZM15 6V9M15 12V13M15 16V18','M12 3A4 4 0 1 0 12 11A4 4 0 1 0 12 3M4 21Q4 14 12 14T20 21Z']
+ const svg=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+ const style=document.createElement('style')
+ style.textContent=`
+ body.rdPreview{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}body.rdPreview #spinbar{display:none!important}
+ #rpNav,#rpMain{font:16px/1.35 system-ui,sans-serif;position:fixed;left:0;right:0;box-sizing:border-box;color:#fff1d8;background:#21131c;z-index:4000;text-align:left}
+ #rpNav{bottom:0;display:flex;justify-content:center;padding:5px 3px max(6px,env(safe-area-inset-bottom));border-top:1px solid #68404a;box-shadow:0 -8px 30px #0d061128;z-index:4001}
+ #rpNav button,#rpMain button{appearance:none;cursor:pointer;box-sizing:border-box;font:inherit;background:none;color:inherit;border:0;padding:0;border-radius:0;box-shadow:none;text-transform:none;letter-spacing:normal}
+ #rpNav button{width:min(20%,118px);display:grid;gap:3px;justify-items:center;align-content:center;font-weight:600;font-size:clamp(10px,2.75vw,12px);color:#e9cfbf;min-height:57px;border-radius:11px}
+ #rpNav svg{width:23px;height:23px}#rpNav button[aria-current]{color:#ffcb7c;background:#4a2830}
+ #rpMain{inset:0;overflow:auto;overscroll-behavior:contain;padding:18px 17px calc(106px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at top,#692637 0,transparent 66%),#190f17}
+ #rpMain[hidden]{display:none!important}body:has(#rpMain:not([hidden])){overflow:hidden}
+ #rpMain .rpInner{max-width:545px;margin:auto}
+ #rpMain .rpBar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e0b18e66;margin-bottom:22px;padding-bottom:9px}
+ #rpMain .rpBrand{font:bold italic 25px Georgia;letter-spacing:-1px;color:#ffdc99}
+ #rpMain a{font-size:13px;color:#ffe4be;padding:12px 0}
+ #rpMain h1{outline:none;font:bold clamp(32px,8vw,54px)/1.04 Georgia;letter-spacing:-1px;color:#fff0d1;margin:6px 0 17px;text-transform:none}
+ #rpMain .rpLabel{font:bold 11px monospace;letter-spacing:2px;text-transform:uppercase;color:#f5c18d;margin-top:20px}
+ #rpMain .rpPick{display:flex;position:relative;align-items:center;gap:13px;width:100%;padding:13px 12px;margin:10px 0;background:linear-gradient(105deg,color-mix(in srgb,var(--film) 15%,#241921),#281922);border-radius:10px;border:1px solid #ffffff29;border-left:4px solid var(--film);text-align:left}
+ #rpMain .rpPick svg{width:30px;height:30px;color:var(--film);flex:none}
+ #rpMain .rpPick strong{font:700 19px/1.15 Georgia;color:#ffefd6;display:block}
+ #rpMain small{display:block;font:13px/1.4 system-ui;color:#eacfbf;margin-top:3px}
+ #rpMain .rpPick:after{content:'›';font:26px Georgia;margin-left:auto;color:var(--film);padding-left:12px;border-left:1px dashed #fff4}
+ #rpMain .rpAction{width:100%;display:block;text-align:left;padding:15px 17px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff27;font-weight:650;min-height:53px;margin:9px 0}
+ #rpMain .rpAction.primary{background:#ffd18a;color:#391c23}
+ #rpMain button:active,#rpNav button:active{transform:scale(.98)}
+ #rpMain .rpNote{font-size:14px;color:#ffddb4;overflow-wrap:anywhere}
+ `
+ document.head.append(style)
+ const nav=document.createElement('nav'),main=document.createElement('div')
+ nav.id='rpNav';nav.setAttribute('aria-label','Movie night');main.id='rpMain';main.hidden=true
+ document.body.classList.add('rdPreview');document.body.append(main,nav)
+ const safe=f=>f&&(!kidsMode||isKidSafe(f))
+ let pick=null,box,openTab=0,busy=false
+ try{pick=FILMS.find(f=>f.id===localStorage.getItem('rd-night-pick')&&safe(f))}catch{}
+ function remember(f){if(!safe(f))return;pick=f;try{localStorage.setItem('rd-night-pick',f.id)}catch{}}
+ function mark(n){openTab=n;[...nav.children].forEach((b,i)=>{if(n===i)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+ function base(tab,label,title){
+ main.hidden=false;mark(tab);main.innerHTML='<div class="rpInner"><div class="rpBar"><div class="rpBrand">Reel Dinner</div><a href="/">Classic view</a></div></div>';box=main.firstChild
+ add('div',label,'rpLabel');const t=add('h1',title);t.tabIndex=-1;t.focus({preventScroll:true});main.scrollTop=0
+ }
+ function add(tag,text,cl=''){const e=document.createElement(tag);e.className=cl;e.textContent=text;box.append(e);return e}
+ function action(label,fn,first=false){const b=add('button',label,'rpAction'+(first?' primary':''));b.onclick=fn;return b}
+ function home(){
+ base(0,'Five featured nights','What’s on tonight?')
+ if(safe(pick))action('Resume · '+pick.title,night,true)
+ films.forEach((f,i)=>{if(!safe(f))return;const [c,d,path]=look[i],b=add('button','','rpPick');b.style.setProperty('--film',c);b.innerHTML=svg(path)+'<span><strong></strong><small></small></span>';b.querySelector('strong').textContent=f.title;b.querySelector('small').textContent=f.year+'  /  '+d;b.onclick=()=>{remember(f);night()}})
+ action('Browse Galaxy Video',()=>{main.hidden=true;mark(0);goView('shop')})
+ }
+ function wheel(){main.hidden=true;mark(1);goView('wheel',true);by('modeSpin').click();by('spin').scrollIntoView({block:'center',behavior:'instant'})}
+ async function filmPage(dest){
+ if(busy||!safe(pick))return
+ const f=pick,b=box;busy=true
+ const msg=add('p','Opening '+f.title+'…','rpNote')
+ try{
+ goView('wheel',true);by('modeSpin').click()
+ if(current!==f||!f.menu||document.body.classList.contains('staged')){window.__stage=false;await show(f,true)}
+ if(b!==box||main.hidden||current!==f)return
+ by('theatre').classList.remove('closed');if(dest==='kit'){msg.remove();openKit();return}
+ main.hidden=true;mark(3);setTab(dest)
+ requestAnimationFrame(()=>{by(dest==='prep'?'tabPrep':'tabMenu').scrollIntoView({block:'start'})})
+ }catch{msg.textContent='Unable to open this film. Try again.'}finally{busy=false}
+ }
+ function night(){
+ if(!safe(pick)){home();return}
+ const f=pick
+ base(3,'My night  /  '+f.year,f.title)
+ action('Play with friends',()=>RDPlay.menu(f),true)
+ action('Explore menu',()=>filmPage('menu'))
+ action('Cook & shop',()=>filmPage('prep'))
+ action('Open table kit',()=>filmPage('kit'))
+ action('Invite to film trivia',async()=>{const url=new URL('/',location.href);url.searchParams.set('table',sigKey(f));url.searchParams.set('game','quiz');url.searchParams.set('play','night')
+ const text='Join me for '+f.title+' trivia on Reel Dinner.'
+ try{if(navigator.share){await navigator.share({text,url:url.href});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url.href);add('div','Copied. Paste the invite in your chat.','rpNote')}catch{add('div',url.href,'rpNote')}})
+ action('Choose another film',home)
+ }
+ const actions=[home,wheel,()=>{if(safe(pick))RDPlay.menu(pick);else RDPlay.lobby()},night,()=>by('acctBtn').click()]
+ ;['Home','Spin','Play','My Night','Member'].forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=svg(paths[i])+s;b.onclick=actions[i];nav.append(b)})
+ const track=()=>{if(main.hidden&&current&&!document.body.classList.contains('staged')&&safe(current))remember(current)}
+ new MutationObserver(track).observe(document.body,{attributes:true,attributeFilter:['class']})
+ new MutationObserver(()=>setTimeout(track,150)).observe(by('now'),{childList:true})
+ const f=FILMS.find(f=>sigKey(f)===new URLSearchParams(location.search).get('table'))
+ if(safe(f)){remember(f);night()}else home()
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else setTimeout(init,0)
+})()

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Four Elements • Reel Dinner</title><meta name="theme-color" content="#f3efe3">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Michroma';font-weight:400;font-display:swap;src:url(/assets/fonts/files/michroma-35094eac63.woff2) format('woff2')}
+@font-face{font-family:'Quicksand';font-weight:300 700;font-display:swap;src:url(/assets/fonts/files/quicksand-0c24c62137.woff2) format('woff2')}
+:root{--bg:#f3efe3;--ink:#1f2a4a;--body:Quicksand,sans-serif;--ring:#1f2a4a;--grain:.1;--exitR:8px;--headFont:400 32px/1.2 Michroma,sans-serif;--ac:#1f2a4a;--mainR:8px;--mainFont:400 18px/1.2 Michroma,sans-serif}
+h1{font:400 clamp(25px,7.6vw,32px)/1.18 Michroma,sans-serif}h1 i{font-style:normal;color:#b8480c}
+.sub{font-size:17px;font-weight:600;line-height:1.35;padding:8px 0 0}
+.ring{position:relative;width:min(100%,344px,46svh);aspect-ratio:1;margin:auto}
+.ring>svg{position:absolute;inset:0;width:100%;height:100%}
+.st{position:absolute;width:31%;height:31%;border-radius:50%;border:2px solid #1f2a4a;background:#fff;color:#b8480c;padding:0;display:grid;place-items:center;align-content:center}
+.st svg{width:46%}.st span{font:700 15px/1.2 Quicksand,sans-serif;color:#1f2a4a}
+.st:active,.st.on{background:#b8480c;color:#fff}.st:active span,.st.on span{color:#fff}
+.n{left:34.5%;top:0}.e{right:0;top:34.5%}.s{left:34.5%;bottom:0}.w{left:0;top:34.5%}
+.five{left:35.5%;top:35.5%;width:29%;height:29%;border-radius:8px;transform:rotate(45deg);background:#1f2a4a;color:#ffb35c;border:0}
+.five>*{transform:rotate(-45deg)}.five span{color:#ffe2bd;font-size:15px}.five:active{background:#b8480c}
+.five:disabled{background:transparent;border:2px dashed #1f2a4a}.five:disabled span{color:#1f2a4a}
+.dots{list-style:none;margin:0;padding:12px 0 0;display:grid;gap:6px}.dots li{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.dots i{display:inline-block;width:17px;height:17px;border:2px solid #1f2a4a;border-radius:50%;margin-left:5px}.dots i.f{background:#b8480c}
+.th{list-style:none;margin:16px 0 0;padding:0}
+.th li{display:flex;align-items:center;gap:14px;min-height:84px;border-top:2px solid #1f2a4a;font-size:20px;font-weight:700;overflow-wrap:anywhere;animation:up .35s calc(var(--i)*.25s) both}
+.th li svg{width:54px;flex:none;color:#b8480c}.th li b{display:block;font:400 21px/1.2 Michroma,sans-serif}.th li.hit{background:#1f2a4a;color:#fff;margin:0 -18px;padding:0 18px}.th li.hit svg{color:#ffb35c}
+.hold{flex:1;display:grid;place-items:center;color:#b8480c}.hold svg{width:min(210px,55vw)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+/* the four stones off the paper card: up is fire, down is water, a bar through it for air and earth */
+const TRI={water:'M18 21H38L28 36Z',fire:'M18 35H38L28 20Z',earth:'M18 21H38L28 36ZM20 29H36',air:'M18 35H38L28 20ZM20 28H36',five:'M28 38C12 27 17 17 23 17C26 17 28 20 28 22C28 20 30 17 33 17C39 17 44 27 28 38Z'}
+const stone=k=>`<svg aria-hidden="true" viewBox="0 0 56 54" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">${k==='five'?'':'<path d="M13 8H43L51 22V48H5V22Z"/>'}<path d="${TRI[k]}"/></svg>`
+const E=[{k:'water',n:'Water',p:'n',h:'a flat hand, waving',y:'Water puts out fire.'},{k:'fire',n:'Fire',p:'e',h:'fingers up, wiggling',y:'Fire burns up the air.'},{k:'air',n:'Air',p:'s',h:'fingers spread, blow on them',y:'Air wears down the earth.'},{k:'earth',n:'Earth',p:'w',h:'a fist on the table',y:'Earth dams the water.'},{k:'five',n:'The fifth',h:'both hands on your heart'}]
+const goal=T=>T.seats.length>2?10:5
+const beats=(a,b)=>a===4?b!==4:b!==4&&(a+1)%4===b
+function count(T,r){const p={},last={};for(const x of T.seats)p[x.s]=0
+ for(let i=1;i<=r;i++)for(const a of T.seats){const x=T.got(i,a.s);let n=0;if(x!=null&&!(x===4&&T.seats.some(b=>b!==a&&T.got(i,b.s)===4)))for(const b of T.seats){const y=T.got(i,b.s);if(b!==a&&y!=null&&beats(x,y))n++}p[a.s]+=n;if(i===r)last[a.s]=n}
+ return {p,last}}
+const used=(T,s,r)=>{for(let i=1;i<r;i++)if(T.got(i,s)===4)return true;return false}
+const past=T=>Object.values(count(T,Math.min(T.at-1,T.open)).p).some(v=>v>=goal(T))
+const dots=(T,p)=>`<ul class="dots">${T.here().map(x=>`<li>${T.esc(T.name(x.s))}<span>${goal(T)===5?`<span class="sr">${p[x.s]} of 5</span><span aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<p[x.s]?'f':''}"></i>`).join('')}</span>`:p[x.s]}</span></li>`).join('')}</ul>`
+const ARROWS='<svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="#1f2a4a" stroke-width="1.2"><path d="M65 25L75 35M75 65L65 75M35 75L25 65M25 35L35 25"/><path fill="#1f2a4a" stroke="none" d="M77 37L71.5 35L75 31.500ZM63 77L65 71.500L68.500 75ZM23 63L28.500 65L25 68.500ZM37 23L35 28.500L31.500 25Z"/></svg>'
+const T=RDTable({id:'four-elements',film:'The Fifth Element',title:'Four Elements',min:2,rounds:40,
+ how:'Rock, paper, scissors with four elements, plus one that beats them all. You can use that one once.',
+ eg:["You throw water, Dan throws fire. Water puts it out, so the point is yours.", "You throw the fifth. It beats any of the four, then it is gone for the rest of the game."],
+ invite:'I have four elements and one more up my sleeve. Play me.',
+ over:past,
+ draw(T){
+  const r=T.at;if(r>40||past(T))return end(T)
+  if(T.open>=r)return shown(T,r)
+  const a=T.actor(r),{p}=count(T,r-1)
+  if(!a){const e=E[T.got(r,T.me)];return {key:'wait'+r,html:T.bar('First to '+goal(T))+`<div class="pg"><h1 data-head tabindex="-1">${e.n} is in.</h1><p class="sub">If you are in the same room: ${e.h}.</p><p class="sub" role="status" data-l="w"></p><div class="hold">${stone(e.k)}</div>${dots(T,p)}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}}
+  const c=T.cover(a,'Throw one element. Keep it to yourself.');if(c)return c
+  const u=used(T,a,r)
+  return {key:'pick'+r+'-'+a,html:T.bar('First to '+goal(T))+`<div class="pg"><h1 data-head tabindex="-1">Throw an <i>element</i></h1><p class="sub">Each one beats the next round the ring. Opposites draw. ${u?'Your fifth is spent.':'The fifth beats the lot, once.'}</p><div class="ring">${ARROWS}${E.map((e,i)=>i<4?`<button type="button" class="st ${e.p}" data-do="go:${i}" aria-label="${e.n}, beats ${E[(i+1)%4].n}">${stone(e.k)}<span>${e.n}</span></button>`:`<button type="button" class="st five" data-do="go:4" ${u?'disabled':''} aria-label="${u?'The fifth element, already used':'The fifth element, beats everything, once'}">${u?'<span>Used</span>':`<span>Fifth</span>`}</button>`).join('')}</div>${dots(T,p)}</div>`}
+ },
+ on:{go(T,i){T.play([[T.at,+i]],T.actor(T.at))},again(T){T.again()}}})
+function shown(T,r){
+ const {p,last}=count(T,r),k=T.seats.filter(x=>T.got(r,x.s)!=null).sort((a,b)=>last[a.s]-last[b.s]),t=k.map(x=>T.got(r,x.s)),fives=t.filter(x=>x===4).length,hit=k.filter(x=>last[x.s]).map(x=>x.s)
+ const why=fives>1?'Two fifths in one go. They both lose it.':fives?'The fifth element is love. It still only works once.':hit.length?E[T.got(r,hit[hit.length-1])].y:t[0]===t[1]?'Same again.':'Opposites. Nothing doing.'
+ const you=hit.length>1||T.name(hit[0])==='You',over=Object.values(p).some(x=>x>=goal(T))
+ return {key:'show'+r,html:T.bar('First to '+goal(T))+`<div class="pg"><h1 data-head tabindex="-1">${hit.length?T.esc(T.list(hit.map(s=>T.name(s))))+' take'+(you?'':'s')+' it':'A draw'}</h1><p class="sub">${why}</p><ul class="th">${k.map((x,i)=>`<li style="--i:${i}" class="${last[x.s]?'hit':''}">${stone(E[T.got(r,x.s)].k)}<span>${T.esc(T.name(x.s))}<b>${E[T.got(r,x.s)].n}</b></span></li>`).join('')}</ul><div class="fill"></div>${dots(T,p)}<button type="button" class="main" style="margin-top:14px" data-do="next">${over?'See who picks':'Throw again'}</button></div>`}
+}
+function end(T){
+ const {p}=count(T,Math.min(T.at-1,T.open)),o=T.seats.map(x=>x.s).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Time to pick')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${you?'':'s'} <i>the film</i></h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${used(T,s,T.at)?'Used the fifth':'Never used the fifth. Saving it for who?'}</span></li>`).join('')}</ul><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They have started. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

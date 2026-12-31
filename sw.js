@@ -11,7 +11,7 @@
    Fonts (assets/fonts/files) and the save tools (assets/lib): saved the first time a menu or a save needs them,
    never all at once. Their names change whenever their content does, so they sit in their own store that app updates
    leave alone, and a menu that worked offline once keeps working after an update. */
-const VERSION = 'mns-e275fb20';
+const VERSION = 'mns-2c78bdcc';
 const FILMS_CACHE = 'mns-films';
 const IMAGES_CACHE = 'mns-images';
 const STATIC_CACHE = 'mns-static';
@@ -39,8 +39,8 @@ self.addEventListener('activate', e => {
   })());
 });
 /* fonts and save tools are named by their content, so a new font set leaves old files behind. On each update, drop any saved
-   font that assets/fonts/files.json no longer lists, and any save tool that isn't one of the two in use. Offline, nothing is dropped */
-const LIBS = ['html2canvas-1.4.1.min.js', 'jspdf-2.5.1.umd.min.js'];
+   font that assets/fonts/files.json no longer lists, and any save tool that isn't one of the three in use. Offline, nothing is dropped */
+const LIBS = ['html2canvas-1.4.1.min.js', 'jspdf-2.5.1.umd.min.js', 'qrcode-2.0.4.js'];
 const staticTrim = async () => {
   const res = await fetch('assets/fonts/files.json', {cache: 'no-store'});
   if (!res.ok) return;

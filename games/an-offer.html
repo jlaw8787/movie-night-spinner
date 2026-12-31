@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>An Offer They Can’t Refuse • Reel Dinner</title><meta name="theme-color" content="#f4eddd">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Playfair Display SC';font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-76356dcae9.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English';font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-967e40d3a7.woff2) format('woff2')}
+@font-face{font-family:'Pinyon Script';font-weight:400;font-display:swap;src:url(/assets/fonts/files/pinyon-script-880fd56217.woff2) format('woff2')}
+:root{--bg:#f4eddd;--ink:#2a211b;--body:'IM Fell English',serif;--ring:#7d1a20;--line:#a8873f;--grain:.14;--exitR:2px;--headFont:700 42px/1.05 'Playfair Display SC',serif;--ac:#7d1a20;--mainR:2px;--mainFont:700 24px/1.1 'Playfair Display SC',serif;--numFont:700 34px/1 'Playfair Display SC',serif}
+.exit{font-size:18px}.bar .who{font-size:18px;font-weight:400}
+h1{font:700 clamp(35px,10.4vw,44px)/1.02 'Playfair Display SC',serif;color:#7d1a20}
+h1 i{display:block;font:400 clamp(39px,11.500vw,48px)/1 'Pinyon Script',cursive;color:#2a211b}
+.sub{font-size:21px;line-height:1.3;padding:8px 0}
+.env{position:relative;margin:auto 0;padding:34px 16px 18px;border:1px solid #a8873f;background:#fbf7ec;text-align:center}
+.env:before{content:'';position:absolute;left:0;right:0;top:0;height:44px;background:linear-gradient(to top right,transparent calc(50% - 1px),#a8873f 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to top left,transparent calc(50% - 1px),#a8873f 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat;transform:scaleY(-1)}
+.num{font:700 clamp(84px,19svh,132px)/1.1 'Playfair Display SC',serif;font-variant-numeric:lining-nums;color:#7d1a20}.offs b,.res li b{font-variant-numeric:lining-nums}
+.env p{font-size:20px;min-height:52px;line-height:1.3}
+.cash{-webkit-appearance:none;appearance:none;width:100%;height:54px;background:transparent;margin:10px 0 0;touch-action:pan-y}
+.cash::-webkit-slider-runnable-track{height:4px;background:#a8873f}.cash::-moz-range-track{height:4px;background:#a8873f}
+.cash::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;margin-top:-21px;border-radius:50%;background:#d9771b;border:0}
+.cash::-moz-range-thumb{width:46px;height:46px;border-radius:50%;background:#d9771b;border:0}
+.fav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:10px 0 16px}.fav i{aspect-ratio:1;border:1px solid #a8873f;border-radius:50%;position:relative}.fav i.x{border-color:#cdbb8d}.fav i.x:after{content:'';position:absolute;left:50%;top:-5%;height:110%;border-left:2px solid #7d1a20;transform:rotate(45deg)}
+.offs{list-style:none;margin:12px 0;padding:0}
+.offs li{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:64px;padding:6px 14px;border:1px solid #a8873f;background:#fbf7ec;margin-bottom:8px;font-size:23px;overflow-wrap:anywhere;animation:open .4s calc(var(--i)*.3s) both}
+.offs b{font:700 36px/1 'Playfair Display SC',serif}.offs .hit{background:#7d1a20;border-color:#7d1a20;color:#fff}
+@keyframes open{from{opacity:0;transform:translateY(-18px)}}
+.tie{border:1px solid #7d1a20;padding:14px;margin-bottom:10px;font-size:21px}.tie button{width:100%;min-height:54px;margin-top:8px;border:1px solid #2a211b;background:transparent;font:400 22px 'IM Fell English',serif}
+.res li,.sum{font-size:22px;font-weight:400}.res li span{font-size:18px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const P=[['Picks the film','the film'],['Skips the dishes','no dishes'],['Gets the last cannoli','the last cannoli'],['Chooses the music','the music'],['Sits in the good chair','the good chair'],['Decides on dessert','dessert']]
+const mood=(n,l)=>n===0?'Spend nothing and you are thanked politely.':n===l?'Everything you have. The family notices.':n<=3?'A small token. Of respect, you will say.':n<=7?'A reasonable offer from a reasonable person.':'They would be rude to say no.'
+/* who takes round r: highest offer. Level offers go to whoever is oldest, and the table says who that is */
+function deal(T,r){const o=T.seats.filter(x=>T.got(r,x.s)!=null).map(x=>({s:x.s,n:+T.got(r,x.s)})).sort((a,b)=>a.n-b.n),hi=o.length?o[o.length-1].n:0,t=hi?o.filter(x=>x.n===hi).map(x=>x.s):[],k=(T.st.tie||{})[r];return {o,hi,t,win:t.length===1?t[0]:t.includes(k)?k:0}}
+const left=(T,s,r)=>{let n=20;for(let i=1;i<r;i++){const d=deal(T,i);if(d.win===s)n-=d.hi}return n}
+const dots=n=>`<div class="fav" role="img" aria-label="${n} favours left out of 20">${Array.from({length:20},(_,i)=>`<i class="${i<20-n?'x':''}"></i>`).join('')}</div>`
+const T=RDTable({id:'an-offer',film:'The Godfather',title:'An Offer They Can’t Refuse',min:2,rounds:6,
+ how:'Twenty favours each, six prizes. Seal an offer for each one. Highest wins it and spends the favours. Everyone else keeps theirs.',
+ eg:["The prize is the last cannoli. You offer 6, Bex offers 4.", "You win it and spend your 6. Bex keeps her 4 for the next prize."],
+ invite:'I have a small matter to discuss. Bring twenty favours.',
+ draw(T){
+  const r=T.at;if(r>6)return end(T)
+  if(T.open>=r)return shown(T,r)
+  const a=T.actor(r),who='Prize '+r+' of 6',hd=`<h1 data-head tabindex="-1">${P[r-1][0].split(' ')[0]}<i>${P[r-1][0].split(' ').slice(1).join(' ')}</i></h1>`
+  if(!a)return {key:'wait'+r,html:T.bar(who)+`<div class="pg">${hd}<div class="env"><div class="num">${T.got(r,T.me)}</div><p>Sealed. It is out of your hands.</p></div><p class="sub" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const c=T.cover(a,'A prize is on the table. Make your offer in private.');if(c)return c
+  const l=left(T,a,r);if(T.loc.n==null)T.loc.n=Math.min(3,l)
+  return {key:'pick'+r+'-'+a,html:T.bar(who)+`<div class="pg">${hd}<div class="env"><div class="num" id="n" aria-hidden="true"></div><p id="m"></p></div><input class="cash" id="cash" type="range" min="0" max="${l}" step="1" value="${T.loc.n}" aria-label="Your offer in favours" ${l?'':'disabled'}>${dots(l)}<button type="button" class="main" data-do="seal">Seal it</button></div>`}
+ },
+ after(T){const c=document.getElementById('cash');if(c&&T.loc.n!=null){if(+c.value!==T.loc.n)c.value=T.loc.n;show(T,c)}},
+ input(T,t){if(t.id==='cash'){T.loc.n=+t.value;show(T,t)}},
+ on:{seal(T){const n=T.loc.n;T.loc.n=null;T.play([[T.at,n]],T.actor(T.at))},
+  old(T,x){const [r,s]=x.split('-');T.set(st=>{st.tie=st.tie||{};if(st.tie[r])return false;st.tie[r]=+s})},
+  again(T){T.again(st=>{delete st.tie})}}})
+function show(T,c){const n=T.loc.n;document.getElementById('n').textContent=n;document.getElementById('m').textContent=mood(n,+c.max);c.setAttribute('aria-valuetext',n+(n===1?' favour':' favours')+' of '+c.max)}
+function shown(T,r){
+ const d=deal(T,r),nm=s=>T.esc(T.name(s)),you=T.name(d.win)==='You'
+ const h=d.win?`${nm(d.win)} get${you?'':'s'} <i>${P[r-1][1]}</i>`:d.t.length?'Level <i>offers</i>':'Nobody <i>made an offer</i>'
+ return {key:'show'+r+(d.win||''),html:T.bar('Prize '+r+' of 6')+`<div class="pg"><h1 data-head tabindex="-1">${h}</h1><ul class="offs">${d.o.map((x,i)=>`<li style="--i:${i}" class="${x.s===d.win?'hit':''}">${nm(x.s)}<b>${x.n}</b></li>`).join('')}</ul>${d.win||!d.t.length?`<p class="sub">${d.win?(you?'You have ':nm(d.win)+' has ')+left(T,d.win,r+1)+' favours left. Everyone else is thanked politely.':'The cook keeps it, and remembers.'}</p>`:`<div class="tie">It goes to whoever is oldest.${d.t.map(s=>`<button type="button" data-do="old:${r}-${s}">${T.esc(T.name(s,false))}</button>`).join('')}</div>`}<div class="fill"></div>${d.win||!d.t.length?`<button type="button" class="main" data-do="next">${r===6?'Settle the family':'Next prize'}</button>`:''}</div>`}
+}
+function end(T){
+ const won={};for(const x of T.seats)won[x.s]=[];for(let i=1;i<=6;i++){const d=deal(T,i);if(d.win)won[d.win].push(P[i-1][1])}
+ const o=T.seats.map(x=>x.s).sort((a,b)=>won[b].length-won[a].length),hi=won[o[0]].length,w=o.filter(s=>won[s].length===hi),you=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Business is done')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${you?'':'s'} <i>the next film</i></h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${won[s].length}</b><span>${won[s].length?T.esc(T.list(won[s])):'Thanked politely'}</span></li>`).join('')}</ul><p class="sum">The cook is owed a favour. That day may never come. It will be about the dishes.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'They have sat back down. Join them':'Another sit down'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

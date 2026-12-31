@@ -100,7 +100,7 @@
   cine.innerHTML=`<div class="cine-glow" aria-hidden="true"></div><div class="cine-grain" aria-hidden="true"></div>
   <div class="cine-brand"><img src="assets/app/reel-dinner-logo.webp" alt="" width="40" height="40"><span>Reel Dinner</span></div>
   <div class="cine-meta"><span>Now showing</span><span id="cineCount"></span></div>
-  <div class="cine-track" id="cineTrack"></div>
+  <div class="cine-track" id="cineTrack" tabindex="0" role="group" aria-label="Films, swipe or use the arrow keys"></div>
   <div class="cine-actions"><button type="button" class="cine-btn gold" id="cineSpin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 4"/></svg>Spin the wheel</button><button type="button" class="cine-btn ghost" id="cineMenu">See the menu</button></div>
   <div class="cine-dots" id="cineDots" role="tablist" aria-label="Films"></div>
   <button type="button" class="cine-down" id="cineDown" aria-label="Down to the box office"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;

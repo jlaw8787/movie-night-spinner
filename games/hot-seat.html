@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Hot Seat • Reel Dinner</title><meta name="theme-color" content="#f4ecdc">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bowlby One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bowlby-one-028cd8a398.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#f4ecdc;--ink:#1d1a16;--body:'Barlow Condensed',sans-serif;--ring:#d1321f;--grain:.08;--exitR:22px;--line:#c9b48f;--headFont:400 34px/1.05 'Bowlby One',sans-serif;--ac:#d1321f;--mainR:28px;--mainFont:400 20px/1.1 'Bowlby One',sans-serif;--numFont:400 32px/1 'Bowlby One',sans-serif}
+body:after{content:'';position:fixed;left:0;right:0;bottom:0;height:30vh;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,#d9b27a33 0 60px,#c79a5e33 60px 62px)}
+.pg{position:relative;z-index:1}
+h1{font:400 clamp(28px,8.6vw,36px)/1.05 'Bowlby One',sans-serif;color:#d1321f;text-transform:uppercase}
+.tag{font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#1f4f8f;text-transform:uppercase}
+.sub{font-size:19px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.q{background:#fff;border:3px solid #1d1a16;border-radius:14px;padding:18px 16px;font:700 clamp(26px,8vw,32px)/1.18 'Barlow Condensed',sans-serif;margin:6px 0 12px;position:relative}
+.ball{width:120px;height:120px;margin:0 auto;position:relative}
+.ball svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ball circle.t{stroke-dasharray:314;stroke-dashoffset:0;animation:drain 3s linear forwards}
+@keyframes drain{to{stroke-dashoffset:314}}
+.ball b{position:absolute;inset:0;display:grid;place-items:center;font:400 22px 'Bowlby One',sans-serif;text-align:center;line-height:1}
+.str{display:flex;gap:8px;justify-content:center;padding:10px 0}
+.str i{width:30px;height:30px;border-radius:50%;border:3px solid #1d1a16}.str i.on{background:#d1321f;border-color:#d1321f}
+.two{display:grid;gap:10px;margin-top:6px}
+.two button{min-height:62px;border:3px solid #1d1a16;border-radius:31px;background:#fff;font:400 19px 'Bowlby One',sans-serif}
+.two .dg{background:#1f4f8f;border-color:#1f4f8f;color:#fff}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:12px}
+.flash{font:400 clamp(26px,8vw,32px)/1.1 'Bowlby One',sans-serif;color:#1f4f8f;text-align:center;padding:6px 0;min-height:44px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px;font-weight:500}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const QS=['Did you eat the last meatball?','Are you any good at dodgeball?','Who is the best cook at this table?','Have you ever dodged a wrench?','What is in your pockets right now?','Who would win, you or the host?','Did you wash your hands?','What is your worst habit?','Where were you last Saturday night?','Do you like this dinner?','How old are you, really?','Why should you pick the film?',
+ 'Have you ever been to Las Vegas?','What did you have for lunch?','Who here would you pick first?','Can you do a push up right now?','Are you wearing odd socks?','What is your secret talent?','Who is your favourite person here?','Did you bring dessert?','What time did you get up today?','Would you join Globo Gym?','How many dodgeballs can you hold?','Do you snore?']
+const GOAL=5,ppl=T=>T.seats.filter(x=>!x.x||T.mode==='one').map(x=>x.s)
+const hs=T=>T.st.hs||ppl(T)[0],asker=T=>{const p=ppl(T);return p[(p.indexOf(hs(T))+1)%p.length]}
+const deck=g=>{const a=QS.map((_,i)=>i);let x=g*3301+5;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const q=T=>QS[deck(T.st.g||1)[(T.st.qi||0)%QS.length]],hits=T=>T.st.h||{}
+const win=T=>ppl(T).find(s=>(hits(T)[s]||0)>=GOAL)
+const RING='<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#e3d6bd" stroke-width="12"/><circle class="t" cx="60" cy="60" r="50" fill="none" stroke="#d1321f" stroke-width="12" stroke-linecap="round"/></svg>'
+const T=RDTable({id:'hot-seat',film:'Dodgeball',title:'The Hot Seat',min:2,oneMin:2,pace:()=>1200,over:T=>!!win(T),
+ begin(st,T){st.hs=(T.here?T.here():T.seats)[0].s;st.k=0;st.qi=0;st.h={}},
+ how:'One of you takes the hot seat. The other fires questions off the phone, fast. Dodge every one: no yes, no no, no straight answer, and no pause longer than three seconds. Dodge three in a row and you score a hit. Answer one, or freeze, and you swap. First to five hits picks the film.',
+ eg:["Did you eat the last meatball? Dan says: Who is asking? That is a dodge.", "Dan says: No. That is an answer, so you swap seats."],
+ invite:'take the hot seat. Nobody makes you answer.',
+ draw(T){
+  const w=win(T);if(w)return end(T)
+  const st=T.st,h=hs(T),a=asker(T),nm=s=>T.esc(T.name(s)),H=hits(T),k=st.k||0
+  const sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${H[s]||0} ${(H[s]||0)===1?'hit':'hits'}</span>`).join('')}<span>first to ${GOAL}</span></div>`
+  const streak=`<div class="str" aria-label="${k} of 3 dodged in a row">${[0,1,2].map(i=>`<i class="${i<k?'on':''}"></i>`).join('')}</div>`
+  const flash=T.loc.f?`<p class="flash" role="status">${T.loc.f}</p>`:'<p class="flash" role="status"></p>'
+  if(T.mode==='many'&&T.me!==a)return {key:'seat'+st.qi+'-'+(st.g||1),html:T.bar('The hot seat')+`<div class="pg"><p class="tag">${T.me===h?'You are in the hot seat':nm(h)+' is in the hot seat'}</p><h1 data-head tabindex="-1">${T.me===h?'Dodge it':'Watch them squirm'}</h1>${flash}<div class="q">${T.esc(q(T))}</div><div class="ball">${RING}<b>3</b></div>${streak}<div class="fill"></div>${sc}</div>`}
+  return {key:'ask'+st.qi+'-'+(st.g||1),html:T.bar('Fire away')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' asks, '+nm(h)+' dodges':'You ask, '+nm(h)+' dodges'}</p><h1 data-head tabindex="-1">Fire it, fast</h1>${flash}<div class="q">${T.esc(q(T))}</div><div class="ball">${RING}<b>3</b></div>${streak}<div class="two"><button type="button" class="dg" data-do="r:1">Dodged it</button><button type="button" data-do="r:0">Answered, or froze</button></div><div class="fill"></div>${sc}</div>`}
+ },
+ after(T,el){const b=el.querySelector('.ball b');if(!b)return;const k=T.st.qi;clearInterval(window.BT);const t0=Date.now();window.BT=setInterval(()=>{if(T.st.qi!==k){clearInterval(window.BT);return}const n=3-Math.floor((Date.now()-t0)/1000);b.textContent=n>0?n:'Too slow';if(n<=0)clearInterval(window.BT)},200)},
+ on:{
+  r(T,v){v=+v;const h=hs(T),a=asker(T),nm=s=>T.name(s,false)
+   T.loc.f=v?((T.st.k||0)+1>=3?nm(h)+' scores a hit':'Dodged'):'Got one. Swap seats'
+   T.set(st=>{st.qi=(st.qi||0)+1;st.h=st.h||{};if(v){st.k=(st.k||0)+1;if(st.k>=3){st.h[h]=(st.h[h]||0)+1;st.k=0}}else{st.k=0;st.hs=a}})},
+  again(T){T.loc={};T.again(st=>{st.h={};st.k=0;st.qi=0})}}})
+function end(T){
+ const H=hits(T),o=ppl(T).sort((a,b)=>(H[b]||0)-(H[a]||0)),w=o[0],you=T.name(w)==='You'
+ return {key:'end'+T.st.g,html:T.bar('Final whistle')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.name(w))} ${you?'pick':'picks'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${H[s]||0}</b><span>${(H[s]||0)===1?'hit':'hits'}</span></li>`).join('')}</ul><p class="sum">Nobody makes you answer. Nobody. Now rate dinner, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new match is on. Get in':'Rematch'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

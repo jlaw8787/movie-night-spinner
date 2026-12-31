@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trust Your Feelings • Reel Dinner</title><meta name="theme-color" content="#05070d">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/orbitron-d686c7f2bf.woff2) format('woff2')}
+@font-face{font-family:'Orbitron';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/files/orbitron-d686c7f2bf.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#05070d;--ink:#e6ecf5;--body:'Barlow Condensed',sans-serif;--ring:#ffd34d;--grain:.04;--exitR:4px;--line:#1c2433;--headFont:800 26px/1.08 'Orbitron',sans-serif;--ac:#ffd34d;--acInk:#191300;--mainR:4px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:800 28px/1 'Orbitron',sans-serif}
+body{background:radial-gradient(1px 1px at 30% 20%,#fff9,transparent) 0 0/120px 120px,radial-gradient(1px 1px at 80% 70%,#fff6,transparent) 0 0/90px 90px,#05070d}
+h1{font:800 clamp(21px,6.8vw,27px)/1.1 'Orbitron',sans-serif;color:#ffd34d}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#7f8ca3}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.tr{position:relative;aspect-ratio:1;width:100%;border-radius:6px;background:repeating-linear-gradient(0deg,#141b28 0 18px,#0f1520 18px 36px),#0f1520;border:1px solid #2a3448;overflow:hidden;touch-action:manipulation}
+.tr .hit{position:absolute;inset:0;border:0;background:transparent;width:100%;height:100%}
+.tr .drop{position:absolute;width:14px;height:14px;border-radius:50%;background:#e6ecf5;transform:translate(-50%,-50%);box-shadow:0 0 10px #fff}
+.tr.dark{background:#000;border-color:#000}
+.big{font:800 54px/1 'Orbitron',sans-serif;text-align:center;color:#ffd34d;padding:8px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const DROPS=3,LOOK=3000,RING=[[4,25],[9,10],[15,5],[22,1]],ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*DROPS
+const pilot=(T,k)=>ppl(T)[k%ppl(T).length]
+const port=(T,k)=>{let x=(T.st.g||1)*911+k*131+7;x=(x*9301+49297)%233280;const a=20+x/233280*60;x=(x*9301+49297)%233280;return [a,20+x/233280*60]}
+const pts=d=>{for(const [r,p] of RING)if(d<=r)return p;return 0}
+const tot=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.s]!=null)p[x.s]+=x.p;return p}
+const rings=(px,py)=>`<svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">${RING.map(([r],i)=>`<circle cx="${px}" cy="${py}" r="${r}" fill="${i?'none':'#ffd34d33'}" stroke="#ffd34d" stroke-width="${i?.6:1}"/>`).join('')}</svg>`
+const T=RDTable({id:'trust-your-feelings',film:'Star Wars',title:'Trust Your Feelings',min:1,oneMin:1,pace:()=>800,over:T=>(T.st.k||0)>=TOT(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
+ how:'Lay the phone flat. The exhaust port shows on the trench for three seconds. Then the screen goes dark. Close your eyes, let go of your targeting computer, and tap where you think the port is. On the port scores 25. The rings around it score 10, 5 and 1. Three drops each. Highest total picks the film.',
+ eg:["The port shows near the top left. The screen goes dark. You tap. Just outside the middle ring: 5 points.", "Dan taps dead on it with his eyes shut. 25. Nobody will let Dan forget it."],
+ invite:'three blind shots at a very small target.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TOT(T))return end(T)
+  const pl=pilot(T,k),[px,py]=port(T,k),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',mine=one||pl===T.me,p=tot(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Drop '+(Math.floor(k/ppl(T).length)+1)+' of '+DROPS,L=st.last
+  if(st.ph===1)return {key:'l'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(pl)}, remember it</p><h1 data-head tabindex="-1">There is the port</h1><div class="tr">${rings(px,py)}</div><p class="big" data-cnt>3</p></div>`}
+  if(st.ph===2)return {key:'d'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${mine?'Eyes closed. Trust your feelings':nm(pl)+' is taking the shot'}</p><h1 data-head tabindex="-1">${mine?'Tap where it was':'No helping'}</h1><div class="tr dark">${mine?'<button type="button" class="hit" data-tap aria-label="Tap where the port was"></button>':''}</div></div>`}
+  const res=L?`<p class="sub">${nm(L.s)} scored <b>${L.p}</b>.</p><div class="tr">${rings(L.px,L.py)}<span class="drop" style="left:${L.x}%;top:${L.y}%"></span></div>`:''
+  return {key:'r'+k,html:T.bar(who)+`<div class="pg"><p class="tag">${nm(pl)} is on the run</p><h1 data-head tabindex="-1">${one?'Pass it to '+nm(pl):pl===T.me?'Your shot':nm(pl)+' is up'}</h1>${res||'<p class="sub">Phone flat on the table. The port shows for three seconds, then it goes dark.</p>'}<div class="fill"></div>${sc}<div style="height:12px"></div>${mine?'<button type="button" class="main" data-do="go">Start the run</button>':''}</div>`}
+ },
+ after(T,el){const st=T.st;if(st.ph===1)count(T);const h=document.querySelector('[data-tap]');if(h&&!h.dataset.on){h.dataset.on=1;h.addEventListener('click',e=>{const b=h.getBoundingClientRect();shot(T,(e.clientX-b.left)/b.width*100,(e.clientY-b.top)/b.height*100)})}},
+ on:{go(T){const k=T.st.k||0,now=Math.round(T.now());T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.t0=now})},
+  again(T){T.again(st=>{st.k=0;st.ph=0;st.log=[];st.last=null;st.p=ppl(T)})}}})
+function shot(T,x,y){const k=T.st.k||0,pl=pilot(T,k),[px,py]=port(T,k),d=Math.hypot(x-px,y-py),p=pts(d);T.set(s=>{if(s.ph!==2||(s.k||0)!==k)return false;s.log=(s.log||[]).concat({s:pl,p});s.last={s:pl,p,x:Math.round(x),y:Math.round(y),px,py};s.k=k+1;s.ph=0});T.tell(p?p+' points':'Missed')}
+function count(T){const el=document.querySelector('[data-cnt]'),k=T.st.k||0,left=LOOK-(T.now()-(T.st.t0||0))
+ if(left<=0){T.set(s=>{if(s.ph!==1||(s.k||0)!==k)return false;s.ph=2});return}
+ if(el)el.textContent=Math.ceil(left/1000);clearTimeout(window.TK);window.TK=setTimeout(()=>count(T),100)}
+function end(T){const p=tot(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Back at base')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?p[o[0]]+' points':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Now give dinner its stars, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another run on the trench. Get in':'Fly again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

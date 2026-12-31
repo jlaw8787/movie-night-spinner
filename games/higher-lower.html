@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Higher or Lower • Reel Dinner</title><meta name="theme-color" content="#0f2a1f">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-226df3c3ce.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0f2a1f;--ink:#f1ead6;--body:'Barlow Condensed',sans-serif;--ring:#d4af37;--grain:.06;--exitR:4px;--line:#2f5a45;--headFont:900 34px/1.05 'Playfair Display',serif;--ac:#d4af37;--acInk:#1b1504;--mainR:4px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:900 30px/1 'Playfair Display',serif}
+body{background:radial-gradient(ellipse at 50% 30%,#1d4a35,#0f2a1f 70%)}
+h1{font:900 clamp(28px,9vw,36px)/1.05 'Playfair Display',serif;color:#d4af37}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#9fc3ad}
+.felt{display:flex;justify-content:center;gap:14px;align-items:center;padding:10px 0}
+.cd{width:118px;height:166px;border-radius:10px;background:#fbf8ef;color:#141414;box-shadow:0 6px 18px #0008;position:relative;font:900 40px/1 'Playfair Display',serif}
+.cd.r{color:#b3202e}
+.cd b{position:absolute;left:10px;top:8px;font-size:26px;text-align:center;line-height:1}.cd b i{display:block;font-style:normal;font-size:20px}
+.cd span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:58px}
+.cd.bk{background:repeating-linear-gradient(45deg,#7a1424 0 6px,#8e1c2e 6px 12px);border:6px solid #fbf8ef}
+.chips{display:flex;justify-content:center;gap:4px;min-height:30px;padding:6px 0}
+.chips i{width:26px;height:26px;border-radius:50%;background:#d4af37;border:4px dashed #fbf8ef;box-sizing:border-box}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:8px}
+.two button{min-height:66px;border:2px solid #d4af37;border-radius:4px;background:transparent;color:#f1ead6;font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:1px}
+.bank{width:100%;margin-top:10px;min-height:56px;border:0;border-radius:4px;background:#d4af37;color:#1b1504;font:700 20px 'Barlow Condensed',sans-serif}
+.bank[disabled]{opacity:.35}
+.seen{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:8px 0;font:700 15px 'Barlow Condensed',sans-serif;color:#9fc3ad}.seen span{background:#fbf8ef1a;border-radius:3px;padding:2px 6px}
+.say{text-align:center;font-size:18px;min-height:24px;padding:4px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const RUNS=5,R=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],S=['&spades;','&hearts;','&diams;','&clubs;']
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),tot=T=>RUNS*ppl(T).length
+const perm=n=>{const a=Array.from({length:52},(_,i)=>i);let x=n*7717+29;for(let i=51;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* an endless deck, shuffled fresh every 52 cards */
+const card=(T,n)=>perm((T.st.g||1)*100+Math.floor(n/52))[n%52]
+const face=(c,cls)=>`<div class="cd${c%52>=13&&c%52<39?' r':''}${cls||''}" role="img" aria-label="${R[c%13]} of ${['spades','hearts','diamonds','clubs'][Math.floor(c/13)]}"><b>${R[c%13]}<i>${S[Math.floor(c/13)]}</i></b><span>${S[Math.floor(c/13)]}</span></div>`
+const bank=T=>{const b={};for(const s of ppl(T))b[s]=(T.st.b||{})[s]||0;return b}
+const T=RDTable({id:'higher-lower',film:"Ocean's Eleven",title:'Higher or Lower',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.k||0)>=tot(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.c=0;st.run=0;st.b={}},
+ how:'One card face up. Call higher or lower. Right and the run wins a chip. Wrong and the run is gone. Bank whenever you like. The same card twice goes to the house. Aces are high. Five runs each, then most chips picks the film.',
+ eg:["A four is showing. You call higher. A jack. One chip on the run.", "A jack is showing. You call lower and a jack comes up. Same card goes to the house. Run gone."],
+ invite:'one deck, five runs each. Know when to bank.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=tot(T))return end(T)
+  const ps=ppl(T),pl=ps[k%ps.length],nm=s=>T.esc(T.name(s,false)),mine=T.mode==='one'||pl===T.me,b=bank(T),c=card(T,st.c||0),run=st.run||0
+  const sc=`<div class="sc">${ps.map(s=>`<span>${nm(s)} ${b[s]}</span>`).join('')}</div>`,seen=[];for(let n=Math.max(0,(st.c||0)-8);n<(st.c||0);n++){const x=card(T,n);seen.push(`<span>${R[x%13]}${S[Math.floor(x/13)]}</span>`)}
+  return {key:'k'+k+'-'+(st.c||0),html:T.bar('Run '+(Math.floor(k/ps.length)+1)+' of '+RUNS)+`<div class="pg"><p class="tag">${nm(pl)}${T.name(pl)==='You'?' are':' is'} at the table</p><h1 data-head tabindex="-1">${run?run+' chip'+(run>1?'s':'')+' riding':mine?'Higher or lower?':nm(pl)+' is calling'}</h1><div class="felt">${face(c)}${face(0,' bk')}</div><div class="chips" aria-hidden="true">${'<i></i>'.repeat(run)}</div><p class="say" role="status">${st.say||''}</p>${mine?`<div class="two"><button type="button" data-do="call:1">Higher</button><button type="button" data-do="call:0">Lower</button></div><button type="button" class="bank" data-do="bank" ${run?'':'disabled'}>${run?'Bank '+run+' chip'+(run>1?'s':''):'Nothing to bank yet'}</button>`:''}<div class="seen" aria-label="Last cards">${seen.join('')}</div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{call(T,v){v=+v;const st=T.st,k=st.k||0,n=st.c||0,a=card(T,n)%13,b=card(T,n+1)%13;T.set(s=>{if((s.k||0)!==k||(s.c||0)!==n)return false
+   const ok=b!==a&&(v?b>a:b<a);s.c=n+1;if(ok){s.run=(s.run||0)+1;s.say=R[b]+'. Right. Up to '+s.run+'.'}else{s.say=R[b]+(b===a?'. Same card, the house takes it.':'. Wrong. The run is gone.');s.run=0;s.k=k+1;s.c=n+2}})},
+  bank(T){const st=T.st,k=st.k||0,ps=ppl(T),pl=ps[k%ps.length];T.set(s=>{if((s.k||0)!==k||!s.run)return false;s.b=s.b||{};s.b[pl]=(s.b[pl]||0)+s.run;s.say='Banked '+s.run+'.';s.run=0;s.k=k+1;s.c=(s.c||0)+1})},
+  again(T){T.again(st=>{st.k=0;st.c=0;st.run=0;st.b={};st.say='';st.p=ppl(T)})}}})
+function end(T){const b=bank(T),o=ppl(T).slice().sort((x,y)=>b[y]-b[x]),w=o.filter(s=>b[s]===b[o[0]]),lo=o.filter(s=>b[s]===b[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Cashing out')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${b[s]}</b><span>chips</span></li>`).join('')}</ul><p class="sum">${lo.length<o.length?L(lo)+(pl(lo)?' clear':' clears')+' the table, like a good dealer.':'Dead even. The house clears the table.'} Now give dinner its chips, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New deck on the felt. Get in':'Deal again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

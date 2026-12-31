@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Real Paint or Made Up • Reel Dinner</title><meta name="theme-color" content="#f6f4f0">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Bodoni Moda';font-style:italic;font-weight:500;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-0cb4a757b2.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-8d8cd4aad3.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/bodoni-moda-8d8cd4aad3.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-7bf50609f3.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/jost-d3fc5b412c.woff2) format('woff2')}
+:root{--bg:#f6f4f0;--ink:#111;--body:'Jost',sans-serif;--ring:#111;--grain:.03;--exitR:0;--line:#e0ddd6;--headFont:700 34px/1.02 'Bodoni Moda',serif;--ac:#111;--acInk:#f6f4f0;--mainR:0;--mainFont:500 17px/1 'Jost',sans-serif;--numFont:700 30px/1 'Bodoni Moda',serif}
+h1{font:700 clamp(28px,9vw,36px)/1.02 'Bodoni Moda',serif}
+.tag{font:500 11px 'Jost',sans-serif;letter-spacing:4px;text-transform:uppercase;color:#7a756b}
+.sub{font-size:17px;line-height:1.4;padding:6px 0 10px}
+.sw{background:#fff;padding:12px 12px 16px;box-shadow:0 2px 10px #0002;margin:10px auto;max-width:260px}
+.sw div{height:180px}
+.sw p{font:italic 500 24px 'Bodoni Moda',serif;padding-top:12px}.sw small{font:500 11px 'Jost',sans-serif;letter-spacing:3px;color:#7a756b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.two button{min-height:58px;border:1px solid #111;border-radius:0;background:#fff;font:500 17px 'Jost',sans-serif;letter-spacing:1px;color:inherit}.two .y{background:#111;color:#f6f4f0}
+.v{font:italic 500 26px 'Bodoni Moda',serif;text-align:center;padding:6px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font:500 16px 'Jost',sans-serif;padding-top:10px}
+.sum{font-size:17px;line-height:1.4;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const P=[[['Gamboge',1,'#e49b0f'],['Thornbury green',0,'#607850'],['Mummy brown',1,'#8f4b28'],['Calloway blue',0,'#5078aa'],['Smalt',1,'#003399'],['Hanley umber',0,'#6e5032'],["Dragon's blood",1,'#8c1414'],["Payne's grey",1,'#536878'],['Marchmont yellow',0,'#ecce6e'],['Caput mortuum',1,'#592720'],['Pewter rose',0,'#be9696'],['Orpiment',1,'#e8aa28']],
+ [['Verdigris',1,'#43b3ae'],['Gosford grey',0,'#96968c'],['Indian yellow',1,'#e3a857'],['Whitlock red',0,'#be3c32'],['Lead tin yellow',1,'#ecd660'],['Ambrose violet',0,'#8264aa'],['Vandyke brown',1,'#664228'],['Dunmore pink',0,'#e6a0aa'],["Scheele's green",1,'#478b33'],["Bishop's ochre",0,'#c89646'],['Bone black',1,'#1e1c1c'],['Ferrand blue',0,'#3c5a8c']]]
+const R=12,ppl=T=>T.seats.map(x=>x.s),q=(T,r)=>P[((T.st.g||1)+1)%2][r-1]
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;for(const s of ppl(T))if(T.got(r,s)===q(T,r)[1])p[s]++}return p}
+const sw=x=>`<div class="sw"><div style="background:${x[2]}"></div><small>SWATCH</small><p>${x[0]}</p></div>`
+const T=RDTable({id:'real-paint',film:'The Devil Wears Prada',title:'Real Paint or Made Up',min:1,oneMin:1,rounds:R,
+ needs:(T,r)=>T.mode==='one'?[ppl(T)[0]]:ppl(T),
+ how:'Twelve colour names. Some are real old painters\' colours, some are made up. Everyone calls it on their own phone: real paint or made up. Then the answer comes, with a small nod or not. Most right picks the film. Twelve right earns the one actual smile.',
+ eg:["Gamboge. Sounds made up. It is a real yellow, from tree resin. No nod for you.", "Pewter rose. Sounds real. Made up. A small nod."],
+ invite:'twelve colours. Real paint or made up? Do not make me ask twice.',
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const x=q(T,r),nm=s=>T.esc(T.name(s,false)),p=pts(T,r-1),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who=r+' of '+R
+  if(T.open>=r){const pp=pts(T,r)
+   return {key:'s'+r,html:T.bar(who)+`<div class="pg"><p class="tag">The verdict</p>${sw(x)}<p class="v">${x[1]?'A real paint.':'Made up.'}</p>${T.mode==='many'?`<p class="sub" style="text-align:center">${T.got(r,T.me)===x[1]?'A small nod.':'Nothing. Not even a look.'}</p>`:''}<div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${pp[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'The verdict on you':'Next colour'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:T.bar(who)+`<div class="pg">${sw(x)}<p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  return {key:'p'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${T.mode==='one'?'The table decides':'Your call'}</p>${sw(x)}<h1 data-head tabindex="-1" style="text-align:center">Real or made up?</h1><div class="two"><button type="button" class="y" data-do="c:1">Real paint</button><button type="button" data-do="c:0">Made up</button></div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{c(T,v){const r=T.at;T.play([[r,+v]],T.actor(r))},again(T){T.again()}}})
+function end(T){const p=pts(T,R),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('That is all')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?p[o[0]]+' of 12':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${p[s]===R?'the one actual smile':'right'}</span></li>`).join('')}</ul><p class="sum">Now give dinner its shoes, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Twelve more colours. Get in':'The other twelve'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

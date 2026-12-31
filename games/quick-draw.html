@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quick Draw, Travel Words • Reel Dinner</title><meta name="theme-color" content="#f1ece2">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<style>
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/big-shoulders-display-caf8e2fb63.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/files/big-shoulders-display-caf8e2fb63.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#f1ece2;--ink:#1f2a33;--body:'Barlow Condensed',sans-serif;--ring:#d9531e;--grain:.06;--exitR:6px;--line:#dcd3c3;--headFont:900 34px/1 'Big Shoulders Display',sans-serif;--ac:#d9531e;--mainR:6px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:900 32px/1 'Big Shoulders Display',sans-serif}
+.board{height:22px;background:#1f2a33;color:#ffd166;font:700 13px/22px 'Barlow Condensed',sans-serif;letter-spacing:4px;text-align:center}
+h1{font:900 clamp(30px,9.6vw,40px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d9531e}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.wd{background:#1f2a33;color:#ffd166;border-radius:6px;padding:12px;text-align:center;font:900 30px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:1px}
+.pad{position:relative;background:#fff;border:2px solid #1f2a33;border-radius:8px;touch-action:none;aspect-ratio:1;width:100%;overflow:hidden;margin:8px 0}
+.pad canvas,.pad svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pad svg path{fill:none;stroke:#1f2a33;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.clk{font:900 40px/1 'Big Shoulders Display',sans-serif;text-align:center;color:#d9531e}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{min-height:58px;border:2px solid #1f2a33;border-radius:6px;background:#fff;font:700 19px 'Barlow Condensed',sans-serif;color:inherit}.two .y{background:#1f2a33;color:#ffd166}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script>
+const WS=['shower curtain ring','one double bed','a taxi','a train broken down','a huge trunk','a burnt out car','a pillow','a roast turkey','a snowstorm','a credit card','a motel key','a crowded bus','a wrong way sign','a cheese truck','a pair of mittens','a gold watch','a plane in fog','a suitcase']
+const SEC=20000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*3,dr=(T,k)=>ppl(T)[k%ppl(T).length]
+const word=(T,k)=>{const a=WS.map((_,i)=>i);let x=(T.st.g||1)*313+1;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return WS[a[k%a.length]]}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x.ok){p[x.d]++;if(p[x.g]!=null)p[x.g]++}return p}
+const pic=d=>`<svg viewBox="0 0 100 100" aria-hidden="true">${(d||[]).filter(s=>s.length>3).map(s=>'<path d="M'+s.reduce((a,v,i)=>a+(i%2?' '+v:(i?' L':'')+v),'')+'"/>').join('')}</svg>`
+const T=RDTable({id:'quick-draw',film:'Planes, Trains and Automobiles',title:'Quick Draw, Travel Words',min:2,oneMin:2,pace:()=>700,over:T=>(T.st.k||0)>=TOT(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
+ how:'The drawer gets a travel word and twenty seconds. Draw it with a finger. No letters, no numbers. Everyone else watches the drawing come in live on their own phone and shouts guesses. Get it in time and the drawer and the first right guesser both score a point.',
+ eg:["Your word: a cheese truck. You draw a wedge on wheels. Dan shouts cheese truck with three seconds left.", "You both score a point. Dan draws next."],
+ invite:'twenty seconds to draw a travel word. Guess it from my drawing.',
+ draw(T){
+  const st=T.st,k=st.k||0;if(k>=TOT(T))return end(T)
+  const d=dr(T,k),nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',mine=one||d===T.me,p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who='Word '+(k+1)+' of '+TOT(T),bd='<div class="board" aria-hidden="true">NOW BOARDING</div>'
+  const last=st.last?`<p class="sub">It was ${T.esc(st.last.w)}. ${st.last.ok?nm(st.last.g)+' got it in time.':'Time ran out.'}</p>`:''
+  if(!st.ph)return {key:'r'+k,html:bd+T.bar(who)+`<div class="pg"><p class="tag">${nm(d)} draws</p><h1 data-head tabindex="-1">${one?'Pass it to '+nm(d):d===T.me?'You draw next':nm(d)+' draws next'}</h1>${last}<p class="sub">Twenty seconds. No letters, no numbers, no pointing.</p><div class="fill"></div>${sc}<div style="height:12px"></div>${mine?'<button type="button" class="main" data-do="go">Show me the word</button>':''}</div>`}
+  if(mine)return {key:'d'+k,html:bd+T.bar(who)+`<div class="pg"><div class="wd">${T.esc(word(T,k))}</div><p class="clk" data-clock>20</p><div class="pad" data-pad><canvas></canvas></div><p class="sub">Who guessed it first?</p><div class="two">${ppl(T).filter(s=>s!==d).map(s=>`<button type="button" class="y" data-do="got:${s}">${nm(s)}</button>`).join('')}<button type="button" data-do="wipe">Wipe it</button></div></div>`}
+  return {key:'v'+k+'-'+(st.ln||[]).length+'-'+((st.ln||[]).slice(-1)[0]||[]).length,html:bd+T.bar(who)+`<div class="pg"><p class="tag">${nm(d)} is drawing</p><h1 data-head tabindex="-1">Shout it out</h1><p class="clk" data-clock>20</p><div class="pad">${pic(st.ln)}</div><div class="fill"></div>${sc}</div>`}
+ },
+ after(T){tick(T);const pad=document.querySelector('[data-pad]');if(!pad||pad.dataset.on)return;pad.dataset.on=1;const cv=pad.querySelector('canvas'),r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const cx=cv.getContext('2d');cx.scale(dpr,dpr);cx.lineWidth=3;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1f2a33'
+  T.loc.st=T.loc.st||[];let cur=null;const pt=e=>{const b=pad.getBoundingClientRect();return [Math.round((e.clientX-b.left)/b.width*100),Math.round((e.clientY-b.top)/b.height*100)]}
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=pt(e);T.loc.st.push(cur)};pad.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.length;if(Math.abs(q[0]-cur[l-2])+Math.abs(q[1]-cur[l-1])<2||T.loc.st.reduce((a,s)=>a+s.length,0)>1600)return;cx.beginPath();cx.moveTo(cur[l-2]*r.width/100,cur[l-1]*r.height/100);cx.lineTo(q[0]*r.width/100,q[1]*r.height/100);cx.stroke();cur.push(q[0],q[1]);send(T)};pad.onpointerup=pad.onpointercancel=()=>{cur=null;send(T,1)}},
+ on:{go(T){const k=T.st.k||0,now=Math.round(T.now());T.loc={};T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.dl=now+SEC;s.ln=[]})},
+  wipe(T){T.loc.st=[];const c=document.querySelector('[data-pad] canvas');if(c)c.getContext('2d').clearRect(0,0,9999,9999);send(T,1)},
+  got(T,v){fin(T,isNaN(+v)?v:+v)},again(T){T.loc={};T.again(st=>{st.k=0;st.ph=0;st.log=[];st.last=null;st.ln=[];st.p=ppl(T)})}}})
+/* the drawing goes to the other phones a couple of times a second */
+function send(T,now){const k=T.st.k||0;if(!now&&T.loc.sent&&Date.now()-T.loc.sent<500)return;T.loc.sent=Date.now();const ln=(T.loc.st||[]).map(s=>s.slice());T.set(s=>{if(!s.ph||(s.k||0)!==k)return false;s.ln=ln})}
+function fin(T,who){const k=T.st.k||0,d=dr(T,k),g=who||0,ok=!!who,w=word(T,k);T.loc={};T.set(s=>{if(!s.ph||(s.k||0)!==k)return false;s.log=(s.log||[]).concat({d,g,ok});s.last={w,ok,g};s.k=k+1;s.ph=0;s.ln=[]})}
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||!T.st.ph)return;const left=T.st.dl-T.now();el.textContent=Math.max(0,Math.ceil(left/1000))
+ if(left<-300){if(T.mode==='one'||dr(T,T.st.k||0)===T.me)fin(T,0);return}clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),200)}
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="board" aria-hidden="true">ARRIVED</div>'+T.bar('Home at last')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>points</span></li>`).join('')}</ul><p class="sum">Now give dinner its curtain rings, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New tickets printed. Get in':'Draw again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

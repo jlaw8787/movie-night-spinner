@@ -3560,6 +3560,7 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 .kb-pop{position:absolute;left:46%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));animation:kbFloat 6s ease-in-out infinite}
 .kb-side{position:absolute;bottom:8%;width:clamp(84px,25vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 22px 40px rgba(0,0,0,.7),0 0 0 3px rgba(244,237,227,.9),0 0 40px rgba(var(--kg),.45);animation:kbFloat 7s ease-in-out infinite;background:#1a0f12}
 .kb-side:empty{display:none}
+.kb-cr{position:absolute;right:8px;bottom:4px;z-index:9;font:400 9px/1.2 Jost,sans-serif;color:rgba(244,237,227,.5);text-decoration:none}
 .kb-side img{width:100%;height:100%;object-fit:cover;display:block}
 .kb-side.a{left:4%;--r:-8deg;animation-delay:-2s}
 .kb-side.b{right:4%;bottom:22%;--r:9deg;animation-delay:-4.5s}
@@ -3570,7 +3571,6 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 .kb-h{margin:8px 0 6px;font:400 clamp(32px,8.5vw,56px)/1.04 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f4ede3;text-wrap:balance;text-transform:none}
 .kb-h span{color:rgb(var(--kg))}
 .kb-line{margin:0 0 18px;max-width:440px;font:400 15px/1.45 var(--f-body);color:#c4b3a4}
-.kb-cr{position:absolute;right:8px;bottom:4px;z-index:9;font:400 9px/1.2 Jost,sans-serif;color:rgba(244,237,227,.5);text-decoration:none}
 .kb-actions{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
 @media (min-width:760px){
   .kb-stage{height:clamp(560px,74svh,660px)}
@@ -4150,10 +4150,128 @@ dialog.overlay p{color:#c4b3a4;font-size:15px;line-height:1.5}
 /* toasts: dark glass with a brass edge in the cinema; Galaxy keeps its neon toast */
 body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;background:rgba(20,10,13,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#f4ede3;box-shadow:inset 0 0 0 1px rgba(217,164,65,.5),0 14px 34px rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){dialog.overlay .btn{transition:none}}
+
+/* ---------- the header: tabs and search across the very top of every room (29 Dec 2026) ---------- */
+.wrap>.top{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:auto 1fr minmax(190px,320px) auto;align-items:center;gap:20px;min-height:68px;margin-top:0;margin-bottom:0;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px;background:#120608;border-bottom:1px solid rgba(217,164,65,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.in-shop .wrap>.top{background:#1b0f30}
+.top .brand-badge{position:static;transform:none;width:auto;height:auto;border-radius:22px;box-shadow:none;display:flex;align-items:center;gap:10px;color:#f4ede3;text-decoration:none;font:600 15px/1 Oswald,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.top .brand-badge img{width:44px;height:44px;flex:none}
+.top .brand-badge:focus-visible{outline:2px solid #ffe3a1;outline-offset:3px}
+.wrap>.top .views{display:flex;gap:4px;margin:0;padding:0;background:none!important;box-shadow:none;border:0!important;border-radius:0}
+.wrap>.top .views button{position:relative;min-height:48px;padding:0 14px;border-radius:0;background:none!important;box-shadow:none!important;color:#d9c6ac!important;font:600 16px/1 var(--f-body);letter-spacing:.01em}
+.wrap>.top .views button::before{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;background:transparent}
+.wrap>.top .views button:hover{color:#fff!important}
+.wrap>.top .views button[aria-selected="true"]{color:#ffe3a1!important}
+.wrap>.top .views button[aria-selected="true"]::before{background:#d9a441}
+.top .field.find{position:relative;width:100%;margin:0;min-width:0}
+.top .find-i{position:absolute;left:14px;top:50%;margin-top:-9px;color:#d9c6ac;pointer-events:none}
+.top #findFilm{width:100%;height:44px;margin:0;padding:0 12px 0 40px;border-radius:22px;border:1px solid rgba(231,192,105,.5);background:#241013;color:#f4ede3;font:400 16px/1 var(--f-body);-webkit-appearance:none;appearance:none}
+.top #findFilm::placeholder{color:#cbb79f;opacity:1}
+.top #findFilm:focus{outline:2px solid #ffe3a1;outline-offset:1px}
+.top .find-list{top:calc(100% + 8px);max-height:min(70vh,470px);overflow:auto;z-index:70}
+.top .acct-btn{position:relative;right:auto;left:auto;top:auto;bottom:auto;--ty:0px;flex:none}
+.cine-brand{display:none}
+body.cine-on .palace-badge{display:none}
+@media (min-width:1000px){.cine-meta{top:22px}.cine-scene{top:7%}}
+@media (max-width:999px){
+  .wrap>.top{grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;padding-bottom:0}
+  .wrap>.top .views{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin:0}
+  .wrap>.top .views button{padding:0 8px;min-height:46px;font-size:15px}
+  .wrap>.top .views button::before{left:8px;right:8px;bottom:0}
+  .cine-meta{top:20px}.cine-scene{top:46px}
+}
+@media (max-width:640px){
+  .wrap>.top{padding-left:14px;padding-right:14px}
+  .top .brand-badge span{display:none}
+  .wrap>.top .views{margin:0 -6px}
+  .top .find-list{position:fixed;left:10px;right:10px;top:calc(62px + env(safe-area-inset-top,0px))}
+  .top .acct-btn{width:58px;height:37px}
+  .cine,html.cine-boot body:not(.cine-on):not(.in-shop) .cine-hold{height:clamp(540px,calc(100svh - 116px),820px)}
+}
+@media (min-width:1000px){.wrap>.top .views{justify-content:center}}
+@media (max-width:360px){.wrap>.top .views button{padding:0 5px;font-size:14px}.wrap>.top .views button::before{left:5px;right:5px}}
+
+/* the header stays put, so anything that sticks or gets jumped to sits below it */
+html{scroll-padding-top:80px}
+body.in-shop .wrap>.top .views button[aria-selected="true"]{background:none!important;box-shadow:none!important;color:#ffd75a!important}
+body.in-shop .wrap>.top .views button[aria-selected="true"]::before{background:#ffc42e}
+body.in-shop .top #findFilm{background:#2a1250}
+body.in-games .spinbar{display:none!important}
+@media (min-width:901px){.stage>.deck{top:84px}}
+@media (max-width:999px){html{scroll-padding-top:calc(116px + env(safe-area-inset-top,0px))}
+  body #viewShop .shop-tools,body #viewCrave.kb-on .sc-cats{top:calc(105px + env(safe-area-inset-top,0px));padding-top:10px}}
+@media (min-width:1000px){body #viewCrave.kb-on .sc-cats{top:68px}}
+
+/* ---------- Games: every game in one room ---------- */
+.gm{padding:26px 0 40px}
+.gm h2{font:400 clamp(44px,12vw,84px)/1 Anton,Impact,sans-serif;color:#f4ede3;margin:0 0 6px}
+.gm .gm-how{font-size:18px;line-height:1.4;color:#d9c6ac;margin:0 0 18px;max-width:34em}
+.gm .gm-code{display:flex;gap:8px;max-width:420px;margin:0 0 30px}
+.gm .gm-code input{flex:1;min-width:0;height:52px;border-radius:26px;border:1px solid rgba(231,192,105,.5);background:#241013;color:#f4ede3;font:600 18px var(--f-body);padding:0 20px;text-transform:uppercase;letter-spacing:.08em}
+.gm .gm-code input::placeholder{text-transform:none;letter-spacing:0;color:#cbb79f;font-weight:400;opacity:1}
+.gm .gm-code button{flex:none;height:52px;padding:0 24px;border:0;border-radius:26px;background:#d9a441;color:#1d1404;font:600 16px Oswald,sans-serif;cursor:pointer}
+.gm .gm-err{color:#ffb4a8;margin:-22px 0 22px;font-size:16px}.gm .gm-err:empty{display:none}
+.gm .gm-find{max-width:520px;margin:0 0 26px}.gm .gm-find input{width:100%;height:52px;border-radius:26px;border:1px solid rgba(231,192,105,.5);background:#241013 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23e7c069' stroke-width='2'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") no-repeat 18px 50%;color:#f4ede3;font:400 18px var(--f-body);padding:0 20px 0 48px}.gm .gm-find input::placeholder{color:#cbb79f;opacity:1}.gm .gm-found{margin:8px 4px 0;font-size:16px;color:#d9c6ac}.gm .gm-found:empty{display:none}.gm [hidden]{display:none!important}
+.gm h3{font:400 26px/1.1 Anton,Impact,sans-serif;color:#f4ede3;margin:0 0 12px}
+.gm-grid{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:22px 14px}
+.gm-c{display:block;color:#f4ede3;text-decoration:none}
+.gm-c img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#241013}
+.gm-c b{display:block;font:400 23px/1.1 Anton,Impact,sans-serif;margin-top:10px}
+.gm-c span{display:block;font-size:15px;line-height:1.3;color:#d9c6ac;margin-top:4px}
+.gm-c small{display:block;font:600 14px/1.3 var(--f-body);color:#e7c069;margin-top:4px}
+.gm-c:hover b,.gm-c:focus-visible b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.gm :focus-visible{outline:3px solid #ffe3a1;outline-offset:3px}
+.gm-more{list-style:none;margin:0;padding:0;border-top:1px solid rgba(217,164,65,.3)}
+.gm-more button{display:flex;width:100%;min-height:62px;align-items:center;justify-content:space-between;gap:16px;padding:10px 2px;background:none;border:0;border-bottom:1px solid rgba(217,164,65,.3);color:#f4ede3;font:600 18px/1.25 var(--f-body);text-align:left;cursor:pointer}
+.gm-more span{font-weight:400;font-size:15px;color:#d9c6ac;text-align:right}
+body.in-crave .cine,body.in-games .cine,body.in-games .cine-head,body.in-games .feature{display:none!important}
+/* 31 Dec tidy up. Box office: one path under the wheel. Settings sits by the programme, requests are in the footer, Name that film keeps its own card,
+   and Menu of the week steps aside while the same film leads the front stage */
+.ctl-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.set-link{min-height:44px;padding:0 2px;border:0;background:none;color:#e6b552;font:600 16px/1 var(--f-body);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.req-foot{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.set-link:focus-visible,.req-foot:focus-visible{outline:2px solid #ffe3a1;outline-offset:3px}
+body:not(.picked) #motw.on-stage{display:none!important}
+/* Galaxy Video: tapes first. Logo, search, aisles, shelves, then the counter (prices, member card, requests) and the shopfront on the way out */
+#viewShop #svBoard{padding:16px 18px 18px;gap:6px;font-size:15px;border-radius:12px;border:0;cursor:default}
+#viewShop #svBoard::before,#viewShop #svBoard::after{content:none}
+#viewShop .svb-row{padding:8px 0;gap:16px}#viewShop .svb-row b{flex:none;line-height:1.25}#viewShop .svb-row span{line-height:1.35}
+#viewShop .svb-fri{margin-top:12px;min-height:48px;padding:12px 16px;line-height:1.35}
+#viewShop .cnt-h{margin:34px 0 4px}
+#viewShop .gv-stage .quick-mute{border-color:rgba(255,196,46,.6);background:rgba(27,15,48,.6)}
+@media (max-width:959px){
+  #viewShop .gv-stage{height:clamp(330px,44svh,430px)}
+  #viewShop .gv-stage picture{top:7%;width:min(68vw,400px)}#viewShop .gv-stage .gv-big.line{bottom:25%;font-size:clamp(48px,14vw,140px)}
+  #viewShop .shop-sign{display:none}
+  #viewShop .gv-walk{order:4;margin-top:8px}#viewShop .sv-aisles{order:5}
+  #viewShop .cnt-h{order:20}#viewShop #svBoard{order:21}#viewShop #memberCard{order:22}#viewShop .req-line{order:23}#viewShop .sv-front{order:24;margin:18px 0 0;border-radius:14px}
+}
+@media (max-width:700px){#viewShop .sv-aisles .sv-aisles-k::after{content:" Or pick an aisle above."}}
+@media (min-width:960px){
+  #viewShop>.gv-walk{order:2}
+  #viewShop>.cnt-h{order:20}#viewShop>#memberCard,#viewShop>#svBoard{order:21}#viewShop>.req-line{order:22}#viewShop>.sv-front{order:23;margin-top:18px;border-radius:14px}
+}
 </style>
 
 <div id="printArea"></div>
 <div class="wrap">
+  <header class="top">
+    <a class="brand-badge" href="./" aria-label="Reel Dinner home"><img src="assets/app/reel-dinner-logo.webp" alt="" width="44" height="44"><span aria-hidden="true">Reel Dinner</span></a>
+    <nav class="views" role="tablist" aria-label="Main">
+      <button type="button" role="tab" id="viewWheelBtn" aria-selected="true" aria-controls="viewWheel">Box office</button>
+      <button type="button" role="tab" id="viewGamesBtn" aria-selected="false" aria-controls="viewGames">Games</button>
+      <button type="button" role="tab" id="viewCraveBtn" aria-selected="false" aria-controls="viewCrave">Candy bar</button>
+      <button type="button" role="tab" id="viewShopBtn" aria-selected="false" aria-controls="viewShop">Galaxy Video</button>
+    </nav>
+    <div class="field find" role="search">
+      <label class="sr" for="findFilm">Find a film</label>
+      <svg class="find-i" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input type="search" id="findFilm" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Film, mood or food" autocomplete="off" enterkeyhint="search" aria-controls="findList" aria-describedby="findHint">
+      <div class="find-list" id="findList" role="listbox" aria-label="Matching films" hidden></div>
+      <span class="sr" id="findHint">Search by title, genre, mood, era, a famous line or a dish. Pick a match to open its menu</span>
+    </div>
+    <button type="button" class="acct-btn" id="acctBtn" aria-label="My account" aria-haspopup="dialog"><img src="assets/brand/member-card-mini.webp" alt="" width="288" height="180" decoding="async"><span class="acct-tk" aria-hidden="true"><i>Admit</i><b>One</b></span><span class="acct-dot" id="acctDot" hidden></span></button>
+  </header>
   <aside class="feature" id="feature" aria-label="Your locked-in film" hidden></aside>
   <header class="palace" aria-label="Reel Dinner">
     <img class="palace-badge" src="assets/app/reel-dinner-logo.webp" alt="" width="64" height="64" aria-hidden="true">
@@ -4176,18 +4294,11 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
     <button type="button" class="wi-skip" id="wiSkip">Skip</button>
   </div>
 </div>
-  <header class="top">
-    <a class="brand-badge" href="./" aria-label="Reel Dinner home"><img src="assets/app/reel-dinner-logo.webp" alt="" width="52" height="52"></a>
-    <nav class="views" role="tablist" aria-label="View">
-      <button type="button" role="tab" id="viewWheelBtn" aria-selected="true" aria-controls="viewWheel">Box office</button>
-      <button type="button" role="tab" id="viewCraveBtn" aria-selected="false" aria-controls="viewCrave">Candy bar</button>
-      <button type="button" role="tab" id="viewShopBtn" aria-selected="false" aria-controls="viewShop">Galaxy Video</button>
-    </nav>
-    <button type="button" class="acct-btn" id="acctBtn" aria-label="My account" aria-haspopup="dialog"><img src="assets/brand/member-card-mini.webp" alt="" width="288" height="180" decoding="async"><span class="acct-tk" aria-hidden="true"><i>Admit</i><b>One</b></span><span class="acct-dot" id="acctDot" hidden></span></button>
-  </header>
   <div class="ambient" id="ambient" aria-hidden="true"></div>
 
   <div class="spinbar" id="spinbar" hidden><button type="button" id="spinbarBtn">Spin the wheel</button></div>
+
+  <section class="gm" id="viewGames" aria-label="Games" hidden></section>
 
   <section class="shop" id="viewShop" aria-label="Galaxy Video" hidden>
     <div class="sv-front" id="svFront"><img src="assets/hero/galaxy-front-1000.webp" srcset="assets/hero/galaxy-front-1000.webp 1000w, assets/hero/galaxy-front-1400.webp 1400w, assets/hero/galaxy-front.webp 1774w" sizes="(max-width:640px) 700px, 1240px" width="1774" height="1057" alt="Galaxy Video shopfront at night" loading="lazy"><button type="button" class="quick-mute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="qm-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="qm-off" d="M17 9l5 6M22 9l-5 6"/></svg></button></div>
@@ -4207,6 +4318,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
     <div class="sv-board" id="svBoard"></div>
     <div class="sv-aisles"><div class="sv-pan"><img src="assets/hero/aisles-1000.webp" srcset="assets/hero/aisles-1000.webp 1000w, assets/hero/aisles-1400.webp 1400w, assets/hero/aisles.webp 1774w" sizes="(max-width:640px) 460px, 1240px" alt="Inside the shop" loading="lazy"><button type="button" class="sv-hang fit" data-go="wall" style="left:9.13%;top:4.51%;width:15.67%;height:9.70%"><span class="fit-t">New releases</span></button><button type="button" class="sv-hang fit" data-go="Comedy and teen" style="left:40.70%;top:10.60%;width:19.05%;height:8.12%"><span class="fit-t">Comedy</span></button><button type="button" class="sv-hang fit" data-go="Family" style="left:64.04%;top:19.50%;width:9.13%;height:5.07%"><span class="fit-t">Family</span></button><button type="button" class="sv-hang fit" data-go="Horror" style="left:39.52%;top:22.44%;width:6.54%;height:3.49%"><span class="fit-t">Horror</span></button><button type="button" class="sv-hang fit" data-go="Sci-fi" style="left:50.68%;top:24.46%;width:5.86%;height:3.04%"><span class="fit-t">Sci-fi</span></button><button type="button" class="sv-hang fit" data-go="Drama" style="left:79.03%;top:25.48%;width:5.36%;height:3.04%"><span class="fit-t">Drama</span></button><div class="sv-more" aria-label="More aisles"><button type="button" class="sv-hang-chip sv-board" data-go="Action and cops">Action</button><button type="button" class="sv-hang-chip sv-board" data-go="Superheroes">Superheroes</button><button type="button" class="sv-hang-chip sv-board" data-go="Romance">Romance</button><button type="button" class="sv-hang-chip sv-board" data-go="Crime and mob">Crime</button><button type="button" class="sv-hang-chip sv-board" data-go="Fantasy and adventure">Fantasy</button><button type="button" class="sv-hang-chip sv-board" data-go="Westerns">Westerns</button><button type="button" class="sv-hang-chip sv-board" data-go="Musicals">Musicals</button><button type="button" class="sv-hang-chip sv-board" data-go="Around the world">World</button><button type="button" class="sv-hang-chip sv-board" data-go="Late Show">Late Show</button></div></div><p class="sv-aisles-k" data-tap>Tap a sign to walk to that aisle</p></div><div class="sv-jump" aria-label="Walk to an aisle"><button type="button" class="sv-hang-chip" data-go="wall">New releases</button><button type="button" class="sv-hang-chip" data-go="Comedy and teen">Comedy</button><button type="button" class="sv-hang-chip" data-go="Family">Family</button><button type="button" class="sv-hang-chip" data-go="Horror">Horror</button><button type="button" class="sv-hang-chip" data-go="Sci-fi">Sci-fi</button><button type="button" class="sv-hang-chip" data-go="Drama">Drama</button></div>
     <div class="cal" id="shopCal" aria-label="Holiday calendar"></div>
+    <div class="cnt-h"><h3 class="gv-h">At the counter</h3><p class="gv-sub">Prices, your member card, and tapes we don't have yet.</p></div>
     <div class="member" id="memberCard"></div>
     <p class="req-line">Not on the shelves? <button class="req-shop" data-req type="button" aria-haspopup="dialog">Request a movie</button></p>
     <p class="shop-count" id="shopCount" aria-live="polite"></p>
@@ -4227,7 +4339,7 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
           <p class="cb-k">Tap a treat and we'll find the films that serve it</p>
           <div class="crave-chips" id="craveChips" role="group" aria-label="Foods"></div>
         </div>
-        <img class="cb-pop" id="cbPop" src="assets/hero/popcorn.webp" alt="" aria-hidden="true" loading="lazy">
+        <img class="cb-pop" id="cbPop" src="assets/hero/popcorn-bucket.webp" alt="" aria-hidden="true" loading="lazy">
       </div>
       <div class="shop-tools cb-search"><input type="search" id="craveSearch" placeholder="Not on the board? Type any food, like lasagne" aria-label="Type a food"></div>
       <div class="crave-bar"><p class="shop-count" id="craveCount" aria-live="polite"></p><button class="aisle-spin" id="craveSpin" type="button" hidden>Spin a combo</button></div>
@@ -4243,11 +4355,11 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
       <section class="match quiz" id="quizPanel" aria-label="Quiz night" hidden></section>
       <p class="sr-only" id="quizLive" aria-live="polite"></p>
       <div class="wheel-wrap">
-        <div class="pointer" id="pointer" aria-hidden="true"><img src="assets/hero/pointer.webp" alt=""></div>
+        <div class="pointer" id="pointer" aria-hidden="true"><img src="assets/hero/pointer.webp" loading="lazy" alt=""></div>
         <div class="wheel-box">
           <canvas id="wheel" role="img" aria-label="Movie wheel"></canvas>
           <div class="gloss" aria-hidden="true"></div>
-          <img class="rim" src="assets/hero/rim.webp" alt="" aria-hidden="true">
+          <img class="rim" src="assets/hero/rim.webp" loading="lazy" alt="" aria-hidden="true">
           <div class="bulbs-glow" id="bulbGlow" aria-hidden="true"></div>
           <button class="hub" id="spin" type="button">Spin</button>
         </div>
@@ -4255,20 +4367,11 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
       </div>
       <div class="controls">
         <div class="field">
-          <label for="themeSel">Tonight's programme</label>
+          <div class="ctl-top"><label for="themeSel">Tonight's programme</label><button class="set-link" id="setBtn" type="button" aria-haspopup="dialog">Settings</button></div>
           <select id="themeSel"></select>
-        </div>
-        <div class="field find">
-          <label for="findFilm">Find a film</label>
-          <input type="search" id="findFilm" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Title, genre, mood or food" autocomplete="off" aria-controls="findList" aria-describedby="findHint">
-          <div class="find-list" id="findList" role="listbox" aria-label="Matching films" hidden></div>
-          <span class="sr" id="findHint">Search by title, genre, mood, era, a famous line or a dish. Pick a match to open its menu</span>
         </div>
         <button class="toggle df-btn" id="dfBtn" type="button">Double feature</button>
         <button class="toggle df-btn" id="mysBtn" type="button" aria-haspopup="dialog">Mystery night</button>
-        <button class="toggle df-btn" id="trivBtn" type="button" aria-haspopup="dialog">Name that film</button>
-        <button class="toggle df-btn" data-req type="button" aria-haspopup="dialog">Request a movie</button>
-        <button class="toggle set-btn" id="setBtn" type="button" aria-haspopup="dialog">Settings</button>
       </div>
       <div class="count" id="count"></div>
     </section>
@@ -4348,11 +4451,11 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
     </section>
   </div>
 </div>
-<p class="credit credit-priv"><a href='/privacy'>Privacy policy</a><span class="credit-sep" aria-hidden="true">·</span><a href='/support'>Help and support</a><span class="credit-sep web-menus" aria-hidden="true">·</span><a class="web-menus" href="/menu/">All 1,000 film menus</a><span class="credit-sep ig-sep" aria-hidden="true">·</span><a class="ig-link" href="https://www.instagram.com/reeldinner/" rel="noopener" target="_blank" aria-label="Reel Dinner on Instagram (opens in a new tab)"><svg class="ig-glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@reeldinner</a></p>
+<p class="credit credit-priv"><a href='/privacy'>Privacy policy</a><span class="credit-sep" aria-hidden="true">·</span><a href='/support'>Help and support</a><span class="credit-sep" aria-hidden="true">·</span><button type="button" class="req-foot" data-req aria-haspopup="dialog">Request a movie</button><span class="credit-sep web-menus" aria-hidden="true">·</span><a class="web-menus" href="/menu/">All 1,000 film menus</a><span class="credit-sep ig-sep" aria-hidden="true">·</span><a class="ig-link" href="https://www.instagram.com/reeldinner/" rel="noopener" target="_blank" aria-label="Reel Dinner on Instagram (opens in a new tab)"><svg class="ig-glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@reeldinner</a></p>
 <p class="credit"><a class="tmdb-logo" href="https://www.themoviedb.org/" rel="noopener" target="_blank" aria-label="TMDB, The Movie Database (opens in a new tab)"><img src="assets/tmdb/tmdb-logo.svg" alt="TMDB" width="120" height="16"></a> Film posters come from <a href="https://www.themoviedb.org/" rel="noopener" target="_blank">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Where to watch data by <a href="https://www.justwatch.com/au" rel="noopener" target="_blank">JustWatch</a>. Cinema photo by SecretName101 via <a href="https://commons.wikimedia.org/wiki/File:Orpheum_Theatre_marquee_on_election_night_2024_IMG_2517.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, signs changed. Shopfront photo by Mathias Reding on <a href="https://unsplash.com/photos/0rgZp-E8iIs" rel="noopener" target="_blank">Unsplash</a>, signs changed. <button class="howlink" id="howBtn" type="button">How it works</button></p>
 
 <!-- the snack recipes first, so the Candy bar works on a weak signal while the rest comes in. films.js holds the snacks too -->
-<script src="films.js?v=8a01338d" defer fetchpriority="high"></script>
+<script src="films.js?v=337bba47" defer fetchpriority="high"></script>
 <script src="snack-world.js?v=0b38e272" defer fetchpriority="high"></script>
 <script src="snack-lab.js?v=adfb14fb" defer fetchpriority="high"></script>
 <script src="tmdb-posters.js?v=6bb05955" defer></script>
@@ -4363,14 +4466,14 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=580faffa" defer></script>
+<script src="app.js?v=d388225a" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
-<script src="friends.js?v=fefdf1fe" defer></script>
-<script src="quiz.js?v=58058f05" defer></script>
+<script src="friends.js?v=ac2f4252" defer></script>
+<script src="quiz.js?v=3a8d3bf2" defer></script>
 <script src="namefilm.js?v=c27d5b45" defer></script>
 <script src="mystery.js?v=d44c67d8" defer></script>
-<script src="cinema.js?v=0be68968" defer></script>
-<script src="galaxy-cine.js?v=59f4a39a" defer></script>
+<script src="cinema.js?v=00952de7" defer></script>
+<script src="galaxy-cine.js?v=e6daa674" defer></script>
 <script src="popcorn-bar.js?v=00ca5d2a" async fetchpriority="high"></script>
 <script src="candy-cine.js?v=9309c429" async fetchpriority="high"></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
