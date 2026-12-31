@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Mission fix • Reel Dinner</title><meta name="theme-color" content="#0e1220">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0e1220;--ink:#f0f2f6;--body:'Barlow Condensed',sans-serif;--ring:#ec7a28;--grain:.07;--exitR:4px;--line:#222a40;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#ec7a28;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#1c2a50 0,#0e1220 62%)}
+.mf{height:14px;background:repeating-linear-gradient(-45deg,#ec7a28 0 14px,#0e1220 14px 28px)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#ec7a28}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#ec7a28;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #ec7a28;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #ec7a28;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#ec7a28}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f0f2f6;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac);overflow-wrap:anywhere}
+.big.go{color:#ff5a4a}
+.big:focus,.big:focus-visible{outline:none;background:none;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+.ideas{list-style:none;padding:0}.ideas li{font-size:18px;padding:4px 0;border-bottom:1px solid var(--line)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--ac)}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf?p[s]===1?suf.replace(/s$/,''):suf:''}</span>`).join('')}</div>`
+
+const DIS=['The dog ate the TV remote','The fridge door will not shut','The car keys are locked in the car','The cake is stuck in the tin','The cat is stuck up a tree','The power is out mid dinner','A bird is loose in the kitchen','The bath is overflowing','The kite is stuck on the roof','The barbecue will not light','The pram has a flat wheel','A spider is in the shower']
+const KIT=['A sock','Sticky tape','A shoelace','A spoon','A plastic bag','A book cover','A rubber band','A pencil','A sandwich bag','A torch','A coat hanger','A tea towel','A balloon','A paper clip','A wooden spoon','A bucket']
+const SEC=60,RN=T=>T.even(ppl(T).length,4,8),ACT=(T,i)=>ppl(T)[i%ppl(T).length]
+const pick3=(T,i)=>{const a=[];let k=0;while(a.length<3&&k<40){const x=KIT[rnd(T.st.g,i,20+k)%KIT.length];if(!a.includes(x))a.push(x);k++}return a}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.a]!=null)p[x.a]+=x.h;return p}
+const SH='<div class="mf" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,id:'mission-fix',film:'Apollo 13',title:'Mission fix',min:3,oneMin:3,pace:()=>1500,over:T=>(T.st.i||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.t0=0;st.h=0;st.log=[]},
+ how:'Take turns. The phone gives you a small disaster and three random things. You have one minute to explain, with total confidence, how those three things fix it. Then everyone convinced raises a hand. You score a point for every hand.',
+ eg:["Dan gets: the cat is stuck up a tree, with a sock, a torch and a bucket. He builds a sock puppet lure and lights the way down. Three hands go up. Three points to Dan."],
+ invite:'fix a disaster with whatever is on board.',
+ draw(T){
+  const st=T.st,i=st.i||0;if(i>=RN(T))return ENDF(T,pts(T),'Splashdown','splashdown duty: the dishes','rockets','New mission')
+  const A=ACT(T,i),nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=SCB(T,p),bar=T.bar('Mission '+(i+1)+' of '+RN(T)),D=DIS[T.deal(DIS.length,i,5)],K=pick3(T,i),max=ppl(T).length-1
+  const brief=`<div class="card">${T.esc(D)}</div><p class="tag">You have on board</p><ul class="rows">${K.map(x=>`<li><span>${T.esc(x)}</span></li>`).join('')}</ul>`
+  if(!st.t0)return {key:'r'+i,html:SH+bar+`<div class="pg"><p class="tag">Problem solver: ${nm(A)}</p><h1 data-head tabindex="-1">A small problem</h1>${brief}<div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="go">Start the clock</button></div>`}
+  if(st.t0>0)return {key:'t'+i,html:SH+bar+`<div class="pg"><p class="tag">${nm(A)} is fixing it</p><p class="clk" data-clock aria-live="off">${SEC}</p>${brief}<div class="fill"></div><button type="button" class="main" data-do="vote">Done. Hands up if convinced</button></div>`}
+  return {key:'v'+i+'-'+st.h,html:SH+bar+`<div class="pg"><p class="tag">Count the hands</p><h1 data-head tabindex="-1">How many are convinced?</h1><div class="big" aria-live="polite">${st.h||0}</div><div class="two"><button type="button" data-do="hand:-1"${st.h?'':' disabled'}>One less</button><button type="button" data-do="hand:1"${(st.h||0)>=max?' disabled':''}>One more</button></div><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="score">Score it</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{go(T){const i=T.st.i||0,t=T.now();T.set(s=>{if((s.i||0)!==i||s.t0)return false;s.t0=t})},
+  vote(T){const i=T.st.i||0;clearTimeout(window.TK);T.set(s=>{if((s.i||0)!==i||!(s.t0>0))return false;s.t0=-1;s.h=0})},
+  hand(T,v){const i=T.st.i||0,max=ppl(T).length-1;T.set(s=>{if((s.i||0)!==i||s.t0!==-1)return false;s.h=Math.max(0,Math.min(max,(s.h||0)+(+v)))})},
+  score(T){const i=T.st.i||0,A=ACT(T,i);T.set(s=>{if((s.i||0)!==i||s.t0!==-1)return false;s.log=(s.log||[]).concat({a:A,h:s.h||0});s.i=i+1;s.t0=0;s.h=0})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.t0=0;st.h=0;st.log=[];st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');clearTimeout(window.TK);if(!el||!(T.st.t0>0))return;const left=SEC*1000-(T.now()-T.st.t0),s=Math.max(0,Math.ceil(left/1000));el.textContent=s>0?s:'Time';el.classList.toggle('lo',s<=10);if(left<=0){if(!el.dataset.told){el.dataset.told=1;T.tell('Time')}return}window.TK=setTimeout(()=>tick(T),250)}
+</script></body></html>

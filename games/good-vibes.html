@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Good Vibes Only • Reel Dinner</title><meta name="theme-color" content="#13161e">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bangers-2bc90bd84c.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#13161e;--ink:#eef2f0;--body:'Barlow Condensed',sans-serif;--ring:#8ee03c;--grain:.06;--exitR:20px;--line:#2c3340;--headFont:400 30px/1.05 'Bangers',cursive;--ac:#8ee03c;--acInk:#13200a;--mainR:20px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 32px/1 'Bangers',cursive}
+body{background:radial-gradient(circle at 50% -20%,#2a4a20 0,#13161e 55%)}
+h1{font:400 clamp(30px,9.4vw,40px)/1.05 'Bangers',cursive;color:#8ee03c;letter-spacing:1px}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#ff7ab8;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.word{background:#1c2230;border:3px solid #8ee03c;border-radius:18px;padding:24px 16px;text-align:center;font:400 clamp(32px,10vw,44px)/1.05 'Bangers',cursive;letter-spacing:1px;margin:8px 0;overflow-wrap:anywhere}
+.clock{font:400 60px/1 'Bangers',cursive;text-align:center;color:#8ee03c}
+.clock.low{color:#ff7ab8}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.two button{min-height:66px;border:3px solid #8ee03c;border-radius:33px;background:transparent;color:#eef2f0;font:700 21px 'Barlow Condensed',sans-serif}
+.two .ok{background:#8ee03c;color:#13200a}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px;align-items:center}
+.sc svg{width:12px;height:16px;fill:#8ee03c;vertical-align:-2px;margin-left:2px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ITEMS=['Cold soup','A parking ticket','Monday mornings','A wet sock','Traffic on a bridge','A haunted painting','The last slice taken','A slow lift','Rain on your birthday','An overdue library book','A toaster that burns everything','A film with no ending']
+const SEC=10000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),turns=T=>Math.min(ITEMS.length,ppl(T).length*Math.max(1,Math.floor(ITEMS.length/ppl(T).length)>3?3:Math.floor(ITEMS.length/ppl(T).length)))
+const who=(T,k)=>ppl(T)[k%ppl(T).length],item=(T,k)=>ITEMS[(k+((T.st.g||1)-1)*5)%ITEMS.length]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const r of T.st.log||[])p[r.s]+=r.n;return p}
+const drop='<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C10 1 2 12 2 17a8 8 0 0016 0C18 12 10 1 10 1z"/></svg>'
+const T=RDTable({dealt:true,wait:T=>who(T,T.st.k||0),id:'good-vibes',film:'Ghostbusters II',title:'Good Vibes Only',min:2,oneMin:2,pace:T=>T.st.on?1000:2000,over:T=>(T.st.k||0)>=turns(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.on=0;st.log=[]},
+ how:'The slime feeds on bad moods, so keep it nice. On your turn the phone hands you something gloomy. You have ten seconds to say something good about it. Manage it and the table cheers. Freeze, frown or moan and you get a drop of slime. Fewest drops picks the film.',
+ eg:["You get cold soup. You say it is perfect for a hot night. Good vibes.", "Dan gets a wet sock. He sighs. A drop of slime for Dan."],
+ invite:'good vibes only at my table tonight. The slime is listening.',
+ draw(T){
+  const st=T.st,k=st.k||0,nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${drop.repeat(p[s])||'0'}</span>`).join('')}</div>`,n=ppl(T).length-1
+  if(k>=turns(T))return end(T)
+  const d=who(T,k),mine=T.mode==='one'||d===T.me,bar=T.bar('Turn '+(k+1)+' of '+turns(T))
+  if(st.on===2)return {key:'vote'+k,html:bar+`<div class="pg"><p class="tag">${T.esc(item(T,k))}</p><h1 data-head tabindex="-1">Good vibes from ${nm(d)}?</h1><p class="sub">The table decides. Any frown, sigh or moan counts as slime.</p><div class="two"><button type="button" class="ok" data-do="thumbs:0">Good vibes</button><button type="button" data-do="thumbs:1">Slimed</button></div><div class="fill"></div>${sc}</div>`}
+  if(!st.on)return {key:'rest'+k,html:bar+`<div class="pg"><p class="tag">${nm(d)} keeps it positive</p><h1 data-head tabindex="-1">${T.mode==='one'?'Pass it to '+nm(d):d===T.me?'You are up':nm(d)+' is up'}</h1><p class="sub">Ten seconds. Say something nice. Mean it.</p>${sc}<div class="fill"></div>${mine?'<button type="button" class="main" data-do="go">Show me the gloomy thing</button>':''}</div>`}
+  return {key:'on'+k,html:bar+`<div class="pg"><p class="clock" data-clock>10</p>${mine?`<p class="tag">Say something nice about</p><div class="word">${T.esc(item(T,k))}</div><p class="sub">Read it out, then find the bright side.</p>`:`<h1 data-head tabindex="-1" style="text-align:center">${nm(d)} is being positive</h1><div class="word">${T.esc(item(T,k))}</div>`}<div class="fill"></div>${mine?'<button type="button" class="u" data-do="done">Finished early</button>':''}${sc}</div>`}
+ },
+ after(T){tick(T)},
+ on:{go(T){const now=Math.round(T.now()),k=T.st.k||0;T.set(st=>{if(st.on||(st.k||0)!==k)return false;st.on=1;st.dl=now+SEC})},
+  done(T){const k=T.st.k||0;T.set(st=>{if(st.on!==1||(st.k||0)!==k)return false;st.on=2})},
+  thumbs(T,v){const k=T.st.k||0;T.set(st=>{if(st.on!==2||(st.k||0)!==k)return false;st.log=(st.log||[]).concat({k,s:who(T,k),n:+v});st.on=0;st.k=k+1})},
+  again(T){T.again(st=>{st.k=0;st.on=0;st.log=[];st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');if(!el||T.st.on!==1)return;const left=T.st.dl-T.now();el.textContent=Math.max(0,Math.ceil(left/1000));el.classList.toggle('low',left<4000)
+ if(left<-300){const k=T.st.k||0;T.set(s=>{if(s.on!==1||(s.k||0)!==k)return false;s.on=2});return}
+ clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),200)}
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[a]-p[b]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('The slime settles')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${p[s]===1?'drop':'drops'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' have':' has')+' the most slime and '+(pl(lo)?'clear':'clears')+' the table, cheerfully.':''} Now give dinner its slime, out of five. More is better, just this once.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The slime is back. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

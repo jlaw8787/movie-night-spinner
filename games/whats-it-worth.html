@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>What's It Worth? • Reel Dinner</title><meta name="theme-color" content="#f3eedf">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-a3d9330d84.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-76356dcae9.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#f3eedf;--ink:#1d1d22;--body:'Barlow Condensed',sans-serif;--ring:#c8302c;--grain:.1;--exitR:4px;--line:#cfc6ad;--headFont:700 30px/1.05 'Playfair Display SC',serif;--ac:#c8302c;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 34px/1 'Oswald',sans-serif}
+body{background:repeating-linear-gradient(0deg,transparent 0 27px,#e7e0cc 27px 28px),#f3eedf}
+h1{font:700 clamp(24px,7.6vw,30px)/1.1 'Playfair Display SC',serif;color:#1d1d22}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#c8302c}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px}
+.dial{display:grid;grid-template-columns:repeat(2,52px) 1fr repeat(2,52px);gap:6px;align-items:center;margin:14px 0}
+.dial button{height:56px;border:2px solid #2a4f8f;border-radius:4px;background:#fff;color:#2a4f8f;font:700 18px 'Barlow Condensed',sans-serif}
+.dial output{font:500 38px/1 'Oswald',sans-serif;text-align:center;color:#c8302c;background:#fff;border:2px solid #1d1d22;border-radius:4px;padding:10px 0}
+.yr{font:500 64px/1 'Oswald',sans-serif;text-align:center;color:#c8302c;padding:10px 0}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const IT=['A jet ski that runs most days','A pool table with a wobbly leg','A horse, retired','Antlers, mounted','A lounge suite, very brown','A speed boat that needs work','A greyhound kennel for four','A set of shandy glasses']
+const R=IT.length,ppl=T=>T.seats.map(x=>x.s),here=T=>T.here().map(x=>x.s)
+const reader=(T,r)=>{const a=T.seats.map(x=>x.s);return a[(r-1)%a.length]}
+/* closest guess gets a point, spot on gets three. The reader scores nothing that round */
+const gains=(T,r)=>{const rd=reader(T,r),price=T.got(r,rd),out={};if(price==null)return out;const g=ppl(T).filter(s=>s!==rd&&T.got(r,s)!=null);if(!g.length)return out;const d=s=>Math.abs(T.got(r,s)-price),m=Math.min(...g.map(d));for(const s of g)out[s]=d(s)===0?3:d(s)===m?1:0;return out}
+const pts=(T,upto)=>{const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){if(T.open<r)break;const g=gains(T,r);for(const s in g)p[s]+=g[s]}return p}
+const cash=v=>'$'+Number(v).toLocaleString('en-AU')
+const T=RDTable({id:'whats-it-worth',film:'The Castle',title:"What's It Worth?",min:2,oneMin:2,rounds:R,
+ how:'Eight things from the trading paper. Each round one of you is the seller and secretly sets the asking price. Everyone else guesses it. Closest guess scores a point. Spot on scores three. The seller changes every round. Most points picks the film.',
+ eg:["Dan is selling the jet ski for $400. You guess $350, the closest. One point.", "You are selling the horse. You set $900. Bex guesses $900. Three points to Bex."],
+ invite:'eight things for sale. Guess the asking price.',
+ needs:(T,r)=>here(T),
+ draw(T){
+  const r=T.at;if(r>R)return end(T)
+  const p=pts(T,r-1),nm=s=>T.esc(T.name(s,false)),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,who=r+' of '+R,rd=reader(T,r)
+  if(T.open>=r){const g=gains(T,r),pp=pts(T,r)
+   return {key:'s'+r,html:T.bar(who)+`<div class="pg"><p class="tag">${T.esc(IT[r-1])}</p><p class="yr">${T.got(r,rd)==null?'No sale':cash(T.got(r,rd))}</p><p class="sub">${T.got(r,rd)==null?nm(rd)+' left before setting a price. No points on this one.':T.name(rd)==='You'?'You were asking.':nm(rd)+' was asking.'}</p><ul class="res">${ppl(T).filter(s=>s!==rd&&T.got(r,s)!=null).map(s=>`<li>${T.esc(T.name(s))}<b>${cash(T.got(r,s))}</b><span>${['no points','one point','','three points'][g[s]||0]}</span></li>`).join('')}</ul><div class="fill"></div><div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${pp[s]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'The final tally':'Next item'}</button></div>`}}
+  const a=T.actor(r)
+  if(!a)return {key:'w'+r,html:T.bar(who)+`<div class="pg"><p class="tag">You said ${cash(T.got(r,T.me))}</p><h1 data-head tabindex="-1">${T.esc(IT[r-1])}</h1><p class="wait" role="status" data-l="w"></p><div class="fill"></div>${sc}<div data-l="d"></div></div>`,live:{w:T.waiting(r),d:T.gone(r)}}
+  const sell=a===rd,cv=T.cover(a,sell?'You are the seller. Set the asking price. Nobody else looks.':'Guess the asking price. Nobody else looks.');if(cv)return cv
+  if(T.loc.k!==r+'-'+a)T.loc={k:r+'-'+a,v:200}
+  return {key:'d'+r+'-'+a,html:T.bar(who)+`<div class="pg"><p class="tag">${sell?(T.mode==='one'?nm(a)+' is selling':'You are selling'):(T.mode==='one'?nm(a)+' guesses':'Your guess')}</p><h1 data-head tabindex="-1">${T.esc(IT[r-1])}</h1><div class="dial"><button type="button" data-do="v:-100" aria-label="Down one hundred dollars">-100</button><button type="button" data-do="v:-10" aria-label="Down ten dollars">-10</button><output data-v aria-live="polite">${cash(T.loc.v)}</output><button type="button" data-do="v:10" aria-label="Up ten dollars">+10</button><button type="button" data-do="v:100" aria-label="Up one hundred dollars">+100</button></div><p class="sub">${sell?'Make it a fair price. Or not. It is your sale.':'Closest scores a point. Spot on scores three.'}</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="setIt">${sell?'Set the price':'Lock in my guess'}</button></div>`}
+ },
+ on:{v(T,d){T.loc.v=Math.max(0,Math.min(20000,T.loc.v+ +d));const el=document.querySelector('[data-v]');if(el)el.textContent=cash(T.loc.v);else T.paint()},
+  setIt(T){const r=T.at;T.play([[r,T.loc.v]],T.actor(r))},again(T){T.loc={};T.again()}}})
+function end(T){const p=pts(T,R),o=ppl(T).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Sold')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>point${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' clear':' clears')+' the table. Tell them they are dreaming if they argue.':''} Now give dinner its little houses, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new sale is on. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

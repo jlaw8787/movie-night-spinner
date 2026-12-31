@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Spot the replicant • Reel Dinner</title><meta name="theme-color" content="#0a1018">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0a1018;--ink:#e8ecee;--body:'Barlow Condensed',sans-serif;--ring:#e63c6e;--grain:.07;--exitR:4px;--line:#1c2a38;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#e63c6e;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#14304a 0,#0a1018 62%)}
+.nn{height:12px;background:linear-gradient(90deg,#e63c6e,#28aabe,#e63c6e)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#e63c6e}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e63c6e;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #e63c6e;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #e63c6e;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#e63c6e}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #e8ecee;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac);overflow-wrap:anywhere}
+.big.go{color:#ff5a4a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+.ideas{list-style:none;padding:0}.ideas li{font-size:18px;padding:4px 0;border-bottom:1px solid var(--line)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--ac)}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf?p[s]===1?suf.replace(/s$/,''):suf:''}</span>`).join('')}</div>`
+
+const WORDS=['Umbrella','Noodles','Owl','Chess','Neon','Rooftop','Snake','Photograph','Piano','Toy','Rain','Taxi','Mirror','Elevator','Candle','Origami','Fish','Telescope','Boat','Clock']
+const RN=T=>Math.min(6,Math.max(3,ppl(T).length))
+const word=(T,i)=>WORDS[T.deal(WORDS.length,i,3)],rep=(T,i)=>ppl(T)[rnd(T.st.g,i,4)%ppl(T).length]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[]){if(p[x.r]==null)continue;if(x.v===x.r){for(const s of ppl(T))if(s!==x.r)p[s]++}else p[x.r]+=2}return p}
+const SH='<div class="nn" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,id:'spot-the-replicant',film:'Blade Runner',title:'Spot the replicant',min:3,oneMin:3,pace:()=>1500,over:T=>(T.st.i||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.ph=0;st.log=[]},
+ how:'Everyone gets the same secret word, except one person, who is the replicant and gets nothing. Going round, each person says one word linked to the secret word. The replicant has to bluff. Then everyone points at who they think the replicant is. Catch them and everyone else scores a point. Miss, and the replicant scores two.',
+ eg:["The word is owl. Dan says night, Bex says hoot, Sam the replicant says tree. Everyone points at Bex. Wrong. Two points to Sam."],
+ invite:'one of you is a replicant. Find them.',
+ draw(T){
+  const st=T.st,i=st.i||0,P=ppl(T);if(i>=RN(T))return ENDF(T,pts(T),'Tests complete','the night shift: the dishes','umbrellas','Run the test again')
+  const nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=SCB(T,p),bar=T.bar('Test '+(i+1)+' of '+RN(T)),one=T.mode==='one',R=rep(T,i),W0=word(T,i)
+  const card=s=>s===R?'<div class="card">REPLICANT</div><p class="sub">You do not know the word. Listen and bluff.</p>':`<div class="card">${T.esc(W0)}</div><p class="sub">Say one word linked to this. Not too obvious.</p>`
+  if(!st.ph){
+   if(one){const k=T.loc.seen||0
+    if(k<P.length){const s=P[k];return {key:'see'+i+'-'+k+'-'+(T.loc.peek?1:0),html:SH+bar+`<div class="pg"><p class="tag">Pass it round, screen down</p><h1 data-head tabindex="-1">${nm(s)}, your card</h1>${T.loc.peek?card(s)+'<button type="button" class="main" data-do="seen">Hide it and pass it on</button>':'<button type="button" class="flap" data-do="peek">Tap to see. Nobody else looks</button>'}</div>`}}
+    return {key:'rd'+i,html:SH+bar+`<div class="pg"><h1 data-head tabindex="-1">Everyone has a card</h1><p class="sub">Going round, each person says one word linked to the secret word.</p><div class="fill"></div><button type="button" class="main" data-do="ready">Clues are done. Time to vote</button></div>`}}
+   const pk=T.loc.pk===i
+   return {key:'m'+i+'-'+pk,html:SH+bar+`<div class="pg"><p class="tag">Keep your screen to yourself</p><h1 data-head tabindex="-1">Your card</h1>${pk?card(T.me):'<button type="button" class="flap" data-do="pk">Tap to see</button>'}<p class="sub">Going round, each person says one word linked to the secret word.</p><div class="fill"></div><button type="button" class="main" data-do="ready">Clues are done. Time to vote</button></div>`}}
+  if(st.ph===1)return {key:'v'+i,html:SH+bar+`<div class="pg"><p class="tag">Everyone point at the same time</p><h1 data-head tabindex="-1">Who got the most fingers?</h1><div class="vt">${P.map(s=>`<button type="button" data-do="vote:${s}">${nm(s)}</button>`).join('')}<button type="button" class="no" data-do="vote:none">A tie, or nobody agreed</button></div><div class="fill"></div>${sc}</div>`}
+  const L=(st.log||[]).slice(-1)[0]||{}
+  return {key:'r'+i,html:SH+bar+`<div class="pg"><p class="tag">The replicant was</p><h1 data-head tabindex="-1">${nm(R)}</h1><p class="sub">The word was ${T.esc(W0)}. ${L.v===R?'Caught. A point to everyone else.':'Missed. Two points to '+nm(R)+'.'}</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="nexti">${i+1>=RN(T)?'Count the points':'Next test'}</button></div>`}
+ },
+ on:{peek(T){T.loc.peek=1;T.paint()},seen(T){T.loc.seen=(T.loc.seen||0)+1;T.loc.peek=0;T.paint()},pk(T){T.loc.pk=T.st.i||0;T.paint()},
+  ready(T){const i=T.st.i||0;T.loc={};T.set(s=>{if((s.i||0)!==i||s.ph)return false;s.ph=1})},
+  vote(T,x){const i=T.st.i||0,R=rep(T,i);T.set(s=>{if((s.i||0)!==i||s.ph!==1)return false;s.log=(s.log||[]).concat({r:R,v:x==='none'?null:nn(x)});s.ph=2})},
+  nexti(T){const i=T.st.i||0;T.loc={};T.set(s=>{if((s.i||0)!==i||s.ph!==2)return false;s.i=i+1;s.ph=0})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.ph=0;st.log=[];st.p=ppl(T)})}}})
+</script></body></html>

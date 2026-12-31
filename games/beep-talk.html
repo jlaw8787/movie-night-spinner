@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Beep talk • Reel Dinner</title><meta name="theme-color" content="#161822">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#161822;--ink:#f8f2e6;--body:'Barlow Condensed',sans-serif;--ring:#e8a23a;--grain:.07;--exitR:4px;--line:#2a2c3a;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#e8a23a;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#2a2a40 0,#161822 62%)}
+.wa{height:12px;background:linear-gradient(90deg,#e8a23a 0 60%,#3c8ad6 60% 100%)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#e8a23a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e8a23a;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #e8a23a;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #e8a23a;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#e8a23a}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f8f2e6;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const IT=["Pass the salt", "I love this song", "The oven is on fire", "Can I have seconds", "Where is the remote", "I need a hug", "Look, a shooting star", "My shoe is untied", "Time for bed", "It is raining", "I found a treasure", "Let us dance", "The plant is growing", "I am very tired", "Follow me", "Something smells good"]
+const SEC=60,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v,RN=T=>T.even(ppl(T).length,6,10)
+const order=T=>{let x=((T.st.g||1)*2654435761)>>>0;const b=IT.map((_,i)=>i);for(let i=b.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+const act=(T,i)=>ppl(T)[i%ppl(T).length]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[]){if(p[x.a]==null)continue;if(x.w!=null){p[x.w]++;p[x.a]++}}return p}
+const SH='<div class="wa" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,wait:T=>act(T,T.st.i||0),id:'beep-talk',film:"Wall-E",title:"Beep talk",min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.i||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.t0=0;st.log=[]},
+ how:"Take turns being the robot. You see a message in secret. Get it across using only beeps, whistles, whirs and gestures. No words at all. Tap the first person to guess it: they score and so do you. Nobody gets it in a minute, nobody scores.",
+ eg:["Sam gets: I need a hug. She opens her arms and makes a sad whirr. Leo guesses it. A point each."],
+ invite:"beeps and gestures only. No words.",
+ draw(T){
+  const st=T.st,i=st.i||0;if(i>=RN(T))return end(T)
+  const A=act(T,i),x=IT[order(T)[i%IT.length]],nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,bar=T.bar("Turn"+' '+(i+1)+' of '+RN(T)),one=T.mode==='one',isA=one||A===T.me
+  if(!st.t0){if(!isA)return {key:'w'+i,html:SH+bar+`<div class="pg"><p class="tag">${nm(A)} is beeping</p><h1 data-head tabindex="-1">Get ready</h1><p class="sub">${nm(A)} is looking at their card.</p><div class="fill"></div>${sc}</div>`}
+   const pk=T.loc.pk===i
+   return {key:'s'+i+'-'+pk,html:SH+bar+`<div class="pg"><p class="tag">${one?nm(A)+' only. Everyone else looks away':'Only you can see this'}</p><h1 data-head tabindex="-1">${nm(A)}, your turn</h1>${pk?`<div class="card">${T.esc(x)}</div><p class="sub">Beeps, whistles and gestures only. No words at all.</p><div class="fill"></div><button type="button" class="main" data-do="go">Start beeping</button>`:'<button type="button" class="flap" data-do="pk">Tap to see your card</button>'}</div>`}}
+  const peek=isA&&T.loc.pk===i&&!one
+  return {key:'c'+i+'-'+peek,html:SH+bar+`<div class="pg"><p class="tag">${nm(A)} is beeping</p><p class="clk" data-clock aria-live="off">${SEC}</p>${peek?`<div class="card sm">${T.esc(x)}</div>`:''}<p class="tag">Who guessed it?</p><div class="vt">${ppl(T).filter(s=>s!==A).map(s=>`<button type="button" data-do="win:${s}">${nm(s)}</button>`).join('')}<button type="button" class="no" data-do="win:none">Nobody got it</button></div><div class="fill"></div>${sc}</div>`}
+ },
+ after(T){tick(T)},
+ on:{pk(T){T.loc.pk=T.st.i||0;T.paint()},
+  go(T){const i=T.st.i||0,t=T.now();T.set(s=>{if((s.i||0)!==i||s.t0)return false;s.t0=t})},
+  win(T,x){const i=T.st.i||0,A=act(T,i);clearTimeout(window.TK);T.loc={};T.set(s=>{if((s.i||0)!==i||!s.t0)return false;s.log=(s.log||[]).concat({a:A,w:x==='none'?null:nn(x)});s.i=i+1;s.t0=0})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.t0=0;st.log=[];st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');clearTimeout(window.TK);if(!el||!T.st.t0)return;const left=SEC*1000-(T.now()-T.st.t0),s=Math.max(0,Math.ceil(left/1000));el.textContent=s>0?s:'Time';el.classList.toggle('lo',s<=5);if(left<=0){if(!el.dataset.told){el.dataset.told=1;T.tell('Time')}return}window.TK=setTimeout(()=>tick(T),250)}
+function end(T){clearTimeout(window.TK);const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar("Back to Earth")+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>point${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' clear':' clears')+' the plates.':'All square. Everyone clears a plate.'} Now give dinner its cubes, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?"Beep again":'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

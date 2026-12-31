@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A Battle of Wits • Reel Dinner</title><meta name="theme-color" content="#f2e8d5">
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>A Battle of Wits • Reel Dinner</title><meta name="theme-color" content="#f2e8d5">
 <link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-e30aae05f7.woff2) format('woff2')}
@@ -23,7 +22,7 @@ h1{font:700 clamp(24px,7.6vw,30px)/1.1 'Cinzel',serif;color:#7b2d43}
 .sum{font-size:19px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
 <script>
 const WIN=3,ppl=T=>T.seats.map(x=>x.s),hid=(T,r)=>ppl(T)[(r-1)%ppl(T).length],chs=(T,r)=>ppl(T)[r%ppl(T).length]
 const GOB=(k,fill)=>`<svg viewBox="0 0 110 150" aria-hidden="true"><path class="w" d="M22 22h66c0 34-12 54-33 56C34 76 22 56 22 22z" fill="${fill||'#7b2d43'}"/><path d="M14 12h82c0 46-16 70-41 72C30 82 14 58 14 12z" fill="none" stroke="#2a2118" stroke-width="4"/><path d="M55 84v38M32 134h46M40 122h30" stroke="#2a2118" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M${k?78:26} 30q6 10 0 18" stroke="#f2e8d5" stroke-width="3" fill="none" opacity=".6"/></svg>`

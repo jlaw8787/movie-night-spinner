@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Buy or sell? • Reel Dinner</title><meta name="theme-color" content="#0f1a14">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-a3d9330d84.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-76356dcae9.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0f1a14;--ink:#f6f0dc;--body:'Barlow Condensed',sans-serif;--ring:#e88a1e;--grain:.06;--exitR:3px;--line:#22382b;--headFont:700 28px/1.05 'Playfair Display SC',serif;--ac:#2a6a48;--mainR:3px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:700 28px/1 'Playfair Display SC',serif}
+body{background:radial-gradient(circle at 80% -10%,#2a5a3e 0,#0f1a14 62%)}
+.tape{height:12px;background:linear-gradient(90deg,#b8923e,#e88a1e,#b8923e)}
+h1{font:700 clamp(24px,8vw,32px)/1.08 'Playfair Display SC',serif;color:#e8c66a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e8c66a;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.ch{width:100%;height:auto;display:block;background:#13241a;border:2px solid #22382b;border-radius:3px;margin:6px 0}
+.px{display:flex;justify-content:space-between;align-items:baseline;padding:4px 0}.px b{font:700 40px 'Playfair Display SC',serif;color:#e88a1e}.px span{font-size:17px;opacity:.85}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid #22382b;font-size:19px;font-weight:700}
+.row button,.two button{min-height:46px;min-width:76px;border:2px solid #f6f0dc;border-radius:3px;background:transparent;color:inherit;font:700 17px 'Barlow Condensed',sans-serif}
+.row button[aria-pressed=true].b,.two button[aria-pressed=true].b{background:#2a8a56;border-color:#2a8a56}.row button[aria-pressed=true].s,.two button[aria-pressed=true].s{background:#b3302b;border-color:#b3302b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:72px;font-size:22px}
+.move{text-align:center;font:700 30px 'Playfair Display SC',serif;padding:8px 0}.move.up{color:#6ad48e}.move.dn{color:#ff7a6a}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const RN=10,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const hist=T=>{let v=5;const h=[5];for(const x of T.st.log||[]){v=Math.max(1,Math.min(9,v+(x.up?1:-1)));h.push(v)}return h}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])for(const s in x.c)if(p[nn(s)]!=null&&(x.c[s]==='b')===!!x.up)p[nn(s)]++;return p}
+const chart=h=>{const W=320,H=150,px=i=>14+i*(W-28)/RN,py=v=>H-12-(v-1)*(H-24)/8;return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price now ${h[h.length-1]}">${[1,3,5,7,9].map(v=>`<line x1="10" x2="${W-6}" y1="${py(v)}" y2="${py(v)}" stroke="#22382b" stroke-width="1"/><text x="2" y="${py(v)+4}" font-size="10" fill="#8aa890">${v}</text>`).join('')}<polyline fill="none" stroke="#e88a1e" stroke-width="3" points="${h.map((v,i)=>px(i)+','+py(v)).join(' ')}"/>${h.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="3.5" fill="#f6f0dc"/>`).join('')}</svg>`}
+const T=RDTable({dealt:true,wait:T=>T.st.d?[]:ppl(T).filter(s=>!(T.st.c||{})[s]),skip:(st,s)=>{st.p=st.p.filter(x=>x!==s)},id:'buy-or-sell',film:'Trading Places',title:'Buy or sell?',min:2,oneMin:2,pace:()=>1200,over:T=>(T.st.r||0)>=RN,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.c={};st.d=0;st.log=[]},
+ how:'The price of orange juice starts at five. Ten rounds. Each round, everyone picks BUY or SELL. Then ring the bell and the phone rolls a die. Four, five or six and the price goes up. One, two or three and it goes down. Buyers score a point when it goes up. Sellers score when it goes down. Most points picks the film.',
+ eg:["Bex buys, Dan sells. The die lands on 5. The price goes up to six. A point to Bex.","Next round everyone buys. The die lands on 2. Nobody scores."],
+ invite:'ten rounds on the orange juice market. Buy or sell?',
+ draw(T){
+  const st=T.st,r=st.r||0;if(r>=RN)return end(T)
+  const nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,top='<div class="tape" aria-hidden="true"></div>',bar=T.bar('Round '+(r+1)+' of '+RN),h=hist(T),c=st.c||{},one=T.mode==='one',done=ppl(T).every(s=>c[s])
+  if(st.d){const L=(st.log||[]).slice(-1)[0]||{}
+   return {key:'d'+r,html:top+bar+`<div class="pg"><p class="tag">The die landed on ${st.d}</p><p class="move ${L.up?'up':'dn'}" role="status">${L.up?'Up to ':'Down to '}${h[h.length-1]}</p>${chart(h)}<p class="sub">${L.up?'Buyers':'Sellers'} score a point: ${T.esc(T.list(ppl(T).filter(s=>(L.c[s]==='b')===!!L.up).map(s=>T.name(s))))||'nobody'}.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="nextr">${r+1>=RN?'Close the market':'Next round'}</button></div>`}}
+  const px=`<div class="px"><span>Orange juice now</span><b>${h[h.length-1]}</b></div>`
+  if(one)return {key:'p'+r+'-'+ppl(T).map(s=>c[s]||'').join(''),html:top+bar+`<div class="pg"><p class="tag">Everyone calls it</p>${px}${chart(h)}${ppl(T).map(s=>`<div class="row"><span>${nm(s)}</span><button type="button" class="b" aria-pressed="${c[s]==='b'}" data-do="call:${s}.b">Buy</button><button type="button" class="s" aria-pressed="${c[s]==='s'}" data-do="call:${s}.s">Sell</button></div>`).join('')}<div class="fill"></div>${sc}<div style="height:12px"></div>${done?'<button type="button" class="main" data-do="bell">Ring the bell</button>':'<p class="sub">Everyone needs a call before the bell.</p>'}</div>`}
+  const me=T.me,mine=c[me]
+  return {key:'m'+r+'-'+(mine||'')+'-'+ppl(T).filter(s=>c[s]).length,html:top+bar+`<div class="pg"><p class="tag">Make your call</p>${px}${chart(h)}<div class="two"><button type="button" class="b" aria-pressed="${mine==='b'}" data-do="call:${me}.b">Buy</button><button type="button" class="s" aria-pressed="${mine==='s'}" data-do="call:${me}.s">Sell</button></div><p class="sub">${ppl(T).filter(s=>c[s]).length} of ${ppl(T).length} have called. Calls stay secret until the bell.</p><div class="fill"></div>${sc}<div style="height:12px"></div>${done?'<button type="button" class="main" data-do="bell">Ring the bell</button>':''}</div>`}
+ },
+ on:{call(T,x){const r=T.st.r||0,[s,v]=String(x).split('.'),k=nn(s);T.set(st=>{if((st.r||0)!==r||st.d)return false;st.c=Object.assign({},st.c||{},{[k]:v})},false,true)},
+  bell(T){const r=T.st.r||0,d=1+Math.floor(Math.random()*6);T.set(st=>{if((st.r||0)!==r||st.d)return false;if(!ppl(T).every(s=>(st.c||{})[s]))return false;st.d=d;st.log=(st.log||[]).concat({up:d>=4,c:Object.assign({},st.c)})})},
+  nextr(T){const r=T.st.r||0;T.set(st=>{if((st.r||0)!==r||!st.d)return false;st.r=r+1;st.d=0;st.c={}})},
+  again(T){T.again(st=>{st.r=0;st.d=0;st.c={};st.log=[];st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You',h=hist(T)
+ return {key:'end'+T.st.g,html:'<div class="tape" aria-hidden="true"></div>'+T.bar('Market closed')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1>${chart(h)}<ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>point${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' owe':' owes')+' the winner one dollar. A pretend one.':'All square. Nobody owes anybody a dollar.'} Now give dinner its oranges, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The market opens again. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

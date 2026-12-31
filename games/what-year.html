@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>What Year Is It? • Reel Dinner</title><meta name="theme-color" content="#14182a">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Audiowide';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/audiowide-46fe628036.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#14182a;--ink:#eef1f6;--body:'Barlow Condensed',sans-serif;--ring:#ec488c;--grain:.12;--exitR:20px;--line:#33395a;--headFont:400 34px/1 'Audiowide',sans-serif;--ac:#ec488c;--mainR:20px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Audiowide',sans-serif}
+body[data-k=dim]{--bg:#0a0c16;--ink:#c9cfdc;--line:#262b44}
+.dash{height:12px;background:linear-gradient(90deg,#ec488c,#28b4d2,#c4e83c)}
+h1{font:400 clamp(30px,9.6vw,40px)/1 'Audiowide',sans-serif}
+.sub{font-size:17px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.ls{list-style:none;margin:0;padding:0}.ls li{padding:10px 0;border-bottom:1px solid var(--line)}
+.ls .t{font:700 19px/1.2 'Barlow Condensed',sans-serif;padding-bottom:6px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.three button,.three span{min-height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center;font:400 16px 'Audiowide',sans-serif;border:2px solid currentColor;background:transparent;color:inherit}
+.three button.a[aria-pressed=true],.three span.a.me{background:#28b4d2;border-color:#28b4d2;color:#0a0c16}
+.three button.b[aria-pressed=true],.three span.b.me{background:#f47c20;border-color:#f47c20;color:#0a0c16}.three button.c[aria-pressed=true],.three span.c.me{background:#ec488c;border-color:#ec488c;color:#fff}
+.three span{opacity:.35;border-style:dashed}.three span.me{opacity:1;border-style:solid}.three span.ok{opacity:1;border-style:solid;outline:3px solid #c4e83c}
+.seen{margin-top:6px;width:100%;min-height:42px;border:2px dashed currentColor;border-radius:21px;background:transparent;color:inherit;font:700 16px 'Barlow Condensed',sans-serif}.seen[aria-pressed=true]{border-style:solid}
+.say{font-size:17px;min-height:40px;padding:2px 0 8px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script><script src="/games/film.js?v=be1e284d"></script>
+<script>
+const F=RDFilm,Q=['Marty Junior gets arrested','An old man hands a boy a book','A tiny pizza grows in a box','Biff is married to Lorraine','A car chase through a tunnel','A jacket dries itself','A newspaper says Doc was put away','A car hits a manure truck','A shark film is on number 19','Biff runs a casino','A hoverboard chase ends in a pond','A telegram arrives in the rain']
+const ANS=[2,0,2,1,0,2,1,0,2,1,2,0],PL=['1955','1985','2015'],CL=['a','b','c'],N=Q.length
+const picks=(T,s)=>(T.got(1,s)||{}).b,right=(b,h)=>b?h.filter(i=>b[i]===ANS[i]).length:0
+const T=RDTable({id:'what-year',film:'Back to the Future Part II',title:'What Year Is It?',min:1,oneMin:1,show:true,pace:()=>4000,
+ how:'Twelve moments. Before the film, put each one in 1955, 1985 or 2015. Locked when you press play. Tap each moment as it happens and the film tells you the year. A point for each one right. Most right picks the next film.',
+ eg:["A jacket dries itself. You said 1955. It happens in 2015. No point.", "Biff runs a casino. You said 1985. One point."],
+ invite:'twelve moments, three years. Decide before the film.',over:T=>!!T.st.end,
+ draw(T){
+  if(T.st.end)return end(T)
+  const a=T.actor(1),br='<div class="dash" aria-hidden="true"></div>'
+  if(a){const c=T.cover(a,'Put all twelve in a year. Then pass it on.');if(c)return c
+   const b=T.loc.b||(T.loc.b=Array(N).fill(null)),left=b.filter(x=>x==null).length
+   return {key:'c'+T.st.g+'-'+a,html:br+T.bar('Before the film')+`<div class="pg"><h1 data-head tabindex="-1">What year is it?</h1><p class="sub">1955, 1985 or 2015. Locked once you press the button.</p><ul class="ls">${Q.map((t,i)=>`<li><p class="t">${t}</p><div class="three">${PL.map((p,k)=>`<button type="button" class="${CL[k]}" data-do="b:${i}-${k}" aria-pressed="${b[i]===k}">${p}</button>`).join('')}</div></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to place':'Lock it in'}</button></div>`}}
+  const me=T.mode==='many'?picks(T,T.me):null,h=T.st.h||[]
+  return {key:'w'+T.st.g,tone:'dim',html:br+T.bar('Dimmed for the film')+`<div class="pg"><h1 data-head tabindex="-1">${me?right(me,h)+' right so far':h.length+' of '+N+' seen'}</h1><p class="say" role="status">${T.loc.say||'Tap a moment as it happens. Any phone can.'}</p><ul class="ls">${Q.map((t,i)=>`<li><p class="t">${t}</p>${h.includes(i)||me?`<div class="three">${PL.map((p,k)=>`<span class="${CL[k]}${me&&me[i]===k?' me':''}${h.includes(i)&&ANS[i]===k?' ok':''}">${p}</span>`).join('')}</div>`:''}<button type="button" class="seen" data-do="h:${i}" aria-pressed="${h.includes(i)}">${h.includes(i)?'Seen. Tap to undo':'It just happened'}</button></li>`).join('')}</ul><div class="fill" style="min-height:14px"></div>${F.credits(T,'Credits rolling. Count them up?')}</div>`}
+ },
+ on:{...F.on,b(T,x){const [i,v]=x.split('-').map(Number);T.loc.b[i]=v;T.paint()},lock(T){const b=T.loc.b;if(!b||b.some(x=>x==null))return;T.loc={};T.play([[1,{b}]],T.actor(1))},
+  h(T,i){i=+i;const on=!(T.st.h||[]).includes(i);T.loc.say=on?Q[i]+'. That is '+PL[ANS[i]]+'.':'Taken back.';T.set(st=>{const h=st.h=st.h||[];const k=h.indexOf(i);if(k<0)h.push(i);else h.splice(k,1)})}}})
+function end(T){const a=F.seats(T,1).filter(s=>picks(T,s)),all=Q.map((_,i)=>i),p={};for(const s of a)p[s]=right(picks(T,s),all);a.sort((x,y)=>p[y]-p[x]);const w=a.length?F.top(a,s=>p[s]):[],lo=a.length>1?F.top(a,s=>p[s],true):[]
+ return {key:'end'+T.st.g,html:'<div class="dash" aria-hidden="true"></div>'+T.bar('Back to the present')+`<div class="pg"><h1 data-head tabindex="-1">${!a.length?'No guesses locked':a.length<2?p[a[0]]+' of '+N:F.does(T,w,'pick','picks')+' the film'}</h1><ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>right</span></li>`).join('')}</ul><p class="sum">1955: the book, the tunnel, the manure truck and the telegram. 1985: Biff's casino, his marriage and the newspaper. The rest is 2015. ${lo.length&&lo.length<a.length?F.does(T,lo,'wash','washes')+' up, by hand.':''} Now say how much dinner was worth the trip, out of five.</p>${F.foot(T,'Play again')}</div>`}}
+</script></body></html>

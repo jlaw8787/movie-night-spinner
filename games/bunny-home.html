@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Get the Bunny Home • Reel Dinner</title><meta name="theme-color" content="#efe3c8">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Black Ops One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/black-ops-one-595656f495.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#efe3c8;--ink:#1e1a16;--body:'Barlow Condensed',sans-serif;--ring:#e86a1c;--grain:.12;--exitR:6px;--line:#cdb98e;--headFont:400 30px/1.05 'Black Ops One',sans-serif;--ac:#1e2a4a;--mainR:6px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Black Ops One',sans-serif}
+body{background:linear-gradient(#1e2a4a 0 12px,#e86a1c 12px 18px,transparent 18px),#efe3c8}
+h1{font:400 clamp(26px,8.4vw,34px)/1.08 'Black Ops One',sans-serif;color:#1e2a4a}
+.pl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:16px;font-weight:700;padding:6px 0 10px}.pl span{display:flex;align-items:center;gap:6px;padding:2px 8px;border-radius:12px}.pl span.on{background:#1e2a4a;color:#efe3c8}
+.pl i,.tks i{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.bd{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:4px;max-width:460px;width:100%;margin:0 auto}
+.sq{position:relative;aspect-ratio:1;background:#fffaf0;border:2px solid #1e1a16;border-radius:6px;padding:3px 4px;display:flex;flex-direction:column;overflow:hidden}
+.sq b{font:400 15px/1 'Black Ops One',sans-serif}.sq small{font:600 11px/1.05 'Barlow Condensed',sans-serif;margin:2px -2px 0;letter-spacing:-.1px}
+.sq.ev{background:#f6c99a}.sq.st{background:#cfd8e8}.sq.hm{background:#1e2a4a;color:#efe3c8}
+.tks{position:absolute;left:3px;right:3px;bottom:3px;display:flex;flex-wrap:wrap;gap:3px}
+.mid{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:76px}
+.msg{font-size:17px;line-height:1.3}.msg b{display:block;font:400 18px 'Black Ops One',sans-serif;color:#e86a1c}
+.die{flex:none;width:52px;height:52px;background:#fff;border:2px solid #1e1a16;border-radius:10px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px}
+.die i{width:9px;height:9px;border-radius:50%;background:#1e1a16;place-self:center}
+.die.roll{animation:tumble .5s ease-out}
+@keyframes tumble{0%{transform:rotate(-200deg) scale(.6)}100%{transform:none}}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+@media (prefers-reduced-motion:reduce){.die.roll{animation:none}}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+/* the race squares from the kit card */
+const EV={4:['Sandstorm','Back 2',-2],7:['Hitch a ride','On 3',3],10:['Lost in the bone yard','Miss a go',0,'Bone yard'],13:['Tail wind','On 2',2],16:['Fire truck','On 3',3],18:['Wrong turn on the Strip','Back 4',-4]}
+const COLS=['#e86a1c','#2f6fd6','#2aa876','#d6336c','#8a5cd6','#c9a21c'],END=20
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}
+const die=(n,r)=>`<div class="die${r?' roll':''}" aria-hidden="true">${[0,1,2,3,4,5,6,7,8].map(k=>PIPS[n].includes(k)?'<i></i>':'<span></span>').join('')}</div>`
+const pl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.slice(0,6).map(x=>x.s))
+/* square n sits on a 5 wide board that snakes up from the airfield */
+const cell=n=>{const i=n-1,r=Math.floor(i/5),c=r%2?4-i%5:i%5;return [4-r,c+1]}
+let lastRoll=0
+const T=RDTable({dealt:true,max:6,wait:T=>pl(T)[T.st.t||0],skip:(st,s,T)=>{st.t=((st.t||0)+1)%pl(T).length},id:'bunny-home',film:'Con Air',title:'Get the Bunny Home',min:2,oneMin:2,pace:()=>1500,over:T=>!!T.st.win,
+ begin(st,T){st.p=(T.here?T.here():T.seats).slice(0,6).map(x=>x.s);st.pos={};st.miss={};st.t=0;st.n=0},
+ how:'A race from the airfield to home, for up to six. Roll one die and move up the board. Land on a square with words and do what it says. First to square 20 gets the bunny home and picks the film.',
+ eg:["You roll a 3 and land on 7. Hitch a ride. On 3, to square 10. Lost in the bone yard, so you miss a go.", "Dan rolls a 6 from 12 and lands on 18. Wrong turn on the Strip. Back 4."],
+ invite:'a race to get the bunny home. Up to six players.',
+ draw(T){
+  const st=T.st,p=pl(T),nm=s=>T.esc(T.name(s,false)),pos=st.pos||{}
+  if(st.win)return end(T)
+  const turn=p[st.t||0],mine=T.mode==='one'||turn===T.me,L=st.last
+  let g=''
+  for(let n=1;n<=END;n++){const [r,c]=cell(n),e=EV[n];g+=`<div class="sq${e?' ev':''}${n===1?' st':''}${n===END?' hm':''}" style="grid-row:${r};grid-column:${c}"><b>${n}</b>${n===1?'<small>Airfield</small>':n===END?'<small>Home</small>':e?`<small>${e[3]||e[0]}. ${e[1]}</small>`:''}<span class="tks">${p.map((s,i)=>(pos[s]||1)===n?`<i style="background:${COLS[i]}"></i>`:'').join('')}</span></div>`}
+  const fresh=L&&L.k!==lastRoll;if(L)lastRoll=L.k
+  return {key:'b'+(st.g||1),html:T.bar('Square 20 wins')+`<div class="pg"><h1 data-head tabindex="-1">${mine?(T.mode==='one'?nm(turn)+', roll':'Your roll'):nm(turn)+' is rolling'}</h1><div class="pl">${p.map((s,i)=>`<span class="${(st.t||0)===i?'on':''}"><i style="background:${COLS[i]}"></i>${nm(s)} ${pos[s]||1}${(st.miss||{})[s]?', stuck':''}</span>`).join('')}</div><div class="bd">${g}</div><div class="mid">${L?`${die(L.d,fresh)}<p class="msg" role="status">${L.m}</p>`:'<p class="msg" role="status">Everyone starts at the airfield. Roll to begin.</p>'}</div><div class="fill"></div><button type="button" class="main" data-do="roll" ${mine?'':'disabled'}>${mine?'Roll the die':'Waiting for '+nm(turn)}</button></div>`}
+ },
+ on:{
+  roll(T){const p=pl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return
+   const d=1+crypto.getRandomValues(new Uint8Array(1))[0]%6
+   T.set(st=>{if(st.win)return false;const p=st.p&&st.p.length?st.p:pl(T),s=p[st.t||0],nm=x=>T.esc(T.name(x,false)),pos=st.pos=st.pos||{},miss=st.miss=st.miss||{};let m=''
+    st.n=(st.n||0)+1
+    if(miss[s]){miss[s]=0;m=`<b>Stuck</b>${nm(s)} is still in the bone yard and misses this go.`}
+    else{let to=(pos[s]||1)+d;if(to>=END){st.win=s;st.last={d,k:st.n,m:`<b>Home</b>${nm(s)} gets the bunny home.`};return}
+     m=`${nm(s)} moves to ${to}.`;const e=EV[to]
+     if(e){m=`<b>${e[0]}</b>${nm(s)} lands on ${to}. ${e[1]}.`;if(e[2])to=Math.max(1,to+e[2]);else miss[s]=1
+      const e2=EV[to];if(e[2]&&e2&&!e2[2]){miss[s]=1;m+=` That is ${e2[0].toLowerCase()}, so miss a go.`}else if(e[2])m+=` Now on ${to}.`
+      if(to>=END){st.win=s;st.last={d,k:st.n,m:m+` Home.`};return}}
+     pos[s]=to}
+    st.last={d,k:st.n,m};st.t=((st.t||0)+1)%p.length})},
+  again(T){T.again(st=>{st.pos={};st.miss={};st.t=0;delete st.win;st.last=null;st.p=pl(T)})}}})
+function end(T){
+ const w=T.st.win,p=pl(T),nm=s=>T.esc(T.name(s)),you=T.name(w)==='You',pos=T.st.pos||{},lo=p.filter(s=>s!==w).sort((a,b)=>(pos[a]||1)-(pos[b]||1))[0]
+ return {key:'end'+T.st.g,html:T.bar('Touchdown')+`<div class="pg"><h1 data-head tabindex="-1">${nm(w)} ${you?'get':'gets'} the bunny home</h1><p class="sum">${nm(w)} ${you?'pick':'picks'} the film. ${lo!=null?nm(lo)+' got as far as square '+(pos[lo]||1)+' and '+(T.name(lo)==='You'?'clear':'clears')+' the runway, and the table.':''} Now give dinner its planes, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another flight is boarding. Get in':'Fly again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}
+}
+</script></body></html>

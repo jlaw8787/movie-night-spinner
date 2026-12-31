@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Guilty or not? • Reel Dinner</title><meta name="theme-color" content="#121524">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-a3d9330d84.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-76356dcae9.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#121524;--ink:#f4eedf;--body:'Barlow Condensed',sans-serif;--ring:#d9b45a;--grain:.06;--exitR:6px;--line:#262b44;--headFont:700 28px/1.05 'Playfair Display SC',serif;--ac:#aa2030;--mainR:6px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:700 28px/1 'Playfair Display SC',serif}
+body{background:radial-gradient(circle at 30% -10%,#2b3560 0,#121524 62%)}
+.wood{height:14px;background:linear-gradient(#6e3e22,#4a2814)}
+h1{font:700 clamp(24px,8vw,32px)/1.08 'Playfair Display SC',serif;color:#d9b45a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#d9b45a;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:130px;border:2px dashed #d9b45a;border-radius:6px;background:#1b2038;color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.topic{border:2px solid #d9b45a;border-radius:6px;background:#1b2038;padding:20px 14px;text-align:center;font:700 clamp(22px,7vw,28px)/1.15 'Playfair Display SC',serif;margin:8px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:72px;border:2px solid #f4eedf;border-radius:6px;background:transparent;color:inherit;font:700 20px 'Barlow Condensed',sans-serif}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f4eedf;border-radius:6px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt button[aria-pressed=true]{background:#aa2030;border-color:#aa2030;color:#fff}
+.verdict{font:700 34px/1 'Playfair Display SC',serif;text-align:center;padding:14px 0;border-radius:6px;margin:8px 0}.verdict.t{background:#2a6b4a}.verdict.f{background:#aa2030}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const TOP=['A trip you took','A food you once ate','Someone famous you met','A job you once had','Something you broke','A prize you won','A bad haircut','A pet you had','A sport you played','A night you got lost','A time you got in trouble at school','Your first car','A strange gift you were given','A time you were on TV or in the paper']
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v,RN=T=>ppl(T).length
+const topic=(T,r)=>TOP[T.deal(TOP.length,r,1)]
+const wit=(T,r)=>ppl(T)[r%ppl(T).length]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[]){const jury=ppl(T).filter(s=>s!==x.w);for(const j of jury){const saidLie=x.g.includes(j),right=saidLie===!x.t;if(right)p[j]++;else p[x.w]++}}return p}
+const T=RDTable({dealt:true,clear:T=>T.st.r||0,wait:T=>wit(T,T.st.r||0),id:'guilty-or-not',film:'My Cousin Vinny',title:'Guilty or not?',min:3,oneMin:3,pace:()=>1500,over:T=>(T.st.r||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.ph=0;st.t=null;st.log=[]},
+ how:'Everyone takes the stand once. The phone gives you a topic. Secretly choose to tell a true story or a made up one, then tell it to the table. The jury asks two questions each. Then everyone votes: guilty of lying, or not guilty. Jurors who get it right score a point. The witness scores a point for every juror fooled.',
+ eg:["Bex gets: a prize you won. She picks made up and says she won a pie eating contest in 2009. Dan votes not guilty. Fooled. A point to Bex.","Sam votes guilty of lying. Right. A point to Sam."],
+ invite:'everyone takes the stand once. True story or a lie?',
+ draw(T){
+  const st=T.st,r=st.r||0;if(r>=RN(T))return end(T)
+  const W=wit(T,r),tp=topic(T,r),nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,top='<div class="wood" aria-hidden="true"></div>',bar=T.bar('Witness '+(r+1)+' of '+RN(T)),one=T.mode==='one',isW=one||W===T.me
+  if(st.ph===3){const L=(st.log||[]).slice(-1)[0]||{g:[]},jury=ppl(T).filter(s=>s!==W),fooled=jury.filter(j=>L.g.includes(j)!==!L.t)
+   return {key:'x'+r,html:top+bar+`<div class="pg"><p class="tag">The truth</p><div class="verdict ${L.t?'t':'f'}">${L.t?'It was true':'It was made up'}</div><p class="sub">${fooled.length?nm(W)+' fooled '+T.esc(T.list(fooled.map(s=>T.name(s))))+'.':'Nobody was fooled.'} ${jury.length-fooled.length?T.esc(T.list(jury.filter(j=>!fooled.includes(j)).map(s=>T.name(s))))+' got it right.':''}</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="nextw">${r+1>=RN(T)?'Court is adjourned':'Next witness'}</button></div>`}}
+  if(!st.ph){if(!isW)return {key:'w'+r,html:top+bar+`<div class="pg"><p class="tag">${nm(W)} takes the stand</p><h1 data-head tabindex="-1">${T.esc(tp)}</h1><p class="sub">${nm(W)} is choosing: the truth, or a story. Get your questions ready.</p><div class="fill"></div>${sc}</div>`}
+   return {key:'s'+r,html:top+bar+`<div class="pg"><p class="tag">${one?nm(W)+' only. Jury, look away':'Only you can see your choice'}</p><h1 data-head tabindex="-1">${nm(W)}, you are on the stand</h1><div class="topic">${T.esc(tp)}</div><p class="sub">Will you tell the truth or make it up? Tap one in secret, then tell your story.</p><div class="two"><button type="button" data-do="pick:1">A true story</button><button type="button" data-do="pick:0">A made up story</button></div></div>`}}
+  if(st.ph===1)return {key:'t'+r,html:top+bar+`<div class="pg"><p class="tag">${nm(W)} on the stand</p><h1 data-head tabindex="-1">${T.esc(tp)}</h1><p class="sub">${nm(W)}, tell your story. Then each juror asks two questions. When the jury is ready, vote.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="tovote">The jury is ready</button></div>`}
+  const sel=T.loc.sel||[]
+  return {key:'v'+r+'-'+sel.join('.'),html:top+bar+`<div class="pg"><p class="tag">Hands up for guilty of lying</p><h1 data-head tabindex="-1">Who says it was made up?</h1><p class="sub">Tap everyone with a hand up. Leave the rest. They say it was true.</p><div class="vt">${ppl(T).filter(s=>s!==W).map(s=>`<button type="button" aria-pressed="${sel.includes(s)}" data-do="tog:${s}">${nm(s)}</button>`).join('')}</div><div class="fill"></div><button type="button" class="main" data-do="verdict">Read the verdict</button></div>`}
+ },
+ on:{pick(T,v){const r=T.st.r||0;T.set(s=>{if((s.r||0)!==r||s.ph)return false;s.t=+v;s.ph=1})},
+  tovote(T){const r=T.st.r||0;T.loc={};T.set(s=>{if((s.r||0)!==r||s.ph!==1)return false;s.ph=2})},
+  tog(T,x){x=nn(x);const s=T.loc.sel||[];T.loc.sel=s.includes(x)?s.filter(y=>y!==x):s.concat(x);T.paint()},
+  verdict(T){const r=T.st.r||0,W=wit(T,r),g=(T.loc.sel||[]).slice();T.loc={};T.set(s=>{if((s.r||0)!==r||s.ph!==2)return false;s.log=(s.log||[]).concat({w:W,t:!!s.t,g});s.ph=3})},
+  nextw(T){const r=T.st.r||0;T.loc={};T.set(s=>{if((s.r||0)!==r||s.ph!==3)return false;s.r=r+1;s.ph=0;s.t=null})},
+  again(T){T.loc={};T.again(st=>{st.r=0;st.ph=0;st.t=null;st.log=[];st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="wood" aria-hidden="true"></div>'+T.bar('Court is adjourned')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>point${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' the dishes. The court has spoken.':'All square. Everyone does a dish.'} Now give dinner its gavels, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new trial. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

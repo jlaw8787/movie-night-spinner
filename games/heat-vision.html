@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Heat Vision • Reel Dinner</title><meta name="theme-color" content="#0f1a12">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0f1a12;--ink:#d7e6c8;--body:'Barlow Condensed',sans-serif;--ring:#ff6a1a;--grain:.12;--exitR:22px;--line:#2c4a30;--headFont:400 30px/1.05 'Alfa Slab One',serif;--ac:#ff6a1a;--mainR:22px;--mainFont:400 18px/1.1 'Alfa Slab One',serif;--numFont:400 28px/1 'Alfa Slab One',serif}
+h1{font:400 clamp(26px,8vw,32px)/1.05 'Alfa Slab One',serif;color:#e6f0d8}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#ff6a1a;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 8px;font-weight:500}
+.dig{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;background:#1d3322;padding:4px;border-radius:6px;max-width:420px;margin:0 auto;width:100%}
+.dig button{aspect-ratio:1;border:0;border-radius:3px;background:#2e4f34;font:400 16px 'Alfa Slab One',serif;color:#e6f0d8;min-width:0;padding:0}.dig button.h{background:#ff6a1a;color:#1a0a00}.dig button.w{background:#f2c230;color:#1a1400}.dig button.c{background:#2a5fb8;color:#fff}
+.dig button.a{background:#fff;color:#d11}
+.dig button.mine{background:#3a5e40}.dig button.mine.a{background:#ff6a1a;color:#1a0a00}
+.dig button:disabled{cursor:default}
+.lab{display:flex;justify-content:space-between;font:700 14px 'Barlow Condensed',sans-serif;letter-spacing:2px;text-transform:uppercase;padding:10px 0 4px}
+.say{font-size:17px;font-weight:700;min-height:40px;padding-top:8px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const N=7,pl=T=>(T.st.p&&T.st.p.length===2?T.st.p:T.seats.slice(0,2).map(x=>x.s))
+/* round 1: each player hides in one square. Calls after that live in the shared state */
+const dig=(T,s)=>T.got(1,s),opp=(T,s)=>pl(T).find(x=>x!==s)
+const calls=T=>T.st.c||[],far=(a,b)=>Math.max(Math.abs(a%N-b%N),Math.abs(Math.floor(a/N)-Math.floor(b/N))),hit=(T,s,k)=>{const d=far(dig(T,opp(T,s)).a[0],k);return d===0?'a':d===1?'h':d===2?'w':'c'}
+const found=(T,s)=>calls(T).filter(c=>c.s===s&&hit(T,s,c.k)==='a').length
+const winner=T=>pl(T).find(s=>dig(T,opp(T,s))&&found(T,s)>=1)
+const T=RDTable({dealt:true,duel:true,max:2,id:'heat-vision',film:'Predator',title:'Heat Vision',min:2,oneMin:2,rounds:1,pace:()=>1500,over:T=>T.open>=1&&!!winner(T),
+ needs:(T,r)=>pl(T),begin(st,T){st.p=(T.here?T.here():T.seats).slice(0,2).map(x=>x.s);st.c=[];st.t=0},
+ how:'A hunt for two in the jungle. Hide in one square. Then take turns scanning one square of the other jungle. Hot means you are on top of them or right next to them, warm is two squares away, cold is further. Land on the exact square to win.',
+ eg:["You scan D4. Warm. They are two squares away.", "Bex scans C3. Hot. You are right next to it."],
+ invite:'I am hiding in the jungle at my table. Find me before I find you.',
+ draw(T){
+  const nm=s=>T.esc(T.name(s,false)),p=pl(T)
+  if(T.open<1){const a=T.actor(1)
+   if(!a)return {key:'hid',html:T.bar('Base camp')+`<div class="pg"><h1 data-head tabindex="-1">Hidden</h1><p class="sub">You are in the trees. Keep still and no peeking at the other jungle.</p><p class="say" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(1),d:''}}
+   const c=T.cover(a,'Pick your hiding square. Nobody else looks.');if(c)return c
+   const L=T.loc,A=L.a||(L.a=[])
+   return {key:'bury'+a+'-'+A.length,html:T.bar('Your jungle')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+"'s jungle":'Your jungle'}</p><h1 data-head tabindex="-1">${A.length<1?'Pick a square to hide in':'Hidden. Tap again to move'}</h1><div class="dig">${Array.from({length:N*N},(_,k)=>`<button type="button" data-do="b:${k}" class="mine ${A.includes(k)?'a':''}" aria-label="Square ${'ABCDEFG'[k%N]}${Math.floor(k/N)+1}${A.includes(k)?', you':''}">${A.includes(k)?'Y':''}</button>`).join('')}</div><div class="fill" style="min-height:12px"></div>${A.length===1?'<button type="button" class="main" data-do="lock">Hide here</button>':''}<button type="button" class="u" data-do="clear">Start again</button></div>`}}
+  const w=winner(T);if(w)return end(T)
+  const st=T.st,turn=p[st.t||0],me=T.mode==='one'?turn:T.me,mine=T.mode==='one'||turn===T.me,o=opp(T,me),cs=calls(T)
+  const grid=(s,act)=>`<div class="dig">${Array.from({length:N*N},(_,k)=>{const c=cs.find(x=>x.s===s&&x.k===k),h=c?hit(T,s,k):'';return `<button type="button" ${act&&!c?`data-do="d:${k}"`:'disabled'} class="${h}" aria-label="Square ${'ABCDEFG'[k%N]}${Math.floor(k/N)+1}${h?', '+({a:'found',h:'hot',w:'warm',c:'cold'})[h]:''}">${({a:'!',h:'H',w:'W',c:'C'})[h]||''}</button>`}).join('')}</div>`
+  return {key:'dig'+(st.g||1)+'-'+cs.length+'-'+(st.t||0),html:T.bar('Heat vision')+`<div class="pg"><h1 data-head tabindex="-1">${mine?(T.mode==='one'?nm(turn)+', scan a square':'Your scan'):nm(turn)+' is scanning'}</h1><p class="lab"><span>${T.mode==='one'?nm(o)+"'s jungle":"Their jungle"}</span><span>${(k=>k+(k===1?' scan':' scans'))(cs.filter(c=>c.s===me).length)}</span></p>${grid(me,mine)}${T.mode==='many'?`<p class="lab"><span>Your jungle, as they scan</span><span>${(k=>k+(k===1?' scan':' scans'))(cs.filter(c=>c.s===o).length)}</span></p>${grid(o,false)}`:''}<p class="say" role="status">${st.m||'H is hot, right next to them. W is warm, two away. C is cold.'}</p></div>`}
+ },
+ on:{b(T,k){k=+k;const A=T.loc.a;if(A[0]===k)A.length=0;else{A.length=0;A.push(k)}T.paint()},
+  clear(T){T.loc={};T.paint()},lock(T){const L=T.loc;T.loc={};T.play([[1,{a:L.a}]],T.actor(1))},
+  d(T,k){k=+k;const p=pl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return;const h=hit(T,turn,k),nm=s=>T.esc(T.name(s,false))
+   T.set(st=>{st.c=st.c||[];if(st.c.some(c=>c.s===turn&&c.k===k))return false;st.c.push({s:turn,k});const sq='ABCDEFG'[k%N]+(Math.floor(k/N)+1)
+    st.m=nm(turn)+' scans '+sq+({a:'. Got them.',h:'. Hot.',w:'. Warm.',c:'. Cold.'})[h]
+    const o=p.find(x=>x!==turn);st.t=p.indexOf(o)})},
+  again(T){T.loc={};T.again(st=>{st.c=[];st.t=0;st.m='';st.p=pl(T)})}}})
+function end(T){const w=winner(T),nm=s=>T.esc(T.name(s)),you=T.name(w)==='You',l=opp(T,w)
+ return {key:'end'+T.st.g,html:T.bar('Found')+`<div class="pg"><h1 data-head tabindex="-1">${nm(w)} ${you?'find':'finds'} them</h1><p class="sum">${nm(l)} ${T.name(l)==='You'?'clear':'clears'} the clearing, which means the table. The winner picks the film. Now rate dinner in heat readings, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new round is open. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

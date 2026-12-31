@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Bobsled run • Reel Dinner</title><meta name="theme-color" content="#0e1e16">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0e1e16;--ink:#f6f4e6;--body:'Barlow Condensed',sans-serif;--ring:#fac81e;--grain:.07;--exitR:4px;--line:#1e3a2a;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#fac81e;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#14402a 0,#0e1e16 62%)}
+.jm{height:14px;background:linear-gradient(90deg,#148c46 0 33%,#fac81e 33% 66%,#0e1e16 66% 100%)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#fac81e}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#fac81e;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #fac81e;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #fac81e;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#fac81e}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f6f4e6;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac);overflow-wrap:anywhere}
+.big.go{color:#ff5a4a}
+.big:focus,.big:focus-visible{outline:none;background:none;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+.ideas{list-style:none;padding:0}.ideas li{font-size:18px;padding:4px 0;border-bottom:1px solid var(--line)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--ac)}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf?p[s]===1?suf.replace(/s$/,''):suf:''}</span>`).join('')}</div>`
+
+const CALLS=['LEFT','RIGHT','DUCK','LEFT','RIGHT','PUSH','HOLD STEADY','LEFT LEFT','RIGHT RIGHT']
+const STEP=T=>Math.max(900,2200-(T.st.i||0)*180)
+const seq=(T,i)=>{const n=6+rnd(T.st.g,i,7)%4,a=[];for(let k=0;k<n;k++)a.push(CALLS[rnd(T.st.g,i,30+k)%CALLS.length]);a.push('FINISH LINE');return a}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])for(const s of ppl(T))if(!(x.c||[]).includes(s))p[s]++;return p}
+const RN=T=>6
+const SH='<div class="jm" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,id:'bobsled-run',film:'Cool Runnings',title:'Bobsled run',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.i||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.t0=0;st.c=[];st.log=[]},
+ how:'Everyone sits in a line like a four man bobsled. The phone calls out the run: LEFT, RIGHT, DUCK and the rest. Lean together as each call comes. Lean the wrong way or too late and you crash. At the finish, tap everyone who crashed. Everyone who stays in scores a point. Six runs, each one faster.',
+ eg:["The phone says LEFT, RIGHT, DUCK. Sam leans right on DUCK. Sam crashed. Everyone else scores one."],
+ invite:'the whole table is the sled. Lean together.',
+ draw(T){
+  const st=T.st,i=st.i||0;if(i>=RN(T))return ENDF(T,pts(T),'Over the line','the dishes, pushed to the finish','sleds','Back to the top')
+  const nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=SCB(T,p),bar=T.bar('Run '+(i+1)+' of '+RN(T))
+  if(!st.t0)return {key:'r'+i,html:SH+bar+`<div class="pg"><p class="tag">Sit in a line. Hands on the shoulders in front</p><h1 data-head tabindex="-1">Ready to push?</h1><p class="sub">Lean the way the phone says. Each run is faster.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="push">Push off</button></div>`}
+  const S=seq(T,i),k=Math.floor((T.now()-st.t0)/STEP(T)),done=k>=S.length-1,w=k<0?'GET SET':S[Math.min(k,S.length-1)]
+  if(!done)return {key:'c'+i+'-'+k,html:SH+bar+`<div class="pg"><div class="big" data-head tabindex="-1" data-word aria-live="assertive">${T.esc(w)}</div><div class="fill"></div>${sc}</div>`}
+  return {key:'f'+i+'-'+(st.c||[]).join(','),html:SH+bar+`<div class="pg"><div class="big go" data-head tabindex="-1" data-word>FINISH LINE</div><p class="tag">Tap everyone who crashed</p><div class="vt">${ppl(T).map(s=>`<button type="button" class="${(st.c||[]).includes(s)?'on':''}" aria-pressed="${(st.c||[]).includes(s)}" data-do="crash:${s}">${nm(s)}</button>`).join('')}</div><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="score">Score the run</button></div>`}
+ },
+ after(T){clearTimeout(window.TK);const st=T.st,i=st.i||0;if(!st.t0||i>=RN(T))return;const S=seq(T,i),el=document.querySelector('[data-word]'),k=Math.floor((T.now()-st.t0)/STEP(T));if(el&&!el.dataset.b){el.dataset.b=1;if(k>=0)blip(k>=S.length-1?880:520,.12)}if(k<S.length-1)window.TK=setTimeout(()=>T.paint(),STEP(T)-(((T.now()-st.t0)%STEP(T))+STEP(T))%STEP(T)+20)},
+ on:{push(T){const i=T.st.i||0,t=T.now();ac();T.set(s=>{if((s.i||0)!==i||s.t0)return false;s.t0=t+2500;s.c=[]})},
+  crash(T,x){const i=T.st.i||0,v=nn(x);T.set(s=>{if((s.i||0)!==i||!s.t0)return false;const c=(s.c||[]).slice(),k=c.indexOf(v);if(k<0)c.push(v);else c.splice(k,1);s.c=c})},
+  score(T){const i=T.st.i||0;clearTimeout(window.TK);T.set(s=>{if((s.i||0)!==i||!s.t0)return false;s.log=(s.log||[]).concat({c:(s.c||[]).slice()});s.i=i+1;s.t0=0;s.c=[]})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.t0=0;st.c=[];st.log=[];st.p=ppl(T)})}}})
+</script></body></html>

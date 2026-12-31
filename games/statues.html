@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Statues • Reel Dinner</title><meta name="theme-color" content="#1c140c">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1c140c;--ink:#f8f0e0;--body:'Barlow Condensed',sans-serif;--ring:#e0aa48;--grain:.07;--exitR:4px;--line:#3a2a18;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#e0aa48;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#3a2810 0,#1c140c 62%)}
+.nm{height:12px;background:repeating-linear-gradient(90deg,#e0aa48 0 4px,transparent 4px 16px),linear-gradient(#2e4a82,#2e4a82)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#e0aa48}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e0aa48;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #e0aa48;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #e0aa48;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#e0aa48}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f8f0e0;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac)}
+.big:focus,.big:focus-visible{outline:none;background:none;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two button:disabled{opacity:.4}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf||''}</span>`).join('')}</div>`
+const IT=["The exhibits wake up|Dance like a dinosaur", "The exhibits wake up|Move like a caveman", "The exhibits wake up|March like a Roman soldier", "The exhibits wake up|Swing like a monkey", "The exhibits wake up|Ride an invisible horse", "The exhibits wake up|Strike a cowboy pose", "The exhibits wake up|Wobble like a jelly", "The exhibits wake up|Walk like a pharaoh"]
+const SEC=15,RN=T=>T.even(ppl(T).length,6,10),LP=false
+const order=T=>{let x=((T.st.g||1)*2654435761)>>>0;const b=IT.map((_,i)=>i);for(let i=b.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+const act=(T,i)=>ppl(T)[i%ppl(T).length]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])for(const s of x)if(p[s]!=null)p[s]++;return p}
+const SH='<div class="nm" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,wait:T=>act(T,T.st.i||0),id:'statues',film:"Night at the Museum",title:"Statues",min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.i||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.t0=0;st.log=[]},
+ how:"Take turns being the night guard. Read out how the exhibits move this round, then turn your back. Everyone moves like that until the clock runs out. Then the guard turns round and everyone must freeze like a statue. Tick anyone the guard catches moving. Fewest strikes picks the film.",
+ eg:["Round one: dance like a dinosaur. When the clock ends, Dan turns round. Bex is still wobbling. Strike for Bex."],
+ invite:"move when the guard looks away. Freeze when they turn.",
+ draw(T){
+  const st=T.st,i=st.i||0;if(i>=RN(T))return ENDF(T,pts(T),"Sunrise","the floor, and the dishes","bones","Another night",true)
+  const A=act(T,i),raw=IT[order(T)[i%IT.length]].split('|'),nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,bar=T.bar("Night"+' '+(i+1)+' of '+RN(T)),one=T.mode==='one',isA=one||A===T.me,SECRET=false
+  const cd=`<div class="card">${T.esc(raw[0])}</div>${raw[1]?`<p class="sub"><b>${T.esc(raw[1])}</b></p>`:''}`
+  const pk=!SECRET||(isA&&(!one||T.loc.pk===i))
+  if(!st.t0){if(!isA)return {key:'w'+i,html:SH+bar+`<div class="pg"><p class="tag">${nm(A)} is the night guard</p><h1 data-head tabindex="-1">Listen up</h1><p class="sub">${nm(A)} is reading the card.</p><div class="fill"></div>${sc}</div>`}
+   return {key:'s'+i+'-'+pk,html:SH+bar+`<div class="pg"><p class="tag">${one&&SECRET?nm(A)+' only. Everyone else looks away':nm(A)+' is the night guard'}</p><h1 data-head tabindex="-1">${nm(A)}, your turn</h1>${pk?cd+`<p class="sub">Read this out, then turn your back. Turn round when the clock runs out.</p><div class="fill"></div><button type="button" class="main" data-do="go">Start moving</button>`:'<button type="button" class="flap" data-do="pk">Tap to see the card</button>'}</div>`}}
+  if(st.t0>0&&SEC)return {key:'t'+i,html:SH+bar+`<div class="pg"><p class="tag">${nm(A)} is the night guard</p><p class="clk" data-clock aria-live="off">${SEC}</p>${(isA&&!one)||!SECRET?cd:''}<div class="fill"></div><button type="button" class="main" data-do="stop">Stop</button></div>`}
+  const sel=T.loc.sel&&T.loc.sel.i===i?T.loc.sel.v:[],pool=ppl(T).filter(s=>LP||s!==A)
+  return {key:'c'+i+'-'+sel.join(','),html:SH+bar+`<div class="pg"><p class="tag">Who was caught moving?</p><h1 data-head tabindex="-1">Tick everyone caught</h1>${SECRET?cd:''}<div class="vt">${pool.map(s=>`<button type="button" data-do="tog:${s}" aria-pressed="${sel.includes(s)}"${sel.includes(s)?' class="on"':''}>${nm(s)}</button>`).join('')}</div><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="done">${sel.length?'Give '+sel.length+' strike'+(sel.length>1?'s':''):'Nobody caught'}</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{pk(T){T.loc.pk=T.st.i||0;T.paint()},
+  go(T){const i=T.st.i||0,t=T.now();T.set(s=>{if((s.i||0)!==i||s.t0)return false;s.t0=SEC?t:-1})},
+  stop(T){const i=T.st.i||0;clearTimeout(window.TK);T.set(s=>{if((s.i||0)!==i||!(s.t0>0))return false;s.t0=-1})},
+  tog(T,x){const i=T.st.i||0,v=nn(x),c=T.loc.sel&&T.loc.sel.i===i?T.loc.sel.v.slice():[];const k=c.indexOf(v);if(k<0)c.push(v);else c.splice(k,1);T.loc.sel={i,v:c};T.paint()},
+  done(T){const i=T.st.i||0,c=T.loc.sel&&T.loc.sel.i===i?T.loc.sel.v.slice():[];T.loc={};T.set(s=>{if((s.i||0)!==i||s.t0!==-1)return false;s.log=(s.log||[]).concat([c]);s.i=i+1;s.t0=0})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.t0=0;st.log=[];st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');clearTimeout(window.TK);if(!el||!(T.st.t0>0))return;const left=SEC*1000-(T.now()-T.st.t0),s=Math.max(0,Math.ceil(left/1000));el.textContent=s>0?s:'Time';el.classList.toggle('lo',s<=5);if(left<=0){if(!el.dataset.told){el.dataset.told=1;T.tell('Time')}return}window.TK=setTimeout(()=>tick(T),250)}
+</script></body></html>

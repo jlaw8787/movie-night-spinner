@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dream Job • Reel Dinner</title><meta name="theme-color" content="#eef1f4">
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Dream Job • Reel Dinner</title><meta name="theme-color" content="#eef1f4">
 <link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Libre Franklin';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/libre-franklin-4ecfec3955.woff2) format('woff2')}
@@ -27,7 +26,7 @@ h1{font:800 clamp(25px,8vw,31px)/1.06 'Libre Franklin',sans-serif}
 .sum{font-size:18px;line-height:1.4;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
 <script>
 const RD=[['Your dream job','A real job you would love.'],['Your worst job','A job you would be terrible at.'],['A strict father would approve','A job that would impress a very strict father.']]
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TURNS=T=>RD.length*ppl(T).length,wr=(T,k)=>ppl(T)[k%ppl(T).length],gs=(T,k)=>ppl(T)[(k+1)%ppl(T).length],rd=(T,k)=>RD[Math.floor(k/ppl(T).length)%RD.length]

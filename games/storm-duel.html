@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thunder, lightning, rain • Reel Dinner</title><meta name="theme-color" content="#160c0e">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Bevan';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bevan-6069a3d0e3.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#160c0e;--ink:#f8efdc;--body:'Barlow Condensed',sans-serif;--ring:#3cd2c2;--grain:.07;--exitR:6px;--line:#3a1e22;--headFont:400 28px/1.05 'Bevan',serif;--ac:#c41e24;--mainR:6px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Bevan',serif}
+body{background:radial-gradient(circle at 50% -10%,#4a1418 0,#160c0e 62%)}
+.neon{height:12px;background:linear-gradient(90deg,#3cd2c2,#c41e24 50%,#deaa28)}
+h1{font:400 clamp(24px,8vw,32px)/1.08 'Bevan',serif;color:#deaa28}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#3cd2c2;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.rules{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:17px;padding:6px 0}.rules b{font:400 17px 'Bevan',serif;color:#deaa28}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 0;text-align:center}.vs div{font:400 22px 'Bevan',serif}.vs span{font:700 16px 'Barlow Condensed',sans-serif;color:#3cd2c2}.vs em{display:block;font:400 42px 'Bevan',serif;font-style:normal;color:#deaa28}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:56px;border:2px solid #f8efdc;border-radius:6px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{grid-column:1/-1;border-style:dashed}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const WIN=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const pairs=T=>{const a=ppl(T),o=[];if(a.length>5)a.forEach((s,i)=>o.push([s,a[(i+1)%a.length]]));else for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)o.push([a[i],a[j]]);let x=((T.st.g||1)*2654435761)>>>0;for(let i=o.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x]!=null)p[x]++;return p}
+const T=RDTable({dealt:true,id:'storm-duel',film:'Big Trouble in Little China',title:'Thunder, lightning, rain',min:2,oneMin:2,pace:()=>1200,over:T=>(T.st.i||0)>=pairs(T).length,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.a=0;st.b=0;st.log=[]},
+ how:'A hand duel for two, like rock paper scissors with a storm in it. Count to three and throw. Thunder is a closed fist. Lightning is two fingers in a zigzag. Rain is fingers wiggling down. Thunder beats lightning, lightning beats rain, rain beats thunder. First to three throws wins the duel and a point. The phone picks the pairs until everyone has faced everyone. Six or more of you? Two duels each.',
+ eg:["Bex throws thunder, Dan throws rain. Rain beats thunder. A throw to Dan.","Both throw lightning. Shout a dish from tonight's menu. Bex says dumplings first and takes the throw."],
+ invite:'thunder, lightning and rain. A hand duel at the table.',
+ draw(T){
+  const st=T.st,P=pairs(T),i=st.i||0;if(i>=P.length)return end(T)
+  const [A,B]=P[i],nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`
+  return {key:'d'+i+'-'+(st.a||0)+'-'+(st.b||0),html:'<div class="neon" aria-hidden="true"></div>'+T.bar('Duel '+(i+1)+' of '+P.length)+`<div class="pg"><p class="tag">First to ${WIN} throws</p><div class="vs" role="status"><div>${nm(A)}<em>${st.a||0}</em></div><span>versus</span><div>${nm(B)}<em>${st.b||0}</em></div></div><div class="rules"><b>Thunder</b><span>closed fist, beats lightning</span><b>Lightning</b><span>two fingers zigzag, beats rain</span><b>Rain</b><span>fingers wiggling, beats thunder</span></div><p class="sub">One, two, three, throw. Who took it?</p><div class="vt"><button type="button" data-do="thr:a">${nm(A)}</button><button type="button" data-do="thr:b">${nm(B)}</button><p class="sub" style="grid-column:1/-1;margin:0">Same hand? Shout a dish from the menu. Whoever says one first takes the throw.</p></div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{thr(T,w){const i=T.st.i||0,a=T.st.a||0,b=T.st.b||0,P=pairs(T)[i];if(!P)return;T.set(s=>{if((s.i||0)!==i||(s.a||0)!==a||(s.b||0)!==b)return false;if(w==='a')s.a=a+1;else s.b=b+1;if(s.a>=WIN||s.b>=WIN){s.log=(s.log||[]).concat(s.a>=WIN?P[0]:P[1]);s.i=i+1;s.a=0;s.b=0}})},
+  again(T){T.again(st=>{st.i=0;st.a=0;st.b=0;st.log=[];st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="neon" aria-hidden="true"></div>'+T.bar('The storm has passed')+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>duel${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' clear':' clears')+' the takeout boxes.':'All square. Everyone clears a box.'} Now give dinner its lightning bolts, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The storm is back. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

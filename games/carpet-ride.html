@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Carpet ride • Reel Dinner</title><meta name="theme-color" content="#1e1436">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1e1436;--ink:#f8f0e0;--body:'Barlow Condensed',sans-serif;--ring:#e2aa32;--grain:.07;--exitR:4px;--line:#34265a;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#e2aa32;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#3c1c5c 0,#1e1436 62%)}
+.cr{height:12px;background:repeating-linear-gradient(90deg,#e2aa32 0 16px,#6e2a6e 16px 32px,#1e8296 32px 48px)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#e2aa32}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#e2aa32;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #e2aa32;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #e2aa32;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#e2aa32}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f8f0e0;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac);overflow-wrap:anywhere}
+.big.go{color:#ff5a4a}
+.big:focus,.big:focus-visible{outline:none;background:none;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+.ideas{list-style:none;padding:0}.ideas li{font-size:18px;padding:4px 0;border-bottom:1px solid var(--line)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--ac)}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf?p[s]===1?suf.replace(/s$/,''):suf:''}</span>`).join('')}</div>`
+
+const IDEAS=['A camel','A palace','A tiger','A monkey','A market stall','A rooftop','A sand dune','A parrot','A gold coin','A shooting star','A magic lamp','A pile of rugs','A fruit cart','A tall tower']
+const outs=T=>(T.st.log||[]).filter(x=>!x.ok).map(x=>x.a),live=T=>ppl(T).filter(s=>!outs(T).includes(s))
+/* the next one still in, going round from whoever went last */
+const turn=T=>{const P=ppl(T),L=live(T),l=(T.st.log||[]).slice(-1)[0];let k=l?P.indexOf(l.a):-1;for(let n=0;n<P.length;n++){k=(k+1)%P.length;if(L.includes(P[k]))return P[k]}return P[0]}
+const SH='<div class="cr" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,wait:T=>turn(T),skip:(st,s)=>{st.log=(st.log||[]).concat({a:s,ok:false})},id:'carpet-ride',film:'Aladdin',title:'Carpet ride',min:2,oneMin:2,pace:()=>1500,over:T=>live(T).length<=1||(T.st.log||[]).length>=200,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.log=[]},
+ how:'Going round the table, each person says: on my carpet ride I saw, then repeats the whole list in order and adds one new thing. Forget something or mix up the order and you are out. The phone keeps count and gives ideas. Last one flying picks the film.',
+ eg:["Dan: a camel. Bex: a camel, a palace. Sam: a camel, a palace, a tiger. Dan forgets the palace. Dan is out."],
+ invite:'remember everything you saw from the magic carpet.',
+ draw(T){
+  const st=T.st,L=live(T),done=(st.log||[]).length;if(L.length<=1||done>=200){const p={};for(const s of ppl(T))p[s]=0;for(const x of st.log||[])if(x.ok&&p[x.a]!=null)p[x.a]++;for(const s of L)p[s]+=3;return ENDF(T,p,'The carpet lands','the dishes, no wishes allowed','lamps','Fly again')}
+  const A=turn(T),len=(st.log||[]).filter(x=>x.ok).length+1,nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',isA=one||A===T.me,idea=IDEAS[T.deal(IDEAS.length,done,3)]
+  return {key:'c'+done,html:SH+T.bar('Still flying: '+L.length)+`<div class="pg"><p class="tag">${nm(A)} is on the carpet</p><h1 data-head tabindex="-1">Say ${len} thing${len>1?'s':''}</h1><p class="sub">On my carpet ride I saw... repeat the list in order, then add one more. Stuck for an idea? Try ${T.esc(idea.toLowerCase())}.</p>${isA?`<div class="two"><button type="button" class="ok" data-do="ok:1">Got them all</button><button type="button" data-do="ok:0">Missed one</button></div>`:'<p class="sub">Listen closely. Did they get every one, in order?</p>'}<div class="fill"></div><ul class="rows">${ppl(T).map(s=>`<li><span>${nm(s)}</span><span>${outs(T).includes(s)?'landed':'flying'}</span></li>`).join('')}</ul><p class="sub">Last one flying gets 3 bonus points.</p></div>`}
+ },
+ on:{ok(T,v){const done=(T.st.log||[]).length,A=turn(T);T.set(s=>{if((s.log||[]).length!==done)return false;s.log=(s.log||[]).concat({a:A,ok:v==='1'})})},
+  again(T){T.loc={};T.again(st=>{st.log=[];st.p=ppl(T)})}}})
+</script></body></html>

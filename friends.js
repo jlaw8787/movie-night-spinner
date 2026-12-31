@@ -717,29 +717,80 @@ const GAMES={
  'wayne-s-world-1992':['/games/categories.html','Categories','One letter, four categories, two minutes.'],
  'when-harry-met-sally-1989':['/games/ten-foods.html','Ten Foods','Rank ten foods, then guess theirs.'],
  'willy-wonka-the-chocolate-factory-1971':['/games/up-and-down.html','Up and Down','Word ladders. One letter at a time.'],
- 'zoolander-2001':['/games/pull-a-face.html','Pull a Face','Pull a look, no words. First to five.']}
+ 'zoolander-2001':['/games/pull-a-face.html','Pull a Face','Pull a look, no words. First to five.'],
+ 'back-to-the-future-part-ii-1989':['/games/what-year.html','What Year Is It?','Twelve moments. 1955, 1985 or 2015?',1],
+ 'caddyshack-1980':['/games/gopher-holes.html','Gopher Holes','Three gophers each. Find theirs first.'],
+ 'scarface-1983':['/games/coat-check.html','Coat Check','Twelve tickets. One minute to learn them.'],
+ 'predator-1987':['/games/heat-vision.html','Heat Vision','Hot, warm or cold. Find them in the jungle.'],
+ 'the-castle-1997':['/games/whats-it-worth.html','What\'s It Worth?','Guess the asking price. Spot on scores three.'],
+ 'tommy-boy-1995':['/games/sell-it.html','Sell It','Thirty seconds to sell the table something odd.'],
+ 'ghostbusters-ii-1989':['/games/good-vibes.html','Good Vibes Only','Say something nice. The slime is listening.'],
+ 'austin-powers-international-man-of-mystery-1997':['/games/freeze.html','Freeze!','Musical statues, spy style.'],
+ 'rush-hour-1998':['/games/la-or-hk.html','LA or Hong Kong?','Twelve places, quick fire. Shout it.'],
+ 'con-air-1997':['/games/bunny-home.html','Get the Bunny Home','A dice race from the airfield to home.'],
+ 'the-godfather-part-ii-1974':['/games/then-or-now.html','Then or now?','Two stories, one family. Shout which era each moment is from.'],
+ 'casino-1995':['/games/over-or-under.html','Over or under','Call each roll of the dice. Lucky seven pays four.'],
+ 'the-departed-2006':['/games/the-rat.html','Who is the rat?','Everyone knows the place except the rat. Find them.'],
+ 'taxi-driver-1976':['/games/where-to.html','Where to?','Yes or no questions to find the secret destination before the meter runs out.'],
+ 'my-cousin-vinny-1992':['/games/guilty-or-not.html','Guilty or not?','Take the stand with a true story or a made up one. The jury decides.'],
+ 'l-on-the-professional-1994':['/games/sharp-eyes.html','Sharp eyes','One thing changes at the table. Thirty seconds to spot it.'],
+ 'die-hard-with-a-vengeance-1995':['/games/answer-the-phone.html','Answer the phone','Twelve riddles, ten seconds each. First to shout it scores.'],
+ 'trading-places-1983':['/games/buy-or-sell.html','Buy or sell?','Ten rounds on the orange juice market. Call it before the bell.'],
+ 'big-trouble-in-little-china-1986':['/games/storm-duel.html','Thunder, lightning, rain','A three way hand duel. First to three throws wins.'],
+ 'lethal-weapon-2-1989':['/games/partners.html','Partners','Pair up. Thirty seconds to describe as many words as you can.'],
+ 'beverly-hills-cop-ii-1987':['/games/talk-your-way-in.html','Talk your way in','Not on the list? Thirty seconds to talk the doorman round.'],
+ 'bad-boys-1995':['/games/the-swap.html','The swap','Everyone secretly plays someone else at the table. Guess who.'],
+ 'the-rock-1996':['/games/find-the-pea.html','Find the green pea','Three cups, one pea, eight shuffles. Keep your eyes on it.'],
+ 'face-off-1997':['/games/hero-or-villain.html','Hero or villain?','Twelve film characters. Shout which side they are on.'],
+ 'the-naked-gun-from-the-files-of-police-squad-1988':['/games/straight-face.html','Straight face','Perform something silly with a totally serious face.'],
+ 'police-academy-1984':['/games/sound-check.html','Sound check','Make the noise with your mouth. The table guesses.'],
+ 'kindergarten-cop-1990':['/games/teacher-says.html','Teacher says','Only do it if the teacher says so. Last one in wins.'],
+ 'the-terminator-1984':['/games/before-or-after.html','Before or after?','Twelve gadgets. Did each arrive before or after 1984?'],
+ 'aliens-1986':['/games/motion-tracker.html','Motion tracker','Hide a spoon. The phone pings faster as the hunter gets close.'],
+ 'robocop-1987':['/games/twenty-seconds.html','Twenty seconds','Name five things before the robot countdown runs out.'],
+ 'total-recall-1990':['/games/real-or-rekall.html','Real or Rekall?','Tell a memory, real or made up. The table decides which.'],
+ 'blade-runner-1982':['/games/spot-the-replicant.html','Spot the replicant','Everyone shares a secret word except one. Find the replicant.'],
+ 'armageddon-1998':['/games/drill-deep.html','Drill deep','Push your luck to 800 feet. Roll a 1 and you hit iron.'],
+ 'tremors-1990':['/games/feet-up.html','Feet up!','When the phone rumbles, get your feet off the floor. Last one loses.'],
+ 'honey-i-shrunk-the-kids-1989':['/games/ants-eye-view.html','Ant\'s eye view','Describe everyday things like you are the size of an ant.'],
+ 'the-empire-strikes-back-1980':['/games/stack-training.html','Stack training','Build a tower in turns under strange training rules.'],
+ 'return-of-the-jedi-1983':['/games/forest-talk.html','Forest talk','Explain things with made up words only. No real words allowed.'],
+ 'superman-1978':['/games/spot-the-change.html','Spot the change','Change one thing about how you look. Can the table spot it?'],
+ 'the-mask-1994':['/games/big-face.html','Big face','Pull the biggest face you can. The table guesses the feeling.'],
+ 'the-incredibles-2004':['/games/grab-it.html','Grab it!','Grab the salt shaker when the phone says go. Not before.'],
+ 'aladdin-1992':['/games/carpet-ride.html','Carpet ride','Repeat everything you saw from the magic carpet, then add one.'],
+ 'beauty-and-the-beast-1991':['/games/what-am-i.html','What am I?','You are a household object. The table asks yes or no questions.'],
+ 'apollo-13-1995':['/games/mission-fix.html','Mission fix','Fix a silly disaster with three random things. Win hands.'],
+ 'braveheart-1995':['/games/highland-games.html','Highland games','Four silly table events. One champion of the clans.'],
+ 'cast-away-2000':['/games/island-time.html','Island time','No clocks. Stop the phone when you think the time is up.'],
+ 'close-encounters-of-the-third-kind-1977':['/games/five-notes.html','Five notes','Hum five notes of a tune. The table names it.'],
+ 'cool-runnings-1993':['/games/bobsled-run.html','Bobsled run','The whole table leans together on the calls. Do not crash.'],
+ 'field-of-dreams-1989':['/games/cornfield-ball.html','Cornfield ball','Baseball on the table. Flick a napkin into the cups.'],
+ 'edward-scissorhands-1990':['/games/tear-it.html','Tear it','Tear a napkin into a secret shape. No scissors.'],
+ 'catch-me-if-you-can-2002':['/games/bluff-the-expert.html','Bluff the expert','Talk like an expert in a job you have never done.'],
+ 'babe-1995':['/games/ask-nicely.html','Ask nicely','The flock only moves for a please'],
+ 'cars-2006':['/games/engine-noise.html','Engine noise','Make the noise, the table names the vehicle'],
+ 'chicken-run-2000':['/games/coop-charades.html','Coop charades','Act out the escape with no sound'],
+ 'city-slickers-1991':['/games/campfire-clues.html','Campfire clues','Describe it without saying the word'],
+ 'demolition-man-1993':['/games/fine-machine.html','Fine machine','Say the banned word and get fined'],
+ 'commando-1985':['/games/eleven-seconds.html','Eleven seconds','Name five things before the clock runs out'],
+ 'fargo-1996':['/games/stay-polite.html','Stay polite','Complain about it, nicely'],
+ 'fletch-1985':['/games/alias.html','Alias','Stay in character, do not get caught'],
+ 'cliffhanger-1993':['/games/rope-team.html','Rope team','Word chain, hesitate and you drop off'],
+ 'big-fish-2003':['/games/fish-story.html','Fish story','True story or tall tale'],
+ 'the-truman-show-1998':['/games/product-placement.html','Product placement','Slip a secret product into the chat without getting caught'],
+ 'up-2009':['/games/badge-hunt.html','Badge hunt','Earn silly badges, the table decides'],
+ 'inception-2010':['/games/keep-it-spinning.html','Keep it spinning','Name five things before the coin falls'],
+ 'the-mummy-1999':['/games/hide-the-scarab.html','Hide the scarab','Three cups, one coin, fool the table'],
+ 'the-fugitive-1993':['/games/hot-and-cold.html','Hot and cold','Find the hidden coin with hot and cold only'],
+ 'wall-e-2008':['/games/beep-talk.html','Beep talk','Beeps and gestures only, no words'],
+ 'kung-fu-panda-2008':['/games/chopstick-challenge.html','Chopstick challenge','Move peanuts with chopsticks against the clock'],
+ 'night-at-the-museum-2006':['/games/statues.html','Statues','Move when the guard looks away, freeze when they turn'],
+ 'mission-impossible-1996':['/games/the-vault.html','The vault','Creep up on the guard without a sound'],
+ 'iron-man-2008':['/games/the-invention.html','The invention','Explain the invention, the table names it']}
 function play(k){if(friend)try{sessionStorage.setItem('espFriend',JSON.stringify({name:friend.name,at:Date.now()}))}catch{}location.assign(GAMES[k][0])}
 function games(){close();goView('games')}
-/* the Games room behind the header tab: film games first, then the ones that work for any film */
-function room(){
- const v=document.getElementById('viewGames');if(!v)return
- const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c])
- const on=k=>{const f=find(k);return f&&GAMES[k]?[k,f,GAMES[k]]:null},l=Object.keys(GAMES).map(on).filter(Boolean)
- const Q=(f,g)=>E([g[1],f.title,g[2],f.year||''].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,''))
- const grid=a=>'<ul class="gm-grid">'+a.map(([k,f,g])=>'<li data-q="'+Q(f,g)+'"><a class="gm-c" href="'+g[0]+'"><img src="https://image.tmdb.org/t/p/w342'+TMDB_POSTERS[f.id]+'" alt="" loading="lazy" width="342" height="513"><b>'+E(g[1])+'</b><small>'+E(f.title)+'</small><span>'+E(g[2])+'</span></a></li>').join('')+'</ul>'
- v.innerHTML='<h2>Games</h2><p class="gm-how">A phone each or pass one round. Nobody has to sign up.</p><form class="gm-code"><input id="gmCode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" placeholder="Got a code?" aria-label="Table code" aria-describedby="gmErr"><button type="submit">Join</button></form><p class="gm-err" id="gmErr" role="alert"></p><div class="gm-find"><input type="search" id="gmFind" autocomplete="off" spellcheck="false" enterkeyhint="search" placeholder="Find a game or a film" aria-label="Find a game or a film" aria-describedby="gmFound"><p id="gmFound" class="gm-found" role="status"></p></div><h3>Round the table</h3>'+grid(l.filter(x=>!x[2][3]))+'<h3>While the film is on</h3>'+grid(l.filter(x=>x[2][3]))+'<h3>Any film</h3><ul class="gm-more"></ul>'
- v.querySelector('form').onsubmit=e=>{e.preventDefault();const c=document.getElementById('gmCode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(/^[A-Z]{3}[2-9]$/.test(c))location.assign('/join.html?t='+c);else{document.getElementById('gmErr').textContent='Codes are three letters and a number.';document.getElementById('gmCode').focus()}}
- const fi=document.getElementById('gmFind'),fo=document.getElementById('gmFound');fi.oninput=()=>{const w=fi.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').split(' ').filter(Boolean);let n=0
-  v.querySelectorAll('.gm-grid').forEach(u=>{let c=0;u.querySelectorAll('li').forEach(li=>{const ok=w.every(x=>li.dataset.q.includes(x));li.hidden=!ok;if(ok)c++});u.hidden=!c;const h=u.previousElementSibling;if(h&&h.tagName==='H3')h.hidden=!c;n+=c})
-  fo.textContent=w.length?(n?n+(n===1?' game':' games')+' found':'No games match that. Try a film title.'):''}
- const ul=v.querySelector('.gm-more'),add=(t,s,fn)=>{const b=el('button',t,'',el('li',null,'',ul));b.type='button';el('span',s,'',b);b.onclick=()=>{friend=null;fn()}}
- add('Name that film','Today’s puzzle',()=>RDNameFilm.open())
- add('Quiz night','Same ten questions',()=>{goView('wheel');document.getElementById('modeQuiz').click()})
- add('Match night','Swipe to find a film',()=>{goView('wheel');document.getElementById('modeMatch').click()})
- add('Mystery night','A sealed menu',()=>RDMystery.open())
- add('Film trivia','Pick any film',pick)
-}
-document.addEventListener('rd-games',room);if(document.body.classList.contains('in-games'))room()
+/* the Games room itself is games-room.js. It reads the list from here */
 function lobby(who=null){
  friend=who;previous=[];film=null
  page(friend?'Play with '+friend.name:'Play with friends')
@@ -818,7 +869,7 @@ async function card(f){
  await sigReady(kit,[pg]);if(id===turn&&[...pg.querySelectorAll('img')].some(im=>im.complete&&!im.naturalWidth))throw Error()
  }catch{if(turn===id){page(f.title,'This card couldn’t open here. You can still play trivia.');button('Play trivia',()=>quiz(f),false);back()}}
 }
-window.RDPlay={lobby,menu}
+window.RDPlay={lobby,menu,games:GAMES,find,pick:()=>{friend=null;pick()}}
 function attach(){
  const t=document.querySelector('dialog.kit .kit-box h3')
  if(!t||t.parentNode.querySelector('.rdKitPlay'))return

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Hero or villain? • Reel Dinner</title><meta name="theme-color" content="#12151a">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#12151a;--ink:#f0f0ee;--body:'Barlow Condensed',sans-serif;--ring:#ec7828;--grain:.07;--exitR:4px;--line:#2a2f38;--headFont:600 28px/1.05 'Oswald',sans-serif;--ac:#c82028;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 28px/1 'Oswald',sans-serif}
+body{background:linear-gradient(90deg,#1a2430 0 50%,#2a1416 50%)}
+.split{height:12px;background:linear-gradient(90deg,#4a7ab0 0 50%,#c82028 50%)}
+h1{font:600 clamp(24px,8vw,32px)/1.08 'Oswald',sans-serif;text-transform:uppercase}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#ec7828;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.word{background:#1c2028;border:3px solid #ec7828;border-radius:6px;padding:24px 16px;text-align:center;margin:8px 0;overflow-wrap:anywhere}
+.ans{font:600 38px/1 'Oswald',sans-serif;text-transform:uppercase;text-align:center;padding:12px 0;border-radius:6px;margin:6px 0 12px}.ans.h{background:#4a7ab0}.ans.v{background:#c82028}
+.yr{text-align:center;font-size:17px;opacity:.85;padding-bottom:10px}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:54px;border:2px solid #f0f0ee;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;opacity:.8}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const PL=[["Darth Vader", 1], ["Indiana Jones", 0], ["Hannibal Lecter", 1], ["Marty McFly", 0], ["The Joker", 1], ["Ellen Ripley", 0], ["Cruella de Vil", 1], ["Mary Poppins", 0], ["Scar from The Lion King", 1], ["Rocky Balboa", 0], ["Nurse Ratched", 1], ["Forrest Gump", 0]]
+const CAT=["Hero", "Villain"],CL=["h", "v"],N=PL.length,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const order=T=>{let x=((T.st.g||1)*2654435761)>>>0;const b=PL.map((_,i)=>i);for(let i=b.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x!=null&&p[x]!=null)p[x]++;return p}
+const SH='<div class="split" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,clear:T=>T.st.i||0,id:'hero-or-villain',film:"Face/Off",title:"Hero or villain?",min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.i||0)>=N,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.log=[]},
+ how:"Two faces, one table. One phone reads out a film character. Everyone shouts HERO or VILLAIN. The reader taps whoever shouted the right answer first. Twelve characters. Most points picks the film.",
+ eg:["The phone says Hannibal Lecter. Bex shouts villain first. A point to Bex.", "Marty McFly. Dan shouts villain. Wrong. Nobody scores, so tap nobody."],
+ invite:"twelve film characters. Hero or villain? Shout it.",
+ draw(T){
+  const st=T.st,i=st.i||0;if(i>=N)return end(T)
+  const nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${p[s]}</span>`).join('')}</div>`,x=PL[order(T)[i]]
+  return {key:'q'+(st.g||1)+'-'+i+'-'+(T.loc.show?1:0),html:SH+T.bar("Face"+' '+(i+1)+' of '+N)+`<div class="pg"><p class="tag">Read it out</p><h1 class="word" data-head tabindex="-1">${T.esc(x[0])}</h1>${T.loc.show?`<p class="ans ${CL[x[1]]}">${CAT[x[1]]}</p>${x[2]?`<p class="yr">${T.esc(x[2])}</p>`:''}<p class="tag">Who shouted it first?</p><div class="vt">${ppl(T).map(s=>`<button type="button" data-do="pt:${s}">${nm(s)}</button>`).join('')}<button type="button" class="no" data-do="pt:none">Nobody</button></div>`:`<p class="sub">Everyone shouts HERO or VILLAIN. Then show the answer.</p><div class="fill"></div><button type="button" class="main" data-do="reveal">Show the answer</button>`}<div class="fill"></div>${sc}</div>`}
+ },
+ on:{reveal(T){T.loc.show=1;T.paint()},
+  pt(T,x){const i=T.st.i||0;T.loc={};T.set(s=>{if((s.i||0)!==i)return false;s.log=(s.log||[]).concat(x==='none'?null:nn(x));s.i=i+1})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.log=[];st.p=ppl(T)})}}})
+function end(T){const p=pts(T),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar("Faces back on")+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>point${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' clear':' clears')+' the plates.':'All square. Everyone clears a plate.'} Now give dinner its peaches, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?"Swap faces and go again. Get in":'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Highland games • Reel Dinner</title><meta name="theme-color" content="#141c1e">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#141c1e;--ink:#f2eee2;--body:'Barlow Condensed',sans-serif;--ring:#86b4ee;--grain:.07;--exitR:4px;--line:#26343a;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#86b4ee;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#1e3448 0,#141c1e 62%)}
+.tt{height:14px;background:repeating-linear-gradient(90deg,#2850a0 0 14px,#f2eee2 14px 18px,#2850a0 18px 32px,#82468a 32px 36px)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#86b4ee}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#86b4ee;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #86b4ee;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #86b4ee;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#86b4ee}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f2eee2;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac);overflow-wrap:anywhere}
+.big.go{color:#ff5a4a}
+.big:focus,.big:focus-visible{outline:none;background:none;box-shadow:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+.ideas{list-style:none;padding:0}.ideas li{font-size:18px;padding:4px 0;border-bottom:1px solid var(--line)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--ac)}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf?p[s]===1?suf.replace(/s$/,''):suf:''}</span>`).join('')}</div>`
+
+const EV=[['Napkin toss','Screw up a napkin and throw it. Furthest throw that stays on the table wins.'],['Coin slide','Flick a coin along the table. Closest to the edge without falling off wins.'],['The long hum','Hum one note like a set of bagpipes. Longest hum wins.'],['Cracker stack','Stack crackers one handed. Tallest tower in thirty seconds wins.']]
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[]){if(p[x.f]!=null)p[x.f]+=3;if(x.s!=null&&p[x.s]!=null)p[x.s]+=1}return p}
+const SH='<div class="tt" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,id:'highland-games',film:'Braveheart',title:'Highland games',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.e||0)>=EV.length,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.e=0;st.f=null;st.log=[]},
+ how:'Four silly events, and everyone takes part in every one. After each event, tap the winner, then the runner up. The winner scores three points and the runner up scores one. After four events, the top score is champion of the clans.',
+ eg:["Napkin toss: Bex throws furthest, Dan second. Three points to Bex, one to Dan."],
+ invite:'four events at the table. One champion of the clans.',
+ draw(T){
+  const st=T.st,e=st.e||0;if(e>=EV.length)return ENDF(T,pts(T),'The games are over','the washing up for the whole clan','thistles','Another gathering')
+  const [t,d]=EV[e],nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=SCB(T,p),bar=T.bar('Event '+(e+1)+' of '+EV.length),P=ppl(T)
+  if(st.f==null)return {key:'f'+e,html:SH+bar+`<div class="pg"><p class="tag">Event ${e+1}</p><h1 data-head tabindex="-1">${T.esc(t)}</h1><p class="sub">${T.esc(d)}</p><p class="tag">Who won?</p><div class="vt">${P.map(s=>`<button type="button" data-do="first:${s}">${nm(s)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
+  return {key:'s'+e,html:SH+bar+`<div class="pg"><p class="tag">${T.esc(t)}: ${nm(st.f)} wins</p><h1 data-head tabindex="-1">Who came second?</h1><div class="vt">${P.filter(s=>s!==st.f).map(s=>`<button type="button" data-do="second:${s}">${nm(s)}</button>`).join('')}<button type="button" class="no" data-do="second:none">No second place</button></div><div class="fill"></div>${sc}</div>`}
+ },
+ on:{first(T,x){const e=T.st.e||0;T.set(s=>{if((s.e||0)!==e||s.f!=null)return false;s.f=nn(x)})},
+  second(T,x){const e=T.st.e||0;T.set(s=>{if((s.e||0)!==e||s.f==null)return false;s.log=(s.log||[]).concat({f:s.f,s:x==='none'?null:nn(x)});s.e=e+1;s.f=null})},
+  again(T){T.loc={};T.again(st=>{st.e=0;st.f=null;st.log=[];st.p=ppl(T)})}}})
+</script></body></html>

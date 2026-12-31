@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Freeze! • Reel Dinner</title><meta name="theme-color" content="#fff4dc">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bungee-5ec5c9e8c0.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#fff4dc;--ink:#2a1640;--body:'Barlow Condensed',sans-serif;--ring:#e8308a;--grain:.06;--exitR:24px;--line:#f0cfa0;--headFont:400 30px/1.05 'Bungee',sans-serif;--ac:#e8308a;--mainR:24px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 32px/1 'Bungee',sans-serif}
+body{background:radial-gradient(circle at 10% 8%,#ffd23f 0 40px,transparent 41px),radial-gradient(circle at 92% 20%,#2fb8e8 0 28px,transparent 29px),#fff4dc}
+.flower{height:16px;background:repeating-linear-gradient(90deg,#e8308a 0 20px,#ff8a1f 20px 40px,#ffd23f 40px 60px,#2fb8e8 60px 80px,#7a3cc8 80px 100px)}
+h1{font:400 clamp(28px,8.6vw,38px)/1.05 'Bungee',sans-serif;color:#7a3cc8}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e8308a}
+.sub{font-size:18px;line-height:1.35;padding:6px 0 10px;font-weight:500}
+.sig{min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border-radius:24px;font:400 clamp(28px,8vw,40px)/1.1 'Bungee',sans-serif;margin:8px 0;transition:background .1s}
+.sig.go{background:repeating-linear-gradient(45deg,#e8308a 0 30px,#ff8a1f 30px 60px);color:#fff}.sig.st{background:#2a1640;color:#ffd23f}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:56px;border:2px solid #2a1640;border-radius:28px;background:#fff;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const POSE=['A spy with a pistol hand','A cat in a lap','Pinky to your lip','Frozen in a block of ice','A sixties dancer mid twist','Somebody adjusting an eye patch','A model on a runway','Someone asleep for thirty years','A golf cart driver','A secret agent behind a newspaper']
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),RNDS=T=>Math.max(4,ppl(T).length),nn=v=>isNaN(+v)?v:+v
+const wins=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x]!=null)p[x]++;return p}
+let AC=null,BT=0;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,len,v)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f/2,t+len);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.start(t);o.stop(t+len+.02)}catch(e){}}
+const beat=on=>{clearInterval(BT);if(!on)return;let n=0;BT=setInterval(()=>{blip(n%4===2?330:110,.12,.3);if(n%2)blip(880,.04,.06);n++},260)}
+const stopBuzz=()=>{beat(0);try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}blip(660,.35,.3)}
+const T=RDTable({dealt:true,wait:T=>T.st.dj||ppl(T)[0],skip:(st,s,T)=>{const n=T.here().find(x=>x.s!==s&&st.p.includes(x.s));if(!n)return false;st.dj=n.s;st.ph=0},id:'freeze',film:'Austin Powers: International Man of Mystery',title:'Freeze!',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.r||0)>=RNDS(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.ph=0;st.log=[];st.dj=st.p[0]},
+ how:'Musical statues, spy style. One of you holds the phone and is the DJ. The phone plays a beat and everyone else dances. When it stops, it calls a pose. Strike it and freeze. The DJ sends anyone still moving out. Keep going until one dancer is left. They win the round and become the next DJ.',
+ eg:["The beat stops. The phone says: a cat in a lap. You curl up on your chair and hold it.", "Dan wobbles while frozen in a block of ice. Out, Dan."],
+ invite:'musical statues at my table. Dress for the sixties.',
+ draw(T){
+  const st=T.st,r=st.r||0;if(r>=RNDS(T))return end(T)
+  const dj=st.dj||ppl(T)[0],nm=s=>T.esc(T.name(s,false)),one=T.mode==='one',mine=one||dj===T.me,w=wins(T),sc=`<div class="sc">${ppl(T).map(s=>`<span>${nm(s)} ${w[s]}</span>`).join('')}</div>`,fl='<div class="flower" aria-hidden="true"></div>'
+  if(!st.ph)return {key:'r'+r,html:fl+T.bar('Round '+(r+1)+' of '+RNDS(T))+`<div class="pg"><p class="tag">${nm(dj)} is the DJ</p><h1 data-head tabindex="-1">${mine?'You run the music':'Get ready to dance'}</h1><p class="sub">Everyone else on their feet. Dance while the beat plays. When it stops, strike the pose the phone calls and freeze.</p><div class="fill"></div>${sc}<div style="height:12px"></div>${mine?'<button type="button" class="main" data-do="go">Start the music</button>':''}</div>`}
+  if(!mine)return {key:'o'+r,html:fl+T.bar('Round '+(r+1))+`<div class="pg"><p class="tag">${nm(dj)} is the DJ</p><h1 data-head tabindex="-1">Dance. Phone down</h1><p class="sub">Put your phone away and watch the DJ. Freeze when the music stops.</p></div>`}
+  return {key:'p'+r,html:fl+T.bar('Round '+(r+1))+`<div class="pg"><div class="sig go" data-sig aria-live="assertive">Dance</div><p class="sub">When the beat stops, call the pose out loud and send anyone still moving out. Tap Next song to keep going.</p><button type="button" class="u" data-do="song" data-song hidden>Next song</button><p class="tag">Last one dancing?</p><div class="vt">${ppl(T).filter(s=>s!==dj).map(s=>`<button type="button" data-do="win:${s}">${nm(s)}</button>`).join('')}</div></div>`}
+ },
+ after(T){const el=document.querySelector('[data-sig]');if(!el){clearTimeout(window.TK);beat(0);return}if(el.dataset.on)return;el.dataset.on=1;play(T)},
+ on:{go(T){const r=T.st.r||0;ac();T.set(s=>{if(s.ph||(s.r||0)!==r)return false;s.ph=1})},
+  song(T){play(T)},
+  win(T,x){x=nn(x);const r=T.st.r||0;clearTimeout(window.TK);beat(0);T.set(s=>{if(!s.ph||(s.r||0)!==r)return false;s.log=(s.log||[]).concat(x);s.dj=x;s.r=r+1;s.ph=0})},
+  again(T){T.again(st=>{st.r=0;st.ph=0;st.log=[];st.p=ppl(T);st.dj=st.p[0]})}}})
+function play(T){const e=document.querySelector('[data-sig]'),b=document.querySelector('[data-song]');if(!e)return;clearTimeout(window.TK);e.className='sig go';e.textContent='Dance';if(b)b.hidden=true;beat(1)
+ window.TK=setTimeout(()=>{const e2=document.querySelector('[data-sig]');if(!e2)return beat(0);stopBuzz();const p=POSE[Math.floor(Math.random()*POSE.length)];e2.className='sig st';e2.textContent='Freeze! '+p;T.tell('Freeze. '+p);const b2=document.querySelector('[data-song]');if(b2)b2.hidden=false},5000+Math.random()*9000)}
+function end(T){clearTimeout(window.TK);beat(0);const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),pl=top.length>1||T.name(top[0])==='You'
+ return {key:'end'+T.st.g,html:'<div class="flower" aria-hidden="true"></div>'+T.bar('The party is over')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>round${w[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">Now give dinner its daisies, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The music is back on. Get in':'Dance again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

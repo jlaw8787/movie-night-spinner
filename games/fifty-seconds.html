@@ -1,6 +1,5 @@
 <!doctype html>
-<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fifty Seconds • Reel Dinner</title><meta name="theme-color" content="#23508f">
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Fifty Seconds • Reel Dinner</title><meta name="theme-color" content="#23508f">
 <link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Fugaz One';font-display:swap;src:url(/assets/fonts/files/fugaz-one-3e8580696e.woff2) format('woff2')}
@@ -28,7 +27,7 @@ body:not(.lobby) .u{font:700 20px 'Barlow Condensed',sans-serif}
 body{overflow-x:clip}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=3ed926a1"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=557ab251"></script>
 <script>
 const TOPICS=['Bus etiquette','The best road trip snack','Lifts, and why you take the stairs','Your licence photo','Coffee','The worst traffic you have been in','A job you would never do','Why you would be good in a crisis','Airports','Your first car','Keeping calm','The perfect pudding']
 const pick=used=>{let l=TOPICS.map((_,i)=>i).filter(i=>!used.includes(i));if(!l.length)l=TOPICS.map((_,i)=>i).filter(i=>i!==used[used.length-1]);return l[crypto.getRandomValues(new Uint32Array(1))[0]%l.length]}

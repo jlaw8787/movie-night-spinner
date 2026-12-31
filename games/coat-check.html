@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Coat Check • Reel Dinner</title><meta name="theme-color" content="#1a0f1f">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-a3d9330d84.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display SC';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-sc-76356dcae9.woff2) format('woff2')}
+@font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bungee-5ec5c9e8c0.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1a0f1f;--ink:#fbe9f1;--body:'Barlow Condensed',sans-serif;--ring:#2fd4c4;--grain:.08;--exitR:22px;--line:#4a2d52;--headFont:700 32px/1.05 'Playfair Display SC',serif;--ac:#ff4f9a;--mainR:22px;--mainFont:700 20px/1 'Barlow Condensed',sans-serif;--numFont:400 30px/1 'Bungee',sans-serif}
+body{background:linear-gradient(180deg,#2a1230 0,#1a0f1f 40%)}
+h1{font:700 clamp(28px,9vw,36px)/1.05 'Playfair Display SC',serif;color:#ff4f9a}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;text-transform:uppercase;color:#2fd4c4}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 8px;font-weight:500}
+.clk{font:400 40px/1 'Bungee',sans-serif;text-align:center;color:#2fd4c4;padding:6px 0}
+.tk{list-style:none;margin:6px 0 10px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tk li{display:flex;align-items:center;gap:8px;background:#2a1830;border:1px solid #4a2d52;border-radius:10px;padding:6px}
+.tk b{flex:none;min-width:52px;height:40px;display:flex;align-items:center;justify-content:center;background:#ff4f9a;color:#1a0f1f;border-radius:6px;font:400 22px 'Bungee',sans-serif}
+.tk span{font:500 17px/1.15 'Barlow Condensed',sans-serif}
+.tk.sm li{padding:4px}.tk.sm b{min-width:40px;height:30px;font-size:16px}.tk.sm span{font-size:15px}
+.big{display:flex;justify-content:center;padding:14px 0 18px}.big b{width:150px;height:110px;display:flex;align-items:center;justify-content:center;background:#ff4f9a;color:#1a0f1f;border-radius:12px;font:400 56px 'Bungee',sans-serif;box-shadow:0 0 0 4px #1a0f1f,0 0 0 7px #2fd4c4}
+.ch{display:grid;gap:10px}.ch button{min-height:56px;border-radius:28px;border:2px solid #2fd4c4;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const COATS=['a white suit jacket','a pink feather boa','a gold watch','a tiger print scarf','a straw hat','sunglasses with gold arms','a red silk shirt','a satin handbag','a pair of loafers','a cigar case','a fur stole','a palm tree umbrella']
+const NO=[7,23,41,12,88,35,64,19,50,9,77,30],LOOK=60000,N=COATS.length,ppl=T=>T.seats.map(x=>x.s)
+/* the same shuffle on every phone, new each game */
+const mix=(g,a)=>{let x=(g*2654435761)>>>0;const b=a.slice();for(let i=b.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+const ask=T=>mix(T.st.g||1,COATS.map((_,i)=>i)),opts=(T,i)=>mix((T.st.g||1)*31+i,[i,...mix(i+7,COATS.map((_,k)=>k).filter(k=>k!==i)).slice(0,3)])
+const sc=a=>a?a.filter((v,i)=>v===i).length:0
+const T=RDTable({id:'coat-check',film:'Scarface',title:'Coat Check',min:1,oneMin:1,rounds:1,over:T=>T.open>=1,
+ how:'Twelve coat check tickets. You get one minute to learn what was handed in for each number. Then the tickets come back in a new order and you pick what goes with each one. A point for each. Most points picks the film.',
+ eg:["Ticket 41 comes back. You remember the gold watch. One point.", "Ticket 9 comes back. You pick the straw hat. It was the cigar case. No point."],
+ invite:'twelve tickets, one minute to learn them. Then the coats come back.',
+ draw(T){
+  const nm=s=>T.esc(T.name(s,false))
+  if(T.open>=1)return end(T)
+  const a=T.actor(1)
+  if(!a)return {key:'w',html:T.bar('Coats are in')+`<div class="pg"><h1 data-head tabindex="-1">Tickets handed back</h1><p class="sub">Waiting for the others at the counter.</p><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(1),d:T.gone(1)}}
+  const cv=T.cover(a,'Your tickets. One minute to learn them, starting now.');if(cv)return cv
+  const L=T.loc.k===a?T.loc:(T.loc={k:a,t0:T.now(),ph:0,ans:[]})
+  if(!L.ph)return {key:'look'+a,html:T.bar('One minute to learn them')+`<div class="pg"><p class="tag">${T.mode==='one'?nm(a)+' is at the counter':'Learn the tickets'}</p><p class="clk" data-clock>60</p><ul class="tk">${COATS.map((c,i)=>`<li><b>${NO[i]}</b><span>${c}</span></li>`).join('')}</ul><button type="button" class="u" data-do="closeUp">I've got them, close the counter</button></div>`}
+  const q=ask(T),at=L.ans.length
+  if(at<N){const i=q[at];return {key:'q'+a+'-'+at,html:T.bar('Ticket '+(at+1)+' of '+N)+`<div class="pg"><p class="tag">What was checked?</p><div class="big"><b>${NO[i]}</b></div><div class="ch">${opts(T,i).map(k=>`<button type="button" data-do="pick:${k}">${COATS[k]}</button>`).join('')}</div></div>`}}
+  return {key:'done'+a,html:T.bar('All handed back')+`<div class="pg"><h1 data-head tabindex="-1">${sc(L.res)} of ${N}</h1><p class="sub">Hand the phone on, or wait for the table.</p><div class="fill"></div><button type="button" class="main" data-do="send">Done</button></div>`}
+ },
+ after(T){tick(T)},
+ on:{again(T){T.loc={};T.again()},closeUp(T){T.loc.ph=1;T.paint()},
+  pick(T,k){const L=T.loc,q=ask(T);if(!L.ph||L.ans.length>=N)return;L.ans.push(+k);if(L.ans.length===N){const r=Array(N).fill(-1);q.forEach((i,n)=>r[i]=L.ans[n]);L.res=r}T.tell(L.ans.length<N?'Ticket '+(L.ans.length+1):'All done');T.paint()},
+  send(T){const a=T.actor(1),r=T.loc.res||[];T.loc={};T.play([[1,r]],a)}},
+})
+function tick(T){const el=document.querySelector('[data-clock]'),L=T.loc;if(!el||!L.t0||L.ph)return;const left=LOOK-(T.now()-L.t0);el.textContent=Math.max(0,Math.ceil(left/1000));if(left<=0){L.ph=1;return T.paint()}clearTimeout(window.TK);window.TK=setTimeout(()=>tick(T),250)}
+function end(T){const o=ppl(T).filter(s=>T.got(1,s)!=null),s1=s=>sc(T.got(1,s));o.sort((a,b)=>s1(b)-s1(a));const w=o.filter(s=>s1(s)===s1(o[0])),pl=w.length>1||T.name(w[0])==='You'
+ return {key:'end'+T.st.g,html:T.bar('Closing time')+`<div class="pg"><h1 data-head tabindex="-1">${o.length<2?(o.length?s1(o[0]):0)+' of '+N+' tickets':T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl?'':'s')+' the film'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${s1(s)}</b><span>right</span></li>`).join('')}</ul><ul class="tk sm">${COATS.map((c,i)=>`<li><b>${NO[i]}</b><span>${c}</span></li>`).join('')}</ul><p class="sum">Now give dinner its palm trees, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New tickets. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>

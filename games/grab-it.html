@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grab it! • Reel Dinner</title><meta name="theme-color" content="#1e0e0c">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/oswald-aabe123b52.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#1e0e0c;--ink:#f6efe4;--body:'Barlow Condensed',sans-serif;--ring:#f08c1e;--grain:.07;--exitR:4px;--line:#3a1e18;--headFont:600 30px/1.05 'Oswald',sans-serif;--ac:#f08c1e;--mainR:4px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:600 30px/1.05 'Oswald',sans-serif}
+body{background:radial-gradient(circle at 50% -10%,#4a1810 0,#1e0e0c 62%)}
+.sp{height:14px;background:linear-gradient(90deg,#ce2822 0 70%,#f08c1e 70% 100%)}
+h1{font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;color:#f08c1e}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#f08c1e;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.flap{width:100%;min-height:140px;border:2px dashed #f08c1e;border-radius:4px;background:rgba(255,255,255,.04);color:inherit;font:700 20px 'Barlow Condensed',sans-serif;margin:10px 0}
+.card{border:3px solid #f08c1e;border-radius:6px;background:rgba(255,255,255,.05);padding:22px 14px;text-align:center;font:600 clamp(26px,8vw,34px)/1.05 'Oswald',sans-serif;margin:10px 0;overflow-wrap:anywhere}.card.sm{padding:10px;font-size:20px}
+.clk{font:600 30px/1.05 'Oswald',sans-serif;font-size:56px;text-align:center;padding:8px 0;color:#f08c1e}.clk.lo{color:#ff5a4a}
+.vt{display:grid;grid-template-columns:1fr 1fr;gap:8px}.vt button{min-height:52px;border:2px solid #f6efe4;border-radius:4px;background:transparent;color:inherit;font:700 18px 'Barlow Condensed',sans-serif}.vt .no{border-style:dashed;grid-column:1/-1}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+.big{font:var(--headFont);font-size:clamp(44px,16vw,72px);text-align:center;padding:18px 0;color:var(--ac);overflow-wrap:anywhere}
+.big.go{color:#ff5a4a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:60px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:inherit;font:700 19px 'Barlow Condensed',sans-serif}.two .ok{background:var(--ac);border-color:var(--ac);color:#111}
+.vt button.on{background:var(--ac);border-color:var(--ac);color:#111}
+.ideas{list-style:none;padding:0}.ideas li{font-size:18px;padding:4px 0;border-bottom:1px solid var(--line)}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;margin:4px 0 10px}.meter i{display:block;height:100%;background:var(--ac)}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:5px 0;border-bottom:1px solid var(--line)}
+.big:focus,.big:focus-visible{outline:none;background:none;box-shadow:none}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const rnd=(g,i,k)=>{let x=(((g||1)*2654435761)^((i+1)*40503)^((k+7)*9973))>>>0;for(let j=0;j<3;j++)x=RDTable.mix(x);return x}
+let AC=null;const ac=()=>{try{return AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+const blip=(f,d)=>{const a=ac();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type='square';o.frequency.setValueAtTime(f||660,t);o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.001,t+(d||.3));o.start(t);o.stop(t+(d||.3)+.02)}catch(e){}}
+const ENDF=(T,p,bar,dish,rate,fresh,low)=>{const o=ppl(T).slice().sort((a,b)=>low?p[a]-p[b]:p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
+ return {key:'end'+T.st.g,html:SH+T.bar(bar)+`<div class="pg"><h1 data-head tabindex="-1">${L(w)} pick${pl(w)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>${low?'strike':'point'}${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${lo.length&&lo.length<o.length?L(lo)+(pl(lo)?' do':' does')+' '+dish+'.':'All square. Everyone does a dish.'} Now give dinner its ${rate}, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?fresh:'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+const SCB=(T,p,suf)=>`<div class="sc">${ppl(T).map(s=>`<span>${T.esc(T.name(s,false))} ${p[s]}${suf?p[s]===1?suf.replace(/s$/,''):suf:''}</span>`).join('')}</div>`
+
+const DUD=['Now','Gravy','Dinner','Grapes','Super','Garlic','Goal','Gone','Glow','Ready','Grandma','Steady','Gold','Toast','Gate']
+const RN=T=>T.even(ppl(T).length,6,10),STEP=1300
+const seq=(T,i)=>{const n=3+rnd(T.st.g,i,7)%6,a=[];for(let k=0;k<n;k++)a.push(DUD[rnd(T.st.g,i,10+k)%DUD.length]);a.push('GO!');return a}
+const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[]){if(x.w!=null&&p[x.w]!=null)p[x.w]++;if(x.f!=null&&p[x.f]!=null)p[x.f]--}return p}
+const SH='<div class="sp" aria-hidden="true"></div>'
+const T=RDTable({dealt:true,id:'grab-it',film:'The Incredibles',title:'Grab it!',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.i||0)>=RN(T),
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.t0=0;st.log=[]},
+ how:'Put the salt shaker, or anything soft and safe, in the middle of the table. Everyone puts both hands flat on the table. The phone calls out words. When it says GO, grab it. First one to grab it scores a point. Grab on any other word and you lose a point.',
+ eg:["The phone says gravy, grapes, goal. Dan grabs on goal and loses a point. Then it says GO and Bex gets there first. A point to Bex."],
+ invite:'super speed. Grab the salt shaker when the phone says go.',
+ draw(T){
+  const st=T.st,i=st.i||0;if(i>=RN(T))return ENDF(T,pts(T),'Mission complete','the dishes, at normal speed','bolts','Suit up again')
+  const nm=s=>T.esc(T.name(s,false)),p=pts(T),sc=SCB(T,p),bar=T.bar('Round '+(i+1)+' of '+RN(T))
+  if(!st.t0)return {key:'r'+i,html:SH+bar+`<div class="pg"><p class="tag">Hands flat on the table</p><h1 data-head tabindex="-1">Ready, heroes?</h1><p class="sub">Put the salt shaker in the middle. Only grab it when the phone says GO.</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="call">Start calling</button></div>`}
+  const S=seq(T,i),k=Math.floor((T.now()-st.t0)/STEP),done=k>=S.length-1,w=S[Math.min(k,S.length-1)]
+  return {key:'c'+i+'-'+Math.min(k,S.length-1),html:SH+bar+`<div class="pg"><div class="big${done?' go':''}" data-head tabindex="-1" data-word aria-live="assertive">${T.esc(w)}</div>${done?`<p class="tag">Who grabbed it first?</p><div class="vt">${ppl(T).map(s=>`<button type="button" data-do="win:${s}">${nm(s)}</button>`).join('')}</div><p class="tag" style="margin-top:12px">Or did someone grab too early?</p><div class="vt">${ppl(T).map(s=>{const f=(st.log||[]).some(x=>x.f===s&&x.i===i);return `<button type="button" class="no" style="grid-column:auto" data-do="foul:${s}"${f?' disabled':''}>${nm(s)} ${f?'lost a point':'jumped'}</button>`}).join('')}</div>`:'<p class="sub">Hands flat. Wait for GO.</p>'}<div class="fill"></div>${sc}</div>`}
+ },
+ after(T){clearTimeout(window.TK);const st=T.st,i=st.i||0;if(!st.t0||i>=RN(T))return;const S=seq(T,i),el=document.querySelector('[data-word]'),k=Math.floor((T.now()-st.t0)/STEP);if(el&&!el.dataset.b){el.dataset.b=1;if(k>=S.length-1){blip(880,.35)}else blip(440,.08)}if(k<S.length-1)window.TK=setTimeout(()=>T.paint(),STEP-((T.now()-st.t0)%STEP)+20)},
+ on:{call(T){const i=T.st.i||0,t=T.now();ac();T.set(s=>{if((s.i||0)!==i||s.t0)return false;s.t0=t})},
+  win(T,x){const i=T.st.i||0;clearTimeout(window.TK);T.set(s=>{if((s.i||0)!==i||!s.t0)return false;s.log=(s.log||[]).concat({w:nn(x)});s.i=i+1;s.t0=0})},
+  foul(T,x){const i=T.st.i||0;T.set(s=>{if((s.i||0)!==i||!s.t0)return false;if((s.log||[]).some(y=>y.f===nn(x)&&y.i===i))return false;s.log=(s.log||[]).concat({f:nn(x),i})})},
+  again(T){T.loc={};T.again(st=>{st.i=0;st.t0=0;st.log=[];st.p=ppl(T)})}}})
+</script></body></html>

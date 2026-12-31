@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Partners • Reel Dinner</title><meta name="theme-color" content="#0d1424">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
+<style>
+@font-face{font-family:'Bevan';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bevan-6069a3d0e3.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-05ba48a1a6.woff2) format('woff2')}
+:root{--bg:#0d1424;--ink:#f4f2ec;--body:'Barlow Condensed',sans-serif;--ring:#f8ca28;--grain:.07;--exitR:6px;--line:#22304e;--headFont:400 28px/1.05 'Bevan',serif;--ac:#cc2a2a;--mainR:6px;--mainFont:700 21px/1 'Barlow Condensed',sans-serif;--numFont:400 28px/1 'Bevan',serif}
+body{background:radial-gradient(circle at 30% -10%,#1e3466 0,#0d1424 62%)}
+.badge{height:12px;background:linear-gradient(90deg,#1e3466,#f8ca28 50%,#1e3466)}
+h1{font:400 clamp(24px,8vw,32px)/1.08 'Bevan',serif;color:#f8ca28}
+.tag{font:700 13px 'Barlow Condensed',sans-serif;letter-spacing:3px;color:#f8ca28;text-transform:uppercase}
+.sub{font-size:18px;line-height:1.3;padding:6px 0 10px;font-weight:500}
+.word{background:#16213c;border:3px solid #f8ca28;border-radius:10px;padding:26px 16px;text-align:center;font:400 clamp(26px,9vw,38px)/1.1 'Bevan',serif;margin:8px 0;overflow-wrap:anywhere}
+.clk{font:400 56px/1 'Bevan',serif;text-align:center;padding:6px 0;color:#f8ca28}.clk.lo{color:#ff5a4a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.two button{min-height:66px;border:2px solid #f4f2ec;border-radius:6px;background:transparent;color:inherit;font:700 20px 'Barlow Condensed',sans-serif}.two .ok{background:#2a8a56;border-color:#2a8a56}
+.got{text-align:center;font:700 20px 'Barlow Condensed',sans-serif}
+.teams{list-style:none;padding:0}.teams li{display:flex;justify-content:space-between;font-size:19px;font-weight:700;padding:7px 0;border-bottom:1px solid #22304e}
+.sc{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:18px;font-weight:700;padding-top:10px}
+.sum{font-size:18px;line-height:1.35;padding-top:12px}
+</style></head>
+<body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script>
+const WORDS=['Cheeseburger','Surfboard','Fishing boat','Moving van','Swimming pool','Nail gun','Cupcake','Pickup truck','Golden retriever','Motorbike','Car wash','Shoelace','Tow truck','Hot tub','Fire station','Toothbrush','Rollercoaster','Sunglasses','Trampoline','Lighthouse','Barbecue','Umbrella','Parking ticket','Ice cream van','Helicopter','Pizza oven','Baseball cap','Garden hose','Vending machine','Wedding cake','Traffic light','Shopping trolley','Bubble bath','Hammock','Microwave','Skateboard','Phone box','Teddy bear','Fridge magnet','Doughnut']
+const SEC=30,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
+const teams=T=>{const a=ppl(T),t=[];for(let i=0;i<a.length;i+=2)t.push(a.slice(i,i+2));if(t.length>1&&t[t.length-1].length===1)t[t.length-2].push(t.pop()[0]);return t}
+const turns=T=>{const t=teams(T),o=[];for(let k=0;k<3;k++)t.forEach((m,i)=>{if(k<m.length)o.push([i,m[k]])});return o.slice(0,Math.max(4,t.length*2))}
+const deck=T=>{let x=((T.st.g||1)*2654435761)>>>0;const b=WORDS.map((_,i)=>i);for(let i=b.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[b[i],b[j]]=[b[j],b[i]]}return b}
+const tp=T=>{const p=teams(T).map(()=>0);for(const x of T.st.log||[])if(p[x.t]!=null)p[x.t]+=x.n;return p}
+const T=RDTable({dealt:true,wait:T=>(turns(T)[T.st.i||0]||[])[1],id:'partners',film:'Lethal Weapon 2',title:'Partners',min:4,oneMin:4,pace:()=>1500,over:T=>(T.st.i||0)>=turns(T).length,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.w=0;st.n=0;st.t0=0;st.log=[]},
+ how:'The phone pairs you up into partners. Take turns describing. The describer holds the phone and has thirty seconds to get their partner to say as many words as they can, without saying the word, rhyming or pointing. Tap Got it for each one, or Skip. Then the next team goes. Every partner describes once. The team with the most words picks the film.',
+ eg:["Bex has: car wash. She says: soapy place you drive through. Dan says car wash. Got it.","Sam has: hammock. He gets stuck and skips. Next word."],
+ invite:'pair up with a partner. Thirty seconds to talk your way through it.',
+ draw(T){
+  const st=T.st,U=turns(T),i=st.i||0;if(i>=U.length)return end(T)
+  const [ti,D]=U[i],tm=teams(T),mates=tm[ti].filter(s=>s!==D),nm=s=>T.esc(T.name(s,false)),tl=t=>T.esc(T.list(t.map(s=>T.name(s,false)))),p=tp(T),sc=`<div class="sc">${tm.map((t,k)=>`<span>${tl(t)} ${p[k]}</span>`).join('')}</div>`,top='<div class="badge" aria-hidden="true"></div>',bar=T.bar('Turn '+(i+1)+' of '+U.length),one=T.mode==='one',isD=one||D===T.me
+  if(!st.t0)return {key:'r'+i,html:top+bar+`<div class="pg"><p class="tag">Team ${ti+1}</p><h1 data-head tabindex="-1">${nm(D)} describes</h1><p class="sub">${tl(mates)} ${mates.length>1?'guess':'guesses'}. Everyone else stays quiet. ${one?'Hand the phone to '+nm(D)+'.':''}</p><ul class="teams">${tm.map((t,k)=>`<li><span>Team ${k+1}: ${tl(t)}</span><b>${p[k]}</b></li>`).join('')}</ul><div class="fill"></div>${isD?'<button type="button" class="main" data-do="go">Start the thirty seconds</button>':'<p class="sub">Waiting for '+nm(D)+' to start.</p>'}</div>`}
+  const dk=deck(T),w=dk[(st.w||0)%dk.length],over=T.now()-st.t0>=SEC*1000
+  if(!isD)return {key:'g'+i+'-'+(st.n||0),html:top+bar+`<div class="pg"><p class="tag">${nm(D)} is describing</p><p class="clk" data-clock aria-live="off">${SEC}</p><p class="got" role="status">${st.n||0} so far</p><div class="fill"></div>${sc}</div>`}
+  return {key:'d'+i+'-'+(st.w||0)+'-'+over,html:top+bar+`<div class="pg"><p class="clk" data-clock aria-live="off">${SEC}</p>${over?`<h1 data-head tabindex="-1">Time</h1><p class="got" role="status">Team ${ti+1} got ${st.n||0}</p><div class="fill"></div><button type="button" class="main" data-do="done">Next team</button>`:`<div class="word">${T.esc(WORDS[w])}</div><div class="two"><button type="button" data-do="skip">Skip</button><button type="button" class="ok" data-do="gotit">Got it</button></div><p class="got" role="status">${st.n||0} so far</p>`}<div class="fill"></div>${sc}</div>`}
+ },
+ after(T){tick(T)},
+ on:{go(T){const i=T.st.i||0,t=T.now();T.set(s=>{if((s.i||0)!==i||s.t0)return false;s.t0=t;s.n=0})},
+  gotit(T){const i=T.st.i||0,w=T.st.w||0;if(T.now()-T.st.t0>=SEC*1000)return T.paint();T.set(s=>{if((s.i||0)!==i||(s.w||0)!==w||!s.t0)return false;s.w=w+1;s.n=(s.n||0)+1})},
+  skip(T){const i=T.st.i||0,w=T.st.w||0;if(T.now()-T.st.t0>=SEC*1000)return T.paint();T.set(s=>{if((s.i||0)!==i||(s.w||0)!==w||!s.t0)return false;s.w=w+1})},
+  done(T){const i=T.st.i||0,U=turns(T);clearTimeout(window.TK);T.set(s=>{if((s.i||0)!==i||!s.t0)return false;s.log=(s.log||[]).concat({t:U[i][0],n:s.n||0});s.i=i+1;s.t0=0;s.n=0})},
+  again(T){T.again(st=>{st.i=0;st.w=0;st.n=0;st.t0=0;st.log=[];st.p=ppl(T)})}}})
+function tick(T){const el=document.querySelector('[data-clock]');clearTimeout(window.TK);if(!el||!T.st.t0)return;const left=SEC*1000-(T.now()-T.st.t0),s=Math.max(0,Math.ceil(left/1000));el.textContent=s>0?s:'0';el.classList.toggle('lo',s<=5);if(left<=0){if(!el.dataset.told){el.dataset.told=1;T.tell('Time');T.paint()}return}window.TK=setTimeout(()=>tick(T),250)}
+function end(T){clearTimeout(window.TK);const tm=teams(T),p=tp(T),o=tm.map((_,k)=>k).sort((a,b)=>p[b]-p[a]),best=o.filter(k=>p[k]===p[o[0]]),lo=o.filter(k=>p[k]===p[o[o.length-1]]),who=ks=>T.esc(T.list([].concat(...ks.map(k=>tm[k])).map(s=>T.name(s))))
+ return {key:'end'+T.st.g,html:'<div class="badge" aria-hidden="true"></div>'+T.bar('Case closed')+`<div class="pg"><h1 data-head tabindex="-1">${who(best)} pick the film</h1><ul class="res">${o.map(k=>`<li>${T.esc(T.list(tm[k].map(s=>T.name(s))))}<b>${p[k]}</b><span>words</span></li>`).join('')}</ul><p class="sum">${lo.length<o.length?who(lo)+' do the washing up, together.':'All square. Everyone does a dish.'} Now give dinner its badge stars, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'New partners. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+</script></body></html>
