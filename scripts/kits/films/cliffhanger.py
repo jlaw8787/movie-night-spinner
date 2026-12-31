@@ -3,13 +3,13 @@ Showpiece: Gabe's route up the mountain, drawn on a photo of the face. Door: the
 import sys;sys.path.insert(0,'.')
 from kit import *
 SRC="Cliffhanger (1993)";KEY='cliffhanger-1993';PRE='ch'
-STILLS={'gabe':(6,),'jessie':(16,),'qualen':(23,),'heli':(26,),'hal':(21,),'peak':(4,),'bill':(13,),'jump':(27,)
+STILLS={'gabe':(24,),'jessie':(16,),'qualen':(23,),'heli':(26,),'hal':(21,),'peak':(4,),'bill':(13,),'jump':(27,)
 }
 CREDIT="Cliffhanger (1993), Carolco Pictures. Still via TMDB.";SHORT='Cliffhanger (1993). Still via TMDB.'
 INK=(24,30,38);ICE=(70,140,190);ORANGE=(222,92,36);GRANITE=(110,116,124);CREAM=(242,244,246);DARK=(26,34,46)
 S=lambda i:f'ch-{i}'
 ICE=(70,140,190);ORANGE=(222,92,36);CREAM=(242,244,246);DARK=(26,34,46);NOTE=(214,222,200);GREEN=(46,84,62);FIRE=(204,52,34)
-CAST=[dict(n='Gabe',st='gabe',f=(.62,.44,.88),job='You are the rescue climber. Help anyone who is struggling to reach a dish across the table.'),
+CAST=[dict(n='Gabe',st='gabe',f=(.45,.42,.66),job='You are the rescue climber. Help anyone who is struggling to reach a dish across the table.'),
  dict(n='Jessie',st='jessie',f=(.74,.45,.56),job='You know these mountains best. Tell everyone the best place to go walking near home.'),
  dict(n='Qualen',st='qualen',f=(.49,.3,.62),job='You only care about the loot. Try to collect the most bread rolls on your side of the table.'),
  dict(n='The Rescue Chopper',st='heli',f=(.55,.32,.64),job='You swoop in when needed. Refill any empty glass before anyone asks.'),

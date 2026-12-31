@@ -9,7 +9,7 @@ CREDIT="Fargo (1996), Gramercy Pictures. Still via TMDB.";SHORT='Fargo (1996). S
 INK=(28,30,38);RED=(176,40,40);NAVY=(40,54,80);BROWN=(120,86,52);SNOW=(238,242,246);CREAM=(244,242,238);DARK=(30,34,46)
 S=lambda i:f'fg-{i}'
 RED=(186,36,38);NAVY=(36,52,84);BROWN=(120,86,52);SNOW=(244,247,250);CREAM=(246,243,234);DARK=(30,34,46);CARD_=(246,226,150);GREEN=(40,104,76)
-CAST=[dict(n='Marge',st='margeb',f=(.48,.42,.84),job='You are polite, patient and never miss a thing. Ask friendly questions until someone confesses who ate the last bite.'),
+CAST=[dict(n='Marge',st='marge',f=(.615,.215,.43),job='You are polite, patient and never miss a thing. Ask friendly questions until someone confesses who ate the last bite.'),
  dict(n='Jerry',st='jerry',f=(.46,.31,.62),job='You are always selling something. Talk up the side dishes like they are a great deal.'),
  dict(n='Carl',st='carl',f=(.46,.35,.7),job='You never stop talking. Keep the conversation going, even when nobody asks.'),
  dict(n='Wade',st='wade',f=(.51,.4,.8),job='You like to be in charge of the money. Insist on paying for dessert, then make a big deal of it.'),
@@ -60,7 +60,7 @@ def show(low):
     p.lines([(130,390,2350,390)],NAVY,12)
     for i,(a,b) in enumerate((('DEALER','Jerry Lundegaard, sales'),('LENDER','The people who keep ringing'),('AMOUNT','$320,000'),('FOR','Oh, just some cars there'))):
         y=500+i*118;p.text(130,y,a,'Oswald',54,NAVY,'ls',wt=600);p.text(520,y,b,'SpecialElite',78,INK,'ls',1100);p.lines([(130,y+36,1560,y+36)],(170,176,190),3)
-    p.photo(S('jerry'),(.12,0,.88,.92),620,430,1990,660,3,1.15,border=26,tapes=((0,-1,4),))
+    p.photo(S('jerry'),(.12,0,.88,.92),620,430,1990,660,3,1.15,border=26,tapes=((.9,-.94,36),))
     y0=1040;p.block(130,y0,2350,y0+110,NAVY,0,1.)
     for x,t in((160,'CAR'),(900,'SERIAL NUMBER'),(1900,'READABLE?')):p.text(x,y0+80,t,'Oswald',62,p.on(WHITE),'ls',wt=600)
     for i,(c,n) in enumerate((('Tan sedan','no'),('Other tan sedan','no'),('Burnt umber sedan','no'),('One with undercoating','no'),('Demo car','is this a thumb?'))):
@@ -70,7 +70,7 @@ def show(low):
     p.hand(130,2260,'Jerry, we cannot read a single one of these.',size=170,col=RED,seed=4,w=1500);p.hand(130,2420,'third time we have asked. call us.',size=150,col=RED,seed=6,w=1300)
     p.lines([(130,2520,2350,2520)],NAVY,6);p.text(130,2630,"THE DEALER'S ANSWER",'Oswald',62,NAVY,'ls',wt=600)
     for i,t in enumerate(('Yah, you bet. I will fax that right over there.','Same numbers, bit bigger. Should be fine then.','Got to go. My father in law is here, and there is supper.')):p.hand(130,2780+i*150,t,size=140,seed=i+8,w=1560)
-    p.photo(S('smile'),(.2,0,1,.95),560,430,2010,2900,-3,1.1,border=26,tapes=((0,-1,-3),));p.hand(2010,3240,'just a few questions',size=108,seed=5,a='m')
+    p.photo(S('smile'),(.2,0,1,.95),560,430,2010,2900,-3,1.1,border=26,tapes=((-.88,-.94,-40),));p.hand(2010,3240,'just a few questions',size=108,seed=5,a='m')
     p.stamp('RETURNED TO SENDER',700,3330,-3,110,RED)
     return p.out('show-black' if low else 'show')
 def bars(p,x,y0,y1,w,seed,col):
@@ -96,7 +96,7 @@ def invite(k):
     a=Page(w+2,h+2,(252,250,242),k+3,tex='Paper001',amt=.3);a.CREDIT=SHORT;a.bleed(S(CAST[k]['st']),face(CAST[k]['f'][:2]+(min(1,CAST[k]['f'][2]*1.1),),550/560),46,46,550,560,1.1);a.text(46,680,CAST[k]['n'].upper(),'Oswald',50,GREEN,'ls',330,wt=600);a.text(596,684,'3c','DMSerifDisplay',84,GREEN,'rs')
     p.place(a.C,np.asarray(m,np.float32)/255,x+w/2,y+h/2,-1.5,.4,8)
     p.draw(lambda d:[d.ellipse((210-q,260-q,210+q,260+q),outline=255,width=6) for q in(150,126)],(60,60,76),.75);p.text(210,232,'BRAINERD','Oswald',46,(60,60,76),'ms',210,wt=600);p.text(210,290,'MINN','Oswald',42,(60,60,76),'ms',wt=600);p.text(210,336,'SNOW','CourierPrime-Bold',34,(60,60,76),'ms')
-    for j in range(5):t=np.linspace(350,800,60);path(p,np.c_[t,180+j*44+12*np.sin((t-350)/38)],(60,60,76),5)
+    for j in range(5):t=np.linspace(350,440,30);path(p,np.c_[t,180+j*44+12*np.sin((t-350)/38)],(60,60,76),5)
     p.text(140,960,'TO','Oswald',44,INK,'ls',wt=600);p.lines([(140,1156,960,1156)],INK,3)
     for y,s in((1300,'HOST'),(1430,'WHEN')):p.text(140,y,s,'Oswald',46,INK,'ls',wt=600);p.lines([(360,y+20,960,y+20)],INK,3)
     p.hand(540,1590,'supper, then the film. dress warm',size=112,seed=k+3,a='m',w=880);p.text(540,1720,'FARGO','ArchivoBlack',120,RED,'ms',800);p.text(540,1800,'Norm got the three cent. Everybody needs the little ones','BarlowCondensed-Medium',46,INK,'ms',860);return p

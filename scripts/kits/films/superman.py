@@ -82,7 +82,7 @@ def show(low):
     p.hand(1610,1970,'otisburg',size=190,col=BIRO,seed=7,rot=-2,w=640);p.strike([(1590,1930),(1880,1900),(2200,1926)],RED,15);p.hand(1700,2130,'Otisburg?!',font='PermanentMarker',size=130,col=RED,seed=5,rot=3,w=680)
     p.hand(2000,2590,'Teschmacher Peaks',size=120,col=(196,50,120),seed=3,w=440)
     p.block(0,0,2480,440,DARK,0,1.);p.text(130,230,'THE NEW WEST COAST','ArchivoBlack',200,p.on(WHITE),'ls',2200);p.text(134,360,'A LEX LUTHOR LAND DEVELOPMENT. EVERY BLOCK A BEACHFRONT, SOON','Oswald',74,p.on(GOLD),'ls',2200,wt=600,sp=2)
-    p.photo(S('lex'),(.18,0,.96,.98),720,510,590,2770,-3,1.15,border=28,tapes=((0,-1,-4),));p.slip(600,3240,900,250,1.5,CREAM,lambda q:(q.text(40,110,'LEX LUTHOR','ArchivoBlack',74,INK,'ls',820),q.text(40,196,'Greatest landlord of our time. Ask me','BarlowCondensed-Medium',60,INK,'ls',820)),5)
+    p.photo(S('lex'),(.18,0,.96,.98),720,510,590,2770,-3,1.15,border=28,tapes=((-.86,-.96,-40),));p.slip(600,3240,900,250,1.5,CREAM,lambda q:(q.text(40,110,'LEX LUTHOR','ArchivoBlack',74,INK,'ls',820),q.text(40,196,'Greatest landlord of our time. Ask me','BarlowCondensed-Medium',60,INK,'ls',820)),5)
     p.slip(1720,3130,1330,560,-1,CREAM,lambda q:(q.text(50,110,'THE PLAN','ArchivoBlack',84,p.on(RED),'ls'),[(q.text(50,214+i*92,str(i+1),'ArchivoBlack',60,p.on(RED),'ls'),q.text(130,214+i*92,t,'BarlowCondensed-Medium',74,INK,'ls',1150)) for i,t in enumerate(('Buy the desert. Nobody else wants it.','Move the ocean a bit to the right.','Dinner on the terrace, with a view.','Keep the man in the cape busy.'))]),9)
     return p.out('show-black' if low else 'show')
 def front(p,k,c):

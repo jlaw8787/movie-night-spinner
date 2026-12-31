@@ -69,7 +69,7 @@ def show(low):
     for k,(x,y) in enumerate(((X0_,Y0_),(X1_,Y0_),(X1_,Y1_),(X0_,Y1_),(1240,1240),(1240,1360))):R(x,y,96,k)
     t=np.linspace(0,2*np.pi,140);path(p,np.c_[1240+1010*np.cos(t)*(1+.045*np.sin(5*t)),1425+930*np.sin(t)*(1+.05*np.cos(4*t))],MARK,16)
     p.hand(1240,1160,'no right angles!',font='PermanentMarker',size=250,col=MARK,rot=6,seed=5,a='m',w=1760)
-    p.hand(760,2180,'make it all round',font='PermanentMarker',size=104,col=MARK,rot=-3,seed=8,a='m')
+    [p.hand(975,y,t,font='PermanentMarker',size=94,col=MARK,rot=3,seed=8,a='m') for y,t in((2050,'make it'),(2150,'all round'))]
     p.photo(S('trio'),(0,0,1,.95),980,520,690,2930,-2,1.08,border=30,tapes=((0,-1,3),))
     p.box(1320,2590,2300,3330,W,6);p.lines([(1320,y,2300,y) for y in(2740,2900,3060,3200)],W,3)
     for y,a,b in((2690,'CHANGES','every single corner'),(2850,'SIGNED','A. Foley, inspector'),(3010,'BADGE','left it in the car'),(3150,'OWNER TOLD','not yet')):p.text(1350,y,a,'ShareTechMono',42,W,'ls');p.hand(1610,y+12,b,size=116,col=W,seed=y,w=670)

@@ -51,7 +51,7 @@ def door(low):
         for i in range(17):carve(x,300+i*196,gly(i*5+(x>999)*7),'NotoGlyph',150)
         p.lines([(x-130 if x<999 else x-134,80,x-130 if x<999 else x-134,3428),(x+134,80,x+134,3428)],CUT,8)
     carve(1240,440,'DO NOT READ','Cinzel',300,1720);carve(1240,740,'FROM THE BOOK','Cinzel',300,1720)
-    p.photo(S('read'),(.05,0,.95,.95),1560,900,1240,1360,-1.4,1.3,border=36,tapes=((0,-1,3),))
+    p.photo(S('read'),(.05,0,.95,.95),1560,900,1240,1360,-1.4,1.3,border=36,tapes=((-.95,-.96,-38),(.95,-.96,38)))
     p.text(1240,2050,'"No harm ever came from reading a book."','DMSerifDisplay',92,p.on(DARK),'ms',1720);p.hand(1240,2190,'famous last words',size=150,col=BIRO,seed=3,a='m')
     for i in range(9):carve(500+i*185,2440,gly(i*3+2),'NotoGlyph',150)
     p.lines([(380,2510,2100,2510)],CUT,8)
@@ -110,7 +110,7 @@ def invite(k):
     p.cut(S(CAST[k]['st']),face(CAST[k]['f'][:2]+(min(1,CAST[k]['f'][2]*1.1),)),500,500,540,708,lambda d,w,h:d.ellipse((0,0,w,h),fill=255),0,CAST[k].get('g',1.1));p.draw(lambda d:d.ellipse((288,456,792,960),outline=255,width=10),D)
     p.text(540,1098,'READ ALOUD BY','Cinzel',38,D,'ms',wt=700);p.lines([(210,1262,870,1262)],D,4)
     for y,s in((1390,'HOST'),(1510,'WHEN')):p.text(180,y,s,'Cinzel',44,D,'ls',wt=700);p.lines([(350,y+18,900,y+18)],D,4)
-    p.text(540,1624,'With '+the(CAST[k]['n'])+'. The Mummy, after dinner','DMSerifDisplay',48,D,'ms',720);p.text(540,1700,'Please do not say the last word','DMSerifDisplay',44,D,'ms',720);p.text(1020,1874,SHORT,'CourierPrime-Regular',17,D,'rs');return p
+    p.text(540,1624,'With '+the(CAST[k]['n'])+'. The Mummy, after dinner','DMSerifDisplay',48,D,'ms',720);p.text(540,1700,'Please do not say the last word','DMSerifDisplay',44,D,'ms',720);p.text(910,1752,SHORT,'CourierPrime-Regular',17,D,'rs');return p
 TABLE=(44,30,18);ORDER="falafel|dates|baba ghanoush|lamb and rice|koshari|honey pastries|hibiscus cooler"
 META={'host':'the librarian who really should have known better','door':('Door sign: the carved stone','A carved museum stone with hieroglyphs that says do not read from the book, read from the menu instead'),'show':('The map with the corner missing','An old map from Cairo to Hamunaptra with the route in red and the most important corner burnt off, with an apology from Jonathan'),'place':('Gold cartouche place cards','Six gold cartouches with the photo and a line of hieroglyphs, and a curse on the back'),'game':('Hide the scarab','Hide a coin under one of three cups, shuffle, and see who finds it, then pyramids for the food'),'whole':'The Mummy kit laid out flat: a carved stone door sign, the burnt map to Hamunaptra, gold cartouche place cards, a hide the scarab game card and the golden book invite','inside':['The carved stone for the door','The map with the corner missing','A gold cartouche and a curse for each guest','A hide the scarab card for the table',"The golden book for each guest's phone"]}
 if __name__=='__main__':run(sys.modules[__name__])

@@ -44,8 +44,8 @@ def door(low):
     p=Page(2480,3508,SKY,5801,low,tex='Paper001',amt=.3);p.CREDIT=CREDIT
     p.C[:]=p.still(S('exit'),(.42,0,.86,1),2480,3508,1.3,5,.95,True)*(1+p.g*.25)[...,None]
     lw=p.low;p.low=False
-    p.block(150,150,1010,470,WHITE,12,1.);p.box(174,174,986,446,TVRED,10,8);p.text(580,410,'EXIT','ArchivoBlack',250,TVRED,'ms',740)
-    p.slip(1240,3010,2160,720,-1,(250,248,240),lambda q:(q.para(1080,64,['"Good morning, and in case','I don\'t see ya, good afternoon,','good evening and good night!"'],'DMSerifDisplay',138,1980,NAVY,1.22,'m'),q.text(1080,650,'THE TRUMAN SHOW TONIGHT, WITH DINNER','Oswald',84,TVRED,'ms',1950,wt=600)),7);p.low=lw
+    p.block(110,110,810,380,WHITE,12,1.);p.box(132,132,788,358,TVRED,9,8);p.text(460,322,'EXIT','ArchivoBlack',208,TVRED,'ms',600)
+    p.slip(1240,3000,2160,760,-1,(250,248,240),lambda q:(q.para(1080,64,['"Good morning, and in case','I don\'t see ya, good afternoon,','good evening and good night!"'],'DMSerifDisplay',132,1980,NAVY,1.22,'m'),q.text(1080,690,'THE TRUMAN SHOW TONIGHT, WITH DINNER','Oswald',84,TVRED,'ms',1950,wt=600)),7);p.low=lw
     return p.out('door-black' if low else 'door')
 def show(low):
     p=Page(2480,3508,DARK,5803,low,tex='Paper001',amt=.3);p.CREDIT=CREDIT;G=p.on(LIVE);W=p.on(WHITE)

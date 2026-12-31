@@ -1,74 +1,30 @@
 """Field of Dreams (1989). An Iowa farmer hears a voice in his cornfield, builds a baseball diamond, and old players walk out of the corn to play.
-Showpiece: the Kinsella farm picnic menu. Door: the ballpark in the corn. Place: player cards with a dream on the back. Game: cornfield ball, flick a paper ball into cups for singles, doubles, triples and home runs. Invite: a game ticket."""
+Showpiece: Ray's plan of the ballpark, drawn over his corn. Door: the old wooden scoreboard. Place: an old baseball card. Game: cornfield ball. Invite: the line-up card."""
 import sys;sys.path.insert(0,'.')
 from kit import *
 SRC="Field of Dreams (1989)";KEY='field-of-dreams-1989';PRE='fd'
-STILLS={
- 'ray':(26,),
- 'annie':(20,),
- 'mann':(8,),
- 'joe':(18,),
- 'doc':(38,),
- 'players':(19,),
- 'night':(28,),
- 'corn':(12,)
+STILLS={'ray':(8,),'annie':(31,),'mann':(8,),'joe':(18,),'doc':(38,),'players':(19,),'dusk':(2,),'point':(32,)
 }
 CREDIT="Field of Dreams (1989), Universal Pictures. Still via TMDB.";SHORT='Field of Dreams (1989). Still via TMDB.'
 INK=(24,26,20);CORN=(214,170,50);GRASS=(60,120,60);SKY=(70,120,170);CREAM=(246,242,228);DARK=(16,26,20)
 S=lambda i:f'fd-{i}'
-CAST=[dict(n='Ray',st='ray',crop=(0.35,0.0,0.82,1.0),g=1.05,job='You follow your gut. Make one bold decision for the table tonight, like what to watch next.'),
- dict(n='Annie',st='annie',crop=(0.0,0.0,0.4,1.0),g=1.05,job='You back your people all the way. Stand up for anyone whose idea gets laughed at.'),
- dict(n='The Writer',st='mann',crop=(0.05,0.0,0.52,1.0),g=1.05,job='You are grumpy but wise. Give one short, deep thought about food before dessert.'),
- dict(n='Shoeless Joe',st='joe',crop=(0.3,0.0,0.82,0.75),g=1.05,job='You just want to play. Ask everyone what game they loved as a kid.'),
- dict(n='The Old Doctor',st='doc',crop=(0.12,0.0,0.62,1.0),g=1.05,job='You are kind and gentle. Check that everyone at the table is feeling alright.'),
- dict(n='The Players',st='players',crop=(0.0,0.0,1.0,1.0),g=1.05,job='You appear out of nowhere. Sneak back to the table so nobody sees you arrive.')]
-stock=lambda k:CREAM
-NAME=dict(x=560,y=250,w=560,s=112)
+WOODG=(28,68,48);CHALK=(240,238,222);DIRT=(196,140,88);LAWN=(134,176,96);RED_=(170,40,32)
+stock=lambda k:(238,228,200)
+NAME=dict(x=600,y=226,w=490,s=112)
+FIELDS=dict(guest=dict(x=330,y=742,w=640,s=112,f='felt',rot=-1,col=[150,36,30]),host=dict(x=350,y=1250,w=600,s=84),day=dict(x=350,y=1350,w=320,s=84),time=dict(x=740,y=1350,w=220,s=84))
+CAST=[dict(n='Ray',st='ray',f=(0.61, 0.32, 0.6),job='You follow your gut. Make one bold decision for the table tonight, like what to watch next.',fi=(0.64, 0.31, 0.42)),
+ dict(n='Annie',st='annie',f=(0.56, 0.3, 0.46),job='You back your people all the way. Stand up for anyone whose idea gets laughed at.',fi=(0.62, 0.31, 0.46)),
+ dict(n='The Writer',st='mann',f=(0.33, 0.32, 0.62),job='You are grumpy but wise. Give one short, deep thought about food before dessert.',fi=(0.26, 0.31, 0.5)),
+ dict(n='Shoeless Joe',st='joe',f=(0.43, 0.34, 0.66),job='You just want to play. Ask everyone what game they loved as a kid.'),
+ dict(n='The Old Doctor',st='doc',f=(0.33, 0.44, 0.86),job='You are kind and gentle. Check that everyone at the table is feeling alright.'),
+ dict(n='The Players',st='players',f=(0.5, 0.55, 0.8),job='You appear out of nowhere. Sneak back to the table so nobody sees you arrive.')]
 GSTOCK=[CREAM,(236,236,218)]
-DISH=dict(x=110,y=(1880,1970),w=600,s=40)
-FIELDS=dict(guest=dict(x=540,y=640,w=820,s=96,f='felt',rot=-1,col=[24,26,20]),host=dict(x=420,y=1530,w=560,s=70),day=dict(x=420,y=1640,w=300,s=70),time=dict(x=820,y=1640,w=180,s=70))
+DISH=dict(x=110,y=(1880,1970),w=790,s=40)
 def ball(p,x,y,s=1.):
     """a little baseball, for scores"""
     p.draw(lambda d:d.ellipse((x-22*s,y-22*s,x+22*s,y+22*s),outline=255,width=3),INK,1.)
     p.draw(lambda d:d.arc((x-34*s,y-16*s,x-6*s,y+16*s),-50,50,fill=255,width=2),INK,1.)
     p.draw(lambda d:d.arc((x+6*s,y-16*s,x+34*s,y+16*s),130,230,fill=255,width=2),INK,1.)
-def door(low):
-    p=Page(2480,3508,(250,250,250) if low else (232,232,214),5201,low,tex='Paper001',amt=.4);p.CREDIT=CREDIT
-    p.block(120,160,2360,1040,DARK if not p.low else (255,255,255),10);p.box(120,160,2360,1040,p.on(CORN,TONER),10,10)
-    p.text(1240,460,'THE BALLPARK','Oswald',250,p.on(CORN,TONER),'ms',2000,wt=600)
-    p.text(1240,700,'IN THE CORNFIELD, IOWA. LIGHTS ON TONIGHT','Oswald',88,p.on(CREAM,TONER),'ms',2000,wt=600)
-    p.text(1240,900,'CORN ON THE GRILL, PIE ON THE SILL','Oswald',80,p.on((140,200,140),TONER),'ms',2000,wt=600)
-    p.photo(S('night'),(.0,.0,1,1),1700,956,1240,1740,-1.0,1.05,border=24,tapes=((-.9,-1,-24),(.9,-1,24)))
-    p.block(240,2420,2240,3260,CREAM,6);p.box(240,2420,2240,3260,p.on(GRASS,TONER),6,6)
-    p.text(1240,2600,'A FARM PICNIC AT THE GAME','Oswald',120,p.on(GRASS,TONER),'ms',1900,wt=600)
-    for i,t in enumerate(('Corn on the cob, apple pie, a seat in the stands.','Mind the cornfield, people come and go.','Field of Dreams tonight, with dinner.')):p.text(1240,2800+i*140,t,'BarlowCondensed-Medium',92,INK,'ms',1900)
-    return p.out('door-black' if low else 'door')
-def show(low):
-    p=Page(2480,3508,(250,250,250) if low else (244,240,224),5203,low,tex='Paper001',amt=.4);p.CREDIT=CREDIT
-    if not p.low:p.block(0,0,2480,440,DARK,0)
-    p.text(1240,300,'THE FARM PICNIC','Oswald',190,p.on(CORN,TONER),'ms',2200,wt=600)
-    p.text(1240,560,'SERVED IN THE STANDS, NINE INNINGS LONG','Oswald',74,p.on(GRASS,TONER),'ms',2200,wt=600)
-    p.photo(S('corn'),(.0,0,1,1),1060,600,1240,1060,-2,1.05,border=22,tapes=((0,-1,-4),))
-    L=[('FIRST BASE','Corn on the cob'),('SECOND BASE','Sausage and peppers rolls'),('THIRD BASE','Breaded pork tenderloin roll'),('THE DUGOUT','Iowa potato salad'),('HOME RUN','Apple pie'),('SEVENTH INNING','Strawberry lemonade')]
-    for i,(a,b) in enumerate(L):
-        y=1540+i*150;p.text(260,y,a,'CourierPrime-Bold',54,p.on(SKY,TONER),'ls',440);p.text(760,y,b,'BarlowCondensed-Medium',84,INK,'ls',1440)
-        p.lines([(260,y+30,2220,y+30)],(218,216,200),2)
-    p.text(1240,2560,'GRAB A SEAT IN THE STANDS','Oswald',74,p.on(GRASS,TONER),'ms',2000,wt=600)
-    p.hand(1240,2800,'Seconds are free. So is the view.',font='GochiHand',size=84,col=BIRO,seed=5,a='m',w=2000)
-    for i in range(6):ball(p,560+i*270,3140,2.4)
-    return p.out('show-black' if low else 'show')
-def front(p,k,c):
-    if not p.low:p.block(0,0,CW,F,(226,234,206),0)
-    p.block(460,140,CW-60,350,CREAM,6);p.box(460,140,CW-60,350,INK,3,6)
-    p.cut(S(c['st']),c['crop'],300,330,230,F//2,lambda d,w,h:d.rectangle((0,0,w,h),fill=255),0,c['g'])
-    p.box(80,F//2-165,380,F//2+165,INK,5,0)
-    p.text(470,110,'PLAYER CARD','Oswald',34,p.on(GRASS,TONER),'ls',700,wt=600);p.text(CW-70,110,'NO. '+str(1+k),'CourierPrime-Bold',30,INK,'rs',300)
-    p.text(470,410,'POSITION: THE DINNER TABLE','CourierPrime-Bold',26,INK,'ls',660)
-    p.text(470,460,c['n'],'BarlowCondensed-Bold',38,INK,'ls',CW-520)
-def back(p,k,c):
-    if not p.low:p.block(0,0,CW,120,DARK,0)
-    p.text(60,86,'Your dream','BarlowCondensed-Bold',50,p.on(CORN,TONER),'ls',700);p.text(CW-60,86,c['n'],'BarlowCondensed-Bold',38,p.on(CREAM,TONER),'rs',400)
-    job(p,c,60,215,1060,48,'BarlowCondensed-Medium');p.text(60,505,'Whispered from the corn. Tell nobody.','BarlowCondensed-Medium',34,p.on(GRASS,TONER),'ls',1060)
 HITS=[('Single','The nearest cup. Move one base.'),('Double','The second cup. Move two bases.'),('Triple','The third cup. Move three bases.'),('Home run','The far cup. Everyone on base scores.'),('Out','Miss every cup. Three outs and the inning is over.')]
 def card(p,n):
     c1=(GRASS,SKY)[n];c2=(SKY,GRASS)[n]
@@ -81,22 +37,71 @@ def card(p,n):
     for i in range(6):p.box(90+i*240,1490,300+i*240,1600,INK,3,6)
     p.text(90,1790,'BASEBALLS FOR THE FOOD, OUT OF FIVE','Oswald',36,c2,'ls',1480,wt=600)
     for i in(0,1):
-        p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(156,160,146),2)
+        p.lines([(110,DISH['y'][i]+14,905,DISH['y'][i]+14)],(156,160,146),2)
         for q in range(5):ball(p,960+q*120,DISH['y'][i]-6,1.)
     p.text(90,2130,'The losing team clears the field: the dishes.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['ray','annie','mann','joe','doc','players'];ICR=[(.3,0,.85,1),(0,0,.42,1),(0,0,.55,1),(.25,0,.85,.8),(.05,0,.7,1),(0,0,1,1)];IG=[1.05]*6
+def door(low):
+    p=Page(2480,3508,WOODG,9201,low,tex='Paper006',amt=1.3);p.CREDIT=CREDIT;C=p.on(CHALK)
+    if not p.low:p.lines([(0,y,2480,y) for y in range(230,2240,230)],(18,48,34),9)
+    p.text(1240,300,'BALLPARK IN THE CORN','Graduate',170,C,'ms',2160)
+    X=[1000+i*146 for i in range(9)]
+    for i,x in enumerate(X):p.text(x,520,str(i+1),'Graduate',84,C,'ms')
+    for y,n,v in((760,'GHOSTS','000000000'),(1040,'GUESTS','00000000?')):
+        p.text(130,y+44,n,'Graduate',150,C,'ls',720)
+        for x,t in zip(X,v):p.block(x-60,y-110,x+60,y+76,(16,40,28),4,1.);p.box(x-60,y-110,x+60,y+76,C,4,4);p.text(x,y+40,t,'Graduate',130,p.on((250,214,90)) if t=='?' else C,'ms')
+    p.lines([(130,1240,2350,1240)],C,8)
+    for i,(t,n) in enumerate((('AT BAT','DINNER'),('ON DECK','DESSERT'),('LIGHTS','ON'))):p.text(130+i*800,1380,t,'Oswald',70,p.on((250,214,90)),'ls',wt=600,sp=3);p.text(130+i*800,1530,n,'Graduate',124,C,'ls',640)
+    p.text(1240,1800,'FIELD OF DREAMS TONIGHT','Graduate',150,C,'ms',2200);p.text(1240,1980,'Walk in through the corn. Shoes on, chalk lines off limits','BarlowCondensed-Medium',100,C,'ms',2200)
+    p.bleed(S('players'),(0,.02,1,.98),0,2140,2480,1368,1.05)
+    return p.out('door-black' if low else 'door')
+def show(low):
+    p=Page(2480,3508,(246,240,220),9203,low,tex='Paper006',amt=.7,folds=(1160,2330));p.CREDIT=CREDIT;hx,hy=1240,2700;r=np.random.default_rng(4)
+    pol=lambda R,a:(hx+R*np.sin(np.radians(a)),hy-R*np.cos(np.radians(a)));arc=[pol(1560,a) for a in np.linspace(-45,45,60)]
+    # rows of corn everywhere the field is not
+    L=[]
+    for y in range(640,2760,74):
+        for x in range(60,2440,46):
+            X=x+(y//74%2)*23+r.normal(0,4);Y=y+r.normal(0,5);d=np.hypot(X-hx,Y-hy);a=abs(np.degrees(np.arctan2(X-hx,hy-Y)))
+            if (d<1640 and a<50) or (Y>2060 and a>38 and d<1180) or d<260:continue
+            L+=[(X,Y,X,Y-46),(X,Y-16,X-15,Y-40),(X,Y-16,X+15,Y-40)]
+    p.lines(L,p.on((108,132,56)),5)
+    poly(p,[(hx,hy+40)]+arc,LAWN,.9,8,p.on((70,110,60)))
+    inf=[(hx,hy)]+[pol(840,a) for a in np.linspace(-45,45,40)];poly(p,inf,DIRT,.95,6)
+    B=[(hx,hy),pol(620,45),pol(877,0),pol(620,-45)];m=lambda k:[(hx+(x-hx)*k,hy-438+(y-hy+438)*k) for x,y in B];poly(p,m(.78),LAWN,.95,6)
+    W_=p.on(WHITE);p.lines([(hx,hy)+pol(1560,45),(hx,hy)+pol(1560,-45)],W_ if not p.low else TONER,9)
+    for x,y in B:poly(p,[(x-28,y),(x,y-28),(x+28,y),(x,y+28)],WHITE,1.,5,INK)
+    p.cut_dot(hx,hy-420,34,DIRT if not p.low else WHITE,INK,5)
+    for q in range(5):p.lines([(1880+q*26,2300+q*56,2260+q*10,2220+q*56)],PENCIL,9)
+    for x,y in((300,1660),(2190,1660),(760,800),(1730,800)):p.lines([(x,y,x,y-170)],PENCIL,9);p.box(x-50,y-230,x+50,y-166,PENCIL,7)
+    H=lambda x,y,t,s=104,k=1,a='l',w=None,rot=0,col=BIRO:p.hand(x,y,t,size=s,seed=k,a=a,w=w,rot=rot,col=col)
+    def note(x,y,t,w,k,rot=0):p.slip(x,y,w,130,rot,(255,250,232),lambda q:q.hand(w/2,94,t,size=100,seed=k,a='m',w=w-50),k)
+    note(850,1560,'left field: best view in Iowa',900,3,-1);note(500,1880-0,'lights. do not ask what they cost',900,5,2);note(2010,2090,'seats for the family',640,7,-2);note(1240,2440-0,'mound',240,9,1);note(960,2850,'home. kitchen is thirty steps this way',1080,11,-1);note(560,900,'they come out of here',700,13,-3);note(1900,1040,'corn we can afford to lose?',800,15,3)
+    p.block(0,0,2480,560,(246,240,220),0,1.,0);p.text(1240,250,'"If you build it, he will come."','DMSerifDisplay',170,INK,'ms',2200);H(1240,410,'he did not say how. Ray\'s plan, second go',128,4,'m',2100);p.lines([(130,480,2350,480)],PENCIL,6)
+    p.photo(S('dusk'),(0,0,1,.92),900,466,1840,3200,2.4,1.5,border=28,tapes=((.88,-.97,34),));p.hand(130,3080,'annie says the bank rang.',size=128,seed=2,w=1080);p.hand(130,3210,'annie also says keep going.',size=128,seed=3,w=1080);p.hand(130,3360,'dinner first, then plough',size=140,col=RED_,seed=6,w=1100)
+    return p.out('show-black' if low else 'show')
+POS=['Farmer','Heart of the team','Writer','Left field','Right field, one inning','The whole outfield']
+def front(p,k,c):
+    p.box(24,24,CW-24,F-24,INK,5,14);p.block(44,44,560,F-44,(214,120+k*12,60) if k%2 else (70,120,160),0,1.)
+    p.cut(S(c['st']),face(c['f'],1.07),476,416,302,262,lambda d,w,h:d.rectangle((0,0,w,h),fill=255),0,1.08,sat=.62);p.box(64,54,540,470,INK,5)
+    p.block(590,60,1130,250,WHITE,4,1.);p.box(590,60,1130,250,INK,4,4)
+    p.text(860,356,c['n'],'Yellowtail',112,p.on((160,40,32)),'ms',540);p.text(860,424,POS[k].upper(),'Graduate',44,INK,'ms',520);p.text(860,486,'IOWA CORN LEAGUE','Oswald',38,INK,'ms',520,wt=500,sp=4)
+def back(p,k,c):
+    p.box(24,24,CW-24,F-24,INK,5,14);p.block(24,24,CW-24,150,(160,40,32),14,1.);p.text(60,116,'YOUR DREAM','Graduate',72,p.on(CHALK),'ls',640);p.text(1110,112,c['n'],'Oswald',48,p.on(CHALK),'rs',400,wt=600);job(p,c,70,190,1040,60,'BarlowCondensed-Medium',lead=1.22);p.text(70,486,'Batting average: hungry.','BarlowCondensed-Medium',48,p.on((160,40,32)),'ls',1040)
 def invite(k):
-    p=Page(IW,IH,(244,240,224),5240+k,tex='Paper001',amt=.3);p.CREDIT=SHORT
-    if not p.low:p.block(0,0,IW,200,DARK,0)
-    p.text(540,130,'GAME TICKET','Oswald',84,CORN,'ms',960,wt=600)
-    p.text(80,320,'SEAT '+str(1+k),'CourierPrime-Bold',44,INK,'ls',600);p.text(1000,320,'IOWA','CourierPrime-Bold',40,GRASS,'rs',400)
-    p.text(80,450,'FAN','CourierPrime-Bold',38,INK,'ls',300);p.lines([(400,575,1000,575)],INK,3)
-    p.text(80,720,'GAME','CourierPrime-Bold',38,INK,'ls',300);p.text(400,720,'Dinner, then a film','BarlowCondensed-Medium',46,INK,'ls',600)
-    p.photo(S(IST[k]),ICR[k],700,400,540,1080,(1.,-1.2,.8,-1,1.2,-.8)[k],IG[k],border=12)
-    p.text(540,1380,'Also at the game: '+CAST[k]['n'],'BarlowCondensed-Medium',42,GRASS,'ms',940)
-    for y,s in((1530,'HOST'),(1640,'WHEN')):p.text(80,y,s,'CourierPrime-Bold',38,INK,'ls',300);p.lines([(400,y+14,1000,y+14)],INK,3)
-    p.text(540,1800,'Field of Dreams, with dinner. First pitch at seven.','BarlowCondensed-Medium',38,GRASS,'ms',940)
-    return p
+    p=Page(IW,IH,(248,244,228),9240+k,tex='Paper001',amt=.5);p.CREDIT=SHORT;G=WOODG
+    p.text(540,170,'LINE-UP CARD','Graduate',120,G,'ms',940);p.text(540,246,'FIELD OF DREAMS, AFTER DINNER','Oswald',48,p.on((160,40,32)),'ms',900,wt=600,sp=3);p.box(60,300,1020,1130,G,7)
+    R=['the shy one. bats first','left field, no shoes','the talker','','the writer, if he comes','a doctor, one inning','someone\'s dad','whoever does the dishes']
+    for i,t in enumerate(R):
+        y=300+i*(104 if 1 else 0);y1=y+104;
+        if i==3:y=612;p.block(64,614,1016,776,(252,228,140),0,1.)
+    ys=[300,404,508,612,778,882,986,1090]
+    p.lines([(60,y,1020,y) for y in ys[1:7]]+[(200,300,200,1130)],G,4)
+    for i in range(7):
+        y=ys[i]+(76 if i!=3 else 108);p.text(130,y,str(i+1),'Graduate',64,G,'ms')
+        if R[i]:p.hand(230,y+4,R[i],size=92,seed=i+k,w=760)
+    p.hand(230,1080,R[6],size=92,seed=k+9,w=760) if 0 else None
+    for y,s in((1250,'HOST'),(1350,'WHEN')):p.text(80,y,s,'Graduate',46,G,'ls');p.lines([(330,y+18,1000,y+18)],G,3)
+    p.photo(S(CAST[k]['st']),face(CAST[k].get('fi',CAST[k]['f']),600/360),600,360,540,1610,(1.6,-1.8,1.4,-1.6,1.8,-1.4)[k],1.08,border=20);p.hand(540,1885,'warming up with '+the(CAST[k]['n']),size=84,seed=k+5,a='m',w=900);return p
 TABLE=(22,40,26);ORDER="corn on the cob|sausage rolls|pork tenderloin|potato salad|apple pie|strawberry lemonade"
-META={'host':'the farmer who built a ballpark in his corn','door':('Door sign: the ballpark in the corn','A dark ballpark sign with a still of the field under the lights at night from the film. Lights on tonight.'),'show':('The farm picnic menu','A farm picnic menu served in the stands, with the night\'s dishes as bases'),'place':('Player card place cards','Six player cards with a photo, and a dream on the back'),'game':('Cornfield ball','Flick a paper ball into cups for singles, doubles, triples and home runs, then baseballs for the food'),'whole':'The Field of Dreams kit laid out flat: a ballpark door sign, the farm picnic menu, player card place cards, a cornfield ball game card and a game ticket invite','inside':['A ballpark sign for the door','The farm picnic menu','A player card and a dream for each guest','A cornfield ball card for the table',"A game ticket for each guest's phone"]}
+META={'host': 'the farmer who built a ballpark in his corn', 'door': ('Door sign: the old scoreboard', 'A painted wooden scoreboard, ghosts against guests, with the players walking out of the corn underneath. Dinner is at bat.'), 'show': ("Ray's plan of the ballpark", 'A hand drawn plan of the ballpark cut into the corn, with lights, seats and notes from Ray'), 'place': ('Baseball card place cards', 'Six old baseball cards with a photo, a position and a dream on the back'), 'game': ('Cornfield ball', 'Flick a paper ball into cups for singles, doubles, triples and home runs, then baseballs for the food'), 'whole': "The Field of Dreams kit laid out flat: a wooden scoreboard door sign, Ray's plan of the ballpark, baseball card place cards, a cornfield ball game card and a line-up card", 'inside': ['The old scoreboard for the door', "Ray's plan of the ballpark in the corn", 'A baseball card and a dream for each guest', 'A cornfield ball card for the table', "A line-up card for each guest's phone"]}
 if __name__=='__main__':run(sys.modules[__name__])
