@@ -50,7 +50,7 @@ class Page:
     def draw(s,fn,col,op=.95,soft=.8):
         im=Image.new('L',(s.W,s.H),0);fn(ImageDraw.Draw(im));b=im.getbbox()
         if not b:return
-        b=(max(b[0]-6,0),max(b[1]-6,0),min(b[2]+6,s.W),min(b[3]+6,s.H));s.paint(blur(np.asarray(im.crop(b),np.float32)/255,soft),s.c(col),op,b[0],b[1])
+        g=max(6,int(soft*3));b=(max(b[0]-g,0),max(b[1]-g,0),min(b[2]+g,s.W),min(b[3]+g,s.H));s.paint(blur(np.asarray(im.crop(b),np.float32)/255,soft),s.c(col),op,b[0],b[1])
     def text(s,x,y,t,font,size,col=TONER,a='la',w=None,wt=None,sp=0,rot=0,op=.95):
         """returns the size used. w shrinks it to fit"""
         if w:size=shrink(t,font,size,w,wt,sp)
@@ -226,3 +226,19 @@ def path(p,P,col,w=5,dash=0):
     s=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];g=lambda t:(float(np.interp(t,s,P[:,0])),float(np.interp(t,s,P[:,1])))
     p.draw(lambda d:[d.line([g(t),g(t+dash*.3),g(t+dash*.6)],fill=255,width=w) for t in np.arange(0,s[-1],dash)],col)
 def the(n):return n.replace('The ','the ',1) if n.startswith('The ') else n
+
+def wipe(p,x0,y0,x1,y1):
+    """black only version: clear what is underneath before something sits on top"""
+    if p.low:p.C[int(max(y0,0)):int(y1),int(max(x0,0)):int(x1)]=250
+def coffee(p,x,y,r,col=(120,74,34),seed=1):
+    """a cup ring on the paper, uneven like a real one. Left off the black only version"""
+    if p.low:return
+    n=int(r*2.6);yy,xx=np.mgrid[0:n,0:n].astype(np.float32)-n/2;d=np.hypot(xx,yy)+4*noise(n,n,60,seed);m=.42*np.exp(-((d-r)/7)**2)+.16*np.exp(-((d-r+16)/14)**2);m*=np.clip(.75+.4*noise(n,n,110,seed+1),0,1.4);p.paint(np.clip(m,0,1),col,.8,x-n/2,y-n/2,False)
+def smudge(p,x,y,w,h,col=(40,34,30),seed=1,op=.4):
+    """a greasy thumb mark or rubbed dirt. Left off the black only version"""
+    if p.low:return
+    yy,xx=np.mgrid[0:h,0:w].astype(np.float32);d=((xx-w/2)/(w/2))**2+((yy-h/2)/(h/2))**2;m=np.clip(1-d,0,1)*np.clip(.6+.10*noise(h,w,5,seed)+.22*noise(h,w,90,seed+2),0,1);p.paint(m,col,op,x-w/2,y-h/2,False)
+def ogee(w,h,x=0,y=0,k=.42,n=26):
+    """a pointed onion arch, as points"""
+    B=lambda t,a,b,c,d:(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d
+    L=[(B(t,0,0,.42*w,.5*w),B(t,k*h,.4*k*h,.4*k*h,0)) for t in np.linspace(0,1,n)];R=[(w-a,b) for a,b in L[::-1]];return [(x+a,y+b) for a,b in [(0,h)]+L+R[1:]+[(w,h)]]
