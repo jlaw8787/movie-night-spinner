@@ -3057,3 +3057,4 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Kept from live: the visit counter in games/table.js (beta's copy does not have it) and the list of 104 table code addresses. Do not copy beta's table.js over live as is.
 - Roll back: main 95a55fef (site files as 74edc434), then Publish site.
 - Extra fault found while testing this branch: who-bears-it froze when the last player still to name somebody left. Fixed here and on beta (dealt, wait and skip added). The at-risk games were then replayed on four phones with five different runs, all clean.
+- DEPLOYED on Josh's go (31 Dec, night): main 95a55fef to 2047d5fe, Publish site run 52946121894 passed. Every games file on reeldinner.com matches, no noindex, four games played there with four phones, all clean. Beta fa70e7af has the same Who Bears It fix.
