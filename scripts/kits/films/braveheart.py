@@ -55,7 +55,14 @@ def stitch(p,M,col,x0,y0,g=16,w=6):
 def grid(w,h,fn):
     m=Image.new('L',(w*4,h*4),0);fn(ImageDraw.Draw(m));return np.asarray(m.resize((w,h),Image.BOX),np.float32)/255
 def words(t,size=16,font='VT323'):
-    f=ft(font,size);w=int(f.getlength(t))+2;m=Image.new('1',(w,size+4),0);ImageDraw.Draw(m).text((1,0),t,font=f,fill=1);return np.asarray(m,np.float32)
+    f=ft(font,size);out=[]
+    for c in t:          # one letter at a time. The font's own M closes up into an N at this size, so that one is set by hand
+        m=Image.new('1',(int(f.getlength(c)),size+4),0);ImageDraw.Draw(m).text((0,0),c,font=f,fill=1);a=np.array(m,np.float32)
+        if c=='M':
+            q=Image.new('1',(8,size+4),0);ImageDraw.Draw(q).text((0,0),'H',font=f,fill=1);r=np.nonzero(np.array(q).any(1))[0];y0,y1=r[0],r[-1];a=np.zeros((size+4,12),np.float32);a[y0:y1+1,0:2]=1;a[y0:y1+1,8:10]=1
+            for i in range(4):a[y0+1+i:y0+3+i,1+i:3+i]=1;a[y0+1+i:y0+3+i,7-i:9-i]=1
+        out.append(a)
+    return np.hstack(out)
 def thistle_stitch(p,x0,y0,g,w=6):
     """82 squares wide, 96 high"""
     q=4;T=lambda P:[(a*q,b*q) for a,b in P]
