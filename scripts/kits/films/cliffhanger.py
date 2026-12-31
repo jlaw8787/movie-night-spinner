@@ -1,71 +1,28 @@
 """Cliffhanger (1993). A mountain rescue climber is pulled back up the Rockies to face a gang of thieves hunting for cases of stolen cash in the snow.
-Showpiece: the ranger hut menu. Door: the rescue station sign. Place: climbing permits with a rescue job on the back. Game: rope team, a word chain where anyone who hesitates drops off the rope. Invite: a rescue callout."""
+Showpiece: Gabe's route up the mountain, drawn on a photo of the face. Door: the side of the rescue helicopter. Place: a thousand dollar note. Game: rope team. Invite: the ranger station's radio log."""
 import sys;sys.path.insert(0,'.')
 from kit import *
-SRC="Cliffhanger (1993)";KEY='cliffhanger-1993';PRE='cl'
-STILLS={
- 'gabe':(6,),
- 'jessie':(16,),
- 'qualen':(21,),
- 'heli':(26,),
- 'gang':(23,),
- 'peak':(4,),
- 'night':(14,)
+SRC="Cliffhanger (1993)";KEY='cliffhanger-1993';PRE='ch'
+STILLS={'gabe':(6,),'jessie':(16,),'qualen':(23,),'heli':(26,),'hal':(21,),'peak':(4,),'bill':(13,),'jump':(27,)
 }
 CREDIT="Cliffhanger (1993), Carolco Pictures. Still via TMDB.";SHORT='Cliffhanger (1993). Still via TMDB.'
 INK=(24,30,38);ICE=(70,140,190);ORANGE=(222,92,36);GRANITE=(110,116,124);CREAM=(242,244,246);DARK=(26,34,46)
-S=lambda i:f'cl-{i}'
-CAST=[dict(n='Gabe',st='gabe',crop=(0.25,0.0,0.8,1.0),g=1.05,job='You are the rescue climber. Help anyone who is struggling to reach a dish across the table.'),
- dict(n='Jessie',st='jessie',crop=(0.62,0.0,0.98,1.0),g=1.05,job='You know these mountains best. Tell everyone the best place to go walking near home.'),
- dict(n='Qualen',st='qualen',crop=(0.5,0.0,0.98,1.0),g=1.05,job='You only care about the loot. Try to collect the most bread rolls on your side of the table.'),
- dict(n='The Rescue Chopper',st='heli',crop=(0.2,0.0,0.75,1.0),g=1.05,job='You swoop in when needed. Refill any empty glass before anyone asks.'),
- dict(n='The Gang',st='gang',crop=(0.15,0.0,0.85,1.0),g=1.05,job='You are a crowd of bad planners. Argue about which film to watch next time.'),
- dict(n='The Peak',st='peak',crop=(0.2,0.0,0.8,1.0),g=1.05,job='You are very cold and very high up. Ask for an extra blanket or a warm drink.')]
-stock=lambda k:CREAM
-NAME=dict(x=560,y=250,w=560,s=112)
+S=lambda i:f'ch-{i}'
+ICE=(70,140,190);ORANGE=(222,92,36);CREAM=(242,244,246);DARK=(26,34,46);NOTE=(214,222,200);GREEN=(46,84,62);FIRE=(204,52,34)
+CAST=[dict(n='Gabe',st='gabe',f=(.62,.44,.88),job='You are the rescue climber. Help anyone who is struggling to reach a dish across the table.'),
+ dict(n='Jessie',st='jessie',f=(.74,.45,.56),job='You know these mountains best. Tell everyone the best place to go walking near home.'),
+ dict(n='Qualen',st='qualen',f=(.49,.3,.62),job='You only care about the loot. Try to collect the most bread rolls on your side of the table.'),
+ dict(n='The Rescue Chopper',st='heli',f=(.55,.32,.64),job='You swoop in when needed. Refill any empty glass before anyone asks.'),
+ dict(n='The Big Jump',st='jump',f=(.44,.4,.72),job='You never look before you leap. Be first to try every dish, no questions asked.'),
+ dict(n='The Peak',st='peak',f=(.5,.35,.7),job='You are very cold and very high up. Ask for an extra blanket or a warm drink.')]
+stock=lambda k:NOTE
+NAME=dict(x=640,y=316,w=440,s=112)
+FIELDS=dict(guest=dict(x=540,y=560,w=820,s=116,f='felt',rot=-1,col=[24,30,38],a='m'),host=dict(x=330,y=1560,w=600,s=78),day=dict(x=330,y=1680,w=340,s=78),time=dict(x=800,y=1680,w=200,s=78))
 GSTOCK=[CREAM,(230,236,242)]
-DISH=dict(x=110,y=(1880,1970),w=600,s=40)
-FIELDS=dict(guest=dict(x=540,y=640,w=820,s=96,f='felt',rot=-1,col=[24,30,38]),host=dict(x=420,y=1530,w=560,s=70),day=dict(x=420,y=1640,w=300,s=70),time=dict(x=820,y=1640,w=180,s=70))
+DISH=dict(x=110,y=(1880,1970),w=790,s=40)
 def peak(p,x,y,s=1.):
     """a little mountain peak, for scores"""
     p.draw(lambda d:d.polygon([(x-24*s,y+18*s),(x-4*s,y-22*s),(x+6*s,y-4*s),(x+12*s,y-12*s),(x+24*s,y+18*s)],outline=255,width=3),INK,1.)
-def door(low):
-    p=Page(2480,3508,(250,250,250) if low else (226,232,238),6301,low,tex='Paper001',amt=.3);p.CREDIT=CREDIT
-    p.block(120,160,2360,1040,DARK if not p.low else (255,255,255),10);p.box(120,160,2360,1040,p.on(ORANGE,TONER),10,10)
-    p.text(1240,440,'RESCUE STATION','Oswald',230,p.on(CREAM,TONER),'ms',2000,wt=600)
-    p.text(1240,680,'ROCKY MOUNTAIN RANGER HUT','Oswald',96,p.on(ORANGE,TONER),'ms',2000,wt=600)
-    p.text(1240,880,'CLIP IN, BOOTS OFF, COME AND EAT','Oswald',80,p.on((170,200,225),TONER),'ms',2000,wt=600)
-    p.photo(S('peak'),(.0,.0,1,1),1700,956,1240,1740,-1.0,1.1,border=24,tapes=((-.9,-1,-24),(.9,-1,24)))
-    p.block(240,2420,2240,3260,CREAM,6);p.box(240,2420,2240,3260,p.on(ICE,TONER),6,6)
-    p.text(1240,2600,'SUMMIT SUPPER','Oswald',120,p.on(ICE,TONER),'ms',1900,wt=600)
-    for i,t in enumerate(('Mountain air. Hearty grub.','Hold on tight to your plate.','Cliffhanger tonight, with dinner.')):p.text(1240,2800+i*140,t,'BarlowCondensed-Medium',92,INK,'ms',1900)
-    return p.out('door-black' if low else 'door')
-def show(low):
-    p=Page(2480,3508,(250,250,250) if low else (238,242,246),6303,low,tex='Paper001',amt=.3);p.CREDIT=CREDIT
-    if not p.low:p.block(0,0,2480,440,DARK,0)
-    p.text(1240,300,'THE RANGER HUT','Oswald',200,p.on(ORANGE,TONER),'ms',2200,wt=600)
-    p.text(1240,560,'HOT FOOD FOR COLD CLIMBERS','Oswald',80,p.on(ICE,TONER),'ms',2200,wt=600)
-    p.photo(S('heli'),(.0,0,1,1),1060,600,1240,1060,-2,1.05,border=22,tapes=((0,-1,-4),))
-    L=[('BASE CAMP','Smoked trout pate'),('BASE CAMP','Roast pumpkin soup'),('BASE CAMP','Peppered beef jerky'),('THE CLIMB','Maple mustard chicken, charred corn'),('THE CLIMB','Sirloin steak, foil baked potatoes'),('THE SUMMIT','Apple strudel'),('THE SUMMIT','Hot buttered rum')]
-    for i,(a,b) in enumerate(L):
-        y=1500+i*140;p.text(260,y,a,'CourierPrime-Bold',56,p.on(ICE,TONER),'ls',440);p.text(760,y,b,'BarlowCondensed-Medium',80,INK,'ls',1440)
-        p.lines([(260,y+30,2220,y+30)],(212,218,226),2)
-    p.text(1240,2560,'NOBODY GETS LEFT ON THE MOUNTAIN','Oswald',76,p.on(ORANGE,TONER),'ms',2000,wt=600)
-    p.hand(1240,2800,'Strudel delivered by rope, if needed.',font='GochiHand',size=84,col=BIRO,seed=5,a='m',w=2000)
-    for i in range(6):peak(p,560+i*270,3140,2.4)
-    return p.out('show-black' if low else 'show')
-def front(p,k,c):
-    if not p.low:p.block(0,0,CW,F,(216,226,236),0)
-    p.block(460,140,CW-60,350,CREAM,6);p.box(460,140,CW-60,350,INK,3,6)
-    p.cut(S(c['st']),c['crop'],300,330,230,F//2,lambda d,w,h:d.rectangle((0,0,w,h),fill=255),0,c['g'])
-    p.box(80,F//2-165,380,F//2+165,INK,5,0)
-    p.text(470,110,'CLIMBING PERMIT','Oswald',34,p.on(ORANGE,TONER),'ls',700,wt=600);p.text(CW-70,110,'ROPE '+str(1+k),'CourierPrime-Bold',30,INK,'rs',300)
-    p.text(470,410,'GRADE: VERY HUNGRY','CourierPrime-Bold',26,INK,'ls',660)
-    p.text(470,460,c['n'],'BarlowCondensed-Bold',38,INK,'ls',CW-520)
-def back(p,k,c):
-    if not p.low:p.block(0,0,CW,120,DARK,0)
-    p.text(60,86,'Your rescue job','BarlowCondensed-Bold',50,p.on(ORANGE,TONER),'ls',700);p.text(CW-60,86,c['n'],'BarlowCondensed-Bold',38,p.on(CREAM,TONER),'rs',400)
-    job(p,c,60,215,1060,48,'BarlowCondensed-Medium');p.text(60,505,'Radio silence. Tell nobody.','BarlowCondensed-Medium',34,p.on(ICE,TONER),'ls',1060)
 def card(p,n):
     c1=(ICE,ORANGE)[n];c2=(ORANGE,ICE)[n]
     p.text(90,240,'Rope team','Oswald',140,c1,'ls',1480,wt=600)
@@ -78,22 +35,63 @@ def card(p,n):
     for i in range(6):p.box(90+i*240,1490,300+i*240,1600,INK,3,6)
     p.text(90,1790,'PEAKS FOR THE FOOD, OUT OF FIVE','Oswald',36,c2,'ls',1480,wt=600)
     for i in(0,1):
-        p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(150,154,162),2)
+        p.lines([(110,DISH['y'][i]+14,905,DISH['y'][i]+14)],(150,154,162),2)
         for q in range(5):peak(p,960+q*120,DISH['y'][i]-6,1.)
     p.text(90,2130,'First off the rope carries the dishes down the mountain.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['gabe','jessie','qualen','heli','gang','peak'];ICR=[(.2,0,.85,1),(.55,0,1,1),(.45,0,1,1),(.15,0,.8,1),(.1,0,.9,1),(.15,0,.85,1)];IG=[1.05,1.05,1.05,1.05,1.05,1.1]
+def door(low):
+    p=Page(2480,3508,FIRE,6401,low,tex='Paper001',amt=.35);p.CREDIT=CREDIT
+    p.block(0,300,2480,1150,WHITE,0,1.);p.block(0,340,2480,372,FIRE,0,1.,0);p.block(0,1078,2480,1110,FIRE,0,1.,0)
+    p.text(1240,980,'RESCUE','ArchivoBlack',560,p.on(DARK),'ms',2160)
+    p.r=[p.draw(lambda d:d.ellipse((x-16,y-16,x+16,y+16),outline=255,width=5),p.on((120,26,20))) for y in(150,3390) for x in range(120,2480,140)]
+    p.bleed(S('heli'),(0,.04,1,.96),0,1300,2480,1290,1.05)
+    for i,t in enumerate(('Keep your head down on the way in.','One dinner winched up at a time.')):p.text(1240,2790+i*150,t,'BarlowCondensed-Medium',130,p.on(WHITE),'ms',2150)
+    p.text(1240,3190,'CLIFFHANGER TONIGHT, WITH DINNER','Oswald',118,p.on((255,214,120)),'ms',2150,wt=600)
+    return p.out('door-black' if low else 'door')
+def tag(p,x,y,w,n,a,b,rot,seed):
+    def f(q):
+        q.text(34,96,n,'ArchivoBlack',74,q.on(FIRE),'ls');q.text(34+width(n,'ArchivoBlack',74)+26,92,a,'Oswald',58,INK,'ls',w-200,wt=600);q.hand(36,186,b,size=92,col=BIRO,seed=seed,w=w-70)
+    p.slip(x,y,w,230,rot,(250,248,238),f,seed)
+def show(low):
+    p=Page(2480,3508,(20,26,34),6403,low,tex='Paper001',amt=.3);p.CREDIT=CREDIT
+    p.C[:]=p.still(S('peak'),(.19,0,.59,1),2480,3508,1.45,5,.9,True)*(1+p.g*.25)[...,None]
+    R=[(560,3080),(700,2800),(620,2560),(900,2330),(1240,2200),(1180,1930),(1420,1700),(1700,1560),(1660,1250),(1500,1010),(1560,760),(1610,520)]
+    t=np.linspace(0,len(R)-1,160);Q=np.stack([np.interp(t,range(len(R)),[v[i] for v in R]) for i in(0,1)],1);Q=np.stack([blur(Q[:,i:i+1].astype(np.float32),3)[:,0] for i in(0,1)],1)
+    lw=p.low;p.low=False;path(p,Q,(255,255,255),26,70);path(p,Q,(240,84,40),14,70)
+    for x,y in(R[2],R[4],R[6],R[8],R[10]):p.draw(lambda d:d.ellipse((x-34,y-34,x+34,y+34),fill=255),(255,255,255),1.);p.draw(lambda d:d.ellipse((x-22,y-22,x+22,y+22),fill=255),(240,84,40),1.)
+    p.low=lw
+    def ttl(q):
+        q.text(60,190,'THE ROUTE','ArchivoBlack',170,INK,'ls',1240);q.text(62,275,'AS CLIMBED. NOT RECOMMENDED','Oswald',66,q.on(FIRE),'ls',1240,wt=600,sp=2);q.lines([(62,310,1290,310)],INK,6)
+        q.hand(62,420,'one jacket short, one rope short, on time',size=104,seed=3,w=1220)
+    p.slip(860,280+0,1350,470,-1.5,(250,248,238),ttl,4)
+    tag(p,1290,2640,1000,'1','The bridge','it was here this morning',2,3);tag(p,1880,2210,980,'2','The chimney','in a T-shirt. they kept my jacket',-2,6);tag(p,700,1660,1000,'3','The ledge','burned some money, stayed warm',2,9);tag(p,900,1230,1000,'4','The ladder','mind the helicopter',-2,12);tag(p,760,800,980,'5','The overhang','do not look down. I looked down',1.5,15)
+    p.photo(S('bill'),(.1,.02,.98,.98),720,440,1930,3010,3,1.25,border=26,tapes=((0,-1,4),));
+    def end(q):q.hand(560,120,'found the cash. dinner is on me',size=116,seed=5,a='m',w=1040)
+    p.slip(690,3290,1120,180,-1,(255,240,150),end,8)
+    return p.out('show-black' if low else 'show')
+def guil(p,x0,y0,x1,y1,col,n=9,amp=16):
+    x=np.linspace(x0,x1,240)
+    for i in range(n):path(p,np.c_[x,(y0+y1)/2+(y1-y0)/2*np.sin((x-x0)/(x1-x0)*np.pi*6+i*np.pi/n)],col,2)
+def front(p,k,c):
+    G=p.on(GREEN);p.box(26,26,CW-26,F-26,G,8);p.box(42,42,CW-42,F-42,G,3)
+    guil(p,70,66,CW-70,112,G,7);guil(p,70,F-112,CW-70,F-66,G,7)
+    p.cut(S(c['st']),face(c['f'],.82),320,384,350,F//2,lambda d,w,h:d.ellipse((0,0,w,h),fill=255),0,1.1,sat=.35);p.draw(lambda d:[d.ellipse((190-j,F//2-192-j,510+j,F//2+192+j),outline=255,width=5) for j in(0,14)],G)
+    for x,y in((110,F//2-70),(110,F//2+110)):p.text(x,y,'1000','DMSerifDisplay',64,G,'ms',130)
+    p.text(850,170,'ONE THOUSAND DINNERS','DMSerifDisplay',52,G,'ms',560);p.block(600,196,1100,356,WHITE,6,1.);p.text(850,424,c['n'],'DMSerifDisplay',56,G,'ms',500)
+def back(p,k,c):
+    G=p.on(GREEN);p.box(26,26,CW-26,F-26,G,8);p.hand(CW/2,146,'Want to trade?',font='PermanentMarker',size=104,col=FELT,seed=k+3,a='m')
+    job(p,c,90,196,1000,58,'BarlowCondensed-Medium',lead=1.22);p.text(CW/2,482,'Not legal tender. Good for one job tonight.','DMSerifDisplay',40,G,'ms',960)
+CALL=['Base, this is Gabe. Save me a plate.','Base to Jessie. Kettle is on.','Unknown voice asking about three cases.','Chopper inbound. It smells dinner.','Climber in the air. Set another place.','Snow on the peak. Soup on the stove.']
 def invite(k):
-    p=Page(IW,IH,(238,242,246),6340+k,tex='Paper001',amt=.3);p.CREDIT=SHORT
-    if not p.low:p.block(0,0,IW,200,DARK,0)
-    p.text(540,130,'RESCUE CALLOUT','Oswald',84,ORANGE,'ms',960,wt=600)
-    p.text(80,320,'TEAM '+str(1+k),'CourierPrime-Bold',44,INK,'ls',600);p.text(1000,320,'URGENT','CourierPrime-Bold',40,ICE,'rs',400)
-    p.text(80,450,'CLIMBER','CourierPrime-Bold',38,INK,'ls',300);p.lines([(400,575,1000,575)],INK,3)
-    p.text(80,720,'TASK','CourierPrime-Bold',38,INK,'ls',300);p.text(400,720,'Dinner, then a film','BarlowCondensed-Medium',46,INK,'ls',600)
-    p.photo(S(IST[k]),ICR[k],700,400,540,1080,(1.,-1.2,.8,-1,1.2,-.8)[k],IG[k],border=12)
-    p.text(540,1380,'Also on the team: '+CAST[k]['n'],'BarlowCondensed-Medium',42,ICE,'ms',940)
-    for y,s in((1530,'HOST'),(1640,'WHEN')):p.text(80,y,s,'CourierPrime-Bold',38,INK,'ls',300);p.lines([(400,y+14,1000,y+14)],INK,3)
-    p.text(540,1800,'Cliffhanger, with dinner. Bring a warm jacket.','BarlowCondensed-Medium',40,ORANGE,'ms',940)
-    return p
+    p=Page(IW,IH,(240,240,228),6440+k,tex='Paper001',amt=.45);p.CREDIT=SHORT
+    p.text(70,150,'RADIO LOG','ArchivoBlack',116,INK,'ls',800);p.text(1010,150,'CH '+str(9+k),'CourierPrime-Bold',54,p.on(FIRE),'rs');p.text(72,220,'RANGER STATION, ROCKY MOUNTAIN RESCUE','Oswald',42,INK,'ls',930,wt=500,sp=2);p.lines([(70,254,1010,254)],INK,8)
+    p.lines([(70,y,1010,y) for y in(400,600,740)],(150,160,170),3);p.lines([(290,254,290,400),(290,640,290,740)],(150,160,170),3)
+    p.text(84,346,'WEATHER','Oswald',40,INK,'ls',190,wt=600);p.hand(320,356,'bad, then worse',size=88,seed=k+1)
+    p.text(84,452,'CALLING','Oswald',40,INK,'ls',wt=600)
+    p.text(84,694,'OVER','Oswald',40,INK,'ls',wt=600);p.hand(320,704,'dinner, then the film',size=88,seed=k+5,w=670)
+    p.photo(S(CAST[k]['st']),face(CAST[k]['f'],760/520),760,520,540,1060,(1.4,-1.6,1.2,-1.4,1.6,-1.2)[k],1.08,border=22)
+    p.hand(540,1450,CALL[k],size=88,seed=k+9,a='m',w=950)
+    for y,s in((1560,'HOST'),(1680,'WHEN')):p.text(84,y,s,'Oswald',46,INK,'ls',wt=600);p.lines([(320,y+18,1010,y+18)],INK,3)
+    p.text(540,1830,'CLIFFHANGER. HOLD ON TIGHT','Oswald',60,p.on(FIRE),'ms',940,wt=600);return p
 TABLE=(28,36,48);ORDER="trout pate|pumpkin soup|beef jerky|maple chicken|sirloin|apple strudel|buttered rum"
-META={'host':'the cook at a mountain rescue ranger hut','door':('Door sign: rescue station','A mountain rescue station sign with a still of a climber high on the rocky peaks from the film. Clip in, boots off, come and eat.'),'show':('The ranger hut menu','A ranger hut menu with the night\'s dishes from base camp to the summit'),'place':('Climbing permit place cards','Six climbing permits with a photo, and a rescue job on the back'),'game':('Rope team','A word chain where each word starts with the last letter of the one before, and anyone who hesitates drops off the rope, then peaks for the food'),'whole':'The Cliffhanger kit laid out flat: a rescue station door sign, the ranger hut menu, climbing permit place cards, a rope team game card and a rescue callout invite','inside':['A rescue station sign for the door','The ranger hut menu','A climbing permit and a rescue job for each guest','A rope team card for the table',"A rescue callout for each guest's phone"]}
+META={'host':'the ranger keeping the soup warm at the rescue station','door':('Door sign: the rescue helicopter','The red side of the rescue helicopter with a still of it over the mountains. Keep your head down on the way in.'),'show':('The route up the mountain','Gabe\'s route drawn on a photo of the cliff in five stages, from the bridge that is gone to the overhang, with a note about the cash'),'place':('Thousand dollar place cards','Six thousand dollar notes with the photo in the oval, and a job on the back'),'game':('Rope team','A word chain where each word starts with the last letter of the one before, and anyone who hesitates drops off the rope, then peaks for the food'),'whole':'The Cliffhanger kit laid out flat: a rescue helicopter door sign, the route up the mountain, thousand dollar place cards, a rope team game card and a page of the radio log','inside':['The rescue helicopter for the door','The route up the mountain','A thousand dollar note and a job for each guest','A rope team card for the table',"A page of the radio log for each guest's phone"]}
 if __name__=='__main__':run(sys.modules[__name__])

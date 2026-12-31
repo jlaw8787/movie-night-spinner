@@ -78,4 +78,5 @@ LilitaOne ofl/lilitaone/LilitaOne-Regular.ttf
 Nunito ofl/nunito/Nunito%5Bwght%5D.ttf
 PatrickHand ofl/patrickhand/PatrickHand-Regular.ttf
 Cinzel ofl/cinzel/Cinzel%5Bwght%5D.ttf
+NotoGlyph ofl/notosansegyptianhieroglyphs/NotoSansEgyptianHieroglyphs-Regular.ttf
 L

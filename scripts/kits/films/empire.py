@@ -3,12 +3,12 @@ Showpiece: the odds, worked out by a protocol droid and ruined by Han. Door: Ech
 import sys;sys.path.insert(0,'.')
 from kit import *
 SRC="The Empire Strikes Back (1980)";KEY='the-empire-strikes-back-1980';PRE='es'
-STILLS={'luke':(12,),'yoda':(40,),'vader':(28,),'han':(22,),'leia':(22,),'walkers':(33,),'cloud':(41,),'trio':(27,),'cockpit':(7,)
+STILLS={'luke':(12,),'yoda':(40,),'vader':(28,),'han':(22,),'leia':(22,),'walkers':(33,),'cloud':(41,),'lukeb':(130,),'trio':(27,),'cockpit':(7,)
 }
 CREDIT="The Empire Strikes Back (1980), Lucasfilm. Still via TMDB.";SHORT='The Empire Strikes Back (1980). Still via TMDB.'
 INK=(16,22,34);ICE=(150,190,220);ORANGE=(226,120,50);CREAM=(238,242,246);DARK=(14,22,40);STEEL=(110,124,146)
 S=lambda i:f'es-{i}'
-CAST=[dict(n='Luke',st='luke',f=(.3,.32,.62),job='You are in training tonight. Try every dish, even the one you are not sure about.'),
+CAST=[dict(n='Luke',st='lukeb',f=(.48,.42,.84),job='You are in training tonight. Try every dish, even the one you are not sure about.'),
  dict(n='Yoda',st='yoda',f=(.42,.36,.7),job='You are small and very wise. Give one piece of good advice to each person at the table.'),
  dict(n='Vader',st='vader',f=(.65,.3,.6),job='You breathe loudly and say little. Answer every question tonight with a slow nod.'),
  dict(n='Han',st='han',f=(.62,.33,.64),job='You are sure of yourself. Brag that you could have cooked this faster.'),
@@ -85,7 +85,7 @@ def back(p,k,c):
     job(p,c,80,160,1020,62,'Almendra-Regular',p.on((236,244,226)));p.text(CW/2,500,'Tell nobody, you will.','Almendra-Bold',46,p.on((240,190,110)),'ms',1000)
 def invite(k):
     p=Page(IW,IH,(252,240,224),3140+k,amt=.35);p.CREDIT=SHORT;W=(150,64,56)
-    p.bleed(S('cloud'),(.1,0,1,.95),0,0,1080,760,1.12)
+    p.bleed(S('cloud'),(.1,0,1,.95),0,0,1080,760,1.12,credit=False);p.text(1064,814,SHORT,'CourierPrime-Regular',15,(130,90,76),'rs')
     p.draw(lambda d:[d.arc((540-r,760-r,540+r,760+r),180,360,fill=255,width=4) for r in(300,322)],(255,240,220),.9);p.cut(S(CAST[k]['st']),face(CAST[k]['f']),500,500,540,560,lambda d,w,h:d.ellipse((0,0,w,h),fill=255),0,1.1);p.draw(lambda d:d.ellipse((290,310,790,810),outline=255,width=10),(255,240,220),1.)
     p.text(540,930,'CLOUD CITY','Righteous',110,W,'ms',900);p.lines([(140,1135,940,1135)],W,3)
     p.text(540,1230,'"We would be honored if you would join us."','DMSerifDisplay',52,(60,30,40),'ms',960)

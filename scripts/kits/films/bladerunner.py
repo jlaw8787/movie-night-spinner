@@ -85,7 +85,7 @@ def back(p,k,c):
     job(p,c,80,170,1020,56,'BarlowCondensed-Medium',p.on(CREAM));p.text(CW/2,500,'If you can keep this straight, you may be human.','BarlowCondensed-Medium',42,p.on(AMBER),'ms',1040)
 def invite(k):
     p=Page(IW,IH,DARK,3740+k,amt=.2);p.CREDIT=SHORT
-    p.bleed(S('car'),(.05,0,.95,1),0,0,1080,700,1.25);p.bleed(S(CAST[k]['st']),face(CAST[k]['f'],420/420),560,560,420,420,1.12);p.box(560,560,980,980,NEON,8)
+    p.bleed(S('car'),(.05,0,.95,1),0,0,1080,700,1.25,credit=False);p.text(1066,548,SHORT,'CourierPrime-Regular',17,(210,216,220),'rs');p.bleed(S(CAST[k]['st']),face(CAST[k]['f'],420/420),560,560,420,420,1.12);p.box(560,560,980,980,NEON,8)
     neon(p,300,800,'OFF-WORLD','Righteous',96,NEON,430);p.text(90,880,'A NEW LIFE','Oswald',62,CREAM,'ls',430,wt=600);p.text(90,950,'AWAITS YOU. SO DO NOODLES','Oswald',38,CREAM,'ls',430,wt=500)
     p.text(540,1110,'A chance to begin again, with dinner','BarlowCondensed-Medium',56,CYAN,'ms',940)
     p.lines([(120,1330,960,1330)],CYAN,4)

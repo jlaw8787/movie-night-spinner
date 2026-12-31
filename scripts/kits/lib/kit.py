@@ -214,3 +214,15 @@ def face(f,a=1.):
     x,y,h=f;w=h*a*.5625
     if w>1:h/=w;w=1.
     x0=min(max(x-w/2,0),1-w);y0=min(max(y-h/2,0),1-h);return (x0,y0,x0+w,y0+h)
+def poly(p,P,col,op=1.,edge=6,line=None):
+    """a filled shape. On the black only version just its outline prints"""
+    P=[tuple(q) for q in P]
+    if not p.low:p.draw(lambda d:d.polygon(P,fill=255),col,op)
+    if p.low or line:p.draw(lambda d:d.line(P+P[:1],fill=255,width=edge,joint='curve'),line or TONER)
+def path(p,P,col,w=5,dash=0):
+    """a line through points. dash: dash length in points along the path"""
+    P=np.array(P,np.float32)
+    if not dash:p.draw(lambda d:d.line([tuple(q) for q in P],fill=255,width=w,joint='curve'),col);return
+    s=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];g=lambda t:(float(np.interp(t,s,P[:,0])),float(np.interp(t,s,P[:,1])))
+    p.draw(lambda d:[d.line([g(t),g(t+dash*.3),g(t+dash*.6)],fill=255,width=w) for t in np.arange(0,s[-1],dash)],col)
+def the(n):return n.replace('The ','the ',1) if n.startswith('The ') else n
