@@ -18,6 +18,10 @@ addEventListener("error",function(e){keep(e.message,e.filename,e.lineno)});addEv
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Reel Dinner">
+<script>/* opening straight on the Candy bar: show it from the first paint, not the wheel, while the rest of the site loads. The main script takes over once it is in */
+(function(){var D=document.documentElement,h=location.hash,v="";try{v=localStorage.getItem("mns-view")||""}catch(e){}if(/[?&](film|games)=/.test(location.search))return;
+if(h==="#crave"||(!h&&(v==="crave"||/[?&]snack=/.test(location.search)))){D.classList.add("boot-crave");addEventListener("DOMContentLoaded",function(){D.classList.remove("boot-crave")})}})();</script>
+<style>.boot-crave #viewWheel{display:none!important}.boot-crave #viewCrave{display:block!important}.boot-crave #snackCounter:empty::before{content:"Getting the recipes ready";display:block;padding:8px 0 60px;font:600 17px/1.4 Jost,sans-serif;color:#d9c6ac}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="prefetch" href="trailers.js?v=9f2a236d">
 <link rel="icon" href="assets/app/favicon-48.png" sizes="48x48">
@@ -3545,7 +3549,7 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 /* ===== Cinematic upgrade, step 7: the candy bar (candy-cine.js). A dark stage like the landing: giant CANDY behind a floating popcorn box,
    outline BAR over the top, tonight's snacks floating either side, glowing in tonight's film colour (--kg).
    Tonight's combos become big swipe cards, the whole counter goes onto dark cards. What adding does is unchanged. ===== */
-#viewCrave.kb-on{--kg:217,164,65;background:radial-gradient(90% 40% at 50% 0,rgba(var(--kg),.10),transparent 70%),#0d0508!important;box-shadow:inset 0 0 0 1px rgba(217,164,65,.22)!important;color:#f4ede3}
+#viewCrave.kb-on{--kg:217,164,65;background:radial-gradient(90% 40% at 50% 0,rgba(var(--kg),.10),transparent 70%),#0d0508!important;box-shadow:none!important;border-color:transparent!important;color:#f4ede3}
 .kb-stage{position:relative;margin:-14px -14px 18px;height:clamp(540px,80svh,700px);overflow:hidden;border-radius:16px 16px 0 0;background:#0d0508;isolation:isolate}
 .kb-glow{position:absolute;inset:0;z-index:0;background:radial-gradient(62% 44% at 50% 36%,rgba(var(--kg),.55),rgba(var(--kg),.12) 55%,transparent 80%);transition:background 1s ease}
 .kb-stage .cine-grain{z-index:7}
@@ -3553,7 +3557,7 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 .kb-big.line{top:33%;z-index:3;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.62);filter:drop-shadow(0 0 12px rgba(var(--kg),.45));font-size:clamp(130px,40vw,360px);animation-delay:.12s}
 @keyframes kbIn{from{opacity:0;translate:0 30px}to{opacity:1;translate:0 0}}
 .kb-float{position:absolute;left:50%;top:14%;height:46%;width:min(100%,640px);transform:translateX(-50%);z-index:2;pointer-events:none}
-.kb-pop{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));animation:kbFloat 6s ease-in-out infinite}
+.kb-pop{position:absolute;left:46%;bottom:0;height:100%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7));animation:kbFloat 6s ease-in-out infinite}
 .kb-side{position:absolute;bottom:8%;width:clamp(84px,25vw,170px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 22px 40px rgba(0,0,0,.7),0 0 0 3px rgba(244,237,227,.9),0 0 40px rgba(var(--kg),.45);animation:kbFloat 7s ease-in-out infinite;background:#1a0f12}
 .kb-side:empty{display:none}
 .kb-side img{width:100%;height:100%;object-fit:cover;display:block}
@@ -3566,7 +3570,8 @@ body:not(.in-shop) :is(.mn-go,.mn-ghost,.qz-ck,.mn-fc-t b,.mn-who,.mn-rk,.week-k
 .kb-h{margin:8px 0 6px;font:400 clamp(32px,8.5vw,56px)/1.04 Anton,Impact,sans-serif;letter-spacing:.01em;color:#f4ede3;text-wrap:balance;text-transform:none}
 .kb-h span{color:rgb(var(--kg))}
 .kb-line{margin:0 0 18px;max-width:440px;font:400 15px/1.45 var(--f-body);color:#c4b3a4}
-.kb-actions{display:flex;gap:10px;max-width:520px}
+.kb-cr{position:absolute;right:8px;bottom:4px;z-index:9;font:400 9px/1.2 Jost,sans-serif;color:rgba(244,237,227,.5);text-decoration:none}
+.kb-actions{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
 @media (min-width:760px){
   .kb-stage{height:clamp(560px,74svh,660px)}
   .kb-big{font-size:clamp(150px,20vw,290px)}
@@ -4346,16 +4351,19 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <p class="credit credit-priv"><a href='/privacy'>Privacy policy</a><span class="credit-sep" aria-hidden="true">·</span><a href='/support'>Help and support</a><span class="credit-sep web-menus" aria-hidden="true">·</span><a class="web-menus" href="/menu/">All 1,000 film menus</a><span class="credit-sep ig-sep" aria-hidden="true">·</span><a class="ig-link" href="https://www.instagram.com/reeldinner/" rel="noopener" target="_blank" aria-label="Reel Dinner on Instagram (opens in a new tab)"><svg class="ig-glyph" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@reeldinner</a></p>
 <p class="credit"><a class="tmdb-logo" href="https://www.themoviedb.org/" rel="noopener" target="_blank" aria-label="TMDB, The Movie Database (opens in a new tab)"><img src="assets/tmdb/tmdb-logo.svg" alt="TMDB" width="120" height="16"></a> Film posters come from <a href="https://www.themoviedb.org/" rel="noopener" target="_blank">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Where to watch data by <a href="https://www.justwatch.com/au" rel="noopener" target="_blank">JustWatch</a>. Cinema photo by SecretName101 via <a href="https://commons.wikimedia.org/wiki/File:Orpheum_Theatre_marquee_on_election_night_2024_IMG_2517.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, signs changed. Shopfront photo by Mathias Reding on <a href="https://unsplash.com/photos/0rgZp-E8iIs" rel="noopener" target="_blank">Unsplash</a>, signs changed. <button class="howlink" id="howBtn" type="button">How it works</button></p>
 
+<!-- the snack recipes first, so the Candy bar works on a weak signal while the rest comes in. films.js holds the snacks too -->
+<script src="films.js?v=8a01338d" defer fetchpriority="high"></script>
+<script src="snack-world.js?v=0b38e272" defer fetchpriority="high"></script>
+<script src="snack-lab.js?v=adfb14fb" defer fetchpriority="high"></script>
 <script src="tmdb-posters.js?v=6bb05955" defer></script>
 <script src="ratings.js?v=05d32e10" defer></script>
 <script src="aisles.js?v=9681ee44" defer></script>
 <script src="providers.js?v=ecbdcca9" defer></script>
-<script src="films.js?v=8a01338d" defer></script>
 <script src="assets/fonts/fonts.js?v=093a601f" defer></script>
 <script src="formats-core.js?v=996c93d5" defer></script>
 <script src="search.js?v=db80a47a" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=dfff0ccd" defer></script>
+<script src="app.js?v=580faffa" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
 <script src="friends.js?v=fefdf1fe" defer></script>
 <script src="quiz.js?v=58058f05" defer></script>
@@ -4363,7 +4371,8 @@ body:not(.in-shop) .rd-toast{border:0;border-radius:26px;padding:12px 20px;backg
 <script src="mystery.js?v=d44c67d8" defer></script>
 <script src="cinema.js?v=0be68968" defer></script>
 <script src="galaxy-cine.js?v=59f4a39a" defer></script>
-<script src="candy-cine.js?v=c145fcd9" defer></script>
+<script src="popcorn-bar.js?v=00ca5d2a" async fetchpriority="high"></script>
+<script src="candy-cine.js?v=9309c429" async fetchpriority="high"></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>
 <script src="acct-cine.js?v=7e90b5ce" defer></script>
 

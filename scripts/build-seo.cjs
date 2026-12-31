@@ -356,6 +356,8 @@ for (const n of fs.readdirSync(menuDir)) {
     for (const m of fs.readdirSync(p)) if (!ok.has(m)) fs.rmSync(path.join(p, m), { recursive: true, force: true });
   } else if (!keep.has(n)) fs.rmSync(p, { recursive: true, force: true });
 }
+/* the two snack labs are pages of their own */
+for (const p of ['popcorn', 'choctop']) if (fs.existsSync(path.join(ROOT, p + '.html'))) urls.push(`${SITE}/${p}`);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `<url><loc>${u}</loc></url>`).join('\n')}

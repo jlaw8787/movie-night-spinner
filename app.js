@@ -4556,7 +4556,7 @@ function setView(v){
   const shop=v==="shop",crave=v==="crave";$("viewShop").hidden=!shop;$("viewCrave").hidden=!crave;$("viewWheel").hidden=shop||crave;
   /* the wheel canvas can be sized while its view is hidden (0 wide), so size it again once the box office shows */
   if(!shop&&!crave)requestAnimationFrame(()=>{if(canvas.width<2||canvas.width!==Math.round(canvas.getBoundingClientRect().width*Math.min(2,devicePixelRatio||1)))size()});
-  $("viewShopBtn").setAttribute("aria-selected",shop);$("viewCraveBtn").setAttribute("aria-selected",crave);$("viewWheelBtn").setAttribute("aria-selected",!shop&&!crave);
+  $("viewShopBtn").setAttribute("aria-selected",shop);$("viewCraveBtn").setAttribute("aria-selected",crave);$("viewWheelBtn").setAttribute("aria-selected",!shop&&!crave);document.body.classList.toggle("in-crave",crave);
   if(crave){renderCrave();renderSnacks()}
   document.body.classList.toggle("in-shop",shop);
   try{localStorage.setItem("mns-view",v)}catch(e){}
@@ -6384,6 +6384,8 @@ function snackTray(f,combos){const by=SNACK_BY(),ids=snackPicks(f),left=new Set(
   ids.filter(id=>left.has(id)).forEach(id=>rows.push({key:id,name:by[id].n,cost:snackCost(by[id].price,f)}));return rows}
 const snackPic=(x,cls,w)=>x.img?`<img class="${cls}" src="${ESC(x.img)}" alt="" width="${w}" height="${w}" loading="lazy" decoding="async">`:`<span class="${cls} sc-noimg" aria-hidden="true"></span>`;
 function renderSnacks(){
+  /* snack-lab.js is in before this file now and draws the counter itself. It waits until the whole site is up before it asks for tonight's film */
+  if(window.snackLab){if(!snackLab.early())snackLab.render();return}
   const box=$("snackCounter");if(!box)return;const f=snackFilm(),locked=!!(f&&week&&week.id===f.id);
   /* a locked-in film may not be loaded yet: fetch it once, then draw its combos */
   if(f&&!f._full&&!f._snackWait&&typeof ensureExact==="function"){f._snackWait=true;ensureExact(f).then(()=>{try{if(!$("viewCrave").hidden)renderSnacks()}catch(e){}})}
