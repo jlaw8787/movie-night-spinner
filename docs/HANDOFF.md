@@ -3074,4 +3074,5 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - DEPLOYED on Josh's go (about 9:40am Brisbane). Publish site run 53056672989 passed. Every kit file and all 945 pictures match, no noindex, live sw mns-869ba3b3, films.js?v=fe9e0777. 149 kits live.
 - All 45 passed check-kits on this branch, five were run again on reeldinner.com. No test print, no real iPhone test.
 - Still on beta only: 17 old layout kits, the ten with a menu for a showpiece, and the best eight. Kit sources and notes: branch wip/kits-next100, end of docs/KITS-IN-BULK.md.
+- Then main a930ab9b, Publish site run 53057426226 passed: the stitched M on the Braveheart cloth read as an N. Live sw mns-8cb4a9b9. Fixed on beta (802ae87) and the kits repo (4fced91) too.
 - Roll back: main 44f93ff5, then Publish site.
