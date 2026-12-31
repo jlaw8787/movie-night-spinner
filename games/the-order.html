@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Order • Reel Dinner</title><meta name="theme-color" content="#eef2e6">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -25,13 +25,13 @@ h1{font:400 clamp(25px,8vw,32px)/1.05 'Alfa Slab One',serif}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const START=[['four fried chickens and a Coke','the first brother'],['dry white toast','the second brother']]
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),out=T=>T.st.out||[],alive=T=>ppl(T).filter(s=>!out(T).includes(s))
 const spk=T=>{const a=ppl(T),o=out(T);for(let j=0;j<a.length;j++){const s=a[((T.st.k||0)+j)%a.length];if(!o.includes(s))return s}return a[0]}
 const fin=T=>!!T.st.ph&&alive(T).length<2
-const T=RDTable({id:'the-order',film:'The Blues Brothers',title:'The Order',min:2,oneMin:2,pace:()=>900,over:fin,
+const T=RDTable({dealt:true,wait:T=>T.st.ph===2?spk(T):[],skip(st,s){st.out=(st.out||[]).concat(s);st.ph=1;st.k=(st.k||0)+1},id:'the-order',film:'The Blues Brothers',title:'The Order',min:2,oneMin:2,pace:()=>900,over:fin,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.ord=[];st.out=[]},
  how:'The order starts with four fried chickens and a Coke, then dry white toast. Going round the table, each person says the whole order so far, word for word and in order, then adds one dish of their own. The phone keeps the order hidden from whoever is speaking. Miss a dish, swap two round or stall for five seconds and you are out. Last one standing picks the film.',
  eg:["You say: four fried chickens and a Coke, dry white toast, and a lemon tart. You add the tart.", "Dan says the chickens, the tart, then the toast. Wrong order. Dan is out."],

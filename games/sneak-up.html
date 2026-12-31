@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sneak Up • Reel Dinner</title><meta name="theme-color" content="#0f2318">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bangers-2bc90bd84c.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -19,13 +19,15 @@ h1{font:400 clamp(36px,11vw,48px)/1 'Bangers',cursive;color:#ffb000;letter-spaci
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const MOVES=['Tiptoe as if the floor is wet.','Carry a plate flat, like a pizza box.','Move as if your shell weighs a tonne.','Crawl the last three steps. Sewer pipe.','Walk backwards. Nobody said it was fair.','Hop. The other foot is in a puddle.','Hold your breath the whole way.','Whisper cowabunga with every step.']
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),RNDS=T=>Math.max(4,ppl(T).length),nn=v=>isNaN(+v)?v:+v
 const wins=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x]!=null)p[x]++;return p}
 let AC=null;const buzz=()=>{try{navigator.vibrate&&navigator.vibrate(300);AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type='square';o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(660,t+.12);o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
-const T=RDTable({id:'sneak-up',film:'Teenage Mutant Ninja Turtles',title:'Sneak Up',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.r||0)>=RNDS(T),
+const T=RDTable({dealt:true,wait:T=>T.st.lk||ppl(T)[0],
+ /* same round, next Lookout along */
+ skip(st,s,T){const p=st.p,i=p.indexOf(s);st.lk=p.slice(i+1).concat(p.slice(0,i)).find(x=>(T.seat(x)||{}).on)||T.me;st.ph=0},id:'sneak-up',film:'Teenage Mutant Ninja Turtles',title:'Sneak Up',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.r||0)>=RNDS(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.ph=0;st.log=[];st.lk=st.p[0]},
  how:'Clear a path across the room first. The Lookout holds the phone at one end, back turned. Everyone else starts at the far wall and creeps forward using the ninja move for the round. When the phone buzzes, the Lookout spins round and everyone freezes. Anyone seen moving goes back to the wall. First to tap the Lookout on the shoulder wins the round and becomes the next Lookout.',
  eg:["The move this round: carry a plate flat, like a pizza box. You creep with an empty plate held level.", "The phone buzzes. The Lookout spins. Dan wobbles. Back to the wall, Dan."],
@@ -42,5 +44,5 @@ const T=RDTable({id:'sneak-up',film:'Teenage Mutant Ninja Turtles',title:'Sneak 
   win(T,x){x=nn(x);const r=T.st.r||0;clearTimeout(window.TK);T.set(s=>{if(!s.ph||(s.r||0)!==r)return false;s.log=(s.log||[]).concat(x);s.lk=x;s.r=r+1;s.ph=0})},
   again(T){T.again(st=>{st.r=0;st.ph=0;st.log=[];st.p=ppl(T);st.lk=st.p[0]})}}})
 function end(T){clearTimeout(window.TK);const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),pl=top.length>1||T.name(top[0])==='You'
- return {key:'end'+T.st.g,html:'<div class="pipe" aria-hidden="true"></div>'+T.bar('Back to the lair')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>rounds</span></li>`).join('')}</ul><p class="sum">Now give dinner its pizza slices, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another round of sneaking. Get in':'Sneak again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+ return {key:'end'+T.st.g,html:'<div class="pipe" aria-hidden="true"></div>'+T.bar('Back to the lair')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>round${w[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">Now give dinner its pizza slices, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Another round of sneaking. Get in':'Sneak again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
 </script></body></html>

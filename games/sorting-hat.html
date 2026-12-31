@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Sorting Hat • Reel Dinner</title><meta name="theme-color" content="#1c1630">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Cinzel Decorative';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-decorative-1a21ed4ee2.woff2) format('woff2')}
 @font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alegreya-0a668ce5fd.woff2) format('woff2')}
@@ -25,7 +25,7 @@ h1{font:700 clamp(23px,7.4vw,29px)/1.12 'Cinzel Decorative',serif;color:#e6b850}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const Q=[['Pick a pudding','treacle tart','jelly','a cake you baked','whatever is fanciest'],['Pick a pet','an owl','a toad','a cat','a snake'],['A door says do not enter','go in','find a book about it','go and tell someone','send someone else in'],['Pick a seat on the train','any free one','near the front','next to anyone lonely','the best one, for you'],['Your best subject','flying','charms','herbology','potions'],['At a feast you','eat everything','talk about the homework','pass the dishes','complain about the dishes']]
 const HO=['The Brave','The Clever','The Loyal','The Ambitious'],HT=['First through any door.','Has already read the next chapter.','Turns up, stays late, brings snacks.','Has a plan, and a plan for the plan.']
@@ -41,7 +41,7 @@ const T=RDTable({id:'sorting-hat',film:"Harry Potter and the Philosopher's Stone
  draw(T){
   if(T.open<1){const a=T.actor(1)
    if(!a)return {key:'wt',html:T.bar('Under the hat')+`<div class="pg">${HAT}<h1 data-head tabindex="-1">The hat is thinking</h1><p class="sub">It reads out once everyone has answered.</p><p class="wait" role="status" data-l="w"></p><div data-l="d"></div></div>`,live:{w:T.waiting(1),d:T.gone(1)}}
-   const c=T.cover(a,'Answer in private, then guess for '+T.name(nx(T,a),false)+'.');if(c)return c
+   const c=T.cover(a,'Answer in private, then guess for '+T.esc(T.name(nx(T,a),false))+'.');if(c)return c
    const L=T.loc.k===a?T.loc:(T.loc={k:a,a:[],g:[]}),t=T.esc(T.name(nx(T,a),false)),left=12-L.a.filter(x=>x!=null).length-L.g.filter(x=>x!=null).length
    const blk=(w,lbl)=>Q.map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="o">${[1,2,3,4].map(k=>`<button type="button" data-do="p:${w}-${i}-${k-1}" aria-pressed="${L[w][i]===k-1}" aria-label="${lbl}: ${q[0]}, ${q[k]}">${q[k]}</button>`).join('')}</div></div>`).join('')
    return {key:'q'+T.st.g+'-'+a,html:T.bar('The questions')+`<div class="pg"><p class="tag">${T.mode==='one'?T.esc(T.name(a))+', in private':'In private'}</p><h1 data-head tabindex="-1">Your answers</h1><div class="qs">${blk('a','You')}</div><p class="hd">Now guess what ${t} picked</p><div class="qs">${blk('g',t)}</div><div style="height:14px"></div><button type="button" class="main" data-do="lock" ${left?'disabled':''}>${left?left+' to go':'Put on the hat'}</button></div>`}}

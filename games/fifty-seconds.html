@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fifty Seconds • Reel Dinner</title><meta name="theme-color" content="#23508f">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Fugaz One';font-display:swap;src:url(/assets/fonts/files/fugaz-one-3e8580696e.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -25,9 +25,10 @@ body:not(.lobby) .u{font:700 20px 'Barlow Condensed',sans-serif}
 .logs span{font-size:19px;font-weight:500;margin-left:auto;text-align:right}.logs b{font:400 32px/1 'Fugaz One',sans-serif;min-width:62px;text-align:right}
 @media (max-height:720px){.hd{padding-top:8px;min-height:96px}.hd h1{font-size:min(9vw,34px)}.dial{max-width:min(390px,40svh)}.ft{gap:8px}.ft>p{font-size:19px}.main{min-height:72px;font-size:30px}.main.stop{min-height:108px;font-size:34px}}
 @media (max-height:600px){.dial{max-width:36svh}}
+body{overflow-x:clip}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const TOPICS=['Bus etiquette','The best road trip snack','Lifts, and why you take the stairs','Your licence photo','Coffee','The worst traffic you have been in','A job you would never do','Why you would be good in a crisis','Airports','Your first car','Keeping calm','The perfect pudding']
 const pick=used=>{let l=TOPICS.map((_,i)=>i).filter(i=>!used.includes(i));if(!l.length)l=TOPICS.map((_,i)=>i).filter(i=>i!==used[used.length-1]);return l[crypto.getRandomValues(new Uint32Array(1))[0]%l.length]}
@@ -40,6 +41,7 @@ const spk=T=>T.st.q[T.st.i]
 const secs=T=>Math.max(0,Math.min(50,Math.floor((T.now()-T.st.t0)/1000)))
 /* on one phone, whoever is up next holds it and listens */
 const ear=T=>{const l=T.here().map(x=>x.s),i=l.indexOf(spk(T));return l[(i+1)%l.length]}
+let needle=null   /* up here: a phone that reloads mid lap draws the dial straight away */
 const T=RDTable({id:'fifty-seconds',film:'Speed',title:'Fifty Seconds',min:2,
  how:'Talk for fifty seconds. Stop, say um, repeat yourself or wander off and you lose the turn. Far apart? Ring each other first.',
  eg:["Your subject is coffee. You talk for 31 seconds, then say um. Somebody hits the button.", "You score 31. Highest total picks the film."],
@@ -74,7 +76,6 @@ const T=RDTable({id:'fifty-seconds',film:'Speed',title:'Fifty Seconds',min:2,
  }})
 function step(st){st.used.push(st.k);st.i++;delete st.t0;delete st.s;if(st.i>=st.q.length)st.p='over';else{st.p='ready';st.k=pick(st.used)}}
 function finish(T,s){const i=T.st.i;if(ending===T.st.g*100+i)return;ending=T.st.g*100+i;T.set(st=>{if(st.p!=='run'||st.i!==i)return false;st.p='lap';st.s=s;st.laps.push([st.q[i],s]);st.used=st.used||[]}).then(()=>{ending=0})}
-let needle=null
 function set(s){const n=document.getElementById('nd');if(n){const fresh=n!==needle;needle=n;if(fresh)n.style.transition='none';/* a new dial starts where the clock is, no sweep up from nothing */n.style.transform='rotate('+(-120+s*4)+'deg)';document.getElementById('sec').textContent=s;if(fresh){n.getBoundingClientRect();n.style.transition=''}}}
 function tick(){
  if(T.st.p!=='run')return clearInterval(clock)

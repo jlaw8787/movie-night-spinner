@@ -3050,3 +3050,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 ## 31 Dec 2026, late: all 174 games fixed and replayed (beta a87bf773, NOT live)
 - Read docs/games-playtest.md. Live still has the faults listed there, including 11 games that get stuck on separate phones.
 - games/table.js changed, so its ?v= changed in every game page, esp.html and join.html. TO DEPLOY: as in the entry above.
+
+## 31 Dec 2026, night: fixes only for the 104 live games (branch deploy/games-fixes)
+- Josh picked option A: only the fixes for the 104 live games, taken from beta a87bf773 (every games page, esp.html, join.html, games/table.js, games/table.css). Nothing else changes.
+- Left on beta: Games room, 70 newer games, Galaxy Video, noindex.
+- Kept from live: the visit counter in games/table.js (beta's copy does not have it) and the list of 104 table code addresses. Do not copy beta's table.js over live as is.
+- Roll back: main 95a55fef (site files as 74edc434), then Publish site.

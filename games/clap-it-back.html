@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Clap It Back • Reel Dinner</title><meta name="theme-color" content="#1a1a1a">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Permanent Marker';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/permanent-marker-f5617a0f08.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -21,7 +21,7 @@ h1{font:400 clamp(28px,9vw,36px)/1.05 'Permanent Marker',cursive;color:#ffcc00}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const SND=['Clap','Snap','Tap the table','Knee slap','Hey!'],RNDS=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s))
 const pair=(T,r)=>{const a=ppl(T);return [a[r%a.length],a[(r+1)%a.length]]}
@@ -30,7 +30,9 @@ let AC=null
 function beep(k){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime,g=AC.createGain();g.connect(AC.destination)
  if(k<3){const n=AC.sampleRate*.12,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,[6,10,3][k]);const s=AC.createBufferSource(),f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=[1400,3200,300][k];s.buffer=b;s.connect(f);f.connect(g);g.gain.value=[1.4,1,1.8][k];s.start(t)}
  else{const o=AC.createOscillator();o.type=k===3?'sine':'sawtooth';o.frequency.setValueAtTime(k===3?140:330,t);o.frequency.exponentialRampToValueAtTime(k===3?60:440,t+.15);o.connect(g);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.start(t);o.stop(t+.22)}}catch(e){}}
-const T=RDTable({id:'clap-it-back',film:'School of Rock',title:'Clap It Back',min:2,oneMin:2,pace:()=>800,over:T=>(T.st.r||0)>=RNDS,
+const T=RDTable({dealt:true,wait:T=>T.st.ph==='build'?pair(T,T.st.r||0)[0]:T.st.cur,
+ /* walk out and the round goes to the other player */
+ skip(st,s,T){const o=pair(T,st.r||0).find(x=>x!==s);if(!(T.seat(o)||{x:1}).x)st.rw=(st.rw||[]).concat({w:o});st.r=(st.r||0)+1;st.pat=[];st.ph='build';st.cur=null;st.last=null},id:'clap-it-back',film:'School of Rock',title:'Clap It Back',min:2,oneMin:2,pace:()=>800,over:T=>(T.st.r||0)>=RNDS,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.pat=[];st.ph='build';st.rw=[]},
  how:'Five sounds on the phone: clap, snap, tap, knee slap and hey. One of you starts with two sounds. The other copies them exactly from memory, then adds one more. Back and forth, one more each turn. Miss one and the round goes to the other player. Best of three picks the film.',
  eg:["Bex taps clap, hey. You copy clap, hey, then add snap.", "Bex copies clap, hey, snap, then adds knee slap. You get the order wrong. Round to Bex."],
@@ -51,5 +53,5 @@ const T=RDTable({id:'clap-it-back',film:'School of Rock',title:'Clap It Back',mi
   const np=pat.concat(k),nx=who===a?b:a;T.set(s=>{if((s.r||0)!==r||(s.pat||[]).length!==pat.length)return false;s.pat=np;s.cur=nx})},
   again(T){T.loc={};T.again(st=>{st.r=0;st.pat=[];st.ph='build';st.rw=[];st.last=null;st.cur=null;st.p=ppl(T)})}}})
 function end(T){const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),pl=top.length>1||T.name(top[0])==='You'
- return {key:'end'+T.st.g,html:'<div class="amp" aria-hidden="true"></div>'+T.bar('Encore')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>rounds</span></li>`).join('')}</ul><p class="sum">Now give dinner its guitar picks, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The band is back. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+ return {key:'end'+T.st.g,html:'<div class="amp" aria-hidden="true"></div>'+T.bar('Encore')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(top.map(s=>T.name(s))))} pick${pl?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>round${w[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">Now give dinner its guitar picks, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'The band is back. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
 </script></body></html>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hangman, Party Words • Reel Dinner</title><meta name="theme-color" content="#fff6ea">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Bungee';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bungee-5ec5c9e8c0.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -22,14 +22,14 @@ h1{font:400 clamp(22px,7vw,28px)/1.08 'Bungee',sans-serif;color:#13234a}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const WS=['SLEEPOVER','DANCE FLOOR','POLICE CAR','BEST FRIENDS','GRADUATION','SHOPPING LIST','HOUSE PARTY','HOME ECONOMICS','CORNER STORE','LOCKER ROOM','SCHOOL BUS','LAST DAY OF SCHOOL']
 const CUPS=10,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*2,gs=(T,k)=>ppl(T)[k%ppl(T).length]
 const word=(T,k)=>{const a=WS.map((_,i)=>i);let x=(T.st.g||1)*457+3;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return WS[a[k%a.length]]}
 const miss=(w,g)=>g.filter(c=>!w.includes(c)).length,solved=(w,g)=>[...w].every(c=>c===' '||g.includes(c))
 const score=T=>{const p={};for(const s of ppl(T))p[s]={w:0,c:0};for(const x of T.st.log||[])if(p[x.s]){if(x.ok)p[x.s].w++;p[x.s].c+=x.c}return p}
-const T=RDTable({id:'party-hangman',film:'Superbad',title:'Hangman, Party Words',min:1,oneMin:1,pace:()=>1200,over:T=>(T.st.k||0)>=TOT(T),
+const T=RDTable({dealt:true,wait:T=>gs(T,T.st.k||0),skip(st){st.k=(st.k||0)+1;st.gl=[];st.last=null},id:'party-hangman',film:'Superbad',title:'Hangman, Party Words',min:1,oneMin:1,pace:()=>1200,over:T=>(T.st.k||0)>=TOT(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.gl=[];st.log=[]},
  how:'The phone picks a party word. Take turns being the guesser: tap a letter at a time. Every wrong letter pulls a cup off the tower. Ten cups. Solve it before the tower is gone to win the word. Two words each. Most words picks the film, then most cups left.',
  eg:["The word has two parts. You tap E. It is in there twice.", "You tap Z. No Z. One cup comes off the tower."],

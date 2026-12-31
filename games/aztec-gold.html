@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aztec Gold • Reel Dinner</title><meta name="theme-color" content="#0f1a1c">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Pirata One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/pirata-one-c374e15f38.woff2) format('woff2')}
 @font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-a50b0f7926.woff2) format('woff2')}
@@ -43,7 +43,7 @@ h1{font:400 clamp(38px,12vw,50px)/1 'Pirata One',serif;color:#e8b84a;text-shadow
 .pg{position:relative;z-index:1}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const START=3,coin=n=>Array.from({length:n},(_,i)=>`<i class="cn" style="--i:${i}"></i>`).join('')
 /* hand h: everybody hides coins (the round's move), then everybody calls a total in turn (kept in the shared state, so the calls are seen) */
@@ -74,7 +74,7 @@ const T=RDTable({id:'aztec-gold',film:'Pirates of the Caribbean',title:'Aztec Go
   if(next){
    const mine=T.mode==='one'||next===T.me,list=`<ul class="calls">${o.map(s=>{const k=cs.find(x=>x.s===s);return `<li class="${s===T.me&&T.mode==='many'?'me':''}${k?'':' no'}">${T.esc(T.name(s))}<b>${k?k.n:s===next?'...':''}</b></li>`}).join('')}</ul>`
    if(!mine)return {key:'calls'+h,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.name(next))} is calling</h1>${purse(T,c)}<p class="sub">Your fist: ${T.got(h,T.me)||'nothing'}. There are ${max} coins at the table, at most.</p>${list}<div class="fill"></div><div>${T.gone()}</div></div>`}
-   return {key:'call'+h+'-'+next+'-'+cs.length,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?T.esc(T.name(next))+', call it':'Call the total'}</h1>${purse(T,c)}<p class="sub">How many coins in all the fists together? ${T.mode==='many'?'Yours has '+(T.got(h,T.me)||'none')+'.':'Say it out loud as you tap it.'}</p>${list}<div class="pad" role="group" aria-label="Your call">${Array.from({length:max+1},(_,n)=>`<button type="button" data-do="call:${n}" ${cs.some(x=>x.n===n)?'disabled aria-label="'+n+', already called"':''}>${n}</button>`).join('')}</div></div>`}
+   return {key:'call'+h+'-'+next+'-'+cs.length,html:T.bar(who)+`<div class="pg"><h1 data-head tabindex="-1">${T.mode==='one'?T.esc(T.name(next))+', call it':'Call the total'}</h1>${purse(T,c)}<p class="sub">How many coins in all the fists together? ${T.mode==='many'?'Yours has '+(T.got(h,T.me)||'none')+'.':'Say it out loud as you tap it.'}</p>${list}<div class="pad" role="group" aria-label="Your call">${Array.from({length:Math.max(max+1,o.length)},(_,n)=>`<button type="button" data-do="call:${n}" ${cs.some(x=>x.n===n)?'disabled aria-label="'+n+', already called"':''}>${n}</button>`).join('')}</div></div>`}
   }
   return shown(T,h)
  },

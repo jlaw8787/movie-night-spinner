@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Jungle Run • Reel Dinner</title><meta name="theme-color" content="#143222">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/luckiest-guy-f3dff7c50e.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -32,7 +32,7 @@ h1{font:400 clamp(26px,8vw,34px)/1.05 'Luckiest Guy',cursive;color:#ffd24a;lette
 .sum{font-size:18px;line-height:1.35;padding-top:12px;font-weight:500}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 /* the jungle squares from the kit card */
 const EV={3:['Mosquitoes','Back 2'],7:['Monkeys','Back 3'],11:['Vines','Miss a turn'],14:['The lion','Back to 9'],18:['Stampede','Both back 3'],21:['Pelican','Swap places'],25:['Monsoon','Back 2'],29:['Quicksand','Wait for a 5'],32:['Spiders','Back 4'],35:['Crocodile','Back 3'],38:['Van Pelt','Miss 2 turns']}
@@ -43,7 +43,7 @@ const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]}
 const die=(n,r)=>`<div class="die${r?' roll':''}" aria-hidden="true">${[0,1,2,3,4,5,6,7,8].map(k=>PIPS[n].includes(k)?'<i></i>':'<span></span>').join('')}</div>`
 const pl=T=>(T.st.p&&T.st.p.length===2?T.st.p:T.seats.slice(0,2).map(x=>x.s))
 let lastRoll=0
-const T=RDTable({id:'jungle-run',film:'Jumanji',title:'The Jungle Run',min:2,oneMin:2,pace:()=>1500,over:T=>!!T.st.win,
+const T=RDTable({dealt:true,duel:true,watch:true,max:2,id:'jungle-run',film:'Jumanji',title:'The Jungle Run',min:2,oneMin:2,pace:()=>1500,over:T=>!!T.st.win,
  begin(st,T){st.p=(T.here?T.here():T.seats).slice(0,2).map(x=>x.s);st.pos={};st.miss={};st.qs={};st.t=0;st.n=0},
  how:'A race round the jungle for two. Roll both dice and move clockwise. Doubles get another go. Land on a jungle square and do what it says. Pass square 40 and step into the middle to win.',
  eg:["You roll a 3 and a 4 and land on 7. Monkeys. Back 3.", "You roll two 5s. Move ten, then roll again."],
@@ -60,7 +60,7 @@ const T=RDTable({id:'jungle-run',film:'Jumanji',title:'The Jungle Run',min:2,one
  on:{
   roll(T){const p=pl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return
    const rnd=()=>1+crypto.getRandomValues(new Uint8Array(1))[0]%6,d=[rnd(),rnd()]
-   T.set(st=>{if(st.win)return false;const p=st.p,s=p[st.t||0],o=p[1-(st.t||0)],nm=x=>T.name(x,false),pos=st.pos=st.pos||{},miss=st.miss=st.miss||{},qs=st.qs=st.qs||{};let m='',again=d[0]===d[1]
+   T.set(st=>{if(st.win)return false;const p=st.p,s=p[st.t||0],o=p[1-(st.t||0)],nm=x=>T.esc(T.name(x,false)),pos=st.pos=st.pos||{},miss=st.miss=st.miss||{},qs=st.qs=st.qs||{};let m='',again=d[0]===d[1]
     st.n=(st.n||0)+1
     if(miss[s]){miss[s]--;m=`<b>Stuck</b>${nm(s)} misses this turn.`;again=false}
     else if(qs[s]&&d[0]!==5&&d[1]!==5){m=`<b>Quicksand</b>No 5. ${nm(s)} sinks a little.`;again=false}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dig at Tanis • Reel Dinner</title><meta name="theme-color" content="#e9d3a6">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -20,7 +20,7 @@ h1{font:400 clamp(26px,8vw,32px)/1.05 'Alfa Slab One',serif;color:#2e2012}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const N=6,pl=T=>(T.st.p&&T.st.p.length===2?T.st.p:T.seats.slice(0,2).map(x=>x.s))
 /* round 1: each digger hides the Ark (two squares side by side) and three snakes. Calls after that live in the shared state */
@@ -29,7 +29,7 @@ const calls=T=>T.st.c||[],hit=(T,s,k)=>{const d=dig(T,opp(T,s));return d.a.inclu
 const found=(T,s)=>calls(T).filter(c=>c.s===s&&hit(T,s,c.k)==='a').length
 const winner=T=>pl(T).find(s=>dig(T,opp(T,s))&&found(T,s)>=2)
 const adj=(a,b)=>Math.abs(a-b)===N||Math.abs(a-b)===1&&Math.floor(a/N)===Math.floor(b/N)
-const T=RDTable({id:'dig-at-tanis',film:'Raiders of the Lost Ark',title:'Dig at Tanis',min:2,oneMin:2,rounds:1,pace:()=>1500,over:T=>T.open>=1&&!!winner(T),
+const T=RDTable({dealt:true,duel:true,max:2,id:'dig-at-tanis',film:'Raiders of the Lost Ark',title:'Dig at Tanis',min:2,oneMin:2,rounds:1,pace:()=>1500,over:T=>T.open>=1&&!!winner(T),
  needs:(T,r)=>pl(T),begin(st,T){st.p=(T.here?T.here():T.seats).slice(0,2).map(x=>x.s);st.c=[];st.t=0},
  how:'A dig for two. Hide the Ark, two squares side by side, and three snakes in your sand. Then take turns digging one square of the other dig. Hit a snake and you lose your next turn. Uncover both Ark squares first and you win.',
  eg:["You dig square C4. Sand. Bex digs next.", "Bex hits a snake. She loses her next turn, so you dig twice."],
@@ -48,7 +48,7 @@ const T=RDTable({id:'dig-at-tanis',film:'Raiders of the Lost Ark',title:'Dig at 
  },
  on:{b(T,k){k=+k;const L=T.loc,A=L.a,S=L.s;if(A.includes(k)||S.includes(k))return;if(A.length<2){if(A.length===1&&!adj(A[0],k))return T.tell('Side by side, please.');A.push(k)}else if(S.length<3)S.push(k);T.paint()},
   clear(T){T.loc={};T.paint()},lock(T){const L=T.loc;T.loc={};T.play([[1,{a:L.a,s:L.s}]],T.actor(1))},
-  d(T,k){k=+k;const p=pl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return;const h=hit(T,turn,k),nm=s=>T.name(s,false)
+  d(T,k){k=+k;const p=pl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return;const h=hit(T,turn,k),nm=s=>T.esc(T.name(s,false))
    T.set(st=>{st.c=st.c||[];if(st.c.some(c=>c.s===turn&&c.k===k))return false;st.c.push({s:turn,k});const sq='ABCDEF'[k%N]+(Math.floor(k/N)+1)
     if(h==='s'){st.m=nm(turn)+' digs '+sq+'. A snake. Lose your next turn.';st.skip=turn}
     else st.m=nm(turn)+' digs '+sq+(h==='a'?'. Gold. The Ark is under there.':'. Sand.')

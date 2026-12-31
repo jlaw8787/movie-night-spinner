@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Judgment Day • Reel Dinner</title><meta name="theme-color" content="#0a0c10">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Rajdhani';font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/files/rajdhani-dcd4cf87ae.woff2) format('woff2')}
 @font-face{font-family:'Rajdhani';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/rajdhani-be9eae3d1d.woff2) format('woff2')}
@@ -21,14 +21,16 @@ h1{font:700 clamp(27px,8.6vw,34px)/1.05 'Rajdhani',sans-serif;text-transform:upp
 .sum{font-size:18px;line-height:1.35;padding-top:12px;font-weight:600}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const JD=29,NEED=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
 /* round r: who plays, and who goes first. The first move swaps each round */
 const pair=(T,r)=>{const a=ppl(T),x=a[r%a.length],y=a[(r+1)%a.length];return r%2?[y,x]:[x,y]}
 const wins=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x]!=null)p[x]++;return p}
 const fin=T=>Object.values(wins(T)).some(v=>v>=NEED)
-const T=RDTable({id:'judgment-day',film:'Terminator 2: Judgment Day',title:'Judgment Day',min:2,oneMin:2,pace:()=>900,over:fin,
+const T=RDTable({dealt:true,wait:T=>{const [a,b]=pair(T,T.st.r||0);return (T.st.h||[]).length%2?b:a},
+ /* walk out and the round goes to the other player */
+ skip(st,s,T){const o=pair(T,st.r||0).find(x=>x!==s);if(!(T.seat(o)||{x:1}).x)st.log=(st.log||[]).concat(o);st.r=(st.r||0)+1;st.d=0;st.h=[];st.last=null},id:'judgment-day',film:'Terminator 2: Judgment Day',title:'Judgment Day',min:2,oneMin:2,pace:()=>900,over:fin,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.r=0;st.d=0;st.log=[];st.h=[]},
  how:'Judgment Day is the 29th. Start on the 1st and take turns crossing off one, two or three days, in order. Whoever has to cross off the 29th starts Judgment Day and loses the round. First to three rounds picks the film. There is a way to always win. Find it.',
  eg:["The calendar is up to the 25th. You cross off three, to the 28th. Dan has to take the 29th.", "Dan wins that round by leaving you on 24. Watch which numbers you land on."],
@@ -44,5 +46,5 @@ const T=RDTable({id:'judgment-day',film:'Terminator 2: Judgment Day',title:'Judg
    if(nd>=JD){const win=turn===a?b:a;s.log=(s.log||[]).concat(win);s.last=turn;s.r=r+1;s.d=0;s.h=[]}else{s.d=nd;s.h=h.concat(k)}})},
   again(T){T.again(st=>{st.r=0;st.d=0;st.log=[];st.h=[];st.last=null;st.p=ppl(T)})}}})
 function end(T){const w=wins(T),o=ppl(T).slice().sort((a,b)=>w[b]-w[a]),top=o.filter(s=>w[s]===w[o[0]]),lo=o.filter(s=>w[s]===w[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'
- return {key:'end'+T.st.g,html:'<div class="hud" aria-hidden="true"></div>'+T.bar('August 30th')+`<div class="pg"><h1 data-head tabindex="-1">${L(top)} pick${pl(top)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>rounds</span></li>`).join('')}</ul><p class="sum">The trick: land on the 4th, 8th, 12th and so on, and finish on the 28th. ${lo.length<o.length?L(lo)+(pl(lo)?' go':' goes')+' and get dessert.':''} Now rate dinner out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Judgment Day again. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+ return {key:'end'+T.st.g,html:'<div class="hud" aria-hidden="true"></div>'+T.bar('August 30th')+`<div class="pg"><h1 data-head tabindex="-1">${L(top)} pick${pl(top)?'':'s'} the film</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${w[s]}</b><span>round${w[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">The trick: land on the 4th, 8th, 12th and so on, and finish on the 28th. ${lo.length<o.length?L(lo)+(pl(lo)?' go':' goes')+' and get dessert.':''} Now rate dinner out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Judgment Day again. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
 </script></body></html>

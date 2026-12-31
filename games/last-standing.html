@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Last One Standing • Reel Dinner</title><meta name="theme-color" content="#f6c869">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Ultra';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/ultra-04529fdcf2.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -19,14 +19,16 @@ h1{font:400 clamp(23px,7.4vw,29px)/1.08 'Ultra',serif}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const QZ=[["What is the name of Simba's mother?",'Sarabi'],['What kind of animal is Pumbaa?','A warthog'],['What does Zazu bring the king every morning?','The morning report'],['Name all three hyenas.','Shenzi, Banzai, Ed'],['Who voices grown-up Simba?','Matthew Broderick'],['Where are the cubs told never to go?','The elephant graveyard'],['Who voices Mufasa?','James Earl Jones'],['What kind of animal is Rafiki?','A mandrill'],['What do Timon and Pumbaa eat instead of meat?','Bugs'],['In what year did the film come out?','1994'],
  ['What kind of animal is Timon?','A meerkat'],["Who is Simba's uncle?",'Scar'],['What stampedes through the gorge?','Wildebeest'],['Who voices Timon?','Nathan Lane'],["What is the name of the king's great rock?",'Pride Rock'],['Who voices Scar?','Jeremy Irons'],['What kind of bird is Zazu?','A hornbill'],['Who finds Simba lying in the desert?','Timon and Pumbaa'],['What does Rafiki paint on his tree?','Simba'],['Where does grown-up Simba see his father?','In the clouds']]
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),qm=T=>ppl(T)[0],pl=T=>ppl(T).slice(1),sat=T=>T.st.sat||[],up=T=>pl(T).filter(s=>!sat(T).includes(s)),nn=v=>isNaN(+v)?v:+v
 const fin=T=>!!T.st.go&&(up(T).length<2||(T.st.q||0)>=QZ.length)
-const T=RDTable({id:'last-standing',film:'The Lion King',title:'Last One Standing',min:3,oneMin:3,pace:()=>900,over:fin,
- begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.q=0;st.sat=[];st.go=0},
+const T=RDTable({dealt:true,wait:T=>qm(T),
+ /* the quiz master walked out: somebody already sitting takes over, or the next one along */
+ skip(st,s,T){const p=st.p.filter(x=>x!==s),h=p.filter(x=>(T.seat(x)||{}).on),q=h.find(x=>(st.sat||[]).includes(x))||h[0]||p[0];st.p=[q].concat(p.filter(x=>x!==q));st.sat=(st.sat||[]).filter(x=>x!==q&&x!==s);st.qm=q},id:'last-standing',film:'The Lion King',title:'Last One Standing',min:3,oneMin:3,pace:()=>900,over:fin,
+ begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.q=0;st.sat=[];st.go=0;st.qm=st.p[0]},
  how:'One quiz master, everyone else stands. The quiz master gets the questions and the answers, reads one out and points at someone still standing. Get it wrong and you sit down. Last one standing is king of the table and picks the film.',
  eg:["The quiz master points at you: what kind of animal is Rafiki? You say a baboon. It is a mandrill. Sit down.", "Dan says Pride Rock. Right. Dan stays up."],
  invite:'everyone stands. Get one wrong and you sit down.',
@@ -39,7 +41,7 @@ const T=RDTable({id:'last-standing',film:'The Lion King',title:'Last One Standin
   return {key:'q'+(st.q||0)+'-'+sat(T).length,html:rk+T.bar('Question '+((st.q||0)+1))+`<div class="pg"><p class="tag">${up(T).length} still standing</p>${mine?`<div class="q">${q[0]}<small>Answer: ${q[1]}</small></div><p class="sub">Point at someone standing. Wrong? Tap them down.</p>`:`<h1 data-head tabindex="-1">${sat(T).includes(T.me)?'Sit tight':'Stay standing'}</h1>`}${list}<div class="fill" style="min-height:12px"></div>${mine?'<button type="button" class="main" data-do="nx">Next question</button>':''}</div>`}
  },
  on:{go(T){T.set(s=>{if(s.go)return false;s.go=1})},sitDown(T,x){x=nn(x);T.set(s=>{s.sat=s.sat||[];if(s.sat.includes(x))return false;s.sat.push(x)})},nx(T){const q=T.st.q||0;T.set(s=>{if((s.q||0)!==q)return false;s.q=q+1})},
-  again(T){T.again(st=>{st.q=0;st.sat=[];st.go=0;const p=ppl(T);st.p=p.slice(1).concat(p[0])})}}})
+  again(T){T.again(st=>{st.q=0;st.sat=[];st.go=0;const p=ppl(T).slice().sort((a,b)=>a-b),i=Math.max(0,p.findIndex(x=>x>(st.qm||0)));st.p=p.slice(i).concat(p.slice(0,i));st.qm=st.p[0]})}}})
 function end(T){const u=up(T),w=u.length===1?u:u,pl2=w.length>1||T.name(w[0])==='You',order=u.concat(sat(T).slice().reverse())
  return {key:'end'+T.st.g,html:'<div class="rock" aria-hidden="true"></div>'+T.bar('King of the table')+`<div class="pg"><h1 data-head tabindex="-1">${w.length?T.esc(T.list(w.map(s=>T.name(s))))+' pick'+(pl2?'':'s')+' the film':'Everyone sat down'}</h1><ul class="res">${order.map((s,i)=>`<li>${T.esc(T.name(s))}<b>${i+1}</b><span>${u.includes(s)?'still standing':'sat down'}</span></li>`).join('')}</ul><p class="sum">${u.length>1?'Out of questions with more than one standing. Shared crown.':''} Next game, the quiz master passes to the left. Now give dinner its grubs, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'Everyone up again. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
 </script></body></html>

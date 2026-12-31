@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Guess the Combination • Reel Dinner</title><meta name="theme-color" content="#0e1236">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Orbitron';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/orbitron-d686c7f2bf.woff2) format('woff2')}
 @font-face{font-family:'Orbitron';font-style:normal;font-weight:800;font-display:swap;src:url(/assets/fonts/files/orbitron-d686c7f2bf.woff2) format('woff2')}
@@ -28,7 +28,7 @@ h1{font:800 clamp(22px,7vw,28px)/1.08 'Orbitron',sans-serif;color:#ffd23f}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const MAX=12,ppl=T=>T.seats.map(x=>x.s),nx=(T,s)=>{const a=ppl(T);return a[(a.indexOf(s)+1)%a.length]},nn=v=>isNaN(+v)?v:+v
 const code=(T,s)=>T.got(1,s),tries=(T,s)=>((T.st.t||{})[s]||[]),hits=(g,c)=>g.filter((d,i)=>d===c[i]).length
@@ -46,7 +46,7 @@ const T=RDTable({id:'combination',film:'Spaceballs',title:'Guess the Combination
    const cv=T.cover(a,'Set your secret combination. Nobody else looks.');if(cv)return cv
    return pad(T,'set','Set your combination',T.mode==='one'?nm(a)+', in secret':'In secret','Each digit once. Never 1 2 3 4 5.','Lock it')}
   const cs=crackers(T);if(cs.every(s=>fin(T,s)))return end(T)
-  if(T.mode==='one'){const s=cs.find(x=>!fin(T,x)),cv=T.cover(s,'Crack '+T.name(nx(T,s),false)+"'s combination.");if(cv)return cv;return board(T,s)}
+  if(T.mode==='one'){const s=cs.find(x=>!fin(T,x)),cv=T.cover(s,'Crack '+T.esc(T.name(nx(T,s),false))+"'s combination.");if(cv)return cv;return board(T,s)}
   if(!cs.includes(T.me)||fin(T,T.me))return {key:'dn'+tries(T,T.me).length,html:T.bar('Cracking')+`<div class="pg"><h1 data-head tabindex="-1">${solved(T,T.me)?'Cracked in '+tries(T,T.me).length:'Out of guesses'}</h1><p class="sub">Waiting on the others.</p><ul class="res">${cs.map(s=>`<li>${T.esc(T.name(s))}<b>${tries(T,s).length}</b><span>${solved(T,s)?'cracked':fin(T,s)?'gave up':'still going'}</span></li>`).join('')}</ul></div>`}
   return board(T,T.me)
  },

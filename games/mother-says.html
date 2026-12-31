@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mother Says • Reel Dinner</title><meta name="theme-color" content="#121212">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Josefin Sans';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-e2fae0366a.woff2) format('woff2')}
 @font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
@@ -25,7 +25,7 @@ h1{font:700 clamp(25px,8vw,32px)/1.06 'Josefin Sans',sans-serif;letter-spacing:.
 .sum{font-size:18px;line-height:1.4;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const C=['Touch your nose.','Fold your napkin in half.','Say good evening across the table.','Straighten a picture on the wall.','Raise your glass.','Look out of the window.','Pass the salt to your left.','Fix your hair.','Count the birds in the room.','Stand up and sit down again.','Hum quietly.','Hold your fork like a pen.']
 const CAB=12,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),n=T=>ppl(T).length,CALLS=T=>n(T)*4,nn=v=>isNaN(+v)?v:+v
@@ -33,7 +33,9 @@ const order=(T,k)=>{let x=(T.st.g||1)*271+k*37+9;x=(x*9301+49297)%233280;const i
 const lights=T=>{const l={};for(const s of ppl(T))l[s]=CAB;for(const c of T.st.log||[])for(const s of c)if(l[s]!=null)l[s]=Math.max(0,l[s]-1);return l}
 const caller=(T,k)=>{const a=ppl(T),l=lights(T);for(let j=0;j<a.length;j++){const s=a[(k+j)%a.length];if(l[s]>0)return s}return a[k%a.length]}
 const fin=T=>{const l=lights(T);return (T.st.k||0)>=CALLS(T)||ppl(T).filter(s=>l[s]>0).length<2}
-const T=RDTable({id:'mother-says',film:'Psycho',title:'Mother Says',min:3,oneMin:3,pace:()=>1200,over:fin,
+const T=RDTable({dealt:true,wait:T=>caller(T,T.st.k||0),
+ /* a player who has left takes their lights with them */
+ skip(st,s,T){st.k=(st.k||0)+1;if((T.seat(s)||{x:1}).x&&st.p.length>2)st.p=st.p.filter(x=>x!==s)},id:'mother-says',film:'Psycho',title:'Mother Says',min:3,oneMin:3,pace:()=>1200,over:fin,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.log=[]},
  how:'Take turns as the caller. The phone gives the caller an order. If it starts with Mother says, everyone obeys. If it does not, nobody moves. Anyone who gets it wrong loses a cabin light. Twelve lights each. Lose them all and you check out. Most lights left when the calls run out picks the film.',
  eg:["The caller reads: Mother says, raise your glass. Everyone raises a glass. Dan does not. One of Dan's lights goes out.", "The caller reads: fix your hair. You fix your hair. Nobody said Mother says. One of yours goes out."],

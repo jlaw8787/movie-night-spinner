@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Incident Report • Reel Dinner</title><meta name="theme-color" content="#eef0ea">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Abril Fatface';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/abril-fatface-ceed38b5f7.woff2) format('woff2')}
 @font-face{font-family:'IM Fell English';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/im-fell-english-a50b0f7926.woff2) format('woff2')}
@@ -31,7 +31,7 @@ h1{font:400 clamp(28px,9vw,36px)/1.05 'Abril Fatface',serif;color:#1d3c78}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const OFF=['a hanging basket went missing','the swan got out again','a hedge was cut too short','the cake was not homemade',"singing after ten o'clock",'parked on the village green'],WH=['the pub','the castle','the church fete','the supermarket','the model village','the high street']
 const ppl=T=>T.seats.map(x=>x.s),n=T=>ppl(T).length,wr=(T,r)=>ppl(T)[Math.floor((r-1)/2)%n(T)],R=T=>2*n(T)
@@ -41,7 +41,7 @@ const guesses=(T,r)=>{const g={},w=wr(T,r);if(T.mode==='one'){const m=T.got(r,pp
 function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=2;r<=upto;r+=2){if(T.open<r)break;const w=wr(T,r),rep=T.got(r-1,w);if(!rep)continue;const g=guesses(T,r),ks=Object.keys(g),ok=ks.filter(s=>nn(g[s])==rep.c)
  if(ok.length===ks.length&&ks.length>1)continue;p[w]+=ok.length;for(const s of ok)p[nn(s)]++}return p}
 const T=RDTable({id:'incident-report',film:'Hot Fuzz',title:'Incident Report',min:3,oneMin:3,rounds:99,
- needs:(T,r)=>r%2?[wr(T,r)]:T.mode==='one'?[ppl(T)[0]]:ppl(T).filter(s=>s!==wr(T,r)),over:T=>T.at>R(T),
+ dead:(T,r)=>T.lost(wr(T,r),r%2?r:r-1),needs:(T,r)=>r%2?[wr(T,r)]:T.mode==='one'?[ppl(T)[0]]:ppl(T).filter(s=>s!==wr(T,r)),over:T=>T.at>R(T),
  how:'Take turns writing up a small village crime that someone at this table might have done. Pick the offence and the place, add three clues, and pick the culprit in secret. Read it out. Everyone points at a suspect. You score one for each right guess, and each right guesser scores one. If the whole table gets it, nobody scores: too easy.',
  eg:["You file: the cake was not homemade, at the church fete. Clue one: they own a lot of shop bags.", "Two of three point at Dan, and it was Dan. You score two, they score one each."],
  invite:'a crime has been committed at this table. Help me solve it.',

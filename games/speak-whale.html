@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Speak Whale • Reel Dinner</title><meta name="theme-color" content="#063b5c">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/fredoka-8adf2df55f.woff2) format('woff2')}
 @font-face{font-family:'Nunito';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/nunito-2dcffba418.woff2) format('woff2')}
@@ -24,7 +24,7 @@ h1{font:700 clamp(30px,9.6vw,40px)/1.02 'Fredoka',sans-serif;color:#ffb070}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const W=['Sydney','dentist','anemone','jellyfish','submarine','pelican','harbour','toothbrush','sea turtle','goggles','seagull','school','wallaby','aquarium','pebble','filter','starfish','octopus','current','volcano','bubbles','fishing net','shark','birthday']
 const TURNS=12,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s))
@@ -35,7 +35,7 @@ const opts=(T,k)=>{const d=deck(T),w=wd(T,k),o=[w,d[(k+12)%24],d[(k+5)%24],d[(k+
 const sp=(T,k)=>ppl(T)[k%ppl(T).length],gs=(T,k)=>ppl(T)[(k+1)%ppl(T).length]
 const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const r of T.st.log||[])p[r.g]+=r.p;return p}
 const bub='<div class="bub" aria-hidden="true">'+[8,22,40,63,80].map((l,i)=>`<i style="left:${l}%;width:${8+i%3*5}px;height:${8+i%3*5}px;animation-delay:${i*.7}s"></i>`).join('')+'</div>'
-const T=RDTable({id:'speak-whale',film:'Finding Nemo',title:'Speak Whale',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.k||0)>=TURNS,
+const T=RDTable({dealt:true,wait:T=>T.st.ph?gs(T,T.st.k||0):sp(T,T.st.k||0),skip(st){st.k=(st.k||0)+1;st.ph=0;st.wr=[];st.last=null},id:'speak-whale',film:'Finding Nemo',title:'Speak Whale',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.k||0)>=TURNS,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.wr=[];st.log=[]},
  how:'The speaker gets a word and says it in whale: low, slow, stretching every sound for one long breath. No other clues, no fins. The guesser taps what they heard. Right first go is two points, second go is one. Twelve words, then most points picks the film.',
  eg:["Your word is pelican. You say peeee-llllliii-caaaaan, as slow as one breath lets you.", "Dan taps pebble. Wrong. Say it again. Dan taps pelican for one point."],

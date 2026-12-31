@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Twenty Questions • Reel Dinner</title><meta name="theme-color" content="#e6edcf">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Cherry Swash';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/cherry-swash-5be599b559.woff2) format('woff2')}
 @font-face{font-family:'Cherry Swash';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cherry-swash-7e90afb372.woff2) format('woff2')}
@@ -23,13 +23,13 @@ h1{font:700 clamp(27px,8.6vw,34px)/1.05 'Cherry Swash',cursive;color:#3f5a14}
 .sum{font-size:18px;line-height:1.4;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const NM=['Cinderella','Snow White','Rapunzel','Sleeping Beauty','Little Red Riding Hood','The Big Bad Wolf','Goldilocks','Jack and the beanstalk','The giant','Rumpelstiltskin','Hansel','Gretel','The Gingerbread Man','Pinocchio','Peter Pan','Tinker Bell','The Frog Prince','The Little Mermaid','The Pied Piper','Puss in Boots','The Ugly Duckling','Humpty Dumpty','Prince Charming','The Fairy Godmother']
 const MAX=20,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*2,pk=(T,k)=>ppl(T)[k%ppl(T).length],gs=(T,k)=>ppl(T)[(k+1)%ppl(T).length]
 const gain=q=>q<=5?3:q<=10?2:1
 const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x.ok)p[x.g]+=gain(x.q);else p[x.p]+=2;return p}
-const T=RDTable({id:'twenty-questions',film:'Shrek',title:'Twenty Questions',min:2,oneMin:2,pace:()=>1000,over:T=>(T.st.k||0)>=TOT(T),
+const T=RDTable({dealt:true,wait:T=>pk(T,T.st.k||0),skip(st){st.k=(st.k||0)+1;st.ph=0;st.a=[];st.last=null},id:'twenty-questions',film:'Shrek',title:'Twenty Questions',min:2,oneMin:2,pace:()=>1000,over:T=>(T.st.k||0)>=TOT(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
  how:'Once upon a time there were two players. One picks a fairy tale character in secret. The other asks yes or no questions, out loud, up to twenty. The picker taps each answer and a box ticks down. Guess it in five or fewer for three points, ten or fewer for two, twenty for one. Not guessed? The picker takes two. Swap each round.',
  eg:["You pick The Gingerbread Man. Dan asks: are you made of food? You tap yes.", "Dan guesses The Gingerbread Man on question seven. Two points to Dan."],

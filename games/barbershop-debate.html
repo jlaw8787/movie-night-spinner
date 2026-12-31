@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Barbershop Debate • Reel Dinner</title><meta name="theme-color" content="#f1e6cf">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Alfa Slab One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/alfa-slab-one-082188c3a8.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -32,7 +32,7 @@ h1{font:400 clamp(30px,9.4vw,38px)/1.05 'Alfa Slab One',serif;color:#24170f}
 .sum{font-size:18px;font-weight:500;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const DEB=[['Joe Louis','Rocky Marciano'],['Big Mick','Big Mac'],['Thin fries','Thick fries'],['Queens in winter','Zamunda all year'],['Prince in disguise','Prince in a crown'],['Pick your own partner','Let the King pick'],['Shake with a straw','Shake with a spoon'],['Rose petals everywhere','No petals, thanks'],['Soul Glo curls','Hair left alone'],['Mop the floor','Take out the rubbish']]
 const R=DEB.length,POLE='<div class="pole" aria-hidden="true"></div>',ppl=T=>T.seats.map(x=>x.s)
@@ -60,7 +60,7 @@ const T=RDTable({id:'barbershop-debate',film:'Coming to America',title:'The Barb
   again(T){T.again()}}})
 function shown(T,r){
  const d=deb(T,r),s=side(T,r),p=pts(T,r),nm=a=>T.esc(T.list(a.map(x=>T.name(x)))),w=s[0].length===s[1].length?-1:s[0].length>s[1].length?0:1,solo=[0,1].filter(i=>s[i].length===1&&ppl(T).length>2).map(i=>s[i][0])
- return {key:'show'+r,html:POLE+T.bar('Debate '+r+' of '+R)+`<div class="pg"><h1 data-head tabindex="-1">${w<0?'Dead even. Nobody scores':T.esc(d[w])+' wins it'}</h1><div class="tally">${[0,1].map(i=>`<div class="${i===w?'win':''}"><b>${T.esc(d[i])}</b><em>${s[i].length}</em><span>${s[i].length?nm(s[i]):'Nobody'}</span></div>`).join('')}</div>${solo.map(x=>`<div class="lone">${T.esc(T.name(x))} is on their own. Twenty seconds.<button type="button" data-do="clock" data-t>Start</button></div>`).join('')}<div class="fill"></div><div class="sc">${ppl(T).map(x=>`<span>${T.esc(T.name(x))} ${p[x]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'Close the shop':'Next debate'}</button></div>`}
+ return {key:'show'+r,html:POLE+T.bar('Debate '+r+' of '+R)+`<div class="pg"><h1 data-head tabindex="-1">${w<0?'Dead even. Nobody scores':T.esc(d[w])+' wins it'}</h1><div class="tally">${[0,1].map(i=>`<div class="${i===w?'win':''}"><b>${T.esc(d[i])}</b><em>${s[i].length}</em><span>${s[i].length?nm(s[i]):'Nobody'}</span></div>`).join('')}</div>${solo.map(x=>`<div class="lone">${T.name(x)==='You'?'You are on your':T.esc(T.name(x))+' is on their'} own. Twenty seconds.<button type="button" data-do="clock" data-t>Start</button></div>`).join('')}<div class="fill"></div><div class="sc">${ppl(T).map(x=>`<span>${T.esc(T.name(x))} ${p[x]}</span>`).join('')}</div><div style="height:12px"></div><button type="button" class="main" data-do="next">${r===R?'Close the shop':'Next debate'}</button></div>`}
 }
 function end(T){
  const p=pts(T,R),o=ppl(T).sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),lo=o.filter(s=>p[s]===p[o[o.length-1]]),L=a=>T.esc(T.list(a.map(s=>T.name(s)))),pl=a=>a.length>1||T.name(a[0])==='You'

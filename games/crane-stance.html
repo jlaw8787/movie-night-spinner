@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Crane Stance • Reel Dinner</title><meta name="theme-color" content="#f3ecdd">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Shojumaru';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/shojumaru-3c0fc62f27.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -19,13 +19,13 @@ h1{font:400 clamp(23px,7.4vw,29px)/1.1 'Shojumaru',cursive;color:#b8322a}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const QS=[['Name five fruits.','Count down from twenty in twos.','Spell your first name backwards.','Name four things that are yellow.','Say the months backwards from December.','Name five animals that can fly.','Say six words that rhyme with fly.','Name three things you can wax.','Count to ten in any other language.','Name the guests at this table, in order.'],
  ['Name five vegetables.','Count down from thirty in threes.','Spell your street name backwards.','Name four things that are red.','Say the days backwards from Sunday.','Name five countries starting with S.','Say six words that rhyme with wax.','Name three things you can paint.','Name five things in a garage.','Name every dish on the table tonight.']]
 const LINES=10,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),n=T=>ppl(T).length,TOT=T=>n(T)*LINES,an=(T,k)=>ppl(T)[k%n(T)],rd=(T,k)=>ppl(T)[(k+1)%n(T)],line=(T,k)=>QS[(k%n(T))%2][Math.floor(k/n(T))]
 const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.s]!=null)p[x.s]+=x.p;return p}
-const T=RDTable({id:'crane-stance',film:'The Karate Kid',title:'Crane Stance',min:2,oneMin:2,pace:()=>900,over:T=>(T.st.k||0)>=TOT(T),
+const T=RDTable({dealt:true,wait:T=>rd(T,T.st.k||0),id:'crane-stance',film:'The Karate Kid',title:'Crane Stance',min:2,oneMin:2,pace:()=>900,over:T=>(T.st.k||0)>=TOT(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.log=[]},
  how:'Your partner reads you a line. Stand up, lift one knee and raise your arms like the crane. Answer before your foot touches down. Done on one leg scores two. Rather sit? Answer seated for one. Hold a chair if you need to. Ten lines each.',
  eg:["Your line: name five fruits. You lift a knee. Apple, pear, mango, kiwi, plum. Foot still up. Two points.", "Count down from twenty in twos. You wobble at eight. Foot down. No points."],

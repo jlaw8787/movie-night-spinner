@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mathletes Final • Reel Dinner</title><meta name="theme-color" content="#fde4ee">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/archivo-black-1f96570960.woff2) format('woff2')}
 @font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/archivo-narrow-7364ccc2d4.woff2) format('woff2')}
@@ -20,7 +20,7 @@ h1{font:400 clamp(24px,7.6vw,31px)/1.1 'Archivo Black',sans-serif;color:#22162a}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const Q=[['Glen Coco gets four candy canes. Cady gets none. How many between them?','4','0','8','2'],['Wednesdays are pink. How many pink days in four weeks?','4','7','28','1'],['There is a thirty percent chance it is already raining. What is the chance it is not?','70 percent','30 percent','50 percent','13 percent'],['Four friends get three candy canes each. How many in total?','12','7','4','16'],['What is the limit of 1 over x, as x goes to 0?','It does not exist','0','1','10'],
  ['A ponytail is allowed once a week. How many in a year of 52 weeks?','52','365','12','7'],['Two Toaster Strudels a day for a week. How many?','14','7','12','21'],['Jeans only on Fridays. How many jeans days in two weeks?','2','14','4','10'],['A book has 40 pages. Somebody adds 10 more. How many pages?','50','40','400','4'],['Four girls at a table for ten. How many empty seats?','6','4','14','10']]
@@ -31,7 +31,8 @@ const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const w of T.st.log||[
 const lead=T=>{const p=pts(T),m=Math.max(...ppl(T).map(s=>p[s]));return ppl(T).filter(s=>p[s]===m)}
 /* ten questions, then sudden death until one person leads, or the extra questions run out */
 const fin=T=>{const i=T.st.i||0;return i>=Q.length&&!T.st.res&&(lead(T).length===1||i>=Q.length+SD.length)}
-const T=RDTable({id:'mathletes',film:'Mean Girls',title:'Mathletes Final',min:2,oneMin:2,pace:()=>1200,over:fin,
+const T=RDTable({dealt:true,wait:T=>T.st.res?[]:ppl(T).filter(s=>!((T.st.out||{})[T.st.i||0]||[]).includes(s)),
+ skip(st,s){const i=st.i||0,a=(st.out||{})[i]||[];st.p=st.p.filter(x=>x!==s);if(st.p.every(x=>a.includes(x))){st.log=st.log||[];st.log[i]=0;st.res=1}},id:'mathletes',film:'Mean Girls',title:'Mathletes Final',min:2,oneMin:2,pace:()=>1200,over:fin,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.i=0;st.out={};st.log=[];st.res=0},
  how:'Same question on every phone. First right answer takes the point. A wrong answer locks you out of that question. Ten questions, then sudden death if it is a tie. Most points picks the film.',
  eg:["Four friends get three candy canes each. You tap 12 first. Point to you.", "Dan taps 16. Wrong, so Dan sits that one out."],
@@ -42,11 +43,11 @@ const T=RDTable({id:'mathletes',film:'Mean Girls',title:'Mathletes Final',min:2,
   if(st.res){const w=st.log[i]
    return {key:'r'+i,html:T.bar(who)+`<div class="pg"><p class="tag">${who}</p><h1 data-head tabindex="-1">${w?nm(w)+(T.name(w)==='You'?' take it':' takes it'):'Nobody got it'}</h1><div class="board">${q[0]}</div><p class="big">${q[1]}</p><div class="fill"></div>${sc}<div style="height:12px"></div><button type="button" class="main" data-do="go">${i+1>=Q.length&&lead({...T,st:{...st,i:i+1}}).length===1?'Final scores':'Next question'}</button></div>`}}
   if(T.mode==='one')return {key:'o'+i,html:T.bar(who)+`<div class="pg"><p class="tag">Quiz master reads it out</p><h1 data-head tabindex="-1">${sd?'Sudden death':'First to shout it'}</h1><div class="board">${q[0]}</div><p class="big">Answer: ${q[1]}</p><p class="sub">Who got it right first?</p><div class="ops">${ppl(T).map(s=>`<button type="button" data-do="who:${s}">${nm(s)}</button>`).join('')}<button type="button" data-do="who:0">Nobody</button></div><div class="fill"></div>${sc}</div>`}
-  const out=(st.out||{})[i]||[],me=out.includes(T.me)
+  const out=(st.out||{})[i]||[],me=out.includes(T.me)||!ppl(T).includes(T.me)
   return {key:'q'+i+'-'+me,html:T.bar(who)+`<div class="pg"><p class="tag">${who}</p><h1 data-head tabindex="-1">${me?'Locked out. Watch the board':'Fastest right answer'}</h1><div class="board">${q[0]}</div><div class="ops">${ops(T,i).map((o,k)=>`<button type="button" data-do="a:${k}" ${me?'disabled':''}>${T.esc(o)}</button>`).join('')}</div><div class="fill"></div>${sc}</div>`}
  },
  on:{a(T,k){const i=T.st.i||0,ok=ops(T,i)[+k]===qq(i)[1],me=T.me;T.set(s=>{if((s.i||0)!==i||s.res)return false;const o=s.out=s.out||{},a=o[i]=o[i]||[];if(a.includes(me))return false
-   if(ok){s.log=s.log||[];s.log[i]=me;s.res=1}else{a.push(me);if(ppl(T).every(x=>a.includes(x)||(T.seat(x)||{}).x)){s.log=s.log||[];s.log[i]=0;s.res=1}}});if(!ok)T.tell('Wrong. Locked out of this one')},
+   if(ok){s.log=s.log||[];s.log[i]=me;s.res=1}else{a.push(me);if(ppl(T).every(x=>a.includes(x)||(T.seat(x)||{}).x)){s.log=s.log||[];s.log[i]=0;s.res=1}}},false,true);if(!ok)T.tell('Wrong. Locked out of this one')},
   who(T,w){const i=T.st.i||0;w=isNaN(+w)?w:+w;T.set(s=>{if((s.i||0)!==i||s.res)return false;s.log=s.log||[];s.log[i]=w||0;s.res=1})},
   go(T){const i=T.st.i||0;T.set(s=>{if((s.i||0)!==i||!s.res)return false;s.i=i+1;s.res=0})},
   again(T){T.again(st=>{st.i=0;st.out={};st.log=[];st.res=0;st.p=ppl(T)})}}})

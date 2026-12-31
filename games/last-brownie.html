@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Last Brownie • Reel Dinner</title><meta name="theme-color" content="#f4efe6">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
 @font-face{font-family:'Jost';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/jost-7bf50609f3.woff2) format('woff2')}
@@ -20,7 +20,7 @@ h1{font:400 clamp(28px,9vw,36px)/1.05 'DM Serif Display',serif}
 .sum{font-size:18px;line-height:1.4;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const PR=[['Your worst haircut','Say who did it, if you dare.'],['A holiday that went wrong','Weather, food or people.'],['The worst present you ever got','Bonus sympathy if you still own it.'],['A time you got soaked','Rain, sprinklers or a drink.'],['The worst job you ever had','Include the hat, if there was one.'],['Something you said to the wrong person','Keep it kind.']]
 const R=PR.length,ppl=T=>T.seats.map(x=>x.s),nn=v=>isNaN(+v)?v:+v
@@ -42,5 +42,5 @@ const T=RDTable({id:'last-brownie',film:'Notting Hill',title:'The Last Brownie',
  },
  on:{v(T,x){const r=T.at;T.play([[r,nn(x)]],T.actor(r))},again(T){T.again()}}})
 function end(T){const p=wins(T,R),o=ppl(T).slice().sort((a,b)=>p[b]-p[a]),w=o.filter(s=>p[s]===p[o[0]]),pl=w.length>1||T.name(w[0])==='You'
- return {key:'end'+T.st.g,html:'<div class="door" aria-hidden="true"></div>'+T.bar('The last brownie')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} ${w.length>1?'split the brownie':pl?'get the brownie':'gets the brownie'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>rounds</span></li>`).join('')}</ul><p class="sum">${w.length>1?'Cut it fairly.':'Nice try, everyone else.'} The winner picks the film too. Now give dinner its brownies, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'More sad stories. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
+ return {key:'end'+T.st.g,html:'<div class="door" aria-hidden="true"></div>'+T.bar('The last brownie')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.list(w.map(s=>T.name(s))))} ${w.length>1?'split the brownie':pl?'get the brownie':'gets the brownie'}</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${p[s]}</b><span>round${p[s]===1?'':'s'}</span></li>`).join('')}</ul><p class="sum">${w.length>1?'Cut it fairly.':'Nice try, everyone else.'} The winner picks the film too. Now give dinner its brownies, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'More sad stories. Get in':'Play again'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}
 </script></body></html>

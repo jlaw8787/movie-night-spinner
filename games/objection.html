@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Objection! • Reel Dinner</title><meta name="theme-color" content="#fbe3ec">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-226df3c3ce.woff2) format('woff2')}
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
@@ -28,7 +28,7 @@ h1{font:900 clamp(27px,8.6vw,34px)/1.05 'Playfair Display',serif;color:#2b1b24}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const CASES=['Pink goes with everything','Dogs belong at the dinner table','Socks with sandals are fine','Cereal is a soup','Breakfast for dinner is the best dinner','The window seat is the best seat','A hot dog is a sandwich','Dessert should come first','Everyone needs a signature colour','Pineapple belongs on pizza','Cats are better than dogs','Christmas songs in November are fine']
 const SEC=30000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),n=T=>ppl(T).length,nn=v=>isNaN(+v)?v:+v,TOT=T=>n(T)<4?6:n(T)
@@ -36,7 +36,7 @@ const cs=(T,k)=>{const a=CASES.map((_,i)=>i);let x=(T.st.g||1)*389+11;for(let i=
 /* the judge, then the player on their left argues for, the one on their right against */
 const role=(T,k)=>{const a=ppl(T),j=k%a.length;return {j:a[j],f:a[(j+1)%a.length],g:a[(j+a.length-1)%a.length]}}
 const wins=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const w of T.st.log||[])if(p[w]!=null)p[w]++;return p}
-const T=RDTable({id:'objection',film:'Legally Blonde',title:'Objection!',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.k||0)>=TOT(T),
+const T=RDTable({dealt:true,wait:T=>(T.st.ph===1||T.st.ph===2)&&T.st.pend==null?[]:role(T,T.st.k||0).j,skip(st){st.k=(st.k||0)+1;st.ph=0;st.ob=[];st.pend=null},id:'objection',film:'Legally Blonde',title:'Objection!',min:3,oneMin:3,pace:()=>1000,over:T=>(T.st.k||0)>=TOT(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[];st.ob=[]},
  how:'Take turns being the judge. The judge reads the case. The player on their left argues for it, the one on their right against, thirty seconds each. Each may object once, with a reason. The clock stops. The judge says sustained or overruled, then rules for one side. Most cases won picks the film.',
  eg:["The case: cereal is a soup. Dan argues for it. You argue against.", "Dan says milk is a stock. You hit Objection: milk is not a stock. Sustained. The judge rules for you."],

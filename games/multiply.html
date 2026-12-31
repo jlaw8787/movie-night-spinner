@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Multiply • Reel Dinner</title><meta name="theme-color" content="#eef2f6">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Bowlby One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bowlby-one-028cd8a398.woff2) format('woff2')}
 @font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
@@ -44,7 +44,7 @@ h1{font:400 clamp(32px,10vw,42px)/1.02 'Bowlby One',sans-serif;color:#c42424;tex
 .sum{font-size:18px;font-weight:700;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const N=5,ALL=2*N*(N+1),COL=['#c42424','#286e3c'],CK=['r','g']
 /* our own midnight critter, owner's colour: a round lump with two tufts, odd eyes and far too many teeth */
@@ -56,7 +56,7 @@ const pl=T=>(T.st.p&&T.st.p.length===2?T.st.p:T.seats.slice(0,2).map(x=>x.s))
 const won=T=>{const b=T.st.B||{},n=[0,0];for(const k in b)n[b[k]]++;return n}
 const clock=T=>{const m=Math.round(60*((T.st.L||[]).length/ALL));return m>=60?'12:00':'11:'+String(m).padStart(2,'0')}
 let fresh=[]
-const T=RDTable({id:'multiply',film:'Gremlins',title:'Multiply',min:2,oneMin:2,
+const T=RDTable({dealt:true,duel:true,watch:true,max:2,id:'multiply',film:'Gremlins',title:'Multiply',min:2,oneMin:2,
  how:'Dots and boxes for two. Take turns drawing a line. Close a box and a gremlin moves in, and you go again. Most gremlins when the grid is full picks the film.',
  eg:["You draw the fourth side of a box. A red gremlin moves in and you draw again.", "Your line only makes three sides? Now Bex can close it. Careful."],
  invite:'it is a game of dots and boxes. With gremlins. Before midnight.',

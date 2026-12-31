@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Count the Beat • Reel Dinner</title><meta name="theme-color" content="#f7d9c4">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Yellowtail';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/yellowtail-9f39f63af4.woff2) format('woff2')}
 @font-face{font-family:'Josefin Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/josefin-sans-0ff5ba86b1.woff2) format('woff2')}
@@ -38,7 +38,7 @@ h1{font:400 clamp(44px,14vw,58px)/1 Yellowtail,cursive;color:#c2185b}
 .sum{font-size:18px;font-weight:600;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 /* one count, kept by the shared clock, so every phone at the table is on the same beat */
 const gap=i=>Math.max(700,1500-i*22),WIN=3
@@ -70,9 +70,13 @@ const T=RDTable({id:'count-the-beat',film:'Dirty Dancing',title:'Count the Beat'
    return {key:'ready'+(st.w||[]).length+'-'+(st.t0||0),html:T.bar('Kellerman\'s')+`<div class="pg"><p class="lab">The dance studio</p><h1 data-head tabindex="-1">${champ?nm(champ)+' wins the round':'Count the beat'}</h1>${champ?`<p class="sub">Still counting when everybody else sat down. First to ${WIN} rounds picks the film.</p>`:`<p class="sub">The phone keeps the beat and says whose go it is. It shows the right call just after each beat, so the table can judge.</p><div class="ex">One, two, <b>mambo</b>, four, five, <b>mambo</b>, seven, eight, <b>mambo</b>, ten.</div>`}<div class="line">${P.map(s=>`<span>${nm(s)}</span>`).join('')}</div>${tally}<div class="fill"></div><div class="tg">Harder: merengue on any 7<button type="button" data-do="hard" aria-pressed="${!!st.h}">${st.h?'On':'Off'}</button></div><div class="tg">Beat sound<button type="button" data-do="snd" aria-pressed="${!mute}">${mute?'Off':'On'}</button></div><div style="height:12px"></div><button type="button" class="main" data-do="go">${champ?'Next round':'Start the count'}</button></div>`}}
   return {key:'play'+st.t0,html:T.bar('Round '+((st.w||[]).length+1))+`<div class="pg"><div class="floor"><div class="ring" data-ring><div><b data-who>${W.start?'Ready':''}</b><small data-sm>${W.start?'starting in '+W.left:''}</small></div></div><div class="prev" role="status" data-prev></div><div class="line" data-line></div></div><button type="button" class="miss" data-do="miss" data-mb disabled>Somebody missed it</button>${tally}</div>`}
  },
- after(T,el){if(!el.querySelector('[data-ring]'))return;frame(T)},
+ after(T,el){const W=walk(T,T.now())
+  /* the last miss ends the round and clears the ring in one go, so the win is written down here */
+  if(W&&W.done&&!W.start&&T.st.wk!==T.st.t0){const champ=W.act[0];setTimeout(()=>T.set(st=>{if(st.wk===st.t0)return false;st.wk=st.t0;st.w=(st.w||[]).concat(champ)}),0);return}
+  if(!el.querySelector('[data-ring]'))return;frame(T)},
  on:{
-  go(T){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}lastBeat=-1;T.set(st=>{if(st.t0&&!walk(T,T.now()).done)return false;st.t0=Math.round(T.now()+3000);st.o=[]})},
+  go(T){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}lastBeat=-1;T.set(st=>{if(st.t0&&!walk(T,T.now()).done)return false;/* a quick thumb on Next round still counts the last one */if(st.t0&&st.wk!==st.t0)st.w=(st.w||[]).concat(walk(T,T.now()).act[0]);st.wk=0;st.t0=Math.round(T.now()+3000);st.o=[]})},
+  again(T){T.again(st=>{st.p=(T.mode==='many'?T.here():T.seats).map(x=>x.s);st.w=[];st.o=[];st.t0=0;st.wk=0})},
   hard(T){T.set(st=>{st.h=st.h?0:1})},snd(T){mute=!mute;T.paint()},
   miss(T){const W=walk(T,T.now());if(!W||!W.prev||W.prev.out)return;const b=W.prev.n-1;T.tell(T.name(W.prev.s,false)+' sits down.');T.set(st=>{st.o=st.o||[];if(st.o.includes(b))return false;st.o.push(b)})}}})
 /* the beat moves between refreshes, so these few bits are drawn here and not in draw() */
@@ -80,7 +84,7 @@ function frame(T){
  const el=document.getElementById('g');if(!el.querySelector('[data-ring]'))return
  const W=walk(T,T.now()),nm=s=>T.esc(T.name(s,false)),q=x=>el.querySelector('[data-'+x+']')
  if(!W)return
- if(W.done&&!W.start){if(T.st.wk!==T.st.t0){const champ=W.act[0];T.set(st=>{if(st.wk===st.t0)return false;st.wk=st.t0;st.w=(st.w||[]).concat(champ)})}else T.paint();return}
+ if(W.done&&!W.start){T.paint();return}
  if(W.start){q('who').textContent='Ready';q('sm').textContent='starting in '+W.left}
  else{if(W.i!==lastBeat){lastBeat=W.i;tick(W.i%4===0);const r=q('ring');r.classList.remove('p');void r.offsetWidth;r.classList.add('p')}
   q('who').textContent=T.name(W.cur,false);q('sm').textContent='YOUR GO, BEAT '+(W.i+1)

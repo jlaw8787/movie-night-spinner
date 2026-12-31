@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Higher or Lower • Reel Dinner</title><meta name="theme-color" content="#0f2a1f">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-226df3c3ce.woff2) format('woff2')}
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
@@ -30,7 +30,7 @@ h1{font:900 clamp(28px,9vw,36px)/1.05 'Playfair Display',serif;color:#d4af37}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const RUNS=5,R=['2','3','4','5','6','7','8','9','10','J','Q','K','A'],S=['&spades;','&hearts;','&diams;','&clubs;']
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),tot=T=>RUNS*ppl(T).length
@@ -39,7 +39,7 @@ const perm=n=>{const a=Array.from({length:52},(_,i)=>i);let x=n*7717+29;for(let 
 const card=(T,n)=>perm((T.st.g||1)*100+Math.floor(n/52))[n%52]
 const face=(c,cls)=>`<div class="cd${c%52>=13&&c%52<39?' r':''}${cls||''}" role="img" aria-label="${R[c%13]} of ${['spades','hearts','diamonds','clubs'][Math.floor(c/13)]}"><b>${R[c%13]}<i>${S[Math.floor(c/13)]}</i></b><span>${S[Math.floor(c/13)]}</span></div>`
 const bank=T=>{const b={};for(const s of ppl(T))b[s]=(T.st.b||{})[s]||0;return b}
-const T=RDTable({id:'higher-lower',film:"Ocean's Eleven",title:'Higher or Lower',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.k||0)>=tot(T),
+const T=RDTable({dealt:true,wait:T=>ppl(T)[(T.st.k||0)%ppl(T).length],skip(st){st.k=(st.k||0)+1;st.c=(st.c||0)+1;st.run=0;st.say=''},id:'higher-lower',film:"Ocean's Eleven",title:'Higher or Lower',min:2,oneMin:2,pace:()=>1500,over:T=>(T.st.k||0)>=tot(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.c=0;st.run=0;st.b={}},
  how:'One card face up. Call higher or lower. Right and the run wins a chip. Wrong and the run is gone. Bank whenever you like. The same card twice goes to the house. Aces are high. Five runs each, then most chips picks the film.',
  eg:["A four is showing. You call higher. A jack. One chip on the run.", "A jack is showing. You call lower and a jack comes up. Same card goes to the house. Run gone."],

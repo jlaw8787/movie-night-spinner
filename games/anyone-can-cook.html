@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anyone Can Cook • Reel Dinner</title><meta name="theme-color" content="#f5ecd9">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Playfair Display';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/playfair-display-226df3c3ce.woff2) format('woff2')}
 @font-face{font-family:'Playfair Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/playfair-display-daeff530b7.woff2) format('woff2')}
@@ -30,14 +30,14 @@ h1{font:900 clamp(27px,8.6vw,34px)/1.05 'Playfair Display',serif;color:#2a1f17}
 .sum{font-size:18px;line-height:1.4;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const A=['Leeks','Mushrooms','Eggs','Zucchini','A baguette','A wedge of cheese'],B=['a strawberry','saffron','thyme','garlic','a truffle','rosemary'],C=['as a soup','folded in an omelette','sliced thin and layered','cooked by lightning','in a copper pot','on a stick, on the roof']
 const COL=[['The base',A],['The surprise',B],['How it is cooked',C]]
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TURNS=T=>ppl(T).length*(ppl(T).length===2?3:2),cook=(T,k)=>ppl(T)[k%ppl(T).length],critic=(T,k)=>ppl(T)[(k+1)%ppl(T).length]
 const tot=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(p[x.c]!=null)p[x.c]+=x.s;return p}
 const dish=(r,cls)=>`<div class="dish ${cls||''}">${COL.map(([h,L],j)=>`<div><i>${r[j]+1}</i><span><small>${h}</small><b>${L[r[j]]}</b></span></div>`).join('')}</div>`
-const T=RDTable({id:'anyone-can-cook',film:'Ratatouille',title:'Anyone Can Cook',min:2,oneMin:2,pace:()=>1200,over:T=>(T.st.k||0)>=TURNS(T),
+const T=RDTable({dealt:true,wait:T=>T.st.ph===2?critic(T,T.st.k||0):cook(T,T.st.k||0),id:'anyone-can-cook',film:'Ratatouille',title:'Anyone Can Cook',min:2,oneMin:2,pace:()=>1200,over:T=>(T.st.k||0)>=TURNS(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
  how:'The cook rolls three times: a base, a surprise and how it is cooked. That is the dish. Give it a name worthy of Paris and sell it in one breath. The critic scores it out of ten and has to say why, out loud. Swap. Highest total picks the film.',
  eg:["You roll mushrooms, a strawberry, on a stick, on the roof. You call it Rooftop Forest Skewers and sell it like your life depends on it.", "The critic gives it a 7. Too much roof, not enough strawberry."],

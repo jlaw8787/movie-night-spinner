@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Dare Ladder • Reel Dinner</title><meta name="theme-color" content="#f3ead6">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Limelight';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/limelight-b567295604.woff2) format('woff2')}
 @font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/dm-serif-display-3d2a435525.woff2) format('woff2')}
@@ -34,7 +34,7 @@ h1{font:400 clamp(32px,10vw,42px)/1.04 Limelight,serif;color:#b3261e}
 .sum{font-size:19px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 /* the five rungs and their dares, from the kit card. Ten dares, each used once */
 const RUNGS=[['Triple dog dare',5,['Swap seats with the host for a whole course.','Talk like a dad fighting the furnace for twenty seconds. No bad words.']],
@@ -47,7 +47,7 @@ const used=(T,upto)=>{const u=[];for(let r=1;r<=upto;r++){const m=T.got(r,asker(
 /* points: the dare's worth to whoever did it, or to the asker if they chickened out */
 function pts(T,upto){const p={};for(const s of ppl(T))p[s]=0;for(let r=1;r<=upto;r++){const m=T.got(r,asker(T,r));if(!m)continue;p[m.r?target(T,r):asker(T,r)]+=RUNGS[m.k][1]}return p}
 const T=RDTable({id:'dare-ladder',film:'A Christmas Story',title:'The Dare Ladder',min:2,oneMin:2,rounds:R,
- needs:(T,r)=>[asker(T,r)],
+ needs:(T,r)=>[asker(T,r)],dead:(T,r)=>T.lost(asker(T,r),r),
  how:'Take turns. Pick a rung and read one of its dares to the person next to you. They do it and score the points, or chicken out and you score them. Ten dares, each used once, all the way up to the triple dog dare.',
  eg:["You pick the double dare and read: wear your napkin as bunny ears. Dan does it. Two points to Dan.", "Dan chickens out? The two points are yours."],
  invite:'I double dog dare you to come to dinner.',

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Draw Me a Portrait • Reel Dinner</title><meta name="theme-color" content="#0f1c2e">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Cinzel';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/cinzel-e30aae05f7.woff2) format('woff2')}
 @font-face{font-family:'EB Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/files/eb-garamond-881f113650.woff2) format('woff2')}
@@ -27,14 +27,16 @@ h1{font:700 clamp(23px,7.2vw,28px)/1.12 'Cinzel',serif;color:#d8b46a}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script><script src="/games/film.js?v=be1e284d"></script>
 <script>
 const F=RDFilm,MO=[['Somebody wins a ticket at cards','a playing card'],['Arms out at the front of the ship','a pair of wings'],['Somebody spits over the side','a puddle'],['A blue stone on a necklace','a necklace'],['A hand slides down a steamy window','a handprint'],['An iceberg','an iceberg, anywhere'],['The band keeps playing','a violin'],['Somebody blows a whistle','a whistle'],['A door floats','a door'],['Somebody is king of the world','a crown']]
 const ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),n=T=>ppl(T).length,sit=(T,s)=>{const a=ppl(T),i=a.indexOf(s);return a[(i+Math.floor(a.length/2))%a.length]}
 const pic=d=>`<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${(d||[]).map(s=>`<path d="M${s.map((v,i)=>v+(i%2?(i<s.length-1?' L':''):' ')).join('').replace(/ L$/,'')}"/>`).join('')}</svg>`
 const votes=T=>{const c={};for(const s of ppl(T))c[s]=0;for(const k in T.st.v||{})if(c[T.st.v[k]]!=null)c[T.st.v[k]]++;return c}
 const allIn=T=>ppl(T).every(s=>(T.st.dr||{})[s]),voters=T=>T.mode==='one'?1:ppl(T).filter(s=>!(T.st.v||{})[s]).length
-const T=RDTable({id:'french-portrait',film:'Titanic',title:'Draw Me a Portrait',min:2,oneMin:2,show:true,pace:()=>2500,over:T=>!!T.st.done,
+const T=RDTable({dealt:true,wait:T=>{const st=T.st;if(!st.end||st.done)return [];const d=ppl(T).filter(s=>!(st.dr||{})[s]);return d.length?d:ppl(T).filter(s=>!(st.v||{})[s])},
+ /* gone before drawing: an empty frame. Gone before voting: no vote */
+ skip(st,s){st.dr=st.dr||{};st.v=st.v||{};if(!st.dr[s]){st.dr[s]={d:[]};return}st.v[s]=-1;if(st.p.every(x=>st.v[x]))st.done=1},id:'french-portrait',film:'Titanic',title:'Draw Me a Portrait',min:2,oneMin:2,show:true,pace:()=>2500,over:T=>!!T.st.done,
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.h=[];st.dr={};st.v={}},
  how:'During the film, tap each moment as it happens. Every moment adds one thing to your portrait. When the credits roll, everyone draws the guest across the table with a finger, and squeezes in every thing the film added. Then hang the gallery and vote. Best portrait picks the next film.',
  eg:["The film shows an iceberg and a floating door. Your portrait of Dan now needs an iceberg and a door in it.", "Three votes go to your Dan, standing on a door. You pick the film."],
@@ -53,11 +55,11 @@ const T=RDTable({id:'french-portrait',film:'Titanic',title:'Draw Me a Portrait',
  },
  after(T){const pad=document.querySelector('[data-pad]');if(!pad||pad.dataset.on)return;pad.dataset.on=1;const cv=pad.querySelector('canvas'),r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const cx=cv.getContext('2d');cx.scale(dpr,dpr);cx.lineWidth=2.5;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1d1a16'
   T.loc.st=T.loc.st||[];let cur=null;const pt=e=>{const b=pad.getBoundingClientRect();return [Math.round((e.clientX-b.left)/b.width*100),Math.round((e.clientY-b.top)/b.height*100)]}
-  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=pt(e);T.loc.st.push(cur)};pad.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.length;if(Math.abs(q[0]-cur[l-2])+Math.abs(q[1]-cur[l-1])<2||T.loc.st.reduce((a,s)=>a+s.length,0)>2000)return;cx.beginPath();cx.moveTo(cur[l-2]*r.width/100,cur[l-1]*r.height/100);cx.lineTo(q[0]*r.width/100,q[1]*r.height/100);cx.stroke();cur.push(q[0],q[1])};pad.onpointerup=pad.onpointercancel=()=>{cur=null}},
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=pt(e);(T.loc.st=T.loc.st||[]).push(cur)};pad.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.length;if(Math.abs(q[0]-cur[l-2])+Math.abs(q[1]-cur[l-1])<2||(T.loc.st||[]).reduce((a,s)=>a+s.length,0)>2000)return;cx.beginPath();cx.moveTo(cur[l-2]*r.width/100,cur[l-1]*r.height/100);cx.lineTo(q[0]*r.width/100,q[1]*r.height/100);cx.stroke();cur.push(q[0],q[1])};pad.onpointerup=pad.onpointercancel=()=>{cur=null}},
  on:{...F.on,h(T,i){i=+i;const on=!(T.st.h||[]).includes(i);T.loc.say=on?'Add '+MO[i][1]+' to your portrait.':'Taken back.';T.set(st=>{const h=st.h=st.h||[];const k=h.indexOf(i);if(k<0)h.push(i);else h.splice(k,1)})},
   wipe(T){T.loc.st=[];const c=document.querySelector('[data-pad] canvas');if(c)c.getContext('2d').clearRect(0,0,9999,9999)},
-  send(T){const me=T.mode==='one'?ppl(T).find(s=>!(T.st.dr||{})[s]):T.me,d=(T.loc.st||[]).filter(s=>s.length>2);T.loc={};T.set(s=>{s.dr=s.dr||{};if(s.dr[me])return false;s.dr[me]={d}})},
-  vote(T,x){x=isNaN(+x)?x:+x;const one=T.mode==='one';T.set(s=>{s.v=s.v||{};if(one){s.v={1:x};s.done=1;return}if(s.v[T.me]||x===T.me)return false;s.v[T.me]=x;if(ppl(T).every(p=>s.v[p]))s.done=1})},
+  send(T){const me=T.mode==='one'?ppl(T).find(s=>!(T.st.dr||{})[s]):T.me,d=(T.loc.st||[]).filter(s=>s.length>2);T.loc={};T.set(s=>{s.dr=s.dr||{};if(s.dr[me])return false;s.dr[me]={d}},false,true)},
+  vote(T,x){x=isNaN(+x)?x:+x;const one=T.mode==='one';T.set(s=>{s.v=s.v||{};if(one){s.v={1:x};s.done=1;return}if(s.v[T.me]||x===T.me)return false;s.v[T.me]=x;if(ppl(T).every(p=>s.v[p]))s.done=1},false,true)},
   again(T){T.loc={};T.again(st=>{for(const k in st)if(k!=='g'&&k!=='p')delete st[k];st.h=[];st.dr={};st.v={}})}}})
 function end(T){const c=votes(T),a=ppl(T).slice().sort((x,y)=>c[y]-c[x]),w=F.top(a,s=>c[s]),dr=T.st.dr||{}
  return {key:'end'+T.st.g,html:'<div class="rail" aria-hidden="true"></div>'+T.bar('Best in the gallery')+`<div class="pg"><h1 data-head tabindex="-1">${F.does(T,w,'pick','picks')} the film</h1><div class="gal">${w.map(s=>`<div><div class="pad">${dr[s]?pic(dr[s].d):''}</div>${T.esc(T.name(sit(T,s),false))}, by ${T.esc(T.name(s,false))}</div>`).join('')}</div>${T.mode==='one'?'':`<ul class="res">${a.map(s=>`<li>${T.esc(T.name(s))}<b>${c[s]}</b><span>votes</span></li>`).join('')}</ul>`}<p class="sum">Now say whether dinner sank or floated, out of five.</p>${F.foot(T,'Draw again')}</div>`}}

@@ -28,29 +28,43 @@
     const SAVE = 'rd-table-' + G.id, el = $('#g'), say = $('#say');
     const T = { mode: 'many', step: 'name', code: '', me: 1, seats: [], open: 0, moves: {}, st: {}, v: 0, at: 1, q: [], names: [], loc: {}, held: 0, skew: 0, fresh: null };
     let timer = 0, busy = null, more = false, fails = 0, lastKey = null, lastHTML = null, note = '', member = null, friend = '', pals = null, dead = false, opening = false;
-    const last = G.rounds || 0;
+    const last = G.rounds || 0, solo1 = G.oneMin === 1 && !!G.oneHead;   /* solo1: the whole table plays as one. Otherwise the phone goes round by name */
     T.esc = esc; T.list = list; T.now = () => Date.now() + T.skew;
     T.bar = who => `<div class="bar"><button type="button" class="exit" data-do="exit">${X}Exit</button>${T.step === 'play' || T.step === 'solo' ? '<button type="button" class="htp" data-do="how">How to play</button>' : ''}<div class="who">${who || ''}</div></div>`;
     const eg = () => G.eg ? `<div class="eg"><h2>For example</h2><ul>${G.eg.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+    /* every table starts on its own number, so two movie nights never get the same cards in the same order */
+    const first = () => 1 + crypto.getRandomValues(new Uint16Array(1))[0] % 9000;
+    /* card i out of n, from a shuffle every phone agrees on. No repeats until all n have been used. k keeps two packs in one game apart */
+    T.deal = (n, i, k) => {
+      let x = ((T.st.g || 1) * 1000003 + (k || 0) * 7919 + Math.floor(i / n) * 104729) >>> 0; const a = Array.from({ length: n }, (_, j) => j);
+      const rnd = () => { x = (x + 0x6D2B79F5) >>> 0; let t = Math.imul(x ^ x >>> 15, 1 | x); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return (t ^ t >>> 14) >>> 0 };
+      for (let j = n - 1; j > 0; j--) { const m = rnd() % (j + 1);[a[j], a[m]] = [a[m], a[j]] } return a[i % n];
+    };
+    /* turns for n players: everybody gets the same number. Two each while that fits under hi, then one each */
+    T.even = (n, lo, hi) => n * 2 > hi ? n : Math.max(lo, n * 2);
     const save = () => dead || put(SAVE, T.step === 'name' || T.step === 'gone' ? null : { mode: T.mode, step: T.step, code: T.code, key: T.key, me: T.me, at: T.at, q: T.q, held: T.held, g: T.st.g, names: T.names, when: T.when, one: T.mode === 'one' ? { seats: T.seats, open: T.open, moves: T.moves, st: T.st } : null });
     T.save = save;
     T.seat = s => T.seats.find(x => x.s === s);
     T.name = (s, you) => you !== false && T.mode === 'many' && s === T.me ? 'You' : (T.seat(s) || { n: 'Someone' }).n;
     T.here = () => T.seats.filter(x => !x.x);
     T.got = (r, s) => T.moves[r] && T.moves[r][s];
+    /* a player walked out before their go in round r. Games played in rounds say which rounds that spoils: dead(T, r). Everyone skips those */
+    T.lost = (s, r) => T.mode === 'many' && T.got(r, s) === undefined && (T.open >= r || (T.seat(s) || { x: 1 }).x);
+    const dead1 = r => T.mode === 'many' && last && r <= last && !!G.dead && !(G.over && G.over({ ...T, at: r })) && G.dead(T, r);
     /* who still has to go this round. A game can narrow it (one reader at a time on one phone) */
-    T.todo = r => (G.needs ? G.needs(T, r) : T.here().map(x => x.s)).filter(s => T.got(r, s) === undefined);
+    T.todo = r => dead1(r) ? [] : (G.needs ? G.needs(T, r) : T.here().map(x => x.s)).filter(s => T.got(r, s) === undefined && !(T.mode === 'many' && (T.seat(s) || { x: 1 }).x));   /* nobody waits on a player who has left */
     /* the seat this phone acts for: mine, or whoever is next when one phone goes round. 0 when there is nothing to do */
     T.actor = r => { const t = T.todo(r); return T.mode === 'one' ? t[0] || 0 : t.includes(T.me) ? T.me : 0 };
     T.done = () => last && T.at > last || !!(G.over && G.over(T));
 
     /* ---------- the wire ---------- */
+    let blank = {};   /* rounds this phone had nothing to do in, and has said so */
     function apply(s) {
       T.skew = s.now - Date.now(); const st = s.state || {};
-      if (T.st.g && st.g !== T.st.g) { if (T.done() && !T.fresh_ok && T.seats.length) { T.fresh = s; return } T.at = 1; T.loc = {}; T.q = [] }
+      if (T.st.g && st.g !== T.st.g) { if (T.done() && !T.fresh_ok && st.g !== T.asked && T.seats.length) { T.fresh = s; return } T.at = 1; T.loc = {}; T.q = [] }
       T.fresh = null; T.fresh_ok = false;
-      T.seats = s.seats; T.open = s.open; T.st = st; T.v = s.v; T.me = s.seat; T.moves = {};
-      for (const m of s.moves) (T.moves[m.r] = T.moves[m.r] || {})[m.s] = m.d == null ? null : m.d;
+      T.seats = s.seats; for (const x of T.seats) if (x.x) x.on = false; T.open = s.open; T.st = st; T.v = s.v; T.me = s.seat; T.moves = {}; blank = {};
+      for (const m of s.moves) if (m.d && m.d.sitout) { if (m.s === T.me) blank[m.r] = 1 } else (T.moves[m.r] = T.moves[m.r] || {})[m.s] = m.d == null ? null : m.d;
       for (const m of T.q) (T.moves[m.r] = T.moves[m.r] || {})[T.me] = m.d;
       if (st.g && T.step === 'lobby') { T.step = 'play'; T.at = last ? Math.min(s.open, last) + 1 : 1; if (T.at > last && last) T.at = last + 1 }
       if (!st.g && T.step === 'play') { T.step = 'lobby' }
@@ -66,6 +80,12 @@
         if (!T.code || dead) return;
         if (!s) { stop(); T.step = 'gone'; T.code = ''; save(); return paint() }
         fails = 0; apply(s);
+        /* a round only some players act in (a reader, a guesser, a game for two): the table only turns over when every phone is in, so the rest hand in a blank.
+           Blanks never reach T.moves, so a game never sees one */
+        if (G.needs && last && T.st.g && !T.fresh && T.open < last) {
+          const r = T.open + 1, w = G.needs(T, r);
+          if (w.length && (!w.includes(T.me) || dead1(r)) && T.got(r, T.me) === undefined && !blank[r]) { await rpc('table_move', { p_code: T.code, p_key: T.key, p_moves: [{ r, d: { sitout: 1 } }] }); blank[r] = 1 }
+        }
         if (last && T.st.g && !T.fresh) {
           const r = T.open + 1;
           if (r <= last && !T.todo(r).length && T.here().length && !opening) { opening = true; try { if (await rpc('table_open', { p_code: T.code, p_key: T.key, p_round: r })) { const z = await rpc('table_state', { p_code: T.code, p_key: T.key }); if (z) apply(z) } } finally { opening = false } }
@@ -95,19 +115,46 @@
       save(); paint(); if (T.mode === 'many') kick();
     };
     /* change the shared part. fn gets a copy and changes it. Gives up quietly if somebody else got in first */
-    T.set = async (fn, reset) => {
+    /* mine: this change is one player's own (a call, a time), so if another phone wrote first, put it on top of theirs instead of losing it */
+    T.set = async (fn, reset, mine) => {
       const st = JSON.parse(JSON.stringify(T.st)); if (fn(st) === false) return;
       if (T.mode === 'one') { T.st = st; if (reset) { T.moves = {}; T.open = 0; T.at = 1; T.loc = {}; T.held = 0 } save(); return paint() }
-      try { await rpc('table_set', { p_code: T.code, p_key: T.key, p_v: T.v, p_state: st, p_reset: !!reset }); if (reset) T.fresh_ok = true; fails = 0 } catch (e) { fails++; signal(); tell('That did not go through. Try again.') }
+      if (reset) T.asked = st.g;   /* this phone asked for the new game, so it goes straight in however the replies cross */
+      try {
+        let ok = await rpc('table_set', { p_code: T.code, p_key: T.key, p_v: T.v, p_state: st, p_reset: !!reset });
+        for (let n = 0; mine && !ok && n < 8; n++) { await sync(); if (!T.code || dead) return; const z = JSON.parse(JSON.stringify(T.st)); if (fn(z) === false) break; ok = await rpc('table_set', { p_code: T.code, p_key: T.key, p_v: T.v, p_state: z, p_reset: false }) }
+        if (reset) T.fresh_ok = true; fails = 0 } catch (e) { fails++; signal(); tell('That did not go through. Try again.') }
       return kick();
     };
-    T.again = fn => { if (T.fresh) { T.fresh_ok = true; const s = T.fresh; T.loc = {}; apply(s); return paint() } return T.set(st => { st.g = (st.g || 1) + 1; fn && fn(st) }, true) };
+    T.again = fn => {
+      if (T.fresh) { T.fresh_ok = true; const s = T.fresh; T.loc = {}; apply(s); return paint() } if (G.dealt && T.mode === 'many' && T.st.p) T.st.p = T.here().map(x => x.s).slice(0, G.max || 12); /* late arrivals are in, leavers are out */
+      return T.set(st => { st.g = (st.g || 1) + 1; fn && fn(st) }, true) };
     T.next = () => { T.at++; T.loc = {}; save(); paint() };
     T.paint = () => paint();
     T.tell = tell;
     function tell(t) { say.textContent = ''; setTimeout(() => { say.textContent = t }, 60) }
     /* "Dan has wandered off" plus a way round it */
-    T.gone = r => { if (T.mode !== 'many') return ''; const t = (r ? T.todo(r) : T.here().map(x => x.s)).filter(s => s !== T.me && !T.seat(s).on); return t.map(s => `<button type="button" class="u" data-do="drop:${s}">${esc(T.name(s))} dropped out. Go on without them</button>`).join('') };
+    T.gone = r => { if (T.mode !== 'many') return ''; /* anybody with nothing in, player or watcher: a sleeping phone holds the round up either way */ const t = T.here().map(x => x.s).filter(s => !r || T.got(r, s) === undefined).filter(s => s !== T.me && !T.seat(s).on); return t.map(s => `<button type="button" class="u" data-do="drop:${s}">${esc(T.name(s))} dropped out. Go on without them</button>`).join('') };
+    /* Somebody left, or their phone has been quiet for 20 seconds, and the game is waiting on them.
+       wait(T): the seat, or seats, it needs next. skip(st, s, T): how to go on without them. Left out, their turn is passed over. duel: a game for exactly two. watch: with duel, anybody else sees the board instead of a holding page */
+    const quiet = s => { const x = T.seat(s); return !x || x.x || !x.on };
+    const pass = st => { for (const k of ['i', 'r', 'k', 'n']) if (typeof st[k] === 'number') { st[k]++; break } for (const k of ['t0', 'ph', 'on']) if (k in st) st[k] = 0 };
+    function absent(s) {
+      if (T.mode !== 'many' || !G.dealt || !T.st.g || T.done() || T.fresh) return s;
+      const p = T.st.p || [], nm = x => esc(T.name(x, false)), say = t => `<div class="away"><p role="status">${t}</p></div>`;
+      if (G.duel) {
+        const o = p.filter(x => x !== T.me), left = o.find(x => (T.seat(x) || { x: 1 }).x);
+        if (left) return { key: 'left', html: T.bar(esc(G.title)) + `<div class="cover"><h2 data-head tabindex="-1">${nm(left)} has left</h2><p>This one needs two players.</p><button type="button" class="main" data-do="leave">Back to movie night</button></div>` };
+        if (!p.includes(T.me) && G.watch) return { ...s, html: s.html + say('This one is for two, so you are watching.') };
+        if (!p.includes(T.me)) return { key: 'watch', html: T.bar(esc(G.title)) + `<div class="cover"><h2 data-head tabindex="-1">${nm(p[0])} against ${nm(p[1])}</h2><p>This one is for two, so you are watching. The result comes up here.</p></div>` };
+        return s;
+      }
+      if (p.length && !p.includes(T.me)) return { ...s, html: s.html + say('This game had already started. You are in from the next one.') };
+      const w = G.wait ? [].concat(G.wait(T)) : [], out = w.filter(x => x != null && x !== T.me && quiet(x)); if (!out.length || w.includes(T.me)) return s;
+      /* one named player: only offer it when this phone has nothing else to tap */
+      if (!Array.isArray(G.wait(T)) && [...s.html.matchAll(/<button[^>]*data-do="([^"]+)"[^>]*>/g)].some(m => !/^(exit|how)$/.test(m[1]) && !/ disabled/.test(m[0]))) return s;
+      return { ...s, html: s.html + `<div class="away">${out.map(x => `<p role="status">${nm(x)}${(T.seat(x) || { x: 1 }).x ? ' has left' : "'s phone has gone quiet"}.</p><button type="button" data-do="goon:${x}">Go on without ${nm(x)}</button>`).join('')}</div>` };
+    }
     T.waiting = r => { const t = T.todo(r).filter(s => s !== T.me); return t.length ? 'Waiting on ' + esc(list(t.map(s => T.name(s)))) + '.' : 'Everyone is in.' };
     /* one phone: cover the screen until it is in the right hands */
     T.cover = (s, line, btn) => T.mode === 'one' && T.held !== s ? { key: 'cover' + T.at + '-' + s, html: T.bar(G.title) + `<div class="cover"><h2 data-head tabindex="-1">Pass it to ${esc(T.name(s))}</h2><p>${line}</p><button type="button" class="main" data-do="hold:${s}">${btn || "I'm " + esc(T.name(s))}</button></div>` } : null;
@@ -133,10 +180,10 @@
       if (T.join && T.step === 'name') return { key: 'join', html: head('Take a seat', G.how) + `<form class="slip" data-form="sit"><label for="nm">Your name</label><input id="nm" maxlength="18" autocomplete="nickname" enterkeyhint="go" value="${esc(myName())}" placeholder="What the table calls you"><p class="err" role="alert" data-l="err"></p></form><p class="how" style="padding-top:12px">Table ${esc(T.join)}. No sign up.</p><div class="foot"><button type="button" class="go" data-do="sit">Sit down</button></div></div>`, live: { err: note } };
       if (T.mode === 'one') {
         const ok = T.names.length >= (G.oneMin || 2);
-        return { key: 'one', html: head('Get everyone in', G.how) + tabs() + (G.oneMin === 1 ? `<div class="slip"><p style="font:400 30px/1.1 Anton,sans-serif">${G.oneHead}</p><p style="padding-top:8px;font-weight:500">${G.oneText}</p></div>` :
+        return { key: 'one', html: head('Get everyone in', G.how) + tabs() + (solo1 ? `<div class="slip"><p style="font:400 30px/1.1 Anton,sans-serif">${G.oneHead}</p><p style="padding-top:8px;font-weight:500">${G.oneText}</p></div>` :
           `<form class="slip" data-form="add"><label for="nm">Who is playing?</label><div class="two"><input id="nm" maxlength="18" autocomplete="off" enterkeyhint="done" placeholder="Add a name"><button type="submit">Add</button></div><p class="err" role="alert" data-l="err"></p></form><div class="seats"><h2 data-l="n"></h2><ul data-l="who"></ul></div>`) +
           `<div class="foot"><button type="button" class="go" data-do="startOne" data-l="go"></button>${extra()}</div></div>`,
-          live: { err: note, n: 'At the table: ' + T.names.length, who: T.names.map((n, i) => `<li>${esc(n)}<button type="button" data-do="cut:${i}" aria-label="Remove ${esc(n)}">Remove</button></li>`).join(''), go: G.oneMin === 1 ? 'Start' : ok ? 'Start with ' + T.names.length : 'Add ' + (m => m === 1 ? 'one more' : (m === 2 ? 'two' : m === 3 ? 'three' : m) + (T.names.length ? ' more' : ' names'))((G.oneMin || 2) - T.names.length) }, off: { go: !ok && G.oneMin !== 1 } };
+          live: { err: note, n: 'At the table: ' + T.names.length, who: T.names.map((n, i) => `<li>${esc(n)}<button type="button" data-do="cut:${i}" aria-label="Remove ${esc(n)}">Remove</button></li>`).join(''), go: solo1 ? 'Start' : ok ? 'Start with ' + T.names.length : 'Add ' + (m => m === 1 ? 'one more' : (m === 2 ? 'two' : m === 3 ? 'three' : m) + (T.names.length ? ' more' : ' names'))((G.oneMin || 2) - T.names.length) }, off: { go: !ok && !solo1 } };
       }
       if (T.step === 'name') return { key: 'name', html: head('Get everyone in', G.how) + tabs() + `<form class="slip" data-form="make"><label for="nm">Your name</label><input id="nm" maxlength="18" autocomplete="nickname" enterkeyhint="go" value="${esc(myName())}" placeholder="What the table calls you"><p class="err" role="alert" data-l="err"></p></form><div class="foot"><button type="button" class="go" data-do="make">Open a table</button><button type="button" class="u" data-do="havecode">Got a code?</button>${extra()}</div></div>`, live: { err: note } };
       const host = T.here()[0] || {}, mine = host.s === T.me || (T.seat(host.s) && !host.on), n = T.here().length, min = G.min || 2;
@@ -148,7 +195,9 @@
     /* ---------- drawing. A screen is only rebuilt when it really changes, so a slider or a focus ring is never lost to a refresh ---------- */
     function paint() {
       const playing = T.step === 'play' || T.step === 'solo';
-      const s = playing ? (T.step === 'solo' ? G.solo(T) : G.draw(T)) : lobby();
+      if (T.step === 'play' && !T.fresh) while (T.open >= T.at && dead1(T.at)) { T.at++; T.loc = {}; if (T.open < T.at) save() }
+      if (playing && G.clear) { const c = T.st.g + '-' + G.clear(T); if (c !== T.turn) { if (T.turn) T.loc = {}; T.turn = c } }   /* a new turn: forget what this phone had ticked or opened */
+      const s = playing ? (T.step === 'solo' ? G.solo(T) : T.step === 'play' && !T.fresh && dead1(T.at) ? { key: 'skip' + T.at, html: T.bar(esc(G.title)) + '<div class="cover"><h2 data-head tabindex="-1">One turn short</h2><p>Somebody left before their go. Moving on to the next one.</p></div>' } : absent(G.draw(T))) : lobby();
       document.body.classList.toggle('lobby', !playing); document.body.dataset.k = s.tone || '';
       const moved = s.key !== lastKey;
       if (moved || s.html !== lastHTML) {
@@ -182,8 +231,8 @@
       havecode() { location.assign('/join.html') },
       add() { const n = nm(); if (!n) return oops('Pop a name in first.'); if (T.names.length > 11) return oops('Twelve is the limit.'); if (T.names.some(x => x.toLowerCase() === n.toLowerCase())) return oops('Already got one of those.'); T.names.push(n); note = ''; $('#nm').value = ''; paint(); $('#nm').focus() },
       cut(i) { T.names.splice(+i, 1); paint() },
-      startOne() { if (nm() && G.oneMin !== 1) DO.add(); const n = G.oneMin === 1 ? ['The table'] : T.names; if (n.length < (G.oneMin || 2)) return; T.seats = n.map((x, i) => ({ s: i + 1, n: x, on: true })); T.me = 1; T.moves = {}; T.open = G.show ? 99 : 0; T.at = 1; T.held = 0; T.loc = {}; T.step = 'play'; T.when = Date.now(); T.st = { g: 1 }; G.begin && G.begin(T.st, T); save(); paint() },
-      start() { T.set(st => { if (st.g) return false; st.g = 1; G.begin && G.begin(st, T) }) },
+      startOne() { if (nm() && !solo1) DO.add(); const n = solo1 ? ['The table'] : T.names; if (n.length < (G.oneMin || 2)) return; T.seats = n.map((x, i) => ({ s: i + 1, n: x, on: true })); T.me = 1; T.moves = {}; T.open = G.show ? 99 : 0; T.at = 1; T.held = 0; T.loc = {}; T.step = 'play'; T.when = Date.now(); T.st = { g: first() }; G.begin && G.begin(T.st, T); save(); paint() },
+      start() { T.set(st => { if (st.g) return false; st.g = first(); G.begin && G.begin(st, T) }) },
       text: () => T.share((friend ? 'Hey ' + friend + ', ' : '') + G.invite, url()),
       async pals() {
         pals = 'Finding your friends.'; paint();
@@ -193,6 +242,7 @@
       ask: i => T.share('Hey ' + pals[+i] + ', ' + G.invite, url()),
       hold(s) { T.held = +s; save(); paint() },
       async drop(s) { try { await rpc('table_out', { p_code: T.code, p_key: T.key, p_seat: +s }) } catch (e) { } kick() },
+      goon(s) { s = +s; T.set((st) => { if (![].concat(G.wait(T)).includes(s)) return false; return (G.skip || pass)(st, s, T) }) },
       next: () => T.next(),
       reset() { put(SAVE, null); location.replace(location.pathname) },
       exit() { if (T.step === 'play' && !T.done() || T.step === 'solo' && !G.soloDone(T)) { const d = $('#leave'); $('p', d).textContent = T.mode === 'many' ? 'The others can carry on without you.' : 'This game will be cleared.'; d.showModal() } else leave() },
@@ -229,6 +279,9 @@
     }, 0));
     return T;
   };
+  /* the next number in a shuffle, the same on every phone. Every bit is well stirred, so % 2 and % 4 are as fair as % 7.
+     The old one (x * 1103515245 + 12345) lost its low bits: the replicant was always the first player */
+  window.RDTable.mix = x => { x = (x + 0x9E3779B9) >>> 0; x = Math.imul(x ^ x >>> 16, 0x21F0AAAD); x = Math.imul(x ^ x >>> 15, 0x735A2D97); return (x ^ x >>> 15) >>> 0 };
   /* where each game lives, for the join page and the site's Play menu */
   window.RDTable.where = { esp: '/esp.html', 'the-cut': '/games/the-cut.html', 'fifty-seconds': '/games/fifty-seconds.html', 'beach-bingo': '/games/beach-bingo.html', 'whatever': '/games/whatever.html', 'how-many-times': '/games/how-many-times.html', 'first-clean-shot': '/games/first-clean-shot.html', 'tps-report': '/games/tps-report.html', 'undercover-report': '/games/undercover-report.html', 'what-happened-first': '/games/what-happened-first.html', 'ten-frames': '/games/ten-frames.html', 'four-elements': '/games/four-elements.html', 'an-offer': '/games/an-offer.html', 'sector-7': '/games/sector-7.html', 'dare-ladder': '/games/dare-ladder.html', 'whose-pet': '/games/whose-pet.html', 'take-it-literally': '/games/take-it-literally.html', 'last-one-standing': '/games/last-one-standing.html', 'breaking-news': '/games/breaking-news.html', 'summon-me': '/games/summon-me.html', 'wishes': '/games/wishes.html', 'count-the-beat': '/games/count-the-beat.html', 'multiply': '/games/multiply.html', 'aztec-gold': '/games/aztec-gold.html', 'night-in-order': '/games/night-in-order.html', 'bad-jokes': '/games/bad-jokes.html', 'detroit-or-bh': '/games/detroit-or-bh.html', 'excellent-or-bogus': '/games/excellent-or-bogus.html', 'barbershop-debate': '/games/barbershop-debate.html', 'take-the-stairs': '/games/take-the-stairs.html', 'hot-seat': '/games/hot-seat.html', 'hidden': '/games/hidden.html', 'shrimp-list': '/games/shrimp-list.html', 'jungle-run': '/games/jungle-run.html', 'twelve-words': '/games/twelve-words.html', 'fact-or-bluff': '/games/fact-or-bluff.html', 'one-in-a-million': '/games/one-in-a-million.html', 'ninny-muggins': '/games/ninny-muggins.html', 'six-steps': '/games/six-steps.html', 'find-someone': '/games/find-someone.html', 'food-bracket': '/games/food-bracket.html', 'fill-the-canister': '/games/fill-the-canister.html', 'say-it': '/games/say-it.html', 'dig-at-tanis': '/games/dig-at-tanis.html', 'build-the-phone': '/games/build-the-phone.html', 'excuse': '/games/excuse.html', 'speak-whale': '/games/speak-whale.html', 'most-likely': '/games/most-likely.html', 'flick-golf': '/games/flick-golf.html', 'who-cops-it': '/games/who-cops-it.html', 'stepping-stones': '/games/stepping-stones.html', 'mathletes': '/games/mathletes.html', 'higher-lower': '/games/higher-lower.html', 'battle-of-wits': '/games/battle-of-wits.html', 'sorting-hat': '/games/sorting-hat.html', 'incident-report': '/games/incident-report.html', 'the-wink': '/games/the-wink.html', 'helicopter-list': '/games/helicopter-list.html', 'stare-down': '/games/stare-down.html', 'objection': '/games/objection.html', 'guess-the-year': '/games/guess-the-year.html', 'the-tangle': '/games/the-tangle.html', 'anyone-can-cook': '/games/anyone-can-cook.html', 'combination': '/games/combination.html', 'dream-job': '/games/dream-job.html', 'explain-yourself': '/games/explain-yourself.html', 'ligers': '/games/ligers.html', 'which-fork': '/games/which-fork.html', 'mother-says': '/games/mother-says.html', 'judges-card': '/games/judges-card.html', 'clap-it-back': '/games/clap-it-back.html', 'pub-quiz': '/games/pub-quiz.html', 'trust-your-feelings': '/games/trust-your-feelings.html', 'party-hangman': '/games/party-hangman.html', 'last-brownie': '/games/last-brownie.html', 'quick-draw': '/games/quick-draw.html', 'hide-three': '/games/hide-three.html', 'in-common': '/games/in-common.html', 'sneak-up': '/games/sneak-up.html', 'judgment-day': '/games/judgment-day.html', 'fill-the-chest': '/games/fill-the-chest.html', 'contraband': '/games/contraband.html', 'out-of-the-maze': '/games/out-of-the-maze.html', 'anagrams': '/games/anagrams.html', 'twenty-questions': '/games/twenty-questions.html', 'caption-contest': '/games/caption-contest.html', 'campfire': '/games/campfire.html', 'the-order': '/games/the-order.html', 'real-paint': '/games/real-paint.html', 'twenty-one': '/games/twenty-one.html', 'crane-stance': '/games/crane-stance.html', 'who-bears-it': '/games/who-bears-it.html', 'who-said-it': '/games/who-said-it.html', 'moving-day': '/games/moving-day.html', 'sit-in-a-circle': '/games/sit-in-a-circle.html', 'last-standing': '/games/last-standing.html', 'dice-baseball': '/games/dice-baseball.html', 'kansas-or-oz': '/games/kansas-or-oz.html', 'french-portrait': '/games/french-portrait.html', 'lock-on': '/games/lock-on.html', 'categories': '/games/categories.html', 'ten-foods': '/games/ten-foods.html', 'up-and-down': '/games/up-and-down.html', 'pull-a-face': '/games/pull-a-face.html' };
   window.RDTable.look = c => rpc('table_look', { p_code: c });

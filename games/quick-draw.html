@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quick Draw, Travel Words • Reel Dinner</title><meta name="theme-color" content="#f1ece2">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/files/big-shoulders-display-caf8e2fb63.woff2) format('woff2')}
 @font-face{font-family:'Big Shoulders Display';font-style:normal;font-weight:900;font-display:swap;src:url(/assets/fonts/files/big-shoulders-display-caf8e2fb63.woff2) format('woff2')}
@@ -22,14 +22,14 @@ h1{font:900 clamp(30px,9.6vw,40px)/1 'Big Shoulders Display',sans-serif;text-tra
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const WS=['shower curtain ring','one double bed','a taxi','a train broken down','a huge trunk','a burnt out car','a pillow','a roast turkey','a snowstorm','a credit card','a motel key','a crowded bus','a wrong way sign','a cheese truck','a pair of mittens','a gold watch','a plane in fog','a suitcase']
 const SEC=20000,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),TOT=T=>ppl(T).length*3,dr=(T,k)=>ppl(T)[k%ppl(T).length]
 const word=(T,k)=>{const a=WS.map((_,i)=>i);let x=(T.st.g||1)*313+1;for(let i=a.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=Math.floor(x/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return WS[a[k%a.length]]}
 const pts=T=>{const p={};for(const s of ppl(T))p[s]=0;for(const x of T.st.log||[])if(x.ok){p[x.d]++;if(p[x.g]!=null)p[x.g]++}return p}
 const pic=d=>`<svg viewBox="0 0 100 100" aria-hidden="true">${(d||[]).filter(s=>s.length>3).map(s=>'<path d="M'+s.reduce((a,v,i)=>a+(i%2?' '+v:(i?' L':'')+v),'')+'"/>').join('')}</svg>`
-const T=RDTable({id:'quick-draw',film:'Planes, Trains and Automobiles',title:'Quick Draw, Travel Words',min:2,oneMin:2,pace:()=>700,over:T=>(T.st.k||0)>=TOT(T),
+const T=RDTable({dealt:true,wait:T=>dr(T,T.st.k||0),skip(st){st.k=(st.k||0)+1;st.ph=0;st.ln=[];st.last=null},id:'quick-draw',film:'Planes, Trains and Automobiles',title:'Quick Draw, Travel Words',min:2,oneMin:2,pace:()=>700,over:T=>(T.st.k||0)>=TOT(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.k=0;st.ph=0;st.log=[]},
  how:'The drawer gets a travel word and twenty seconds. Draw it with a finger. No letters, no numbers. Everyone else watches the drawing come in live on their own phone and shouts guesses. Get it in time and the drawer and the first right guesser both score a point.',
  eg:["Your word: a cheese truck. You draw a wedge on wheels. Dan shouts cheese truck with three seconds left.", "You both score a point. Dan draws next."],
@@ -44,7 +44,7 @@ const T=RDTable({id:'quick-draw',film:'Planes, Trains and Automobiles',title:'Qu
  },
  after(T){tick(T);const pad=document.querySelector('[data-pad]');if(!pad||pad.dataset.on)return;pad.dataset.on=1;const cv=pad.querySelector('canvas'),r=pad.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const cx=cv.getContext('2d');cx.scale(dpr,dpr);cx.lineWidth=3;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1f2a33'
   T.loc.st=T.loc.st||[];let cur=null;const pt=e=>{const b=pad.getBoundingClientRect();return [Math.round((e.clientX-b.left)/b.width*100),Math.round((e.clientY-b.top)/b.height*100)]}
-  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=pt(e);T.loc.st.push(cur)};pad.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.length;if(Math.abs(q[0]-cur[l-2])+Math.abs(q[1]-cur[l-1])<2||T.loc.st.reduce((a,s)=>a+s.length,0)>1600)return;cx.beginPath();cx.moveTo(cur[l-2]*r.width/100,cur[l-1]*r.height/100);cx.lineTo(q[0]*r.width/100,q[1]*r.height/100);cx.stroke();cur.push(q[0],q[1]);send(T)};pad.onpointerup=pad.onpointercancel=()=>{cur=null;send(T,1)}},
+  pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);cur=pt(e);(T.loc.st=T.loc.st||[]).push(cur)};pad.onpointermove=e=>{if(!cur)return;const q=pt(e),l=cur.length;if(Math.abs(q[0]-cur[l-2])+Math.abs(q[1]-cur[l-1])<2||(T.loc.st||[]).reduce((a,s)=>a+s.length,0)>1600)return;cx.beginPath();cx.moveTo(cur[l-2]*r.width/100,cur[l-1]*r.height/100);cx.lineTo(q[0]*r.width/100,q[1]*r.height/100);cx.stroke();cur.push(q[0],q[1]);send(T)};pad.onpointerup=pad.onpointercancel=()=>{cur=null;send(T,1)}},
  on:{go(T){const k=T.st.k||0,now=Math.round(T.now());T.loc={};T.set(s=>{if(s.ph||(s.k||0)!==k)return false;s.ph=1;s.dl=now+SEC;s.ln=[]})},
   wipe(T){T.loc.st=[];const c=document.querySelector('[data-pad] canvas');if(c)c.getContext('2d').clearRect(0,0,9999,9999);send(T,1)},
   got(T,v){fin(T,isNaN(+v)?v:+v)},again(T){T.loc={};T.again(st=>{st.k=0;st.ph=0;st.log=[];st.last=null;st.ln=[];st.p=ppl(T)})}}})

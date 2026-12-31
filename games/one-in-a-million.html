@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>One in a Million • Reel Dinner</title><meta name="theme-color" content="#eaf3f7">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Bowlby One';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/bowlby-one-028cd8a398.woff2) format('woff2')}
 @font-face{font-family:'Courier Prime';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/courier-prime-c5de710dac.woff2) format('woff2')}
@@ -21,7 +21,7 @@ h1{font:400 clamp(26px,8.2vw,34px)/1.05 'Bowlby One',sans-serif;color:#e2771f;te
 .sum{font-size:17px;line-height:1.35;padding-top:12px;font-weight:700}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script><script src="/games/film.js?v=be1e284d"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script><script src="/games/film.js?v=be1e284d"></script>
 <script>
 const F=RDFilm,BET=[['Someone buys a very fast car',1],['Someone sells a dead bird',1],['The dog van makes it to Aspen',0],['A tongue gets stuck',1],['The snowball fight stays friendly',0],['Lloyd drives the right way all night',0],['A cork takes out an owl',1],['Lloyd gets the girl',0],['They take the job on the bikini bus',0],['A policeman drinks the wrong thing',1]]
 const bets=(T,s)=>(T.got(1,s)||{}).b,right=b=>b?b.filter((v,i)=>v===BET[i][1]).length:0

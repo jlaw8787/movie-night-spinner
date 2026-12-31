@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fill the Canister • Reel Dinner</title><meta name="theme-color" content="#1f2a44">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Luckiest Guy';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/luckiest-guy-f3dff7c50e.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/barlow-condensed-fe2f6553fb.woff2) format('woff2')}
@@ -31,11 +31,11 @@ h1{font:400 clamp(30px,9.6vw,40px)/1.05 'Luckiest Guy',cursive;color:#ffd23f;let
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const GOAL=50,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s))
 const tot=T=>T.st.c||{},won=T=>ppl(T).find(s=>(tot(T)[s]||0)>=GOAL)
-const T=RDTable({id:'fill-the-canister',film:'Monsters, Inc.',title:'Fill the Canister',min:2,oneMin:2,pace:()=>1200,over:T=>!!won(T),
+const T=RDTable({dealt:true,wait:T=>ppl(T)[T.st.t||0],skip(st){st.t=((st.t||0)+1)%st.p.length;st.pot=0;st.six=0;st.l={};st.n=(st.n||0)+1},id:'fill-the-canister',film:'Monsters, Inc.',title:'Fill the Canister',min:2,oneMin:2,pace:()=>1200,over:T=>!!won(T),
  begin(st,T){st.p=(T.here?T.here():T.seats).map(x=>x.s);st.t=0;st.pot=0;st.c={};st.six=0;st.n=0},
  how:'Take turns. Roll as many times as you dare and add up the screams. Stop whenever you like and bank them into your canister. Roll a 1 and the turn is over, a 2319, and you bank nothing. First to fill 50 wins the shift.',
  eg:["You roll 5, 4, 6. That is 15 screams. Bank them and they are safe.", "Roll again and get a 1? All 15 gone. Two three one nine."],
@@ -50,7 +50,7 @@ const T=RDTable({id:'fill-the-canister',film:'Monsters, Inc.',title:'Fill the Ca
    T.set(st=>{st.n=(st.n||0)+1;if(v===1){st.l={v,m:'A sock on the back. Two three one nine. Turn over.'};st.pot=0;st.six=0;st.t=((st.t||0)+1)%st.p.length;return}
     st.pot=(st.pot||0)+v;if(v===6){st.six=(st.six||0)+1;if(st.six===3)st.pot++}st.l={v,m:v===6&&st.six===3?'Three sixes. One more for luck.':'Keep going, or bank it.'}})},
   bank(T){const p=ppl(T),turn=p[T.st.t||0];if(T.mode==='many'&&turn!==T.me)return
-   T.set(st=>{if(!st.pot)return false;st.n=(st.n||0)+1;st.c=st.c||{};st.c[turn]=(st.c[turn]||0)+st.pot;st.l={m:T.name(turn,false)+' banks '+st.pot+'.'};st.pot=0;st.six=0;st.t=((st.t||0)+1)%st.p.length})},
+   T.set(st=>{if(!st.pot)return false;st.n=(st.n||0)+1;st.c=st.c||{};st.c[turn]=(st.c[turn]||0)+st.pot;st.l={m:T.esc(T.name(turn,false))+' banks '+st.pot+'.'};st.pot=0;st.six=0;st.t=((st.t||0)+1)%st.p.length})},
   again(T){T.again(st=>{st.c={};st.pot=0;st.t=0;st.six=0;st.l={};st.p=ppl(T)})}}})
 function end(T){const c=tot(T),o=ppl(T).slice().sort((a,b)=>(c[b]||0)-(c[a]||0)),w=won(T),you=T.name(w)==='You'
  return {key:'end'+T.st.g,html:'<div class="doors" aria-hidden="true"></div>'+T.bar('End of shift')+`<div class="pg"><h1 data-head tabindex="-1">${T.esc(T.name(w))} ${you?'fill':'fills'} the canister first</h1><ul class="res">${o.map(s=>`<li>${T.esc(T.name(s))}<b>${c[s]||0}</b><span>screams</span></li>`).join('')}</ul><p class="sum">The shift winner picks the film. Now rate dinner, out of five.</p><div class="fill"></div><button type="button" class="main" data-do="again">${T.fresh?'A new shift is on. Get in':'New shift'}</button><button type="button" class="u" data-do="exit">Back to movie night</button></div>`}}

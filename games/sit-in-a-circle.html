@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sit in a Circle • Reel Dinner</title><meta name="theme-color" content="#f0ece4">
-<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=593cb553">
+<link rel="icon" href="/assets/app/favicon-48.png"><link rel="stylesheet" href="/games/table.css?v=3d30cbb7">
 <style>
 @font-face{font-family:'Rock Salt';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/files/rock-salt-ad8bb74453.woff2) format('woff2')}
 @font-face{font-family:'Archivo Narrow';font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/files/archivo-narrow-7364ccc2d4.woff2) format('woff2')}
@@ -20,7 +20,7 @@ h1{font:400 clamp(20px,6.4vw,25px)/1.35 'Rock Salt',cursive;color:#1f1f22}
 .sum{font-size:18px;line-height:1.4;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=d7051953"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=3ed926a1"></script>
 <script>
 const ppl=T=>T.seats.map(x=>x.s),nn=v=>isNaN(+v)?v:+v,owner=(T,r)=>ppl(T).filter(s=>T.got(1,s))[r-2],R=T=>1+ppl(T).filter(s=>T.got(1,s)).length
 const guesses=(T,r)=>{const o=owner(T,r),g={};if(T.mode==='one')Object.assign(g,T.got(r,ppl(T)[0])||{});else for(const s of ppl(T))if(s!==o&&T.got(r,s)!=null)g[s]=T.got(r,s);return g}
