@@ -3058,3 +3058,14 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Roll back: main 95a55fef (site files as 74edc434), then Publish site.
 - Extra fault found while testing this branch: who-bears-it froze when the last player still to name somebody left. Fixed here and on beta (dealt, wait and skip added). The at-risk games were then replayed on four phones with five different runs, all clean.
 - DEPLOYED on Josh's go (31 Dec, night): main 95a55fef to 2047d5fe, Publish site run 52946121894 passed. Every games file on reeldinner.com matches, no noindex, four games played there with four phones, all clean. Beta fa70e7af has the same Who Bears It fix.
+
+## 31 Dec 2026, night: Games room, 70 newer games and the new Galaxy Video are LIVE (main bbf81e4e to eea852bc)
+- DEPLOYED on Josh's go (about 9:20pm Brisbane). Publish site run 52955358004 passed. All 182 site files on reeldinner.com match, no noindex, live sw mns-50e0d063, app.js?v=affe6040.
+- Checked on live: all 174 games open, Games room shows 174 with no broken pictures, 27 Galaxy Video checks pass, three newer games played by three phones on the real table service. No real iPhone test.
+- Before launch six reviewers (Claude agents, not real people) scored Galaxy Video 7.3 overall. Fixed on beta 425c75c and included: Roll the film lands on the menu, kids mode double bill, guest count kept with a double bill (week.guests), Back from a counter tape (histHold), one tap one tape, just for fun line, slip buttons stay on screen, search holds still and filters have a Show tapes button, credit bottom right, purple Request a movie, Black and white on 14 films, tab taps clear an old shop search.
+- openRentalMenu now goes through openFilm. A page change straight out of a pop-up reuses its history entry (goView). Do not put setView plus toMenu back: the browser jumps to its old scroll spot.
+- Left on beta on purpose: 70 newer table kits (kits/*.js and their KIT_VER stamps), marquee.html, the ESP link in the Ghostbusters kit, noindex, empty sw.js.
+- Kept from live: the visit counter in games/table.js. So table.js and its ?v= differ from beta.
+- Not done from the review: films in odd aisles, Christmas films with no aisle out of season, more Aussie films and local titles in search, the counter layout on computers, titles on tapes when posters fail, streaming line in Watch both, Spin again keeping the mood.
+- The play-test bot says "http 404 card.webp" on live: false alarm, it blocks kits.reeldinner.com itself.
+- Roll back: main bbf81e4e, then Publish site.

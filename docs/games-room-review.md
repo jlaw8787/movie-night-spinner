@@ -43,7 +43,7 @@ Dark cinema room with gold glow. "PLAY THE MOVIE", "154 movie games, each made f
 Biggest risk (all six): it looks like Box office again, or the rejected grid. The card, the game name and the word Play have to carry it.
 Host's extra: filters for before, during or after, quiet or loud, and length. Needs tagging on every game first.
 
-Status (31 Dec 2026): Josh said build it. Built and tested on beta only, commit 2eafce458, 164 games. Not on live, waiting for his deploy word.
+Status: LIVE since 31 Dec 2026, about 9:20pm (main eea852bc). See the end of HANDOFF.md.
 Faults 1, 2 and 3 are fixed. Fault 4: the fewest players line under the front film is still hidden on phones under 735px high, but the tiles say "3 or more", "4 or more" or "Just for two", and Surprise me follows the players button. Fault 5: the wall uses small cards (card-s.webp, about 6 KB each), slow connection not timed again.
 New game checklist: add its page name to one BANDS line in games-room.js (and ONE, THREE, FOUR or PAIR if needed), add card.webp (480 wide) and card-s.webp (200 wide) to the kits repo.
 Going live needs: games-room.js, no noindex, live's own sw.js, tests updated, node scripts/build-data.cjs.
