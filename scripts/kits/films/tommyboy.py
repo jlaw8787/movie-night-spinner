@@ -58,7 +58,7 @@ def show(low):
     p.text(200,2020,'TONIGHT\'S TARGETS','Oswald',80,p.on(BLUE,TONER),'ls',1800,wt=600)
     for i,t in enumerate(('Sell the host on a second helping.','Sell the table on your film pick.','Sell the dishwasher job to somebody else.')):
         y=2180+i*200;p.box(200,y-70,270,y,INK,4,6);p.text(320,y,t,'BarlowCondensed-Medium',76,INK,'ls',1900)
-    p.hand(1240,3200,'You can do this. Holy Toledo, you can do this.',font='GochiHand',size=96,col=RED,seed=5,a='m',w=2100)
+    p.hand(1240,3200,'You can do this. Sandusky is counting on you.',font='GochiHand',size=96,col=RED,seed=5,a='m',w=2100)
     return p.out('show-black' if low else 'show')
 def front(p,k,c):
     if not p.low:p.block(0,0,CW,F,KRAFT,0)
