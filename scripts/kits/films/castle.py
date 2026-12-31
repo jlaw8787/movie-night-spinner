@@ -13,11 +13,11 @@ STILLS={
 CREDIT="The Castle (1997), Village Roadshow. Still via TMDB.";SHORT='The Castle (1997). Still via TMDB.'
 INK=(28,28,32);BLUE=(40,92,170);SKY=(150,200,236);YEL=(246,214,70);GOLD=(214,170,60);DGOLD=(150,110,30);RED=(200,46,40);NEWS=(238,232,214);CREAM=(248,244,232);GRN=(70,140,70)
 S=lambda i:f'ca-{i}'
-CAST=[dict(n='Darryl Kerrigan',st='darryl',crop=(0.06,0.0,0.52,1.0),g=1.05,job='You are proud of everything at this table. Ask the cook what is in each dish, then tell everyone it is the best you have ever had.'),
- dict(n='Dennis Denuto',st='darryl',crop=(0.6,0.05,1.0,1.0),g=1.05,job='You are doing your best and it shows. When anyone asks you a question tonight, think hard, then answer with how it feels instead.'),
- dict(n='Lawrie Hammill',st='court',crop=(0.34,0.2,0.64,1.0),g=1.1,job='You are a gentleman who helps for nothing. Offer to help with something tonight, the dishes or the drinks, and accept no thanks for it.'),
+CAST=[dict(n='Darryl Kerrigan',st='darryl',crop=(0.2,0,0.436,0.42),g=1.05,job='You are proud of everything at this table. Ask the cook what is in each dish, then tell everyone it is the best you have ever had.'),
+ dict(n='Dennis Denuto',st='darryl',crop=(0.61,0.15,0.85,0.57),g=1.05,job='You are doing your best and it shows. When anyone asks you a question tonight, think hard, then answer with how it feels instead.'),
+ dict(n='Lawrie Hammill',st='court',crop=(0.35,0.24,0.59,0.66),g=1.1,job='You are a gentleman who helps for nothing. Offer to help with something tonight, the dishes or the drinks, and accept no thanks for it.'),
  dict(n='The Family Photo',st='photo',crop=(0.12,0.02,0.94,0.98),g=1.05,job='You are proof that everyone was here. Before the film, gather the whole table for a photo, and make sure the cook is in the middle.'),
- dict(n='The High Court',st='court',crop=(0.0,0.0,0.36,0.6),g=1.1,job='You have the final say. If an argument breaks out tonight, hear both sides, then rule in favour of whoever made dessert.'),
+ dict(n='The High Court',st='court',crop=(0.22,0,0.78,1),g=1.1,job='You have the final say. If an argument breaks out tonight, hear both sides, then rule in favour of whoever made dessert.'),
  dict(n='The Courtroom',st='dennis',crop=(0.08,0.0,0.92,1.0),g=1.1,job='You keep order. Tap your glass with a spoon whenever two people talk at once, and give the floor to the quieter one.')]
 stock=lambda k:CREAM
 NAME=dict(x=560,y=260,w=560,s=112)
@@ -92,7 +92,7 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(160,160,150),2)
         for q in range(5):house(p,960+q*130,DISH['y'][i]-6,1.,(YEL,SKY)[n])
     p.text(90,2160,'Tie? The reader decides. Their word is law, in this house.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['darryl','court','photo','dennis','night','darryl'];ICR=[(0,0,1,1),(0,0,1,1),(.08,0,.98,1),(0,0,1,1),(0,0,1,1),(.0,0,.55,1)];IG=[1.05,1.1,1.05,1.1,1.3,1.05]
+IST=['darryl','darryl','court','photo','court','dennis'];ICR=[(0,0,0.7,0.7),(0.45,0.1,1,0.65),(0.2,0.2,0.8,0.8),(0.08,0,0.98,1),(0,0,1,1),(0,0,1,1)];IG=[1.05,1.05,1.1,1.05,1.1,1.1]
 def invite(k):
     p=Page(IW,IH,(244,240,228),1140+k,tex='Paper001',amt=.4);p.CREDIT=SHORT
     p.text(540,170,'NOTICE TO APPEAR','PlayfairSC-Black',80,INK,'ms',920);p.lines([(80,210,1000,210),(80,222,1000,222)],INK,3)

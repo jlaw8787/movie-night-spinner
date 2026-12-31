@@ -209,3 +209,8 @@ def run(M):
             if a=='place':place_page(M,M.front,M.back,low)
             elif a=='game':[game_page(M,M.card,low,v=v) for v in range(getattr(M,'GAMES',1))]
             else:getattr(M,a)(low)
+def face(f,a=1.):
+    """a crop with a face in the middle of it. f: (x, y, height) as shares of a 16 by 9 still. a: width over height of the frame it goes in"""
+    x,y,h=f;w=h*a*.5625
+    if w>1:h/=w;w=1.
+    x0=min(max(x-w/2,0),1-w);y0=min(max(y-h/2,0),1-h);return (x0,y0,x0+w,y0+h)

@@ -19,7 +19,7 @@ S=lambda i:f'ap-{i}'
 CAST=[dict(n='Austin Powers',st='austin',crop=(0.24,0.0,0.84,1.0),g=1.05,job='You have been frozen since 1967. Be amazed by one ordinary thing at the table tonight, a phone, a fork, the salad, and say so loudly.'),
  dict(n='Vanessa Kensington',st='vanessa',crop=(0.5,0.0,0.98,1.0),g=1.05,job='You are the professional in the room. Every time someone gets silly, sigh fondly and check your watch.'),
  dict(n='Dr. Evil',st='evil',crop=(0.15,0.0,0.82,1.0),g=1.05,job='You have a plan for everything. Before dessert, announce your demands to the table. Ask for something very small, like one more spoon.'),
- dict(n='Number Two',st='two',crop=(0.52,0.0,0.9,0.6),g=1.15,job='You run the business side. Quietly suggest a sensible way to share dessert, and be ignored.'),
+ dict(n='Number Two',st='two',crop=(0.29,0,0.515,0.4),g=1.15,job='You run the business side. Quietly suggest a sensible way to share dessert, and be ignored.'),
  dict(n='Mr. Bigglesworth',st='cat',crop=(0.25,0.15,0.85,1.0),g=1.05,job='You are the boss\'s cat and you know it. Sit in the best chair if it is free, and look unimpressed by everything.'),
  dict(n='The Street Dance',st='dance',crop=(0.3,0.05,0.9,1.0),g=1.05,job='You start the party. At some point tonight, get at least two people to do a little dance with you. Ten seconds is enough.')]
 stock=lambda k:CREAM
@@ -88,7 +88,7 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(160,160,150),2)
         for q in range(5):daisy(p,960+q*130,DISH['y'][i]-12,30,(PINK,ORNG)[n])
     p.text(90,2160,'Names over the lines. Moving while frozen is very bad form.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['austin','vanessa','evil','cat','dance','cart'];ICR=[(.1,0,.95,1),(.3,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1)];IG=[1.05,1.05,1.05,1.05,1.05,1.05]
+IST=['austin','vanessa','evil','two','cat','dance'];ICR=[(0.05,0,1,0.95),(0.35,0.1,1,0.75),(0.02,0,1,0.98),(0.1,0,0.65,0.55),(0.2,0.2,1,1),(0.1,0,1,0.9)];IG=[1.05,1.05,1.05,1.05,1.05,1.05]
 def invite(k):
     p=Page(IW,IH,(250,180,40),1440+k,tex='Paper001',amt=.35);p.CREDIT=SHORT
     for i,c in enumerate((PINK,ORNG,PURP,PINK,ORNG)):p.draw(lambda d,i=i:d.ellipse((-400+i*120,-300+i*90,1480-i*120,2220-i*90),outline=255,width=50),c,.55)

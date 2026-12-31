@@ -17,7 +17,7 @@ INK=(26,34,28);GRN=(30,96,56);DGRN=(18,60,34);FAIR=(150,196,110);SAND=(232,214,1
 S=lambda i:f'cs-{i}'
 CAST=[dict(n='Ty Webb',st='ty',crop=(0.0,0.12,0.32,1.0),g=1.05,job='You never keep score and you always win. Give one person a calm piece of advice that makes no sense, then refuse to explain it.'),
  dict(n='Judge Smails',st='ty',crop=(0.32,0.08,0.62,0.82),g=1.05,job='You are a terrible loser. If anyone beats you at anything tonight, demand a rematch, then lose that too.'),
- dict(n='Carl Spackler',st='carl',crop=(0.3,0.1,0.74,1.0),g=1.15,job='You are the groundskeeper and the garden is yours. Keep an eye on the floor all night and report any movement under the table.'),
+ dict(n='Carl Spackler',st='carl',crop=(0.29,0,0.57,0.5),g=1.15,job='You are the groundskeeper and the garden is yours. Keep an eye on the floor all night and report any movement under the table.'),
  dict(n='The Gopher',st='gopher',crop=(0.3,0.2,0.74,0.96),g=1.1,job='Nobody can catch you. Every time someone looks away, move one small thing on the table. Never get caught doing it.'),
  dict(n='The Sprinkler',st='spray',crop=(0.3,0.0,0.82,1.0),g=1.1,job='You come on at the worst moment. Top up every water glass at the table, whether they want it or not.'),
  dict(n='The Caddy',st='green',crop=(0.3,0.05,0.72,0.9),g=1.05,job='You carry everything and say nothing. Pass every dish that needs passing, and hold the flag for anyone telling a long story.')]
@@ -93,7 +93,7 @@ def card(p,n):
         for q in range(5):flag(p,960+q*130,DISH['y'][i]-10,.8,c2)
     p.text(90,2060,'Hit nothing three turns running? Say a kind word to the gopher.','BarlowCondensed-Medium',40,INK,'ls',1480)
     p.text(90,2140,'Shade lightly. You may want to play again.','BarlowCondensed-Medium',40,INK,'ls',1480)
-IST=['ty','carl','gopher','green','spray','hunt'];ICR=[(0,0,.62,1),(.1,0,.9,1),(.15,.1,.9,1),(0,0,1,1),(.2,0,.9,1),(0,0,1,1)];IG=[1.05,1.15,1.1,1.0,1.1,1.05]
+IST=['ty','ty','carl','gopher','spray','green'];ICR=[(0,0.3,0.55,0.85),(0.2,0,0.75,0.55),(0.2,0,0.9,0.7),(0.2,0.15,0.9,0.85),(0.1,0.1,1,1),(0.05,0,0.85,0.8)];IG=[1.05,1.05,1.15,1.1,1.1,1.0]
 def invite(k):
     p=Page(IW,IH,DGRN,840+k,tex='Paper001',amt=.3);p.CREDIT=SHORT
     p.block(50,50,1030,1870,CREAM,14);p.box(80,80,1000,1840,p.on(GRN,TONER),4,8)

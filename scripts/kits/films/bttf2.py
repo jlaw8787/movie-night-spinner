@@ -17,17 +17,17 @@ STILLS={
 CREDIT="Back to the Future Part II (1989), Universal Pictures. Still via TMDB.";SHORT='Back to the Future Part II (1989). Still via TMDB.'
 INK=(24,26,40);PINK=(236,72,140);DPINK=(170,36,96);CYAN=(40,180,210);NAVY=(22,34,74);LIME=(196,232,60);SILV=(206,210,216);CREAM=(246,244,236);ORNG=(244,124,32)
 S=lambda i:f'b2-{i}'
-CAST=[dict(n='Marty McFly',st='marty',crop=(0.52,0.28,0.94,1.0),g=1.05,job='Nobody calls you chicken tonight. If anyone dares you to do anything, count to ten out loud, then say no and smile.'),
- dict(n='Doc Brown',st='doc',crop=(0.58,0.0,1.0,0.92),g=1.1,job='You think in timelines. Draw one on a napkin at some point and explain what the table did wrong. Use the word heavy at least once.'),
- dict(n='Jennifer Parker',st='jen',crop=(0.0,0.12,0.32,1.0),g=1.05,job='You fell asleep for most of the trip. Pretend to nod off once during dinner, then wake up and ask what year it is.'),
- dict(n='Lorraine',st='lorraine',crop=(0.14,0.0,0.62,0.92),g=1.15,job='You are living in the wrong 1985 and you know it. Every time someone mentions money, sigh and look out the window.'),
+CAST=[dict(n='Marty McFly',st='marty',crop=(0.28,0.32,0.56,0.82),g=1.05,job='Nobody calls you chicken tonight. If anyone dares you to do anything, count to ten out loud, then say no and smile.'),
+ dict(n='Doc Brown',st='doc',crop=(0.43,0.02,0.71,0.52),g=1.1,job='You think in timelines. Draw one on a napkin at some point and explain what the table did wrong. Use the word heavy at least once.'),
+ dict(n='Jennifer Parker',st='jen',crop=(0.03,0.12,0.31,0.62),g=1.05,job='You fell asleep for most of the trip. Pretend to nod off once during dinner, then wake up and ask what year it is.'),
+ dict(n='Lorraine',st='lorraine',crop=(0.24,0.0,0.5,0.46),g=1.15,job='You are living in the wrong 1985 and you know it. Every time someone mentions money, sigh and look out the window.'),
  dict(n='The Hoverboard',st='board',crop=(0.33,0.36,0.74,0.92),g=1.05,job='You do not work on water. Keep away from every glass and jug on the table all night, and say why if anyone asks.'),
  dict(n='The Sports Almanac',st='book',crop=(0.24,0.34,0.56,0.86),g=1.1,job='You know how tonight ends. Write the winner of the game on a napkin, fold it, and open it after dessert.')]
 stock=lambda k:CREAM
 NAME=dict(x=620,y=250,w=500,s=104)
 GSTOCK=[CREAM,(240,244,248)]
 DISH=dict(x=110,y=(1720,1810),w=600,s=40)
-FIELDS=dict(guest=dict(x=540,y=880,w=720,s=104,f='felt',rot=-1,col=[24,26,40],a='m'),host=dict(x=330,y=1500,w=560,s=70),day=dict(x=330,y=1610,w=320,s=70),time=dict(x=790,y=1610,w=200,s=70))
+FIELDS=dict(guest=dict(x=200,y=338,w=760,s=88,f='felt',rot=-1,col=[24,26,40]),host=dict(x=330,y=1500,w=560,s=70),day=dict(x=330,y=1610,w=320,s=70),time=dict(x=790,y=1610,w=200,s=70))
 def board(p,x0,y0,x1,y1,col=PINK,edge=DPINK,pads=2):
     """a hoverboard from above: a long pink deck, two round pads, a lime stripe"""
     h=y1-y0
@@ -105,16 +105,16 @@ def card(p,n):
     p.text(130,1950,'ANSWERS, NO PEEKING','Oswald',36,c1,'ls',900,wt=600)
     p.text(1530,2250,'TURN UPSIDE DOWN FOR THE ANSWERS','Oswald',30,(120,120,130),'rs',900,wt=600)
     for i,(t,y) in enumerate(MO):p.text(1530-(i//6)*700,2190-(i%6)*44,f'{i+1}. {y}','CourierPrime-Regular',36,INK,'ls',600,rot=180)
-IST=['marty','doc','jen','car','board','cafe'];ICR=[(.4,.2,1,1),(.45,0,1,.95),(0,.1,.45,1),(0,0,1,1),(.2,.2,.85,1),(0,0,1,1)];IG=[1.05,1.1,1.05,1.0,1.05,1.0]
+IST=['marty','doc','jen','lorraine','board','book'];ICR=[(0.1,0.3,0.8,1),(0.25,0,1,0.75),(0,0.12,0.55,0.67),(0.1,0,0.55,0.45),(0.2,0.3,0.85,0.95),(0.15,0.1,0.8,0.75)];IG=[1.05,1.1,1.05,1.15,1.05,1.1]
 def invite(k):
     p=Page(IW,IH,(238,236,226),740+k,tex='Paper006',amt=.5);p.CREDIT=SHORT
     p.block(60,60,1020,170,NAVY,6);p.text(80,135,'FAX  10/21/2015  4:29 PM','CourierPrime-Bold',40,p.on(CREAM,TONER),'ls',900)
-    p.text(80,240,'FROM: THE FUTURE','CourierPrime-Bold',44,INK,'ls',900);p.text(80,300,'TO:','CourierPrime-Bold',44,INK,'ls',200)
-    p.lines([(170,312,1000,312)],INK,3)
-    p.text(80,400,'PAGES: 1 OF 1. URGENT','CourierPrime-Regular',38,INK,'ls',900)
+    p.text(80,228,'FROM: THE FUTURE','CourierPrime-Bold',44,INK,'ls',900);p.text(80,340,'TO:','CourierPrime-Bold',44,INK,'ls',200)
+    p.lines([(170,352,1000,352)],INK,3)
+    p.text(80,430,'PAGES: 1 OF 1. URGENT','CourierPrime-Regular',38,INK,'ls',900)
     p.text(540,560,'Back to the','Michroma',58,DPINK,'ms',900);p.text(540,690,'Future Part II','Michroma',78,DPINK,'ms',940)
     p.text(540,760,'DINNER AND A FILM. YOU ARE INVITED','Oswald',40,INK,'ms',900,wt=600)
-    p.photo(S(IST[k]),ICR[k],720,420,540,1110,(1.,-1.2,.8,-1,1.2,-.8)[k],IG[k],border=12)
+    p.photo(S(IST[k]),ICR[k],840,490,540,1070,(1.,-1.2,.8,-1,1.2,-.8)[k],IG[k],border=12)
     p.text(540,1390,'SEAT: '+CAST[k]['n'].upper(),'Oswald',38,NAVY,'ms',900,wt=600)
     for y,s in((1500,'HOST'),(1610,'WHEN')):p.text(80,y,s,'CourierPrime-Bold',38,INK,'ls',220);p.lines([(330,y+14,1000,y+14)],INK,3)
     p.text(540,1750,'Bring a jacket. It dries itself.','CourierPrime-Regular',38,INK,'ms',900)

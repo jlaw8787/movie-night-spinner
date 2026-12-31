@@ -89,7 +89,7 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(160,160,150),2)
         for q in range(5):palm(p,960+q*130,DISH['y'][i]-6,1.,c2)
     p.text(90,2120,'Score:  YOU _____   THEM _____','Oswald',56,INK,'ls',1480,wt=500)
-IST=['tony','elvira','manny','cigar','blimp','dusk'];ICR=[(.1,0,.9,1),(.1,0,.9,1),(.2,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1)];IG=[1.1,1.05,1.1,1.05,1.0,1.05]
+IST=['tony','elvira','manny','gina','frank','blimp'];ICR=[(0.1,0,0.9,0.8),(0.1,0,1,0.9),(0.45,0.05,1,0.6),(0,0.1,0.6,0.7),(0.5,0.15,1,0.65),(0,0,1,1)];IG=[1.1,1.05,1.1,1.1,1.15,1.0]
 def invite(k):
     p=Page(IW,IH,BLK,940+k,tex='Paper001',amt=.25);p.CREDIT=SHORT
     p.box(40,40,1040,1880,p.on(GOLD,TONER),6,30);p.box(70,70,1010,1850,p.on(DGOLD,TONER),2,24)

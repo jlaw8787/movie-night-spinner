@@ -1,31 +1,24 @@
-"""The Empire Strikes Back (1980). The rebels flee the ice planet Hoth, Luke trains in a swamp with an old master, and Han and Leia head to a city in the clouds.
-Showpiece: the Cloud City dining room menu. Door: the Echo Base sign on the ice planet. Place: base crew cards with secret training on the back. Game: stack training, build a tower under strange training rules. Invite: an Echo Base crew call."""
+"""The Empire Strikes Back (1980). The rebels flee the ice planet, Luke trains in a swamp, and Han and Leia head for a city in the clouds.
+Showpiece: the odds, worked out by a protocol droid and ruined by Han. Door: Echo Base in a blizzard. Place: frozen in carbonite. Game: stack training. Invite: dinner at Cloud City."""
 import sys;sys.path.insert(0,'.')
 from kit import *
 SRC="The Empire Strikes Back (1980)";KEY='the-empire-strikes-back-1980';PRE='es'
-STILLS={
- 'luke':(12,),
- 'yoda':(40,),
- 'vader':(28,),
- 'han':(22,),
- 'leia':(22,),
- 'walkers':(33,),
- 'cloud':(41,)
+STILLS={'luke':(12,),'yoda':(40,),'vader':(28,),'han':(22,),'leia':(22,),'walkers':(33,),'cloud':(41,),'trio':(27,),'cockpit':(7,)
 }
 CREDIT="The Empire Strikes Back (1980), Lucasfilm. Still via TMDB.";SHORT='The Empire Strikes Back (1980). Still via TMDB.'
 INK=(16,22,34);ICE=(150,190,220);ORANGE=(226,120,50);CREAM=(238,242,246);DARK=(14,22,40);STEEL=(110,124,146)
 S=lambda i:f'es-{i}'
-CAST=[dict(n='Luke',st='luke',crop=(0.12,0.0,0.55,1.0),g=1.05,job='You are in training tonight. Try every dish, even the one you are not sure about.'),
- dict(n='Yoda',st='yoda',crop=(0.15,0.0,0.75,1.0),g=1.05,job='You are small and very wise. Give one piece of good advice to each person at the table.'),
- dict(n='Vader',st='vader',crop=(0.25,0.0,0.85,1.0),g=1.05,job='You breathe loudly and say little. Answer every question tonight with a slow nod.'),
- dict(n='Han',st='han',crop=(0.52,0.0,1.0,1.0),g=1.05,job='You are sure of yourself. Brag that you could have cooked this faster.'),
- dict(n='Leia',st='leia',crop=(0.25,0.1,0.58,1.0),g=1.05,job='You are in charge here. Give the orders for who sits where and who serves.'),
- dict(n='The Walkers',st='walkers',crop=(0.15,0.0,0.85,1.0),g=1.05,job='You are big and slow. Walk to the kitchen with very heavy steps whenever you get up.')]
-stock=lambda k:CREAM
-NAME=dict(x=560,y=250,w=560,s=112)
+CAST=[dict(n='Luke',st='luke',f=(.3,.32,.62),job='You are in training tonight. Try every dish, even the one you are not sure about.'),
+ dict(n='Yoda',st='yoda',f=(.42,.36,.7),job='You are small and very wise. Give one piece of good advice to each person at the table.'),
+ dict(n='Vader',st='vader',f=(.65,.3,.6),job='You breathe loudly and say little. Answer every question tonight with a slow nod.'),
+ dict(n='Han',st='han',f=(.62,.33,.64),job='You are sure of yourself. Brag that you could have cooked this faster.'),
+ dict(n='Leia',st='leia',f=(.34,.58,.5),job='You are in charge here. Give the orders for who sits where and who serves.'),
+ dict(n='The Walkers',st='walkers',f=(.5,.5,.8),job='You are big and slow. Walk to the kitchen with very heavy steps whenever you get up.')]
+stock=lambda k:(70,74,80)
+NAME=dict(x=640,y=300,w=430,s=112)
 GSTOCK=[CREAM,(226,234,242)]
 DISH=dict(x=110,y=(1880,1970),w=600,s=40)
-FIELDS=dict(guest=dict(x=540,y=640,w=820,s=96,f='felt',rot=-1,col=[16,22,34]),host=dict(x=420,y=1530,w=560,s=70),day=dict(x=420,y=1640,w=300,s=70),time=dict(x=820,y=1640,w=180,s=70))
+FIELDS=dict(guest=dict(x=540,y=1100,w=800,s=130,f='felt',rot=-1,col=[60,30,40],a='m'),host=dict(x=540,y=1420,w=700,s=92,a='m'),day=dict(x=290,y=1580,w=360,s=88),time=dict(x=680,y=1580,w=220,s=88))
 def flake(p,x,y,s=1.):
     """a little snowflake, for scores"""
     import math
@@ -36,43 +29,6 @@ def flake(p,x,y,s=1.):
         a=math.pi*i/3;cx=x+math.cos(a)*14*s;cy=y+math.sin(a)*14*s
         for b in(a+.7,a-.7):L.append((cx,cy,cx+math.cos(b)*8*s,cy+math.sin(b)*8*s))
     p.lines(L,INK,3)
-def door(low):
-    p=Page(2480,3508,(250,250,250) if low else (214,224,234),4001,low,tex='Paper001',amt=.4);p.CREDIT=CREDIT
-    p.block(120,160,2360,1040,DARK if not p.low else (255,255,255),10);p.box(120,160,2360,1040,p.on(ICE,TONER),10,10)
-    p.text(1240,460,'ECHO BASE','Oswald',250,p.on(CREAM,TONER),'ms',2000,wt=600)
-    p.text(1240,700,'THE ICE PLANET. SHUT THE DOOR BEHIND YOU','Oswald',88,p.on(ICE,TONER),'ms',2000,wt=600)
-    p.text(1240,900,'HEATERS ON. DINNER IN THE HANGAR','Oswald',80,p.on(ORANGE,TONER),'ms',2000,wt=600)
-    p.photo(S('walkers'),(.0,.0,1,1),1700,956,1240,1740,-1.0,1.05,border=24,tapes=((-.9,-1,-24),(.9,-1,24)))
-    p.block(240,2420,2240,3260,CREAM,6);p.box(240,2420,2240,3260,p.on(STEEL,TONER),6,6)
-    p.text(1240,2600,'THE DINNER STRIKES BACK','Oswald',120,p.on(INK,TONER),'ms',1900,wt=600)
-    for i,t in enumerate(('Coats off, it is warm inside.','Big walkers spotted outside, so eat quickly.','The Empire Strikes Back tonight, with dinner.')):p.text(1240,2800+i*140,t,'BarlowCondensed-Medium',92,INK,'ms',1900)
-    return p.out('door-black' if low else 'door')
-def show(low):
-    p=Page(2480,3508,(250,250,250) if low else (240,232,222),4003,low,tex='Paper001',amt=.4);p.CREDIT=CREDIT
-    if not p.low:p.block(0,0,2480,440,DARK,0)
-    p.text(1240,300,'CLOUD CITY','Oswald',200,p.on(ORANGE,TONER),'ms',2200,wt=600)
-    p.text(1240,560,'THE DINING ROOM. TABLE FOR ONE MORE GUEST','Oswald',72,p.on(STEEL,TONER),'ms',2200,wt=600)
-    p.photo(S('cloud'),(.15,0,1,1),1060,600,1240,1060,-2,1.05,border=22,tapes=((0,-1,-4),))
-    L=[('ICE PLANET','Beef and stout pies'),('SWAMP','Swamp dip'),('SWAMP','Rootleaf stew'),('CLOUDS','Beef Wellington'),('CLOUDS','Frozen solid ice cream'),('ICE PLANET','Snow cones'),('CLOUDS','Peach fizz')]
-    for i,(a,b) in enumerate(L):
-        y=1500+i*140;p.text(260,y,a,'CourierPrime-Bold',54,p.on(STEEL,TONER),'ls',420);p.text(760,y,b,'BarlowCondensed-Medium',84,INK,'ls',1440)
-        p.lines([(260,y+30,2220,y+30)],(214,208,200),2)
-    p.text(1240,2560,'DESSERT IS SERVED VERY, VERY COLD','Oswald',74,p.on(ORANGE,TONER),'ms',2000,wt=600)
-    p.hand(1240,2800,'Check who is behind the doors before you sit down.',font='GochiHand',size=84,col=BIRO,seed=5,a='m',w=2000)
-    for i in range(6):flake(p,560+i*270,3140,2.4)
-    return p.out('show-black' if low else 'show')
-def front(p,k,c):
-    if not p.low:p.block(0,0,CW,F,(204,218,232),0)
-    p.block(460,140,CW-60,350,CREAM,6);p.box(460,140,CW-60,350,INK,3,6)
-    p.cut(S(c['st']),c['crop'],300,330,230,F//2,lambda d,w,h:d.rectangle((0,0,w,h),fill=255),0,c['g'])
-    p.box(80,F//2-165,380,F//2+165,INK,5,0)
-    p.text(470,110,'ECHO BASE CREW','Oswald',34,p.on(STEEL,TONER),'ls',700,wt=600);p.text(CW-70,110,'BAY '+str(1+k),'CourierPrime-Bold',30,INK,'rs',300)
-    p.text(470,410,'POST: THE DINNER TABLE','CourierPrime-Bold',26,INK,'ls',660)
-    p.text(470,460,c['n'],'BarlowCondensed-Bold',38,INK,'ls',CW-520)
-def back(p,k,c):
-    if not p.low:p.block(0,0,CW,120,DARK,0)
-    p.text(60,86,'Your training','BarlowCondensed-Bold',50,p.on(ORANGE,TONER),'ls',700);p.text(CW-60,86,c['n'],'BarlowCondensed-Bold',38,p.on(CREAM,TONER),'rs',400)
-    job(p,c,60,215,1060,48,'BarlowCondensed-Medium');p.text(60,505,'Secret orders. Tell nobody.','BarlowCondensed-Medium',34,p.on(ORANGE,TONER),'ls',1060)
 RULES=['Left hand only','Eyes closed','Stand on one foot','Use two fingers','Hum the whole time','Hand behind your back','Look at the ceiling','Count to five first','Use a spoon to place it','Use your elbow']
 def card(p,n):
     c1=(ORANGE,STEEL)[n];c2=(STEEL,ORANGE)[n]
@@ -90,19 +46,51 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(150,160,172),2)
         for q in range(5):flake(p,960+q*120,DISH['y'][i]-6,1.)
     p.text(90,2130,'Whoever knocks the most towers over does the dishes.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['luke','yoda','vader','han','leia','walkers'];ICR=[(.1,0,.55,1),(.1,0,.8,1),(.2,0,.85,1),(.5,0,1,1),(.22,.1,.6,1),(.1,0,.9,1)];IG=[1.05]*6
+def door(low):
+    p=Page(2480,3508,(222,230,238),3101,low,tex='Paper001',amt=.5);p.CREDIT=CREDIT
+    p.bleed(S('walkers'),(.0,0,1,1),0,0,2480,1395,1.08)
+    p.block(0,1395,2480,1425,ORANGE,0,1.,0)
+    p.text(1240,1790,'ECHO BASE','Orbitron',300,DARK,'ms',2150,wt=900)
+    p.text(1240,1960,'NORTH ENTRANCE. DINNER THIS WAY','Orbitron',88,ORANGE,'ms',2100,wt=700)
+    for i,(a,b) in enumerate((('OUTSIDE','Do not'),('SHIELD DOORS','Shut at dark. No exceptions'),('BRING','A coat. Not the smelly one'),('WALKERS','Eat faster'))):
+        y=2170+i*190;p.block(200,y,2280,y+160,WHITE,8,1.);p.box(200,y,2280,y+160,p.on(STEEL),4,8);p.text(250,y+108,a,'Orbitron',62,p.on(STEEL),'ls',640,wt=700);p.text(960,y+112,b,'Oswald',92,INK,'ls',1270,wt=500)
+    p.text(1240,3130,'THE EMPIRE STRIKES BACK','Orbitron',110,DARK,'ms',2080,wt=800);p.text(1240,3290,'TONIGHT, WITH DINNER','Orbitron',84,ORANGE,'ms',2080,wt=700)
+    return p.out('door-black' if low else 'door')
+def show(low):
+    p=Page(2480,3508,(14,20,34),3103,low,tex='Paper001',amt=.25);p.CREDIT=CREDIT;Y=(255,206,70)
+    p.box(80,80,2400,3428,p.on(Y),6,30);p.text(150,280,'THE ODDS','Orbitron',210,p.on(Y),'ls',1500,wt=900);p.text(155,390,'WORKED OUT BY A PROTOCOL DROID. NOBODY ASKED','ShareTechMono',62,p.on(ICE),'ls',2100)
+    p.lines([(150,440,2330,440)],p.on(Y),6)
+    R=[('Getting through an asteroid field','3,720 to 1',1),('Fixing the hyperdrive the first time','fair',1),('Someone saying they have a bad feeling','certain',0),('Dinner being on time','12 to 1',1),('The small green one stealing your food','1 to 1',0),('Finding out who your father is','please sit down',0)]
+    for i,(a,b,s) in enumerate(R):
+        y=600+i*190;p.text(150,y,a,'Oswald',82,p.on(WHITE),'ls',1390,wt=500);z=p.text(2330,y,b,'Orbitron',88,p.on(Y),'rs',720,wt=700);p.lines([(150,y+66,2330,y+66)],p.on((70,90,120)),3)
+        if s:w=width(b,'Orbitron',z,700);p.strike([(2320-w,y-26),(2330-w/2,y-44),(2340,y-24)],p.on((255,90,70)),14)
+    p.hand(1240,1860,'Never tell me the odds!',font='PermanentMarker',size=190,col=p.on((255,90,70)),rot=3,seed=4,a='m',w=2000)
+    p.photo(S('cockpit'),(0,0,1,1),1500,844,1000,2480,-1.6,1.1,border=28,tapes=((-.9,-1,-28),(.9,-1,28)))
+    p.slip(2030,2560,560,560,4,(255,240,150),lambda q:(q.hand(50,130,'he is fluent in',size=100,seed=3,w=460),q.hand(50,240,'six million forms',size=100,seed=5,w=460),q.hand(50,350,'of not helping',size=100,seed=6,w=460),q.hand(50,490,'Leia',size=120,seed=7,col=RED)),9)
+    p.text(1240,3190,'APPROXIMATELY. THE DROID WOULD LIKE THAT NOTED','ShareTechMono',62,p.on(ICE),'ms',2100);p.text(1240,3320,'TABLE FOR EVERYONE. EXCEPT THE BOUNTY HUNTER','ShareTechMono',62,p.on(Y),'ms',2100)
+    return p.out('show-black' if low else 'show')
+def front(p,k,c):
+    # the slab, with its panels lit down the side
+    if not p.low:
+        q=noise(F,CW,9,40+k)*.02+noise(F,CW,70,60+k)*.035;p.C*=(1+q)[...,None]
+        for a,b in((0,1.45),(8,1.2),(16,.75)):p.C[a:a+8]*=b;p.C[F-a-8:F-a]*=1/b;p.C[:,a:a+8]*=b;p.C[:,CW-a-8:CW-a]*=1/b
+    p.block(48,40,150,F-40,(36,38,44),8,1.)
+    for j in range(5):y=70+j*86;p.block(66,y,132,y+56,((210,60,46),(70,190,120),(226,120,50))[(j*2+k)%3] if j%2==0 else (60,64,72),6,1.,4)
+    m=lambda d,w,h:d.rounded_rectangle((0,0,w-1,h-1),40,fill=255)
+    p.cut(S(c['st']),face(c['f'],.86),386,449,390,F//2,m,0,1.08,sat=.55 if c['n'] in('Han',) else .85);p.box(197,F//2-225,583,F//2+224,p.on((150,156,164)),7,20)
+    p.block(620,168,1120,352,(232,236,240),8,1.);p.text(620,122,'PERFECT HIBERNATION','ShareTechMono',46,p.on((240,170,90)),'ls',500)
+    p.text(620,430,c['n'].upper(),'Orbitron',60,p.on(WHITE),'ls',500,wt=800);p.text(620,490,'THAW BEFORE DESSERT','ShareTechMono',40,p.on(ICE),'ls',500)
+def back(p,k,c):
+    p.block(0,0,CW,F,(32,52,40),0,1.,0);p.text(CW/2,106,c['n']+', trained you must be','Almendra-Bold',72,p.on((190,226,170)),'ms',1060)
+    job(p,c,80,160,1020,62,'Almendra-Regular',p.on((236,244,226)));p.text(CW/2,500,'Tell nobody, you will.','Almendra-Bold',46,p.on((240,190,110)),'ms',1000)
 def invite(k):
-    p=Page(IW,IH,(226,234,242),4040+k,tex='Paper001',amt=.3);p.CREDIT=SHORT
-    if not p.low:p.block(0,0,IW,200,DARK,0)
-    p.text(540,130,'CREW CALL','Oswald',84,ICE,'ms',960,wt=600)
-    p.text(80,320,'BAY '+str(1+k),'CourierPrime-Bold',44,INK,'ls',600);p.text(1000,320,'ECHO BASE','CourierPrime-Bold',40,ORANGE,'rs',400)
-    p.text(80,450,'CREW','CourierPrime-Bold',38,INK,'ls',300);p.lines([(400,575,1000,575)],INK,3)
-    p.text(80,720,'ORDERS','CourierPrime-Bold',38,INK,'ls',300);p.text(400,720,'Dinner, then a film','BarlowCondensed-Medium',46,INK,'ls',600)
-    p.photo(S(IST[k]),ICR[k],700,400,540,1080,(1.,-1.2,.8,-1,1.2,-.8)[k],IG[k],border=12)
-    p.text(540,1380,'Also at the base: '+CAST[k]['n'],'BarlowCondensed-Medium',42,STEEL,'ms',940)
-    for y,s in((1530,'HOST'),(1640,'WHEN')):p.text(80,y,s,'CourierPrime-Bold',38,INK,'ls',300);p.lines([(400,y+14,1000,y+14)],INK,3)
-    p.text(540,1800,'The Empire Strikes Back, with dinner. Wrap up warm.','BarlowCondensed-Medium',38,ORANGE,'ms',940)
-    return p
+    p=Page(IW,IH,(252,240,224),3140+k,amt=.35);p.CREDIT=SHORT;W=(150,64,56)
+    p.bleed(S('cloud'),(.1,0,1,.95),0,0,1080,760,1.12)
+    p.draw(lambda d:[d.arc((540-r,760-r,540+r,760+r),180,360,fill=255,width=4) for r in(300,322)],(255,240,220),.9);p.cut(S(CAST[k]['st']),face(CAST[k]['f']),500,500,540,560,lambda d,w,h:d.ellipse((0,0,w,h),fill=255),0,1.1);p.draw(lambda d:d.ellipse((290,310,790,810),outline=255,width=10),(255,240,220),1.)
+    p.text(540,930,'CLOUD CITY','Righteous',110,W,'ms',900);p.lines([(140,1135,940,1135)],W,3)
+    p.text(540,1230,'"We would be honored if you would join us."','DMSerifDisplay',52,(60,30,40),'ms',960)
+    p.text(540,1310,'YOUR HOST','Oswald',38,W,'ms',wt=600,sp=8);p.lines([(240,1440,840,1440),(240,1600,840,1600)],W,3);p.text(540,1505,'LANDING','Oswald',38,W,'ms',wt=600,sp=8)
+    p.text(540,1710,'Seated with '+CAST[k]['n'].replace('The ','the ')+'. Dinner, then the film.','BarlowCondensed-Medium',50,(60,30,40),'ms',940);p.text(540,1810,'The deal will not be altered further.','BarlowCondensed-Medium',44,W,'ms',900);return p
 TABLE=(18,26,44);ORDER="stout pies|swamp dip|rootleaf stew|beef Wellington|ice cream|snow cones|peach fizz"
-META={'host':'the base commander at Echo Base','door':('Door sign: Echo Base on the ice planet','A dark Echo Base sign with a still of the giant walkers in the snow from the film. Dinner in the hangar tonight.'),'show':('The Cloud City dining room menu','A city in the clouds dining room menu with the night\'s dishes from the ice planet, the swamp and the clouds'),'place':('Base crew place cards','Six Echo Base crew cards with a photo, and secret training on the back'),'game':('Stack training','Build a tower in turns while following a training rule, then snowflakes for the food'),'whole':'The Empire Strikes Back kit laid out flat: an Echo Base door sign, the Cloud City dining room menu, base crew place cards, a stack training game card and a crew call invite','inside':['An Echo Base sign for the door','The Cloud City dining room menu','A crew card and secret training for each guest','A stack training card for the table',"A crew call for each guest's phone"]}
+META={'host': 'the base commander at Echo Base', 'door': ('Door sign: Echo Base', 'The north entrance to Echo Base with the giant walkers in the snow behind it: shield doors shut at dark, bring a coat. The Empire Strikes Back tonight.'), 'show': ('The odds', 'The odds on everything tonight, worked out by a protocol droid, half of them crossed out in red'), 'place': ('Carbonite place cards', 'Six guests frozen in carbonite with the panels lit, and secret training on the back'), 'game': ('Stack training', 'Build a tower in turns while following a training rule, then snowflakes for the food'), 'whole': 'The Empire Strikes Back kit laid out flat: an Echo Base door sign, the odds, carbonite place cards, a stack training game card and an invitation to Cloud City', 'inside': ['An Echo Base sign for the door', 'The odds, worked out by a protocol droid', 'A carbonite slab and secret training for each guest', 'A stack training card for the table', "An invitation to Cloud City for each guest's phone"]}
 if __name__=='__main__':run(sys.modules[__name__])

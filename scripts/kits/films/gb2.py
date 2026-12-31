@@ -94,7 +94,7 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(160,160,150),2)
         for q in range(5):drop(p,960+q*130,DISH['y'][i]-8,1.)
     p.text(90,2200,'Write names under the jars. No complaining about the rules.','BarlowCondensed-Medium',40,INK,'ls',1480)
-IST=['peter','dana','statue','winston','louis','car'];ICR=[(0,0,.7,1),(0,0,.6,1),(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1)];IG=[1.1,1.1,1.2,1.05,1.15,1.05]
+IST=['peter','dana','egon','winston','louis','vigo'];ICR=[(0,0,0.8,0.8),(0,0,0.65,0.65),(0.1,0,0.85,0.75),(0.05,0,1,0.95),(0.1,0.05,0.75,0.7),(0,0,1,1)];IG=[1.1,1.1,1.05,1.05,1.15,1.15]
 def invite(k):
     p=Page(IW,IH,(220,232,226),1340+k,tex='Paper001',amt=.35);p.CREDIT=SHORT
     p.block(60,60,1020,1860,CREAM,10);p.box(60,60,1020,1860,p.on((60,110,90),TONER),5,10)

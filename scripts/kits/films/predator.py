@@ -92,7 +92,7 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(160,160,150),2)
         for q in range(5):blob(p,960+q*130,DISH['y'][i]-14,32)
     p.text(90,2120,'Loser clears the clearing. That means the table.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['dutch','pred','team','mud','heat','dark'];ICR=[(0,0,.8,1),(.1,0,.9,1),(0,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1)];IG=[1.05,1.2,1.3,1.4,1.0,1.4]
+IST=['dutch','pred','shake','mud','heat','team'];ICR=[(0,0,0.9,0.9),(0,0,1,1),(0,0,1,1),(0.1,0,0.9,0.8),(0,0,1,1),(0,0,1,1)];IG=[1.05,1.2,1.05,1.4,1.0,1.3]
 def invite(k):
     p=Page(IW,IH,(160,120,74),1040+k,tex='Paper006',amt=.6);p.CREDIT=SHORT
     for y in range(0,IH,240):p.lines([(0,y,IW,y)],(110,80,48),6)

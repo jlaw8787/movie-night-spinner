@@ -17,7 +17,7 @@ CREDIT="Tommy Boy (1995), Paramount Pictures. Still via TMDB.";SHORT='Tommy Boy 
 INK=(26,28,34);YEL=(244,196,40);BLUE=(32,62,130);RED=(196,40,36);CREAM=(248,244,232);GREY=(200,200,196);KRAFT=(206,170,118);DKRAFT=(140,104,62)
 S=lambda i:f'tb-{i}'
 CAST=[dict(n='Tommy Callahan',st='tommy',crop=(0.2,0.0,0.8,1.0),g=1.05,job='You have the biggest heart at the table. Hug the host when you arrive and again when you leave, whether they see it coming or not.'),
- dict(n='Richard Hayden',st='rich',crop=(0.55,0.15,0.9,1.0),g=1.05,job='You are dry and a little tired of everyone. Roll your eyes at one joke tonight, then laugh at it later when nobody is looking.'),
+ dict(n='Richard Hayden',st='rich',crop=(0.52,0.1,0.76,0.52),g=1.05,job='You are dry and a little tired of everyone. Roll your eyes at one joke tonight, then laugh at it later when nobody is looking.'),
  dict(n='Big Tom Callahan',st='bigtom',crop=(0.5,0.0,0.92,1.0),g=1.05,job='You are the boss and you love a toast. Stand up before the main course and say something warm about the cook.'),
  dict(n='Michelle',st='michelle',crop=(0.12,0.05,0.62,1.0),g=1.1,job='You keep it real. If anyone tells a tall story tonight, ask one calm question that brings it back down to earth.'),
  dict(n='The Deer',st='deer',crop=(0.3,0.05,0.7,0.95),g=1.3,job='You are a surprise in the back seat. Sit very still all night, then wake up all at once when dessert arrives.'),
@@ -88,7 +88,7 @@ def card(p,n):
         p.lines([(110,DISH['y'][i]+14,720,DISH['y'][i]+14)],(160,160,150),2)
         for q in range(5):plug(p,960+q*130,DISH['y'][i]-4,1.)
     p.text(90,2130,'Lowest score pours the next round of lemonade.','BarlowCondensed-Medium',42,INK,'ls',1480)
-IST=['tommy','rich','bigtom','deer','roll','pump'];ICR=[(0,0,1,1),(.3,0,1,1),(.2,0,1,1),(0,0,1,1),(0,0,1,1),(0,0,1,1)];IG=[1.05,1.05,1.05,1.3,1.05,1.05]
+IST=['tommy','rich','bigtom','michelle','deer','roll'];ICR=[(0,0,1,1),(0.4,0.1,1,0.7),(0.3,0,1,0.7),(0,0,0.7,0.7),(0.15,0.1,0.9,0.85),(0.1,0,1,0.9)];IG=[1.05,1.05,1.05,1.1,1.3,1.05]
 def invite(k):
     p=Page(IW,IH,(250,250,246),1240+k,tex='Paper001',amt=.35);p.CREDIT=SHORT
     if not p.low:p.block(0,0,IW,180,BLUE,0)
