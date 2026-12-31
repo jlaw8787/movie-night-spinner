@@ -3042,3 +3042,7 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Ripple: guest and member the same, saves only an open table for 12 hours, iPhone app build does not carry games/ yet (scripts/build-app.cjs).
 - TO DEPLOY on Josh's word: 1. copy the four changed Big Lebowski pictures (game, game-k, s-game, whole-kit) from beta assets/kits to jlaw8787/reel-dinner-kits. 2. fast-forward main to deploy/games. 3. run Publish site. 4. check live. Roll back: main 40af297a.
 - DEPLOYED on Josh's go (31 Dec, about 3pm Brisbane): main 40af297a to 74edc434, Publish site run 52904974590 passed, kits repo d6ceda4 (Big Lebowski score sheet). Live check: every file matches, all 104 games open, five games played with four phones, no noindex. Next: beta fdb2d75 holds 40 more kits and games (batches 12 to 15), not tested for live.
+
+## 31 Dec 2026, evening: games play-test (beta 9cd03300, NOT live)
+- Read docs/games-playtest.md. 70 newer games played on one and four phones, faults fixed on beta. It has the rules every new game must follow.
+- Live unchanged (74edc434 site files). TO DEPLOY on Josh's word: as in docs/games-room-review.md, plus games/table.js, table.css, every games page, esp.html and join.html from beta, with noindex stripped and live's sw.js kept.
