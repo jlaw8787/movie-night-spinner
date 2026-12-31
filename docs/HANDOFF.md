@@ -3069,3 +3069,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Not done from the review: films in odd aisles, Christmas films with no aisle out of season, more Aussie films and local titles in search, the counter layout on computers, titles on tapes when posters fail, streaming line in Watch both, Spin again keeping the mood.
 - The play-test bot says "http 404 card.webp" on live: false alarm, it blocks kits.reeldinner.com itself.
 - Roll back: main bbf81e4e, then Publish site.
+
+## 1 Jan 2027: 45 more table kits are LIVE (main 44f93ff5 to 5e17b5bf)
+- DEPLOYED on Josh's go (about 9:40am Brisbane). Publish site run 53056672989 passed. Every kit file and all 945 pictures match, no noindex, live sw mns-869ba3b3, films.js?v=fe9e0777. 149 kits live.
+- All 45 passed check-kits on this branch, five were run again on reeldinner.com. No test print, no real iPhone test.
+- Still on beta only: 17 old layout kits, the ten with a menu for a showpiece, and the best eight. Kit sources and notes: branch wip/kits-next100, end of docs/KITS-IN-BULK.md.
+- Roll back: main 44f93ff5, then Publish site.
