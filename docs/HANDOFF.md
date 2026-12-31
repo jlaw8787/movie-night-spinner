@@ -3056,3 +3056,4 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Left on beta: Games room, 70 newer games, Galaxy Video, noindex.
 - Kept from live: the visit counter in games/table.js (beta's copy does not have it) and the list of 104 table code addresses. Do not copy beta's table.js over live as is.
 - Roll back: main 95a55fef (site files as 74edc434), then Publish site.
+- Extra fault found while testing this branch: who-bears-it froze when the last player still to name somebody left. Fixed here and on beta (dealt, wait and skip added). The at-risk games were then replayed on four phones with five different runs, all clean.

@@ -38,3 +38,7 @@ More rules
 ## Run it again
 scripts/playtest/srv.cjs (local copy of the table service, needs Postgres on /tmp/pgsock) and bot.cjs: node bot.cjs one|many list.txt outdir players. REAL=1 PX=1 ORIGIN=https://beta.reeldinner.com plays the real site.
 The bot types, draws and knows the answers to the skill games. MAX=1500 sets the most taps, SEED changes the run.
+
+## Fixes-only build for live, 31 Dec 2026 night
+- The 104 live games on four phones: clean, bar the three the bot always flags. who-bears-it still froze when the last player to name somebody left, so it now has dealt, wait and skip. One bot run can miss a fault like this: use SEED to change who leaves and when, and run games with turns several times.
+- combination, the-tangle and out-of-the-maze need MAX=1500.
