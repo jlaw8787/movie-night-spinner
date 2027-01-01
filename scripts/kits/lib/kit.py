@@ -250,3 +250,15 @@ def sketch(p,P,col,w=6,seed=1,close=False,amp=3.):
 def ring(x,y,rx,ry=None,a=0,b=360,n=48):
     """points round an ellipse, in degrees"""
     ry=ry or rx;return [(x+rx*np.cos(np.radians(q)),y+ry*np.sin(np.radians(q))) for q in np.linspace(a,b,n)]
+def crop(c,a,inv=False):
+    """the part of a still a seat uses. box: the part itself, f: a face to go round, fi: a face crop for the invite only"""
+    return c['box'] if 'box' in c else face(c.get('fi',c['f']) if inv else c['f'],a)
+def tone(p,m,x=0,y=0):
+    """darken or lighten a patch of the sheet: m is a multiplier the size of the patch. Left off the black only version"""
+    if p.low:return
+    x,y=int(x),int(y);h,w=m.shape;x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,p.W),min(y+h,p.H);p.C[y0:y1,x0:x1]*=m[y0-y:y1-y,x0-x:x1-x][...,None]
+def ball(p,x,y,r,col):
+    """a glass ball: dark rim, light through the far side, one window of light"""
+    if p.low:p.draw(lambda d:d.ellipse((x-r,y-r,x+r,y+r),outline=255,width=5),TONER);return
+    n=int(r*2)+8;yy,xx=(np.mgrid[0:n,0:n].astype(np.float32)-n/2)/r;d=np.hypot(xx,yy);A=np.clip((1-d)*r/1.5,0,1);L=.42+.55*np.clip(1-np.hypot(xx-.22,yy-.3)/1.05,0,1)**1.1;I=L[...,None]*np.array(col[::-1],np.float32)
+    h=np.exp(-(((xx+.34)/.2)**2+((yy+.42)/.14)**2)**1.5);I=I*(1-h[...,None]*.85)+255*h[...,None]*.85;I=I*(1-.5*np.clip((d-.82)/.18,0,1))[...,None];p.place(np.clip(I,0,255),A,x,y,0,.4,8)
