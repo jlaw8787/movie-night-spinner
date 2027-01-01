@@ -262,3 +262,49 @@ def ball(p,x,y,r,col):
     if p.low:p.draw(lambda d:d.ellipse((x-r,y-r,x+r,y+r),outline=255,width=5),TONER);return
     n=int(r*2)+8;yy,xx=(np.mgrid[0:n,0:n].astype(np.float32)-n/2)/r;d=np.hypot(xx,yy);A=np.clip((1-d)*r/1.5,0,1);L=.42+.55*np.clip(1-np.hypot(xx-.22,yy-.3)/1.05,0,1)**1.1;I=L[...,None]*np.array(col[::-1],np.float32)
     h=np.exp(-(((xx+.34)/.2)**2+((yy+.42)/.14)**2)**1.5);I=I*(1-h[...,None]*.85)+255*h[...,None]*.85;I=I*(1-.5*np.clip((d-.82)/.18,0,1))[...,None];p.place(np.clip(I,0,255),A,x,y,0,.4,8)
+
+def streak(h,w,seed=1,fine=3,long=16,vert=True):
+    """long soft lines, the way wood grain or brushed metal runs"""
+    a,b=(h,w) if vert else (w,h);n=cv2.resize(noise(max(4,a//long),b,fine,seed),(b,a),interpolation=cv2.INTER_CUBIC);return n if vert else n.T
+def wood(p,x0,y0,x1,y1,col,n=5,vert=True,seed=1,k=.05):
+    """boards side by side. The black only version leaves the gaps out, they would cut through the words"""
+    x0,y0,x1,y1=map(int,(x0,y0,x1,y1));p.block(x0,y0,x1,y1,col,0,1.,6);W=(x1-x0) if vert else (y1-y0)
+    for i in range(n):
+        a,b=int(W*i/n),int(W*(i+1)/n);X0,Y0,X1,Y1=(x0+a,y0,x0+b,y1) if vert else (x0,y0+a,x1,y0+b);r=np.random.default_rng(seed*31+i)
+        tone(p,(r.uniform(.9,1.08)+k*streak(Y1-Y0,X1-X0,seed*17+i,7,22,vert)+k*.6*streak(Y1-Y0,X1-X0,seed*19+i,2.4,30,vert)).astype(np.float32),X0,Y0)
+        if i:
+            L=(X0,Y0,X0,Y1) if vert else (X0,Y0,X1,Y0)
+            if not p.low:p.draw(lambda d:d.line(L,fill=255,width=9),(20,12,8),.7,2.2)
+def splat(p,x,y,r,col,seed=1,drops=9):
+    """a thrown blob of something, with flecks round it and a wet shine"""
+    g=np.random.default_rng(seed);n=90;a=np.linspace(0,2*np.pi,n,False);q=np.ones(n)
+    for _ in range(9):q+=g.uniform(.12,.5)*np.exp(-((np.angle(np.exp(1j*(a-g.uniform(0,6.28)))))/g.uniform(.07,.16))**2)
+    q*=r*.72;P=[(x+v*np.cos(t),y+v*np.sin(t)) for v,t in zip(q,a)];poly(p,P,col,1.,6)
+    for _ in range(drops):
+        t=g.uniform(0,6.28);d=r*g.uniform(1.15,1.75);z=r*g.uniform(.03,.11);X,Y=x+d*np.cos(t),y+d*np.sin(t)
+        if p.low:p.draw(lambda D:D.ellipse((X-z,Y-z,X+z,Y+z),outline=255,width=4),TONER)
+        else:p.draw(lambda D:D.ellipse((X-z,Y-z,X+z,Y+z),fill=255),col,1.)
+    if not p.low:p.draw(lambda d:d.arc((x-r*.56,y-r*.56,x+r*.56,y+r*.56),195,265,fill=255,width=max(6,int(r*.07))),tuple(min(255,int(v+70)) for v in col),.75,3)
+def shade(p,x0,y0,x1,y1,k=.3,ang=90):
+    """light to dark across a patch. ang 0: left to right, 90: top to bottom"""
+    h,w=int(y1-y0),int(x1-x0);yy,xx=np.mgrid[0:h,0:w].astype(np.float32);t=(xx/w) if ang==0 else (yy/h);tone(p,1+k/2-k*t,x0,y0)
+def tube(p,x0,y0,x1,y1,k=.45,ang=0):
+    """round a flat strip off: light down the middle, dark at the edges"""
+    h,w=int(y1-y0),int(x1-x0);yy,xx=np.mgrid[0:h,0:w].astype(np.float32);t=(xx/w if ang==0 else yy/h);tone(p,(1.12-k*(2*t-.85)**2),x0,y0)
+def inside(p,P,soft=3):
+    """a mask of a shape, the size of its own box: (mask, x, y)"""
+    P=np.array(P,np.float32);x,y=int(P[:,0].min())-8,int(P[:,1].min())-8;w,h=int(P[:,0].max())-x+8,int(P[:,1].max())-y+8;im=Image.new('L',(w,h),0);ImageDraw.Draw(im).polygon([(a-x,b-y) for a,b in P],fill=255);return blur(np.asarray(im,np.float32)/255,soft),x,y
+def puff(p,P,k=.5,grain=.02,seed=1,bias=(-.16,-.2)):
+    """make a flat shape look full and round: lighter toward the top left, darker at the edge. Only inside the shape"""
+    if p.low:return
+    m,x,y=inside(p,P);h,w=m.shape;yy,xx=np.mgrid[0:h,0:w].astype(np.float32);d=((xx/w-.5-bias[0])**2+(yy/h-.5-bias[1])**2)*2;e=blur(m,max(6,min(h,w)*.07));t=1.14-k*d-.3*np.clip(1-e*1.25+.2,0,1)+grain*noise(h,w,5,seed)+grain*noise(h,w,60,seed+1);tone(p,(1+(t-1)*m).astype(np.float32),x,y)
+def curve(P,n=14,close=False):
+    """a smooth line through points"""
+    P=[tuple(q) for q in P];Q=[P[-1]]+P+[P[0],P[1]] if close else [P[0]]+P+[P[-1]];O=[];Q=np.array(Q,np.float32)
+    for i in range(1,len(Q)-2):
+        for t in np.linspace(0,1,n,False):a,b,c,d=Q[i-1:i+3];O.append(tuple(.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3)))
+    return O+([O[0]] if close else [tuple(Q[-2])])
+def clear(p,P):
+    """black only version: blank out a shape before it is drawn, so what is behind does not show through"""
+    if p.low:
+        m,x,y=inside(p,P,1);h,w=m.shape;x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,p.W),min(y+h,p.H);q=p.C[y0:y1,x0:x1];q[m[y0-y:y1-y,x0-x:x1-x]>.5]=250
