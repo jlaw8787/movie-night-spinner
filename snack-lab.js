@@ -15,15 +15,21 @@
   const mins=x=>(x.prep_min||0)+(x.cook_min||0),full=x=>mins(x)+(x.wait_min||0),made=x=>x.kind==="make";
   const savedVeg=(()=>{try{return !!JSON.parse(localStorage.getItem("mns-diet")||"{}").veg}catch(e){return false}})(),vegOnly=()=>early?savedVeg:DIET.veg,ok=x=>!vegOnly()||x.veg;
   const FILTERS=[
-    ["all","All",()=>true],["world","Round the world",x=>!!x.from],["chef","Chef's snacks",x=>x.chef],["quick","15 minutes or less",x=>full(x)<=15],
+    ["all","All",()=>true],["classic","Easy classics",x=>(x.cat==="Hot"||x.cat==="Savoury")&&!x.from&&!x.chef],["chef","Chef's snacks",x=>x.chef],["world","Round the world",x=>!!x.from],["quick","15 minutes or less",x=>full(x)<=15],
     ["nocook","No cooking",x=>!x.cook_min],["crowd","Feed a crowd",x=>x.crowd],["kids","Kids can help",x=>x.kids]];
   const RAILS=[
-    ["world","Round the world","What the rest of the planet snacks on",x=>!!x.from],
-    ["chef","Chef's snacks","A bit more care, a lot more flavour",x=>x.chef&&!x.from],
-    ["hot","Hot from the kitchen","For when popcorn won't cut it",x=>(x.cat==="Hot"||x.cat==="Savoury")&&!x.from&&!x.chef],
-    ["party","Party table","The ones you grew up on, and something tall with a straw",x=>!x.from&&(x.cat==="Retro"||x.cat==="Chocolate"||x.cat==="Drinks")]];
+    ["hot","Easy classics","Fire it up, sit down, press play",x=>(x.cat==="Hot"||x.cat==="Savoury")&&!x.from&&!x.chef],
+    ["chef","Chef's snacks","For the nights you want to go a bit harder",x=>x.chef],
+    ["world","Round the world","What the rest of the planet snacks on",x=>!!x.from&&!x.chef],
+    ["party","Party table","The ones you grew up on, and something tall with a straw",x=>!x.from&&!x.chef&&(x.cat==="Retro"||x.cat==="Chocolate"||x.cat==="Drinks")]];
+  /* tonight's film's country: its own snacks go first in the Good with row */
+  const SN={asia:["karaage","gyoza","satay","takoyaki","korean-corn-dogs"],it:["arancini"],mx:["esquites","churros"],in:["samosas","pakoras"],fr:["chips-caviar"]};
+  const slugOf=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   /* the weaker photos sit at the end of their row */
-  const LAST={"golden-syrup-popcorn":2,"cheese-twists":2,"coconut-ice":2};
+  const LAST={"golden-syrup-popcorn":2,"cheese-twists":2,"coconut-ice":2,"miso-popcorn":1,
+    /* the strongest of each row lead it */
+    "wings":-6,"hot-dogs":-5,"loaded-fries":-4,"sausage-rolls":-3,"garlic-bread":-2,"mozzarella-sticks":-1,"karaage":-4,"scotch-eggs":-3,"salt-pepper-squid":-2.5,"halloumi-fries":-2,"pistachio-bark":-1,
+    "satay":-6,"gyoza":-5,"korean-corn-dogs":-4,"bitterballen":-3,"arancini":-2,"empanadas":-1.5,"falafel":-1,"mini-pavlovas":-3,"lamingtons":-2};
   let cat="all";
   /* a row can be swiped, stepped with the arrows, or opened out with See all, so no dish is ever stuck off the side */
   const wide=new Set(),ARROWS='<button type="button" class="sl-ar l" data-sl-step="-1" aria-label="Back along the row" hidden></button><button type="button" class="sl-ar r" data-sl-step="1" aria-label="More along the row"></button>';
@@ -64,7 +70,7 @@
 
   const time=x=>{const m=mins(x);return (m>=60?`${Math.floor(m/60)} hr${m%60?` ${m%60} min`:""}`:`${m} min`)+(x.wait?`, plus ${x.wait}`:"")};
   const pic=(x,w,h)=>`<img src="${esc(x.img)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`;
-  const card=(x,on)=>`<li><button type="button" class="sl-card" data-sl="${esc(x.id)}" aria-haspopup="dialog">${pic(x,360,270)}<span class="sl-n">${esc(x.n)}</span><span class="sl-m">${time(x)}${x.from?`, ${esc(x.from)}`:""}</span>${on.has(x.id)?'<span class="sl-on">On tonight</span>':""}</button></li>`;
+  const card=(x,on)=>`<li><button type="button" class="sl-card" data-sl="${esc(x.id)}" aria-haspopup="dialog">${pic(x,360,270)}<span class="sl-n">${esc(x.n)}</span><span class="sl-m">${time(x)}${x.from?`, ${esc(x.from)}`:""}</span>${x.line?`<span class="sl-l">${esc(x.line)}</span>`:""}${on.has(x.id)?'<span class="sl-on">On tonight</span>':""}</button></li>`;
 
   /* the site header stays on screen, so the filters stop under it */
   function headH(){const t=doc.querySelector("header.top");return t&&/sticky|fixed/.test(getComputedStyle(t).position)?t.offsetHeight:0}
@@ -80,8 +86,8 @@
     if(cat==="all"){
       const w=week();
       if(w)h+=`<button type="button" class="sl-week" data-sl="${esc(w.id)}" aria-haspopup="dialog">${pic(w,960,720)}<span class="sl-wk">Snack of the week</span><span class="sl-wn">${esc(w.n)}</span><span class="sl-wf">${esc(w.fact||w.note)}</span><span class="sl-wb">Get the recipe</span></button>`;
-      if(f){const l=snackPref(f).map(id=>by()[id]).filter(x=>x&&made(x)&&x.img).slice(0,6);h+=rail("film",`Good with ${esc(f.title)}`,"Picked to sit next to tonight's menu",l)}
       h+=RAILS.map(([k,t,s,test])=>rail(k,t,s,make.filter(x=>test(x)&&x!==w).sort((a,b)=>(LAST[a.id]||0)-(LAST[b.id]||0)))).join("");
+      if(f){const l=[...new Set([...(SN[f.sn]||[]),...snackPref(f)])].map(id=>by()[id]).filter(x=>x&&ok(x)&&made(x)&&x.img).slice(0,6);h+=rail("film",`Good with ${esc(f.title)}`,"Picked to sit next to tonight's menu",l)}
       const buy=early?[]:all.filter(x=>!made(x)&&x.img);
       if(buy.length)h+=`<section class="sl-sec" aria-labelledby="sl-buy"><h3 id="sl-buy">Grab it from the shop</h3><p>${f?`Tap one and it goes on the list for ${esc(f.title)}`:"No recipe, no shame"}</p><p class="sl-need" role="status" hidden>Pick tonight's film first, then these go on its shopping list. <button type="button" data-sl-wheel>Spin a film</button></p><div class="sl-rw"><ul class="sl-rail buy" data-rail="buy">${buy.map(x=>`<li><button type="button" class="sl-buy" ${f?`data-sl-add="${esc(x.id)}" aria-pressed="${on.has(x.id)}"`:"data-sl-need"}>${pic(x,160,160)}<span>${esc(x.n)}</span><small>${on.has(x.id)?"On the list":"Add"}</small></button></li>`).join("")}</ul>${ARROWS}</div></section>`;
     }else{
@@ -117,6 +123,7 @@
       <div class="sl-body"><h2>${esc(x.n)}</h2><p class="sl-note">${esc(x.note)}</p>
       <p class="sl-facts">${[time(x),x.from,x.veg?"Vegetarian":""].filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join("")}</p>
       ${x.fact?`<p class="sl-fact">${esc(x.fact)}</p>`:""}
+      ${x.watch?`<p class="sl-watch">Watch it with <a href="menu/${slugOf(x.watch)}/">${esc(x.watch)}</a></p>`:""}
       <div class="sl-h"><h3>What you need</h3><div class="sl-serve" role="group" aria-label="Serves"><button type="button" data-a="-" data-k="-" aria-label="Fewer people"${G<=2?" disabled":""}>&minus;</button><output aria-live="polite">Serves ${G}</output><button type="button" data-a="+" data-k="+" aria-label="More people"${G>=40?" disabled":""}>+</button></div></div>
       <ul class="sl-ing">${x.ingredients.map((i,n)=>`<li><label><input type="checkbox" data-i="${n}" data-k="i${n}"${got.has(n)?" checked":""}><span>${esc(line(i,G/4))}</span></label></li>`).join("")}</ul>
       <h3>How to make it</h3>${G!==4?'<p class="sl-small">Amounts in the steps are for 4.</p>':""}
@@ -229,7 +236,7 @@ body.in-crave #spinbar{display:none}
 .sl-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#241013}
 .sl-grid .sl-card img{aspect-ratio:1}
 .sl-n{display:block;margin-top:10px;font:400 21px/1.15 Anton,Impact,sans-serif;letter-spacing:.01em}
-.sl-m{display:block;margin-top:4px;font:400 15px/1.35 var(--f-body);color:#d9c6ac}
+.sl-m{display:block;margin-top:4px;font:400 15px/1.35 var(--f-body);color:#d9c6ac}.sl-l{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font:italic 400 15px/1.35 var(--f-body);color:#fff3e2}.sl-watch{margin:0 0 22px;font:500 16px/1.4 var(--f-body);color:#d9c6ac}.sl-watch a{color:#f2c14e;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .sl-on{position:absolute;left:8px;top:8px;padding:5px 10px;border-radius:12px;background:#d9a441;color:#1d1404;font:600 14px/1.1 var(--f-body)}
 .sl-rail.buy{grid-auto-columns:116px}
 .sl-buy{display:block;width:100%;padding:0;border:0;background:none;color:#f4ede3;text-align:left;font:400 15px/1.3 var(--f-body)}
