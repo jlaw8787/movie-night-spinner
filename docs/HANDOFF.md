@@ -3082,3 +3082,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - All nine passed check-kits on this build, three were run again on reeldinner.com. No test print, no real iPhone test.
 - Still on beta only (26): eight old layout kits, the ten with a menu for a showpiece, and the best eight.
 - Roll back: main 73836fce, then Publish site.
+
+## 1 Jan 2027: the last 8 old layout kits are LIVE (main ee348b8e to 36f21148)
+- DEPLOYED on Josh's go (12:40pm Brisbane). Publish site run 53077515362 passed. Kung Fu Panda, Leon, Lethal Weapon 2, The Mask, Police Academy, The Rock, Rush Hour, WALL-E. films.js, all 8 kit files and all 168 pictures match, no noindex, live sw mns-30678b9a, films.js?v=9f937656. 166 kits live.
+- All eight passed check-kits on this build, four were run again on reeldinner.com. 43 site tests passed (dialogs test not run). No test print, no real iPhone test.
+- Still on beta only (18): the ten with a menu for a showpiece, and the best eight.
+- Roll back: main ee348b8e, then Publish site.
