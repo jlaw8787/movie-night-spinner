@@ -3088,3 +3088,10 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - All eight passed check-kits on this build, four were run again on reeldinner.com. 43 site tests passed (dialogs test not run). No test print, no real iPhone test.
 - Still on beta only (18): the ten with a menu for a showpiece, and the best eight.
 - Roll back: main ee348b8e, then Publish site.
+
+## 1 Jan 2027: 10 more table kits are LIVE (main d49c6a18 to de670923)
+- DEPLOYED on Josh's go (1 Jan, afternoon Brisbane). Publish site run 53084091861 passed. Hook, The Princess Diaries, Space Jam, The Nutty Professor, Three Amigos!, Short Circuit, Romancing the Stone, Talladega Nights, Nacho Libre, Willow. films.js, all 10 kit files and all 210 pictures match, no noindex, live sw mns-211791d3, films.js?v=69d5f9b5. 176 kits live.
+- All ten passed check-kits on this build, four were run again on reeldinner.com. 43 site tests passed (dialogs test not run). No test print, no real iPhone test.
+- To check a live build on a local port, link assets/kits to the kits repo, or every kit fails with 404 pictures.
+- Still on beta only (8): the best eight.
+- Roll back: main d49c6a18, then Publish site.
