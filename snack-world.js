@@ -416,6 +416,74 @@
   ];
   const MORE2PIC={"satay":U("K Azwan","a-white-plate-topped-with-meat-and-veggies-next-to-a-bowl-of-sauce-qCmoHnvA94o"),"poutine":U("Allen Y","a-burger-and-poutine-served-on-a-white-plate-b_5sDJD6K20"),"korean-corn-dogs":U("Andy Luo","a-close-up-of-a-hot-dog-covered-in-toppings-pTtDnv0Pk0w"),"gyoza":U("Mikey Frost","a-black-plate-topped-with-dumplings-on-top-of-a-wooden-table-klTf2RN37Ts"),"empanadas":U("Anton","brown-bread-on-gray-round-plate-kJ6myhO23PI"),"takoyaki":U("Allen Y","delicious-takoyaki-served-on-a-rectangular-plate-uKdzZgTP398"),"bitterballen":U("Haberdoedas II","a-bowl-of-food-with-a-flag-sticking-out-of-it-CUWxcFGCfh0"),"pakoras":U("Abhijit Biswas","a-plate-of-golden-brown-pakora-appetizers-inz8vyeEumY"),"salt-pepper-squid":U("Tobias Nii Kwatei Quartey","squid-fries-with-chilli-tpjJ3KHXGEs"),"onion-rings":U("Prateek Jaiswal","a-basket-filled-with-onion-rings-next-to-a-cup-of-dip-qAqY_N2o73I"),"wings":U("Snappr","a-black-plate-topped-with-wings-covered-in-sauce--7xpgPVH8bw"),"sausage-rolls":U("Sandie Clarke","a-close-up-of-some-food-on-a-table-FTFOrun21UA"),"garlic-bread":U("joe boshra","toasted-bread-topped-with-melted-cheese-and-herbs-ZibrloV_aEY"),"lamingtons":C("Karen Laårk Boshoff","Pexels","https://www.pexels.com/photo/close-up-of-lamingtons-6441630/"),"anzac-biscuits":C("Jess Bailey Designs","Pexels","https://www.pexels.com/photo/brown-cookies-on-white-ceramic-plate-beside-milk-in-clear-glass-jar-4182679/"),"mini-pavlovas":U("Serghey Savchuk","two-desserts-with-strawberries-and-blueberries-on-a-wooden-platter-Mbz_syZ04B4")};
   {const have=new Set(window.SNACKS.map(x=>x.id));MORE2.forEach(x=>{if(!have.has(x.id)&&MORE2PIC[x.id])window.SNACKS.push(Object.assign(x,{img:`assets/snacks/lab/${x.id}.webp`,credit:MORE2PIC[x.id]}))})}
+  /* chef's snacks, round three */
+  const MORE3=[
+    {id:"croquetas",n:"Ham and cheese croquetas",cat:"Hot",kind:"make",price:5,chef:true,crowd:true,veg:false,af:true,prep_min:30,cook_min:15,wait_min:240,wait:"4 hrs setting",
+      note:"Crisp crumbed croquetas with a molten ham and béchamel middle",
+      fact:"Every bar in Spain has its own, and they started as a way to use up the last of the ham.",
+      tip:"The filling should be thick enough to hold a spoon upright. Only cold, set filling will roll.",
+      make_ahead:"Roll and crumb them the day before, or freeze them crumbed and fry from frozen for an extra minute",
+      ingredients:[I(60,"g","butter","Dairy"),I(70,"g","plain flour","Pantry"),I(500,"ml","full-cream milk","Dairy"),I(100,"g","prosciutto or jamón, finely chopped","Deli"),I(40,"g","parmesan or manchego, finely grated","Dairy"),I(1,"pinch","ground nutmeg","Spices"),I(50,"g","plain flour, for coating","Pantry"),I(2,"","eggs","Dairy"),I(120,"g","panko breadcrumbs","Pantry"),I(1,"l","neutral oil, for frying","Pantry")],
+      steps:[S("Melt the butter in a saucepan, stir in the 70g flour and cook for 3 minutes without letting it colour.",5),S("Add the milk a splash at a time, whisking, then cook on low for 10 minutes, stirring, until very thick.",12),S("Stir in the ham, cheese and nutmeg. Spread it in a dish, press plastic wrap onto the surface and chill for at least 4 hours.",3),S("With wet hands, roll tablespoons of the filling into short logs. Roll each in flour, then beaten egg, then panko.",15),S("Heat the oil in a deep pan, no more than a third full, to 180C. Never leave hot oil alone. Fry a few at a time for 2 to 3 minutes until deep golden. Drain and serve hot.",10)]},
+
+    {id:"chilli-prawn-toast",n:"Chilli garlic prawns on toast",cat:"Hot",kind:"make",price:6,chef:true,crowd:false,veg:false,af:true,prep_min:8,cook_min:8,
+      note:"Sizzling garlic and chilli prawns piled on grilled sourdough",
+      fact:"Garlic prawns in a sizzling dish are an Aussie pub classic, borrowed from Spain's gambas al ajillo.",
+      tip:"Take the prawns off the heat the second they curl into a C. An O means overcooked.",
+      make_ahead:"Peel the prawns and slice the garlic ahead; cook right before serving",
+      ingredients:[I(500,"g","raw king prawns, peeled, tails on","Seafood"),I(4,"","garlic cloves","Produce"),I(1,"","long red chilli","Produce"),I(0.5,"tsp","chilli flakes","Spices"),I(60,"ml","olive oil","Pantry"),I(30,"g","butter","Dairy"),I(1,"","lemon","Produce"),I(1,"small bunch","flat-leaf parsley","Produce"),I(4,"thick slices","sourdough","Bakery")],
+      steps:[S("Brush the sourdough with a little of the oil and grill or pan-toast it until charred at the edges.",4),S("Thinly slice the garlic and chilli and chop the parsley.",4),S("Warm the rest of the oil with the garlic, chilli and chilli flakes on low for 2 minutes. Turn the heat to high, add the prawns and cook for 2 to 3 minutes, turning once.",6),S("Stir in the butter, a squeeze of lemon and the parsley, then pile it all onto the toast with the pan juices.",2)]},
+
+    {id:"shishito-peppers",n:"Blistered shishito peppers",cat:"Hot",kind:"make",price:4,chef:true,crowd:true,veg:true,af:true,prep_min:2,cook_min:6,
+      note:"Pan-blistered green peppers with sea salt, lemon and sesame",
+      fact:"About one in ten is hot, and nobody knows which one until they bite.",
+      tip:"Get the pan smoking hot and leave them alone. The blisters only come when you stop stirring.",
+      make_ahead:"Nothing to do ahead. They take six minutes, so cook them as the film starts",
+      ingredients:[I(300,"g","shishito or padrón peppers","Produce"),I(1,"tbsp","neutral oil","Pantry"),I(1,"tsp","sesame oil","Pantry"),I(2,"tsp","sea salt flakes","Pantry"),I(0.5,"","lemon","Produce"),I(1,"tsp","toasted sesame seeds","Pantry")],
+      steps:[S("Rinse the peppers and dry them really well.",1),S("Heat a heavy pan until smoking, add the oil and the peppers in one layer. Cook for 5 to 6 minutes, turning only now and then, until blistered all over.",6),S("Toss with the sesame oil, salt, a squeeze of lemon and the sesame seeds. Eat them by the stalk.",1)]},
+
+    {id:"devilled-eggs",n:"Devilled eggs",cat:"Savoury",kind:"make",price:2,chef:true,crowd:true,kids:true,veg:true,af:true,prep_min:17,cook_min:10,
+      note:"Silky piped yolks with mustard, paprika and chives",
+      fact:"Devilled is an old English cooking word for anything spiced up with mustard or pepper.",
+      tip:"Push the yolks through a sieve for the smoothest filling, and pipe it for the bar look.",
+      make_ahead:"Boil and peel the eggs the day before; fill them up to 2 hours ahead and keep them cold",
+      ingredients:[I(6,"","eggs","Dairy"),I(3,"tbsp","Kewpie mayonnaise","Pantry"),I(1,"tsp","Dijon mustard","Pantry"),I(1,"tsp","white wine vinegar","Pantry"),I(1,"pinch","smoked paprika","Spices"),I(1,"small bunch","chives","Produce")],
+      steps:[S("Lower the eggs into simmering water and cook for 10 minutes.",10),S("Move them straight into iced water for 5 minutes, then peel and cut them in half.",10),S("Push the yolks through a sieve and beat in the mayonnaise, mustard, vinegar and a pinch of salt until smooth.",5),S("Pipe or spoon the filling back into the whites and finish with paprika and snipped chives.",2)]},
+
+    {id:"tsukune",n:"Tsukune chicken skewers",cat:"Hot",kind:"make",price:5,chef:true,crowd:true,veg:false,af:true,prep_min:20,cook_min:12,
+      note:"Glazed chicken meatball skewers with a sweet soy tare and egg yolk to dip",
+      fact:"Izakaya cooks grill them over charcoal and dip them back in the tare jar again and again.",
+      tip:"Knead the mince until it turns sticky. That's what holds it on the stick. Only use very fresh eggs for the raw yolk, and skip it for pregnant guests and young kids.",
+      make_ahead:"Shape the skewers the day before; the tare keeps for a week in the fridge",
+      ingredients:[I(500,"g","chicken thigh mince","Meat"),I(2,"","spring onions","Produce"),I(1,"tsp","grated ginger","Produce"),I(1,"tbsp","cornflour","Pantry"),I(1,"tbsp","soy sauce","Pantry"),I(80,"ml","soy sauce, for the tare","Pantry"),I(3,"tbsp","brown sugar","Baking"),I(1,"tbsp","rice vinegar","Pantry"),I(8,"","bamboo skewers, soaked","Pantry"),I(4,"","very fresh egg yolks","Dairy")],
+      steps:[S("Mix the mince, finely chopped spring onions, ginger, cornflour, 1 tbsp soy and a pinch of salt. Knead for 2 minutes until sticky.",5),S("Simmer the 80ml soy, brown sugar, rice vinegar and 60ml water for 6 to 8 minutes until syrupy. This is the tare.",8),S("With wet hands, press the mince into long ovals around the skewers.",7),S("Cook on an oiled grill or pan over medium-high for 8 to 10 minutes, turning, brushing with tare for the last 3 minutes.",10),S("Serve each person a yolk in a little bowl to dip into.",2)]},
+
+    {id:"oysters",n:"Oysters with chilli, lime and pickled shallot",cat:"Savoury",kind:"make",price:8,chef:true,crowd:false,veg:false,af:true,prep_min:15,cook_min:0,
+      note:"Freshly shucked oysters on ice with a sharp, hot and sour dressing",
+      fact:"Sydney rock oysters have been eaten on this coast for thousands of years. The old shell middens prove it.",
+      tip:"Buy them freshly shucked on the day, keep them on ice and dress them right before they go out.",
+      make_ahead:"Make the dressing a few hours ahead; dress the oysters at the last minute",
+      ingredients:[I(12,"","freshly shucked oysters","Seafood"),I(1,"","French shallot","Produce"),I(60,"ml","rice vinegar","Pantry"),I(1,"tsp","caster sugar","Baking"),I(1,"","lime","Produce"),I(1,"","small red chilli","Produce"),I(1,"tsp","fish sauce","Pantry"),I(1,"","spring onion","Produce"),I(1,"bag","ice","Frozen")],
+      steps:[S("Finely dice the shallot and cover it with the rice vinegar and sugar. Leave it for 10 minutes to pickle.",10),S("Stir in the lime juice, fish sauce and finely chopped chilli.",3),S("Crush the ice onto a platter, sit the oysters on it, spoon a little dressing onto each and top with thinly sliced spring onion.",2)]},
+
+    {id:"pork-belly-bites",n:"Crispy five-spice pork belly",cat:"Hot",kind:"make",price:6,chef:true,crowd:true,veg:false,af:true,prep_min:15,cook_min:70,wait_min:720,wait:"overnight drying",
+      note:"Crackling-topped pork belly cut into bites with a hoisin dip",
+      fact:"Cantonese roast shops dry the skin for hours first. That's the trick to glassy crackling.",
+      tip:"Keep the seasoning off the skin and the skin bone dry. Wet skin never crackles.",
+      make_ahead:"Rub and dry it the day before; roast in the afternoon and crisp it in a hot oven right before serving",
+      ingredients:[I(1,"kg","boneless pork belly, skin on","Meat"),I(1,"tbsp","Chinese five-spice","Spices"),I(2,"tsp","brown sugar","Baking"),I(1,"tbsp","salt","Pantry"),I(1,"tsp","white vinegar","Pantry"),I(3,"tbsp","hoisin sauce","Pantry"),I(1,"tbsp","rice vinegar","Pantry"),I(2,"","spring onions","Produce")],
+      steps:[S("Pat the skin very dry and prick it all over with a skewer. Rub the meat side (not the skin) with the five-spice, sugar and 1 tsp of the salt. Leave it uncovered in the fridge overnight.",10),S("Heat the oven to 180C. Brush the skin with the white vinegar, rub in the rest of the salt and roast for 45 minutes.",45),S("Turn the oven to 240C and roast for 20 to 25 minutes more until the skin puffs and crackles.",25),S("Rest for 10 minutes, cut into bite-size pieces and serve with the hoisin mixed with the rice vinegar and sliced spring onions.",5)]},
+
+    {id:"burrata",n:"Burrata with blistered tomatoes",cat:"Savoury",kind:"make",price:6,chef:true,crowd:true,veg:true,af:true,prep_min:6,cook_min:8,
+      note:"A whole burrata on warm blistered tomatoes, with grilled bread to tear and scoop",
+      fact:"Burrata means buttered in Italian. Inside the mozzarella skin is soft cream and cheese.",
+      tip:"Take it out of the fridge 30 minutes early. Cold burrata tastes of nothing.",
+      make_ahead:"Slice the bread ahead; blister the tomatoes and plate it just before serving",
+      ingredients:[I(1,"","burrata (about 200g)","Dairy"),I(400,"g","mixed cherry tomatoes","Produce"),I(3,"tbsp","extra virgin olive oil","Pantry"),I(1,"","garlic clove","Produce"),I(1,"small bunch","basil","Produce"),I(1,"tsp","balsamic vinegar","Pantry"),I(1,"","baguette","Bakery")],
+      steps:[S("Take the burrata out of the fridge. Slice the baguette, brush with a little oil and grill until golden.",5),S("Heat 1 tbsp oil in a hot pan and cook the tomatoes for 4 to 5 minutes until they split. Add the sliced garlic for the last minute, then the basil and balsamic.",6),S("Spoon the tomatoes into a shallow bowl, sit the burrata on top, drizzle with the rest of the oil and finish with salt and pepper.",2)]}
+  ];
+  const MORE3PIC={"croquetas":U("Poul Hoang","a-close-up-of-a-plate-of-food-on-a-table-kEYieb7pzAM"),"chilli-prawn-toast":U("patrick le","brown-bread-with-green-vegetable-and-meat-6HvDmcA0W1w"),"shishito-peppers":U("tommao wang","grilled-green-peppers-on-a-dark-rectangular-plate-KWKnWFGyCJM"),"devilled-eggs":U("Rosalie Barley","white-and-yellow-icing-covered-cupcakes-qb8EK1uQF9w"),"tsukune":U("HYEWON HWANG","two-grilled-chicken-skewers-with-an-egg-yolk-dip-tKJ1T1Vvvnw"),"oysters":U("Louis Hansel","oysters-at-a-gray-plate-M4unRvvUmTE"),"pork-belly-bites":U("Zion C","slices-of-crispy-roasted-pork-belly-on-a-white-plate-ypLK2aLvF1Q")};
+  {const have=new Set(window.SNACKS.map(x=>x.id));MORE3.forEach(x=>{if(!have.has(x.id)&&MORE3PIC[x.id])window.SNACKS.push(Object.assign(x,{img:`assets/snacks/lab/${x.id}.webp`,credit:MORE3PIC[x.id]}))})}
 
   /* one line for the card, and a film from the 1,000 to watch it with (title as in films.js) */
   const HOOK={
@@ -473,6 +541,14 @@
     "lamingtons":["Sponge, chocolate and a lot of coconut","Australia (2008)"],
     "anzac-biscuits":["Oats, golden syrup and a bit of history","Gallipoli (1981)"],
     "mini-pavlovas":["Crisp shell, soft middle, all the fruit","The Dressmaker (2015)"],
+    "croquetas":["Crisp outside, molten inside, gone in a minute","Chef (2014)"],
+    "chilli-prawn-toast":["Garlic, chilli and a slice to mop it up","Forrest Gump (1994)"],
+    "shishito-peppers":["One in ten bites back","Lost in Translation (2003)"],
+    "devilled-eggs":["The retro party plate, done properly","Muriel's Wedding (1994)"],
+    "tsukune":["Dip it in the yolk like they do in Tokyo","Spirited Away (2001)"],
+    "oysters":["Ice, a little heat and a lot of lime","Casino Royale (2006)"],
+    "pork-belly-bites":["Crackling you can hear from the couch","The Menu (2022)"],
+    "burrata":["Tear it open at the table","Big Night (1996)"],
     "falafel":["Crisp outside, green inside","Aladdin (1992)"]};
   window.SNACKS.forEach(x=>{const h=HOOK[x.id];if(h){x.line=h[0];x.watch=h[1]}if(x.id==="scotch-eggs")x.chef=true});
 

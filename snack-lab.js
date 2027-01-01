@@ -28,7 +28,7 @@
   /* the weaker photos sit at the end of their row */
   const LAST={"golden-syrup-popcorn":2,"cheese-twists":2,"coconut-ice":2,"miso-popcorn":1,
     /* the strongest of each row lead it */
-    "wings":-6,"hot-dogs":-5,"loaded-fries":-4,"sausage-rolls":-3,"garlic-bread":-2,"mozzarella-sticks":-1,"karaage":-4,"scotch-eggs":-3,"salt-pepper-squid":-2.5,"halloumi-fries":-2,"pistachio-bark":-1,
+    "wings":-6,"hot-dogs":-5,"loaded-fries":-4,"sausage-rolls":-3,"garlic-bread":-2,"mozzarella-sticks":-1,"croquetas":-6,"tsukune":-5,"karaage":-4,"oysters":-3.5,"scotch-eggs":-3,"chilli-prawn-toast":-2.8,"salt-pepper-squid":-2.5,"halloumi-fries":-2,"pistachio-bark":-1,
     "satay":-6,"gyoza":-5,"korean-corn-dogs":-4,"bitterballen":-3,"arancini":-2,"empanadas":-1.5,"falafel":-1,"mini-pavlovas":-3,"lamingtons":-2};
   let cat="all";
   /* a row can be swiped, stepped with the arrows, or opened out with See all, so no dish is ever stuck off the side */
