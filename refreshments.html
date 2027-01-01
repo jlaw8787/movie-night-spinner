@@ -266,6 +266,10 @@ figcaption{position:absolute;z-index:2;right:6px;bottom:2px;font-size:9px;line-h
 @media(max-height:620px) and (max-width:599px){#app.on #row button{height:112px}#app #panel{max-height:calc(100% - 150px)}}
 @media(min-width:900px),(min-width:600px) and (max-height:480px){#app #panel{left:auto;top:0;width:min(440px,46%);max-height:none;align-content:center;border-radius:0}#app #panel.down{transform:translateX(102%)}#app.on #row button,#app.on #row.wide button{height:clamp(70px,17vh,150px)}}
 @media (prefers-reduced-motion:reduce){#app #panel{transition:none}}
+#shk{position:absolute;z-index:4;left:12px;bottom:12px;min-height:44px;padding:0 18px;border-radius:24px;background:rgba(13,5,8,.82);color:#f4ede3;font-weight:600;font-size:16px}
+#app.on #shk{bottom:calc(100% - var(--vh,100%) + 12px)}
+#app.on:has(#shk:not([hidden])) #say{bottom:calc(100% - var(--vh,100%) + 64px)}#app.on:has(#mop:not([hidden])) #say{bottom:calc(100% - var(--vh,100%) + 94px)}
+#mop{position:absolute;z-index:4;left:calc(var(--vw,100%)/2);bottom:calc(100% - var(--vh,100%) + max(16px,env(safe-area-inset-bottom)));transform:translateX(-50%);height:60px;padding:0 34px;border-radius:30px;background:#f4ede3;color:#1d0a0c;font:400 26px/1 Anton,Impact,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4)}
 </style></head><body>
 <main id="app">
 <section id="stage" aria-label="The drinks station">
@@ -275,7 +279,7 @@ figcaption{position:absolute;z-index:2;right:6px;bottom:2px;font-size:9px;line-h
   
   
   
-  <p id="say" role="status"></p><button id="mock" hidden>Test settings</button><button id="opill" hidden></button>
+  <p id="say" role="status"></p><button id="mock" hidden>Test settings</button><button id="opill" hidden></button><button id="shk" hidden>Shake it</button><button id="mop" hidden>Mop it up</button>
   <button id="go" disabled>Getting the cups</button>
 </section>
 <section id="panel" class="off" aria-label="Build your drink">
@@ -694,7 +698,7 @@ function drawTap(g){if(stream<=0)return;const liq=liquid(),thick=!liq,nx=G.cupX+
 let chunks=[];const mxIn={},PILE={};const MXH=.24,PC={pearls:[46,.098],jelly:[15,.19],strawb:[24,.155],rasp:[19,.16],peach:[22,.155],biscuit:[52,.125]};
 function pile(k){if(PILE[k])return PILE[k];const [n,z]=PC[k],o=[];for(let i=0;i<n;i++){const t=i/n,h=x=>{const y=Math.sin(x)*43758.5453;return y-Math.floor(y)},per=Math.max(3,Math.round(1/z*.78)),q=((i%per)+.5+(h(i+3)-.5)*.7)/per,d=h(i*3.1+1)*2-1;o.push({lv:.01+t*MXH*.74,u:(q*2-1)*(1-.12*d*d),v:d*.75,i:i%12,rot:k==='jelly'||k==='pearls'?Math.sin(i*7)*.35:i*2.4,z:z*(.9+.2*((i*.33)%1)),at:t})}return PILE[k]=o.sort((a,b)=>a.v-b.v||a.lv-b.lv)}
 function piece(g,k,i,x,y,z,rot){const im=IM[MX[k].sp];if(!im)return;g.save();g.translate(x,y);g.rotate(rot);g.drawImage(im,i*128,0,128,128,-z/2,-z/2,z,z);g.restore()}
-function drawMix(g,f){const b=surface(0);for(const k of sel.mx){if(k==='none')continue;const a=clamp(mxIn[k]==null?1:mxIn[k]);if(a<=0)continue;
+function drawMix(g,f){if(spl&&!snapping)return;const b=surface(0);for(const k of sel.mx){if(k==='none')continue;const a=clamp(mxIn[k]==null?1:mxIn[k]);if(a<=0)continue;
     if(k==='sweet'){const top=Math.min(f,MXH*a),yT=surface(top).y-8,yB=b.y+b.ry+4,gr=g.createLinearGradient(0,yT,0,yB);gr.addColorStop(0,'rgba(248,240,224,0)');gr.addColorStop(.35,'rgba(248,240,224,.85)');gr.addColorStop(1,'rgba(244,234,214,.97)');g.fillStyle=gr;g.fillRect(G.cupX,yT,G.cw,yB-yT);continue}
     if(!MX[k].sp)continue;for(const p of pile(k)){if(p.at>a)continue;const s=surface(p.lv),z=p.z*G.cw;piece(g,k,p.i,s.x+p.u*(s.rx-z*.34),s.y+p.v*s.ry*.8-z*.12,z,p.rot)}}}
 function dropChunks(k){const v=MX[k];if(!v||!v.sp||RM){mxIn[k]=1;return}mxIn[k]=0;for(let i=0;i<14;i++)chunks.push({k,u:rnd(-.75,.75),y:-rnd(20,420),v:rnd(0,160),i,z:PC[k][1]*G.cw,rot:rnd(0,6)})}
@@ -706,7 +710,7 @@ let FOAMG=null;function foamTex(){if(FOAMG||!IM['tx-foam3'])return FOAMG;const i
 function foamPat(g){const c=foamTex();if(!c)return null;const p=g.createPattern(c,'repeat');p.setTransform(new DOMMatrix().translate(G.cupX,G.cupY).scale(G.cs*.62));return p}
 let foamT=0,creamT=0,bursts=[];
 const isFoam=()=>!!(sel.fin&&FIN[sel.fin]&&FIN[sel.fin].foam);
-function drawFoam(g,f,over){if(!isFoam()||finIn<=0||f<.1)return;const col=FIN[sel.fin].foam,a=ease(clamp(finIn)),st=1-ease(clamp(foamT/2.4)),ft=(.17+.07*st)*a,lo=f-ft,s=surface(f),l=surface(lo),dm=G.cw*(.022+.035*st)*a,p=foamPat(g),wob=6*G.cs;
+function drawFoam(g,f,over){if(spl&&!snapping)return;if(!isFoam()||finIn<=0||f<.1)return;const col=FIN[sel.fin].foam,a=ease(clamp(finIn)),st=1-ease(clamp(foamT/2.4)),ft=(.17+.07*st)*a,lo=f-ft,s=surface(f),l=surface(lo),dm=G.cw*(.022+.035*st)*a,p=foamPat(g),wob=6*G.cs;
   /* wisps of foam sinking into the drink under the cap */
   if(!over){g.save();bodyPath(g,f,0);g.clip();const wh=G.ch*.09*(.45+st);for(let k=0;k<7;k++){const x=l.x+(-.84+k*.28)*l.rx,gr=g.createLinearGradient(0,l.y,0,l.y+wh*(1+.5*Math.sin(k*2.1)));gr.addColorStop(0,hex(col,.7*a));gr.addColorStop(1,hex(col,0));g.fillStyle=gr;g.beginPath();g.ellipse(x,l.y+wh*.35,l.rx*.2,wh*.75,0,0,7);g.fill()}g.restore()}
   /* the cap: soft wavy bottom edge, straight sides in the cup, a dome on top */
@@ -739,7 +743,7 @@ let CT=null;/* the choc top from the Choc Top Lab: cone, vanilla scoop, dark she
 function choctop(){if(CT)return CT;const c=document.createElement('canvas');c.width=620;c.height=1249;const g=c.getContext('2d');g.translate(0,1249);g.scale(1,-1);g.drawImage(IM.cone,83,306,438,438*IM.cone.height/IM.cone.width);g.drawImage(IM['s-van'],0,0,620,524);g.drawImage(IM['d-dark'],0,0,620,524);return CT=c}
 /* set something down into the drink: shadow round it, front of it below the surface, a melt line where they meet */
 function sitIn(g,s,r,paint,melt){const ry=r*s.ry/s.rx,cy=s.y+s.ry*.16;g.save();const q=g.createRadialGradient(0,0,r*.55,0,0,r*1.35);q.addColorStop(0,'rgba(25,8,0,.42)');q.addColorStop(1,'rgba(25,8,0,0)');g.save();g.beginPath();g.ellipse(s.x,s.y,s.rx,s.ry,0,0,7);g.clip();g.translate(s.x,cy+ry*.1);g.scale(1,s.ry/s.rx);g.fillStyle=q;g.fillRect(-r*1.4,-r*1.4,r*2.8,r*2.8);g.restore();g.save();g.beginPath();g.rect(-999,-9999,9999,9999+cy);g.ellipse(s.x,cy,r*1.02,ry*.92,0,0,Math.PI);g.clip();paint();g.restore();g.restore()}
-function drawFinish(g,under){const gar=sel.film&&fill>.9&&FILMS[sel.film].gar,f=gar||sel.fin;if(!f||f==='plain'||!gar&&finIn<=0||fill<.05)return;const liq=liquid(),s=surface(fill),dm=fill>=.98&&!liq?dome:0,topY=s.y-s.ry*.2-dm*1.2,a=gar?clamp((fill-.9)*10):clamp(finIn)*clamp(fill*2.2-.1);
+function drawFinish(g,under){if(spl&&!snapping)return;const gar=sel.film&&fill>.9&&FILMS[sel.film].gar,f=gar||sel.fin;if(!f||f==='plain'||!gar&&finIn<=0||fill<.05)return;const liq=liquid(),s=surface(fill),dm=fill>=.98&&!liq?dome:0,topY=s.y-s.ry*.2-dm*1.2,a=gar?clamp((fill-.9)*10):clamp(finIn)*clamp(fill*2.2-.1);
   g.save();g.globalAlpha=a;
   if(f==='scoop'&&IM['s-van']&&!under){const w=s.rx*1.45,h=w*524/620,y=s.y+s.ry*.34-dm*.5-h*.86-(1-clamp(finIn))*80;sitIn(g,s,w*.5,()=>g.drawImage(IM['s-van'],s.x-w/2,y,w,h),'#fff3d8')}
   if(f==='choctop'&&IM.cone&&!under){const C=choctop(),w=s.rx*1.3,h=w*C.height/620,y=s.y+s.ry*.5-dm*.5-h+w*.1-(1-clamp(finIn))*120;sitIn(g,s,w*.48,()=>{g.translate(s.x,y+h*.5);g.rotate(-.1);g.drawImage(C,-w/2,-h/2,w,h)},'#2a120a')}
@@ -750,7 +754,7 @@ function drawFinish(g,under){const gar=sel.film&&fill>.9&&FILMS[sel.film].gar,f=
   if((f==='pop'||f==='sherbet')&&IM['b-salt']){for(const b of bits){const rim=b.rim,R=rim?surface(1):s;if(rim&&under!==(b.v<0))continue;if(!rim&&under)continue;
       const x=R.x+b.u*R.rx*(rim?1.03:.9),y=(rim?R.y+b.v*R.ry*1.02:R.y+b.v*R.ry*.85-dm*(1-b.u*b.u)*1.1)-b.h,z=b.z*G.cw;g.save();g.translate(x,y);g.rotate(b.rot);g.drawImage(rim?sprites(b.c):IM['m-pop']||sprites(b.c),(rim?b.i:b.k||0)*128,0,128,128,-z/2,-z/2,z,z);g.restore()}}
   g.restore()}
-function drawStraw(g){if(!straw||!IM.straw||fill<.22)return;const b=surface(0),len=G.ch*.87,w=G.ch*(wide()?.064:.044),x=b.x-b.rx*.15,y=b.y-6-strawY;g.save();if(!liquid()&&fill>.02){const s=surface(fill);g.beginPath();g.rect(-1e4,-1e4,2e4,1e4+s.y-(fill>=.98?dome:0)*.8);g.clip()}else{g.globalAlpha=liquid()?.92:1}g.translate(x,y);g.rotate(.16);g.drawImage(IM.straw,-w/2,-len,w,len);g.restore()}
+function drawStraw(g){if(spl&&!snapping)return;if(!straw||!IM.straw||fill<.22)return;const b=surface(0),len=G.ch*.87,w=G.ch*(wide()?.064:.044),x=b.x-b.rx*.15,y=b.y-6-strawY;g.save();if(!liquid()&&fill>.02){const s=surface(fill);g.beginPath();g.rect(-1e4,-1e4,2e4,1e4+s.y-(fill>=.98?dome:0)*.8);g.clip()}else{g.globalAlpha=liquid()?.92:1}g.translate(x,y);g.rotate(.16);g.drawImage(IM.straw,-w/2,-len,w,len);g.restore()}
 
 /* the spike: the bottle tips over the cup for a moment */
 let tip=null;
@@ -765,11 +769,11 @@ let SHELL=null;function shell(){if(SHELL||!IM.cup)return SHELL;const w=IM.cup.wi
   const c=document.createElement('canvas');c.width=w;c.height=h;g=c.getContext('2d');g.drawImage(IM.cup,0,0);g.globalCompositeOperation='destination-out';g.drawImage(m,0,0);return SHELL=c}
 function drawCup(g,f){if(!IM.cup)return;if(liquid()){g.drawImage(IM.cup,G.cupX,G.cupY,G.cw,G.ch);return}const k=clamp(f*1.6),o=g.globalAlpha;if(k<1){g.globalAlpha=o*(1-k);g.drawImage(IM.cup,G.cupX,G.cupY,G.cw,G.ch)}g.globalAlpha=o*k;g.drawImage(shell(),G.cupX,G.cupY,G.cw,G.ch);g.globalAlpha=o}
 let lean=0,leanV=0,lean0=0,sq=0,sqV=0;
-function draw(){cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,CW,CH);if(!ready||!G.cs)return;drawShadow(cx);drawTap(cx);
-  const px0=W/2,py0=G.cupY+G.ch;cx.translate(px0,py0);cx.rotate(lean*.3);cx.scale(1+sq*.4,1-sq);cx.translate(-px0,-py0);
+function draw(){cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,CW,CH);if(!ready||!G.cs)return;if(spl)drawPuddle(cx);else drawShadow(cx);drawTap(cx);
+  const px0=W/2,py0=G.cupY+G.ch;cx.translate(px0,py0);cx.rotate(lean*.3);cx.scale(1+sq*.4,1-sq);cx.translate(-px0,-py0);if(spl)tipOver(cx);
   drawFinish(cx,true);liquid()?drawLiquid(cx,fill):drawSlush(cx,fill,fill>=.98?dome:0);drawIce(cx);drawStraw(cx);if(iceOn()&&fill>.05&&sel.mx.length){cx.save();bodyPath(cx,Math.min(fill,.34),0);cx.clip();cx.globalAlpha=.9;drawMix(cx,fill);cx.restore()}drawFoam(cx,fill);
   drawCup(cx,fill);
-  drawFoam(cx,fill,1);drawMound(cx);drawFinish(cx,false);drawChunks(cx);drawTip(cx);cx.setTransform(D,0,0,D,0,0);drawBursts(cx)}
+  drawFoam(cx,fill,1);drawMound(cx);drawFinish(cx,false);drawChunks(cx);drawTip(cx);cx.setTransform(D,0,0,D,0,0);if(spl)drawMess(cx);drawBursts(cx)}
 
 /* ---------- time ---------- */
 let rush=1,later=[],tl=null,raf=0,last=0,calm=0,fizz=0;const after=(ms,f)=>{later.push({t:ms/1000,f});wake()};
@@ -783,6 +787,7 @@ function tick(dt){let live=false;{const w=headWant(),e=1-Math.exp(-dt*7.5);let m
   for(const c of ices){if(c.land){if(c.b>0){c.bv-=3000*dt;c.b=Math.max(0,c.b+c.bv*dt);live=true}continue}if(c.wait>0){c.wait-=dt;live=true;continue}live=true;c.vy+=3200*dt;c.y+=c.vy*dt;c.rot+=c.vr*dt;const p=icePos(c);if(c.y>=p.y){c.land=true;c.b=c.peb?0:rnd(6,14)*G.cs;c.bv=c.peb?0:rnd(120,220)*G.cs;if(!c.peb){clink();sq=.02;sqV=1.2}if(fill>.08)splash(p.x,surface(fill).y,c.peb?2:6,topCol())}}
   if(straw&&strawY>0){const was=strawY;strawY=Math.max(0,strawY-dt*(strawY*8+150*G.cs));live=true;if(was>G.ch*.06&&strawY<=G.ch*.06)tack()}
   if(tip){tip.t+=dt;live=true;if(tip.t>=tip.len)tip=null}
+  if(spl&&spl.d<5){spl.d+=dt;live=true}
   if(stream>0){live=true;if(fill>.04&&Math.random()<dt*14){const s=surface(fill);splash(G.cupX+G.cw*.53,s.y,1,streamCol)}}
   if(isFoam()&&finIn>0&&foamT<2.6){foamT+=dt;live=true}
   if((sel.fin==='cream'||sel.fin==='coco')&&finIn>0&&creamT<2.2){creamT+=dt;live=true}
@@ -805,9 +810,58 @@ function pour(col,then){streamCol=col;fizz=liquidFizz()?6:0;if(RM){fill=1;dome=l
 const topCol=()=>{if(sel.film){const F=FILMS[sel.film];return sel.top?F.top.c:liquid()?F.c:BASE}if(shake())return P().col;if(sel.p==='tea'&&sel.o.tea==='green')return'#c9b84a';const b=P().bands;return b?b[b.length-1].c:BASE};
 /* finger: lean the cup, tap it for a sip */
 let drag=null;
-stage.addEventListener('pointerdown',e=>{if(!started||e.target.closest('button,a'))return;drag={x:e.clientX,lean:0,far:0};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
-stage.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.far=Math.max(drag.far,Math.abs(d));drag.lean=Math.max(-.5,Math.min(.5,d/260));wake()});
-for(const v of['pointerup','pointercancel'])stage.addEventListener(v,()=>{if(drag&&drag.far<8&&v==='pointerup'){if(busy||hero)rush=4;else if(step==='done')$('sip').click()}drag=null;wake()});
+stage.addEventListener('pointerdown',e=>{if(!started||e.target.closest('button,a'))return;drag={x:e.clientX,lean:0,far:0,end:e.clientX,dir:0};try{stage.setPointerCapture(e.pointerId)}catch(_){}});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const d=e.clientX-drag.x;drag.far=Math.max(drag.far,Math.abs(d));drag.lean=Math.max(-.5,Math.min(.5,d/260));wiggle(e.clientX);wake()});
+for(const v of['pointerup','pointercancel'])stage.addEventListener(v,()=>{if(drag&&drag.far<8&&v==='pointerup'&&!spl){if(busy||hero)rush=4;else if(step==='done')$('sip').click()}drag=null;wake()});
+
+/* ---------- shake it, spill it. A goof: shake the phone, wiggle the cup or tap Shake it. Too much and it goes over ----------
+   spl: {p puddle 0 to 1, a how far the cup has tipped, d seconds since, junk what fell out}. The drink itself never changes, so mopping up pours the same one */
+let spl=null,slop=0,slopT=0,motion=0,lastLine='';
+const canShake=()=>started&&step==='done'&&!busy&&!hero&&!spl&&sips<4&&!document.querySelector('dialog[open]');
+const pickLine=l=>lastLine=any(l.filter(x=>x!==lastLine));
+function shakeUI(){const b=$('shk');b.hidden=!canShake()}
+function shake1(w=1,dir=Math.random()<.5?-1:1){if(!canShake())return;const now=performance.now();if(now-slopT>7000)slop=0;slopT=now;const was=slop;slop+=w;const lim=liquidFizz()?2:3;
+  if(!RM){leanV+=dir*5.5;sqV-=1.6;const s=surface(fill);splash(s.x+dir*s.rx*.7,s.y,9,topCol());if(liquidFizz())fizz=3}
+  if(iceOn())clink();glug();buzz([20,30,20]);
+  if(slop>=lim-.01){spill(dir);return}
+  if(Math.floor(slop+.01)>Math.floor(was+.01))say(pickLine(slop>=lim-1.01?(liquidFizz()?["It's fizzy. You know how this ends.",'Fizzy and shaken. Bold.']:['One more and you are mopping.','The carpet is nervous.','That is a very full cup.']):['Easy, it is full to the top.','Shaken, not stirred. Not sensible either.','The ice felt that.']));wake()}
+function spill(dir){const r=Math.random,junk=[],put=(im,sx,sy,sw,sh,w,x,y,rot,hop)=>im&&junk.push({im,sx,sy,sw,sh,w,x,y,rot,hop}),all=(im,w,x,y,rot,hop)=>im&&put(im,0,0,im.width,im.height,w,x,y,rot,hop),f=sel.film&&FILMS[sel.film].gar||sel.fin;
+  if(iceOn()&&IM.ice2)for(let i=0;i<5;i++)put(IM.ice2,i*128,0,128,128,.13,.5+i*.1+r()*.05,.02+r()*.1,rnd(-2,2),.1+r()*.15);
+  for(const k of sel.mx){const v=MX[k];if(v&&v.sp&&IM[v.sp])for(let i=0;i<9;i++)put(IM[v.sp],i*128,0,128,128,.075,.42+r()*.5,r()*.15,rnd(-3,3),.05+r()*.2)}
+  if(IM.straw)all(IM.straw,.032,.42,.13,1.25,.2);
+  if(f==='whip')all(IM.whip,.36,.8,.05,.25,.2);if(f==='scoop')all(IM['s-van'],.3,.8,.05,.3,.2);if(f==='choctop'&&IM.cone)all(choctop(),.24,.8,.04,.16,.25);
+  if(f==='lemon'||f==='orange'||f==='mint')all(IM['f-'+f],.2,.82,.06,.9,.25);if(f==='berry'&&IM['m-rasp'])for(let i=0;i<6;i++)put(IM['m-rasp'],i*128,0,128,128,.1,.55+r()*.38,r()*.14,rnd(-3,3),.1+r()*.2);
+  spl={p:0,a:0,d:0,junk};
+  slop=0;drag=null;say('');showOff(true);names(true);shakeUI();const f0=fill,me=++turn;buzz([40,40,120]);
+  const end=()=>{if(me!==turn||!spl)return;$('mop').hidden=false;$('heard').textContent='You spilt it. Mop it up to pour it again.';say(pickLine(['Clean up at the candy bar.','You had one job.','That was somebody\'s drink.','Three second rule? Not for liquids.','Nobody saw that. Everybody saw that.']))};
+  if(RM){spl.p=spl.a=1;spl.d=9;fill=0;dome=0;end();wake();return}
+  const d0=dome;let hit=false;clunk();tl={t:0,len:1.7,f(t){if(!spl)return;const q=clamp(t/.5);spl.a=q<1?q*q:1-.07*Math.abs(Math.sin((t-.5)*11))*Math.exp(-(t-.5)*5);spl.p=1-Math.pow(1-clamp((t-.32)/1.35),3);fill=f0*(1-clamp((t-.24)/.5));dome=d0*(1-clamp((t-.2)/.3));
+      if(!hit&&t>.48){hit=true;clunk();glug();whoosh();if(iceOn())hail();buzz([60,30,60]);const y=floorY();for(let i=0;i<5;i++)splash(W*(.45+i*.1),y,12,topCol())}},end};wake()}
+const floorY=()=>H*.59;
+/* the cup goes over onto its side and shrinks a little so it all stays on the screen */
+function tipOver(g){const a=spl.a,b=surface(0),x=b.x+b.rx,y=b.y+b.ry,k=1-.3*a,len=G.ch*.64*k,tx=(W*.44-len*.5)*a+x*(1-a),ty=floorY()*a+y*(1-a);g.translate(tx,ty);g.rotate(1.38*a);g.scale(k,k);g.translate(-x,-y)}
+function blob(g,x,y,rx,ry,n,sd){const P=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,q=1+.13*Math.sin(a*3+sd)+.08*Math.sin(a*5+sd*2.3);P.push([x+Math.cos(a)*rx*q,y+Math.sin(a)*ry*q])}g.beginPath();for(let i=0;i<n;i++){const a=P[i],b=P[(i+1)%n],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;i?g.quadraticCurveTo(a[0],a[1],mx,my):g.moveTo(mx,my)}const a=P[0],b=P[1];g.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);g.closePath()}
+const messCols=()=>liquid()?bands().map(b=>b.c):shake()?[drinkCols()[0]||P().col]:drinkCols();
+function drawPuddle(g){const p=spl.p;if(p<=.01){drawShadow(g);return}const x=W*(.44+.1*p),y=floorY()+H*.055*p,rx=Math.max(1,Math.min(W*.5,G.cw*1.15)*p),ry=Math.max(1,Math.min(H*.13,rx*.42)*p),c=messCols(),n=c.length;g.save();
+  g.fillStyle='rgba(20,4,0,.3)';blob(g,x,y+ry*.1,rx*1.03,ry*1.05,18,2);g.fill();
+  blob(g,x,y,rx,ry,18,2);g.save();g.clip();if(!liquid()&&TEX){g.fillStyle=pat(c[0],g);g.fillRect(x-rx*1.3,y-ry*1.4,rx*2.6,ry*2.8)}
+  const q=g.createLinearGradient(x-rx,0,x+rx,0);c.forEach((k,i)=>q.addColorStop(n>1?i/(n-1):0,hex(k,liquid()?.97:n>1?.72:.35)));g.fillStyle=q;g.fillRect(x-rx*1.3,y-ry*1.4,rx*2.6,ry*2.8);
+  const v=g.createLinearGradient(0,y-ry,0,y+ry*1.1);v.addColorStop(0,'rgba(255,255,255,.3)');v.addColorStop(.4,'rgba(255,255,255,0)');v.addColorStop(1,'rgba(30,5,0,.3)');g.fillStyle=v;g.fillRect(x-rx*1.3,y-ry*1.4,rx*2.6,ry*2.8);g.restore();
+  g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=Math.max(1,3*G.cs);g.stroke();
+  g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x+rx*.42,y+ry*.45,rx*.26,ry*.09,-.05,0,7);g.fill();g.beginPath();g.ellipse(x-rx*.5,y+ry*.35,rx*.1,ry*.07,0,0,7);g.fill();g.restore()}
+/* what fell out of the cup */
+function drawMess(g){const t=clamp((spl.d-.3)/.6),fy=floorY(),w0=Math.min(W,G.cw*2.2),x0=W/2-w0/2;if(t>0)for(const j of spl.junk){const w=j.w*w0,h=w*j.sh/j.sw,x=W*.5*(1-t)+(x0+j.x*w0)*t,y=(fy-G.ch*.3)*(1-t)+(fy+j.y*H*.6)*t-Math.sin(t*Math.PI)*j.hop*H;g.save();if(t>=1){g.fillStyle='rgba(20,4,0,.25)';g.beginPath();g.ellipse(x,y+Math.min(h,w)*.42,w*.5,w*.14,0,0,7);g.fill()}g.translate(x,y);g.rotate(j.rot*t+(1-t)*2);g.drawImage(j.im,j.sx,j.sy,j.sw,j.sh,-w/2,-h/2,w,h);g.restore()}}
+function mopUp(){if(!spl)return;spl=null;const me=++turn;$('mop').hidden=true;rush=1;busy=1;sips=0;finIn=0;foamT=0;creamT=0;fill=0;dome=0;bursts=[];setLayers(false);makeIce(true);makeBub();names(true);ui();say('Good as new. Try holding it still.');tack();
+  pour(topCol(),()=>{if(me!==turn)return;busy=0;finIn=sel.fin?RM?1:.01:0;makeBits(sel.fin);straw=1;strawY=RM?0:G.ch*.9;cheers();names(true);ui();bow(1200);wake()})}
+$('mop').onclick=mopUp;
+/* the phone's own movement. iPhones only hand it over after a tap and a yes, so the button asks. Nothing is kept or sent */
+function onMotion(e){if(RM||!canShake())return;const a=e.acceleration&&e.acceleration.x!=null?e.acceleration:null,g=a?null:e.accelerationIncludingGravity;if(!a&&!g)return;const x=(a||g).x||0,y=(a||g).y||0,z=(a||g).z||0,m=Math.abs(Math.hypot(x,y,z)-(a?0:9.8)),now=performance.now();
+  if(m>2){leanV+=Math.max(-12,Math.min(12,x))*.035;wake()}if(m>13&&now-motion>230){motion=now;shake1(.5,x<0?-1:1)}}
+let hears=false;function hearMotion(){if(!hears){hears=true;addEventListener('devicemotion',onMotion)}}
+const DM=self.DeviceMotionEvent,asks=!!(DM&&DM.requestPermission);if(DM&&!asks)hearMotion();
+$('shk').onclick=()=>{if(asks&&!hears&&!RM&&matchMedia('(pointer:coarse)').matches){DM.requestPermission().then(r=>{if(r==='granted'){hearMotion();say('Now shake your phone.')}else shake1()}).catch(()=>shake1());return}shake1()};
+/* wiggling the cup with a finger counts too: each change of direction after a decent swing */
+function wiggle(x){if(!canShake())return;const d=Math.sign(x-drag.end);if(!d)return;if(d===drag.dir||!drag.dir){if(!drag.dir)drag.from=drag.end;drag.dir=d;drag.end=x;return}if(Math.abs(x-drag.end)<12)return;if(Math.abs(drag.end-drag.from)>50)shake1(.5,d);if(!drag)return;drag.from=drag.end;drag.dir=d;drag.end=x}
 
 /* ---------- sound, made on the spot ---------- */
 let AC,noise;function ac(){if(!sound)return null;try{AC=AC||new(self.AudioContext||webkitAudioContext)();if(AC.state==='suspended')AC.resume();if(!noise){noise=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return AC}catch(e){return null}}
@@ -821,7 +875,7 @@ const mxWords=()=>sel.mx.filter(k=>k!=='none').map(k=>lower(MX[k].n)).join(' and
 const plainName=()=>{if(sel.film){const F=FILMS[sel.film];return sel.top?F.top.n:F.d.n}if(sel.lot)return'The Lot';if(!sel.f.length)return sel.p?(isSl()?'Plain ice':P().n):'';const j=join(sel.f);return isSl()?j:`${j} ${P().nl}`};
 /* the fun name, once it is made */
 const mixName=()=>sel.film||bad()||badMix()?plainName():mix().name||plainName();
-const title=()=>!started?'Refreshment Station':step==='tap'&&!busy?'Ready-made':!sel.p?'Pick your pour':!sel.pour?P().n:step==='flav'&&!sel.f.length&&!sel.lot?'Pick a flavour':step==='mix'?(sel.mx.length&&sel.mx[0]!=='none'?MX[sel.mx[sel.mx.length-1]].n:'Mix it in'):step==='fin'?(sel.fin&&sel.fin!=='plain'?FIN[sel.fin].n:'Top it off'):step==='done'||busy&&making?mixName():sel.f.length||sel.lot?(sel.lot?'The Lot':join(sel.f)):P().n;
+const title=()=>spl?'You spilt it':!started?'Refreshment Station':step==='tap'&&!busy?'Ready-made':!sel.p?'Pick your pour':!sel.pour?P().n:step==='flav'&&!sel.f.length&&!sel.lot?'Pick a flavour':step==='mix'?(sel.mx.length&&sel.mx[0]!=='none'?MX[sel.mx[sel.mx.length-1]].n:'Mix it in'):step==='fin'?(sel.fin&&sel.fin!=='plain'?FIN[sel.fin].n:'Top it off'):step==='done'||busy&&making?mixName():sel.f.length||sel.lot?(sel.lot?'The Lot':join(sel.f)):P().n;
 const tone=()=>{const red={h:'#cc1016',t:'#f4ede3'};if(!started||step==='tap'&&!busy)return red;if(sel.film){const F=FILMS[sel.film];return sel.top?{h:'#1b0e06',t:'#ffd987'}:{h:F.h,t:F.tx}}const k=sel.lot?null:sel.f[sel.f.length-1];return k?FL[k]:sel.lot?{h:'#7a1fa8',t:'#fff'}:sel.p?P():red};
 function pack(w){if(w.length<3)return w;const o=[];for(const x of w){const l=o[o.length-1];if(l&&(l.length+x.length<=9||l.length<3))o[o.length-1]=l+' '+x;else o.push(x)}return o}
 function names(anim){const el=$('na'),t=title(),m=document.createElement('canvas').getContext('2d');m.font='100px Anton,Impact,sans-serif';
@@ -925,9 +979,9 @@ function cheers(){if(RM)return;stage.classList.remove('pulse');void stage.offset
 function pourFilm(k,top){if(busy)return;const F=FILMS[k];clear();sel=fresh();sel.film=k;sel.p=F.p;sel.top=!!top;setLayers(false);makeBub();
   next('done',`Pouring ${top?F.top.n:F.d.n}`,f=>iceDrop(()=>pour(top?F.top.c:F.c,()=>{sel.pour=true;straw=1;strawY=RM?0:G.ch*.9;cheers();f()})))}
 $('tapb').onclick=()=>{if(busy)return;if(step==='tap'){to(sel.pour?'flav':'pour')}else to('tap')};
-$('sip').onclick=()=>{if(busy||sips>=4)return;sips++;slurp();buzz([20,30,20]);const f0=fill,f1=[1,.68,.4,.15,0][sips],d0=dome;fizz=2;
+$('sip').onclick=()=>{if(spl){mopUp();return}if(busy||sips>=4)return;sips++;slurp();buzz([20,30,20]);const f0=fill,f1=[1,.68,.4,.15,0][sips],d0=dome;fizz=2;
   tl={t:0,len:.7,f(t){const k=ease(clamp(t/.7));fill=f0+(f1-f0)*k;dome=d0*(1-k)},end(){if(sips>=4){finIn=0;$('heard').textContent='All gone'}ui();if(sips>=4&&!bad())after(700,()=>recipe())}};wake();ui()};
-function clear(){tl=null;later=[];fill=0;dome=0;layers=[];bits=[];swirl=[];pops=0;finIn=0;straw=0;strawY=0;sips=0;pull=0;slide=0;stream=0;tip=null;chunks=[];ices=[];bursts=[];foamT=0;creamT=0;sub='';for(const k in mxIn)delete mxIn[k]}
+function clear(){spl=null;slop=0;$('mop').hidden=true;tl=null;later=[];fill=0;dome=0;layers=[];bits=[];swirl=[];pops=0;finIn=0;straw=0;strawY=0;sips=0;pull=0;slide=0;stream=0;tip=null;chunks=[];ices=[];bursts=[];foamT=0;creamT=0;sub='';for(const k in mxIn)delete mxIn[k]}
 function another(){turn++;busy=0;making=0;seeAll=false;const n=depth();clear();showOff(false);sel=fresh();step='pour';names(true);ui(true);size();$('ask').focus({preventScroll:true});wake();if(n){wipe=true;history.go(-n)}}
 $('more').onclick=another;$('again').onclick=another;
 /* surprise: half the time a banger, half the time a good pair on a random pour */
@@ -1128,7 +1182,7 @@ function as(s,n,fn){const a=sel,b=serves;sel=Object.assign(fresh(),s);serves=n;t
 /* spirits only show on a phone that has answered the 18 check, and never with No alcohol, Kids mode or a family film on */
 const grown=()=>!(DIET.af||KIDS||filmDry(TONIGHT))&&age()==='y',seen=x=>grown()?x.s:{...x.s,spike:null},shut=x=>!!x.s.top&&!grown();
 const nCups=n=>n+(n===1?' cup':' cups'),names2=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0]||'';
-function orderPill(){const b=$('opill'),n=order.reduce((a,x)=>a+x.cups,0);const sv=!n&&!started&&SD&&SD.member()?SD.list().length:0;b.hidden=!(n||sv)||!!busy||hero;b.innerHTML=sv?`My saved drinks <i>${sv}</i>`:`Order <i>${n}</i>`;b.setAttribute('aria-label',sv?`My saved drinks, ${sv}. Open My card`:`Tonight's order, ${nCups(n)}. Open it`);$('toord').hidden=!!(bad()||badMix())}
+function orderPill(){shakeUI();const b=$('opill'),n=order.reduce((a,x)=>a+x.cups,0);const sv=!n&&!started&&SD&&SD.member()?SD.list().length:0;b.hidden=!(n||sv)||!!busy||hero;b.innerHTML=sv?`My saved drinks <i>${sv}</i>`:`Order <i>${n}</i>`;b.setAttribute('aria-label',sv?`My saved drinks, ${sv}. Open My card`:`Tonight's order, ${nCups(n)}. Open it`);$('toord').hidden=!!(bad()||badMix())}
 /* let the history step behind a pop-up go before opening or starting anything else */
 function then(d,fn){if(d.open)d.close();const t0=Date.now(),go=()=>{if((guard||skip)&&Date.now()-t0<1500)setTimeout(go,30);else fn()};setTimeout(go,60)}
 const thumb=()=>{const c=snap(sel.fin==='choctop'?.34:.1),k=document.createElement('canvas');k.width=150;k.height=Math.round(150*c.height/c.width);k.getContext('2d').drawImage(c,0,0,k.width,k.height);return k.toDataURL('image/webp',.82)};
