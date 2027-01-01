@@ -64,6 +64,8 @@
   let refreshing = null;
   async function token() {
     if (!sess) return null;
+    /* the Refreshment Station uses the same session. If it renewed it, use the newer one */
+    try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s && s.refresh_token && s.user && s.user.id === sess.user.id && s.expires_at > sess.expires_at) sess = s; } catch (e) { }
     if (sess.expires_at - 60 > Date.now() / 1000) return sess.access_token;
     if (!refreshing) refreshing = (async () => {
       try {

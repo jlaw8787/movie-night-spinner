@@ -108,7 +108,7 @@
   function guest(body) {
     body.innerHTML = `${cardArt(true)}<p>You're on a guest pass. Everything works, saved on this device only.</p>
       <p>A free member card adds:</p>
-      <ul class="acct-list"><li>Dinner Duel: swipe a deck, send it to a friend, and they swipe when they get to it</li><li>A friends list and an inbox for your turns and matches</li><li>Your picks, ticks and rentals on every device you sign in on</li></ul>
+      <ul class="acct-list"><li>Dinner Duel: swipe a deck, send it to a friend, and they swipe when they get to it</li><li>A friends list and an inbox for your turns and matches</li><li>Your picks, ticks, rentals, and saved drinks orders on every device you sign in on</li></ul>
       <div class="acct-acts"><button type="button" class="acct-go" id="acctJoin">Get your member card</button></div>
       <p class="acct-small"><a href="privacy.html">Privacy policy</a></p>`;
     body.querySelector('#acctJoin').onclick = () => { dismissModal(box); if (typeof openJoin === 'function') openJoin() };
@@ -208,6 +208,7 @@
           ${tile(dash(s.duels), 'Duels on the board', 'Last 30 days', 'duels')}
           ${tile(dash(rate), 'Match rate', loaded ? `${s.matchedN} of ${s.finished} finished` : '', 'rate')}
           ${tile(dash(s.streak), 'Best streak', 'Matches in a row', 'streak')}
+          ${globalThis.RDDrinks ? tile(RDDrinks.list('d').length + RDDrinks.list('o').length, 'Saved drinks', 'Drinks and orders', 'drinks') : ''}
           ${T.cin ? '' : tile(s.late ? `$${s.owe}.00` : '$0.00', 'Late fees', s.late ? `${s.late} tape${s.late > 1 ? 's' : ''} overdue` : 'Good member', 'late')}
         </ul>
         ${T.cin ? '<p class="acct-small">Your Galaxy Video card and rentals live inside the store.</p>' : ''}${!T.cin && s.out.length ? `<h3 class="acct-h">Out on rental</h3><ul class="acct-cards">${s.out.map(({ r, f }) => {
@@ -230,14 +231,15 @@
   }
 
   /* ---------- My card, stat pages: each tile on the stats board opens the list behind its number ---------- */
-  let sub = null, statBack = null;
+  let sub = null, statBack = null, drinkOff = null;
+  addEventListener('rd-drinks', () => { if (box && box.open && inn() && tab === 'card' && sub === 'drinks') draw() });
   const filmOf = id => typeof FILMS !== 'undefined' ? FILMS.find(x => x.id === id) : null;
   const thumb = f => typeof TMDB_POSTERS !== 'undefined' && f && TMDB_POSTERS[f.id] ? `<img class="acct-th" src="${TMDB_IMG}w92${TMDB_POSTERS[f.id]}" alt="" loading="lazy" crossorigin="anonymous" onerror="this.remove()">` : '<span class="acct-th" aria-hidden="true"></span>';
   const starsOf = id => { const n = (member && member.stars && member.stars[id]) || 0; return n ? `<span class="acct-stars" aria-label="${n} star${n > 1 ? 's' : ''}">${'&#9733;'.repeat(n)}<i>${'&#9733;'.repeat(5 - n)}</i></span>` : '' };
   const day = t => new Date(t).toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' });
   const filmRow = (f, sm, extra) => `<li class="acct-fr">${thumb(f)}<div class="acct-frt"><b>${ESC(f.title)} <span>${f.year}</span></b>${sm ? `<small>${sm}</small>` : ''}</div><div class="acct-frb">${extra || ''}<button type="button" class="acct-go sm" data-film="${ESC(f.id)}">Menu</button></div></li>`;
   async function statPage(body, key) {
-    if (!frLoaded || !DUELS.length) { try { const [r] = await Promise.all([rpc('duels_list'), frLoaded ? 0 : loadFriends()]); if (r && r.status === 'ok') DUELS = r.duels || [] } catch (e) { } }
+    if (key !== 'drinks' && (!frLoaded || !DUELS.length)) { try { const [r] = await Promise.all([rpc('duels_list'), frLoaded ? 0 : loadFriends()]); if (r && r.status === 'ok') DUELS = r.duels || [] } catch (e) { } }
     if (!box || tab !== 'card' || sub !== key) return;
     const s = stats(), m = member || {}, seenSet = typeof watched !== 'undefined' ? watched : new Set();
     const top = (h, k) => `<button type="button" class="acct-back" id="acctBack">Back to My card</button><h3 class="acct-h acct-sh">${h}</h3>${k ? `<p class="acct-small acct-sk">${k}</p>` : ''}`;
@@ -280,8 +282,24 @@
         + (late.length ? `<ul class="acct-frs">${late.map(x => filmRow(x.f, `<span class="acct-fee">${x.days} day${x.days > 1 ? 's' : ''} late</span> $${Math.min(x.days, 10)}.00`, `<button type="button" class="acct-ghost sm" data-return="${ESC(x.f.id)}">Return</button>`)).join('')}</ul>` : '')
         + (s.out.length && !late.length ? `<h4 class="acct-h4">Out on rental</h4><ul class="acct-frs">${s.out.map(({ r, f }) => filmRow(f, `Due ${ESC(day(r.due))}`)).join('')}</ul>` : '');
     }
+    if (key === 'drinks') {
+      /* saved at the Refreshment Station (saved-drinks.js). Drinks off a grown-up menu stay hidden with Kids mode or No alcohol on */
+      let dry = typeof kidsMode !== 'undefined' && kidsMode; try { dry = dry || !!JSON.parse(localStorage.getItem('mns-diet') || '{}').af } catch (e) { }
+      const show = l => l.map(i => Object.assign({}, i, { r: i.r.filter(r => !dry || !r[5]) })).filter(i => i.r.length);
+      const O = show(RDDrinks.list('o')), D = show(RDDrinks.list('d')), film = u => u.replace(/ \(\d{4}\)$/, '');
+      const go = i => i.k === 'd' && !/^menu\|/.test(i.r[0][0]) ? '/refreshments?mix=' + encodeURIComponent(i.r[0][0]) : '/refreshments#saved=' + encodeURIComponent(i.id);
+      const off = (i, n) => `<button type="button" class="acct-x" data-doff="${ESC(i.id)}" aria-label="Take ${ESC(n)} off My card">&times;</button>`;
+      html = top('Saved drinks', O.length || D.length ? '' : 'Nothing saved yet. Make a drink or an order at the Refreshment Station, then tap Save to My card.')
+        + (drinkOff ? `<div class="acct-hint acct-undo"><span>Taken off</span><button type="button" class="acct-ghost sm" id="acctUndo">Undo</button></div>` : '')
+        + (O.length ? `<h4 class="acct-h4">Orders</h4><ul class="acct-cards">${O.map(i => { const c = i.r.reduce((a, r) => a + r[2], 0), n = i.u ? film(i.u) : 'Drinks order'; return `<li class="acct-card"><div class="acct-ct"><b>${ESC(n)}</b><small>${c} cup${c === 1 ? '' : 's'}, ${ESC(day(i.t))}</small></div>
+            <p class="acct-cl">${i.r.map(r => `${r[1] ? `<b>${ESC(r[1])}:</b> ` : ''}${r[2] > 1 ? r[2] + ' x ' : ''}${ESC(r[3])}`).join('<br>')}</p><div class="acct-cb"><a class="acct-go sm" href="${go(i)}">Order it again</a>${off(i, 'the ' + n + ' order')}</div></li>` }).join('')}</ul>` : '')
+        + (D.length ? `<h4 class="acct-h4">Drinks</h4><ul class="acct-frs">${D.map(i => `<li class="acct-fr"><span class="acct-cup" style="background:${ESC(i.r[0][4])}" aria-hidden="true"></span><div class="acct-frt"><b>${ESC(i.r[0][3])}</b>${i.u ? `<small>${ESC(film(i.u))}</small>` : ''}</div><div class="acct-frb"><a class="acct-go sm" href="${go(i)}" aria-label="Pour the ${ESC(i.r[0][3])} again">Pour it</a>${off(i, i.r[0][3])}</div></li>`).join('')}</ul>` : '')
+        + '<div class="acct-acts"><a class="acct-ghost" href="/refreshments">Go to the Refreshment Station</a></div>';
+    }
     body.innerHTML = `<div class="acct-statpage">${html}</div>`;
-    const back = body.querySelector('#acctBack'); back.onclick = () => { sub = null; draw() }; back.focus();
+    body.querySelectorAll('[data-doff]').forEach(b => b.onclick = () => { drinkOff = RDDrinks.remove(b.dataset.doff); if (typeof queueSync === 'function') queueSync(); statPage(body, key) });
+    const un = body.querySelector('#acctUndo'); if (un) un.onclick = () => { RDDrinks.add(drinkOff); drinkOff = null; if (typeof queueSync === 'function') queueSync(); statPage(body, key) };
+    const back = body.querySelector('#acctBack'); back.onclick = () => { sub = null; drinkOff = null; draw() }; back.focus();
     body.querySelectorAll('[data-film]').forEach(b => b.onclick = () => { const f = filmOf(b.dataset.film); if (!f) return; dismissModal(box); if (typeof openRentalMenu === 'function') openRentalMenu(f) });
     body.querySelectorAll('[data-tabgo]').forEach(b => b.onclick = () => { tab = b.dataset.tabgo; sub = null; draw() });
     body.querySelectorAll('[data-duelto]').forEach(b => b.onclick = () => { const f = (FR.friends || []).find(x => x.id === b.dataset.duelto); dismissModal(box); if (globalThis.RDMatch) RDMatch.newDuel(f ? { id: f.id, name: nm(f) } : undefined) });
@@ -564,6 +582,17 @@
       setTimeout(openJoin,200)
     }
   }
+  /* ?card=drinks, from the Refreshment Station: straight to the saved drinks. A guest signs in first, by code or Google, then lands there */
+  try {
+    const FLAG = 'rd-card', u = new URLSearchParams(location.search), asked = u.get('card') === 'drinks', google = !!(globalThis.RDAuth && RDAuth.fromGoogle());
+    const open = () => { try { sessionStorage.removeItem(FLAG) } catch (e) { } sub = 'drinks'; openPanel('card') };
+    const late = () => { let at = 0; try { at = +sessionStorage.getItem(FLAG) } catch (e) { } if (Date.now() - at < 900000) setTimeout(open, 600) };
+    if (asked) {
+      u.delete('card'); history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash);
+      if (inn()) setTimeout(open, 200);
+      else if (typeof openJoin === 'function') { try { sessionStorage.setItem(FLAG, Date.now()) } catch (e) { } addEventListener('rd-signed-in', late, { once: true }); setTimeout(openJoin, 200) }
+    } else if (google) addEventListener('rd-signed-in', late, { once: true });
+  } catch (e) { }
   startPing();
 })();
 

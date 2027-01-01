@@ -180,10 +180,10 @@
   /* the search at the top finds snacks and the Popcorn Lab too, above the films */
   (function(){const inp=$("findFilm"),box=$("findList");if(!inp||!box)return;const nm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]+/g," ").trim();
     const add=()=>{if(box.hidden||box.querySelector("[data-snk]"))return;const q=nm(inp.value);if(q.length<3)return;const l=window.SNACKS.filter(x=>made(x)&&x.img&&ok(x)&&nm(x.n).split(" ").some(w=>w.startsWith(q))||(made(x)&&x.img&&ok(x)&&q.includes(" ")&&nm(x.n).includes(q))).slice(0,3).map(x=>[x.id,x.n,"Recipe"]);
-      if("popcorn lab".startsWith(q)||q==="popcorn")l.unshift(["lab","Popcorn Lab","Make it"]);if("choc top lab".startsWith(q)||"ice cream".startsWith(q)||q==="choctop"||q==="choc tops")l.unshift(["lab2","Choc Top Lab","Make it"]);if(!l.length)return;const none=box.querySelector(".none");if(none)none.remove();
+      if("popcorn lab".startsWith(q)||q==="popcorn")l.unshift(["lab","Popcorn Lab","Make it"]);if("choc top lab".startsWith(q)||"ice cream".startsWith(q)||q==="choctop"||q==="choc tops")l.unshift(["lab2","Choc Top Lab","Make it"]);if(["refreshment station","drinks","slushies","milkshakes","iced coffee","bubble tea","dirty soda"].some(x=>x.startsWith(q)))l.unshift(["lab3","Refreshment Station","Make it"]);if(!l.length)return;const none=box.querySelector(".none");if(none)none.remove();
       box.insertAdjacentHTML("afterbegin",l.map(x=>`<button type="button" role="option" aria-selected="false" data-snk="${esc(x[0])}"><span>${esc(x[1])}</span><small>${x[2]}</small></button>`).join(""))};
     new MutationObserver(add).observe(box,{childList:true});
-    box.addEventListener("click",e=>{const b=e.target.closest("[data-snk]");if(!b)return;e.stopPropagation();const id=b.dataset.snk;inp.value="";box.hidden=true;box.innerHTML="";if(id==="lab"){location.href="popcorn.html";return}if(id==="lab2"){location.href="choctop.html";return}goView("crave",true);open(id,inp)});
+    box.addEventListener("click",e=>{const b=e.target.closest("[data-snk]");if(!b)return;e.stopPropagation();const id=b.dataset.snk;inp.value="";box.hidden=true;box.innerHTML="";if(id==="lab"){location.href="popcorn.html";return}if(id==="lab2"){location.href="choctop.html";return}if(id==="lab3"){location.href="refreshments.html";return}goView("crave",true);open(id,inp)});
   })();
 
   /* opened straight on the Candy bar: tell Back which room this was */

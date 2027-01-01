@@ -1,7 +1,7 @@
 /* Candy bar stage (cinematic upgrade, step 7).
    A dark stage like the landing: a giant CANDY behind a floating popcorn box, an outline BAR over the top,
    tonight's snacks floating either side, all lit in tonight's film colour.
-   Popcorn Lab and Choc Top Lab open the labs (popcorn.html, choctop.html); See the recipes scrolls to them.
+   Popcorn Lab, Choc Top Lab and Refreshment Station open the labs (popcorn.html, choctop.html, refreshments.html); See the recipes scrolls to them.
    Everything under it (the Snack Lab) is drawn by snack-lab.js. */
 (function(){
   "use strict";
@@ -21,7 +21,7 @@
       <div class="kb-big line" aria-hidden="true">BAR</div>
       <div class="kb-fade" aria-hidden="true"></div>
       <div class="kb-copy"><p class="kb-kick" id="kbKick"></p><h2 class="kb-h" id="kbH">The candy bar</h2><p class="kb-line" id="kbLine"></p>
-        <div class="kb-actions"><a class="cine-btn gold" href="popcorn.html" style="text-decoration:none">Popcorn Lab</a><a class="cine-btn gold" href="choctop.html" style="text-decoration:none">Choc Top Lab</a><button type="button" class="cine-btn ghost" id="kbBrowse">See the recipes</button></div></div><a class="kb-cr" href="https://unsplash.com/photos/spilled-popcorn-bucket-on-a-dark-movie-theater-floor-0JKnQPebXSw" target="_blank" rel="noopener">Andrii Solok, Unsplash</a>`;
+        <div class="kb-actions"><a class="cine-btn gold" href="popcorn.html" style="text-decoration:none">Popcorn Lab</a><a class="cine-btn gold" href="choctop.html" style="text-decoration:none">Choc Top Lab</a><a class="cine-btn gold" href="refreshments.html" style="text-decoration:none">Refreshment Station</a><button type="button" class="cine-btn ghost" id="kbBrowse">See the recipes</button></div></div><a class="kb-cr" href="https://unsplash.com/photos/spilled-popcorn-bucket-on-a-dark-movie-theater-floor-0JKnQPebXSw" target="_blank" rel="noopener">Andrii Solok, Unsplash</a>`;
     view.insertBefore(st,view.firstChild);
     view.classList.add("kb-on");
 
@@ -52,7 +52,7 @@
     const T=f?esc(f.title):"";
     $("kbKick").textContent=f?`Now showing: ${f.title}`:"The snack lab";
     $("kbH").innerHTML=f?`Snacks for <span>${T}</span>`:"Make something good";
-    $("kbLine").textContent=`126 popcorn mixes, 264 choc tops and ${n} snack recipes, right down to a skewer named after a Rita Hayworth film.`;
+    $("kbLine").textContent=`126 popcorn mixes, 264 choc tops, 256 drinks and ${n} snack recipes, right down to a skewer named after a Rita Hayworth film.`;
     const [a,b]=sides(f),pic=(x,el)=>{el.innerHTML=x?`<img src="${esc(x.img)}" alt="" width="200" height="200" loading="lazy" decoding="async">`:""};
     pic(a,st.querySelector(".kb-side.a"));pic(b,st.querySelector(".kb-side.b"));
   }
