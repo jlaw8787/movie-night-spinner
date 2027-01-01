@@ -242,3 +242,11 @@ def ogee(w,h,x=0,y=0,k=.42,n=26):
     """a pointed onion arch, as points"""
     B=lambda t,a,b,c,d:(1-t)**3*a+3*(1-t)**2*t*b+3*(1-t)*t*t*c+t**3*d
     L=[(B(t,0,0,.42*w,.5*w),B(t,k*h,.4*k*h,.4*k*h,0)) for t in np.linspace(0,1,n)];R=[(w-a,b) for a,b in L[::-1]];return [(x+a,y+b) for a,b in [(0,h)]+L+R[1:]+[(w,h)]]
+def sketch(p,P,col,w=6,seed=1,close=False,amp=3.):
+    """a line drawn by hand: two loose passes over the same points"""
+    P=[tuple(q) for q in P]+([tuple(P[0])] if close else []);P=np.array(P,np.float32);s=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];n=max(4,int(s[-1]/16));t=np.linspace(0,s[-1],n);r=np.random.default_rng(abs(int(seed)))
+    for k in(0,1):
+        j=np.stack([np.interp(t,s,P[:,i])+np.interp(t,np.linspace(0,s[-1],max(3,n//7)),r.normal(0,amp,max(3,n//7))) for i in(0,1)],1);p.draw(lambda d:d.line([tuple(q) for q in j],fill=255,width=w if not k else max(2,w-2),joint='curve'),col,.9-.35*k,1.1)
+def ring(x,y,rx,ry=None,a=0,b=360,n=48):
+    """points round an ellipse, in degrees"""
+    ry=ry or rx;return [(x+rx*np.cos(np.radians(q)),y+ry*np.sin(np.radians(q))) for q in np.linspace(a,b,n)]
