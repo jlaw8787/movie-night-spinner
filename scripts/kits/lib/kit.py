@@ -308,3 +308,27 @@ def clear(p,P):
     """black only version: blank out a shape before it is drawn, so what is behind does not show through"""
     if p.low:
         m,x,y=inside(p,P,1);h,w=m.shape;x0,y0,x1,y1=max(x,0),max(y,0),min(x+w,p.W),min(y+h,p.H);q=p.C[y0:y1,x0:x1];q[m[y0-y:y1-y,x0-x:x1-x]>.5]=250
+def grad(p,x0,y0,x1,y1,stops,op=1.):
+    """a smooth run of colours top to bottom: stops [(0..1, colour)]. Left off the black only version"""
+    if p.low:return
+    x0,y0,x1,y1=map(int,(x0,y0,x1,y1));t=np.linspace(0,1,y1-y0);a=np.array([s[0] for s in stops]);c=np.array([s[1] for s in stops],np.float32)
+    I=np.stack([np.interp(t,a,c[:,i]) for i in(2,1,0)],1)[:,None].astype(np.float32);q=np.s_[y0:y1,x0:x1];p.C[q]=p.C[q]*(1-op)+op*I*(1+p.g[q]*.3)[...,None]
+def neon(p,x,y,t,font,size,col,a='ms',w=None,wt=None,rot=0,glow=1.):
+    """a lit tube in the shape of letters: wide glow, colour, pale core. Plain letters on the black only version"""
+    if w:size=shrink(t,font,size,w,wt)
+    if p.low:return p.text(x,y,t,font,size,TONER,a,None,wt,0,rot)
+    f=ft(font,size,wt);g=int(size*.7);W=int(f.getlength(t))+2*g;H=int(size*1.5)+2*g;im=Image.new('L',(W,H),0);ImageDraw.Draw(im).text((g,g+size*1.1),t,font=f,fill=255,anchor='ls');m=np.asarray(im,np.float32)/255
+    L=[(blur(m,size*.22)*.75*glow,col),(blur(m,size*.07)*.8*glow,col),(blur(m,1.2),col),(blur(cv2.erode(m,np.ones((max(3,int(size*.035)),)*2)),2.2)*.9,tuple(int(v+(255-v)*.82) for v in col))]
+    ax=g+{'l':0,'m':f.getlength(t)/2,'r':f.getlength(t)}[a[0]];ay=g+size*1.1;D=int(np.hypot(W,H))+4;M=cv2.getRotationMatrix2D((ax,ay),rot,1);M[:,2]+=(D-ax,D-ay)
+    for k,(z,c) in enumerate(L):p.paint(np.clip(cv2.warpAffine(z,M,(2*D,2*D)),0,1),c,1.,x-D,y-D,False)
+    return size
+def slime(p,P,col=(238,70,150),seed=1,edge=(150,20,86)):
+    """wet slime: a smooth blob, dark at the rim, with runs of light on it"""
+    P=curve(P,10,True);clear(p,P);poly(p,P,col,1.,6)
+    if p.low:return
+    m,x,y=inside(p,P,2);h,w=m.shape;e=blur(m,24);d=np.clip(1-e,0,1)*m;p.paint(d*1.1,edge,.75,x,y,False);hi=np.roll(blur(m,13),(16,10),(0,1));r=np.clip((m-hi),0,1)*m;p.paint(np.clip(blur(r,5)*1.5-.25,0,1),(255,214,236),.9,x,y,False)
+    n=np.clip(noise(h,w,70,seed)-1.1,0,1)*blur(m,3)*np.clip(e*2-1.3,0,1);p.paint(np.clip(n*1.5,0,1),(255,190,222),.6,x,y,False)
+def jag(x0,y0,x1,y1,amp=14,step=26,seed=1):
+    """points from one place to another with a torn, uneven line"""
+    r=np.random.default_rng(seed);n=max(2,int(np.hypot(x1-x0,y1-y0)/step));t=np.linspace(0,1,n+1);nx,ny=-(y1-y0),(x1-x0);L=np.hypot(nx,ny) or 1;j=r.uniform(-amp,amp,n+1);j[0]=j[-1]=0
+    return [(x0+(x1-x0)*a+nx/L*b,y0+(y1-y0)*a+ny/L*b) for a,b in zip(t,j)]

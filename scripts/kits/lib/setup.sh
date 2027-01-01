@@ -79,4 +79,8 @@ Nunito ofl/nunito/Nunito%5Bwght%5D.ttf
 PatrickHand ofl/patrickhand/PatrickHand-Regular.ttf
 Cinzel ofl/cinzel/Cinzel%5Bwght%5D.ttf
 NotoGlyph ofl/notosansegyptianhieroglyphs/NotoSansEgyptianHieroglyphs-Regular.ttf
+Shrikhand ofl/shrikhand/Shrikhand-Regular.ttf
+Chango ofl/chango/Chango-Regular.ttf
+TiltNeon ofl/tiltneon/TiltNeon%5BXROT,YROT%5D.ttf
+PressStart ofl/pressstart2p/PressStart2P-Regular.ttf
 L
