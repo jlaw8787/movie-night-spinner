@@ -4610,6 +4610,9 @@ function clearShopSearch(){const s=$("shopSearch");if(!s||!s.value)return;s.valu
 $("viewWheelBtn").addEventListener("click",()=>{clearShopSearch();goView("wheel")});
 $("viewShopBtn").addEventListener("click",()=>{clearShopSearch();goView("shop")});
 $("viewCraveBtn").addEventListener("click",()=>{clearShopSearch();goView("crave")});
+/* the Reel Dinner logo goes straight to the homepage from any tab (Josh, 1 Jan 2027). It used to reload, and the reload reopened whichever tab was last open. A new tab or window still works as a plain link */
+{const hb=document.querySelector(".top .brand-badge");if(hb)hb.addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();clearShopSearch();goView("wheel",true);
+  try{if(location.search||location.hash)history.replaceState({v:"wheel"},"",location.pathname)}catch(err){}window.scrollTo(0,0)})}
 $("viewGamesBtn").addEventListener("click",()=>{clearShopSearch();goView("games")});
 ["shopSearch","shopDecade","shopUnwatched"].forEach(id=>$(id).addEventListener(id==="shopSearch"?"input":"change",renderShop));
 document.addEventListener("rd-search",()=>{if(!$("viewShop").hidden&&$("shopSearch").value.trim())renderShop()});
