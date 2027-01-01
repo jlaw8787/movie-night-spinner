@@ -3076,3 +3076,9 @@ Josh: the kiosk footer strip (Dinner at / Forecast / Spotted) on phone, all 30 k
 - Still on beta only: 17 old layout kits, the ten with a menu for a showpiece, and the best eight. Kit sources and notes: branch wip/kits-next100, end of docs/KITS-IN-BULK.md.
 - Then main a930ab9b, Publish site run 53057426226 passed: the stitched M on the Braveheart cloth read as an N. Live sw mns-8cb4a9b9. Fixed on beta (802ae87) and the kits repo (4fced91) too.
 - Roll back: main 44f93ff5, then Publish site.
+
+## 1 Jan 2027: 9 more table kits are LIVE (main 73836fce to cb291a51)
+- DEPLOYED on Josh's go (about noon Brisbane). Publish site run 53073009368 passed. The sixth nine: City Slickers, Commando, Demolition Man, Face/Off, Fletch, The Godfather Part II, The Incredibles, Iron Man, Kindergarten Cop. Every kit file and all 189 pictures match, no noindex, live sw mns-d2974b56, films.js?v=d71e7b17. 158 kits live.
+- All nine passed check-kits on this build, three were run again on reeldinner.com. No test print, no real iPhone test.
+- Still on beta only (26): eight old layout kits, the ten with a menu for a showpiece, and the best eight.
+- Roll back: main 73836fce, then Publish site.
