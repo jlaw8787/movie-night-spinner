@@ -21,7 +21,7 @@ function boot(stored,initial=[2026,9,19,12,0],blocked=false){
     FILMS:[{id:'film',title:'First',year:1988},{id:'other',title:'Second',year:1989}],
     localStorage:{getItem:k=>storage[k]??null,setItem(k,v){if(blocked)throw Error('blocked');storage[k]=v;writes++},removeItem(k){delete storage[k]}},
     queueSync(){},updateWatchButton(){},document:{},setKidsUI(){},renderHist(){},setList(){},renderShop(){}});
-  vm.runInContext(`let member={pin:'1234',no:'123456'},watched=new Set(),hist=[],counter={},kidsMode=false,spinning=false;`+section+remote,context);
+  vm.runInContext(`let member={pin:'1234',no:'123456'},watched=new Set(),hist=[],counter={},kidsMode=false,spinning=false;const fixAisles=m=>m;`+section+remote,context);
   const run=s=>vm.runInContext(s,context),state=()=>JSON.parse(run('JSON.stringify(week)'));
   return {run,state,storage,$,writes:()=>writes,now:(...a)=>{now=new Date(...a).getTime()}};
 }

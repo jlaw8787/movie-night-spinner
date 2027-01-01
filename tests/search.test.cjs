@@ -25,6 +25,14 @@ assert.ok(H.after('80s').every(x=>x.f.year>='1980'&&x.f.year<='1989'),'80s only 
 assert.ok(has('eighties','Back to the Future'),'eighties is the 80s');
 assert.ok(has('aussie','The Castle'),'aussie finds Australian films');
 
+// local titles (1 Jan 2027): the name on the shelf here, overseas names and what people call it
+for(const [q,t] of [['flying high','Airplane!'],['rambo','First Blood'],['the road warrior','Mad Max 2'],['sandlot kids','The Sandlot'],['seven','Se7en'],['california man','Encino Man'],['sorcerers stone',"Harry Potter and the Philosopher's Stone"],['t2','Terminator 2: Judgment Day']])
+  assert.equal(top(q,1)[0],t,`${q} should find ${t} first`);
+for(const t of ['Moulin Rouge!','The Babadook','Phar Lap','Happy Feet'])assert.ok(has('aussie',t),`aussie should find ${t}`);
+assert.ok(!top('aussie',40).includes('Boy'),'Boy is a Kiwi film');
+assert.ok(top('new zealand',12).includes('Hunt for the Wilderpeople')&&top('kiwi',12).includes('Boy'),'New Zealand films have their own search');
+assert.ok(has('made in australia','The Matrix'),'made in australia finds films shot here');
+
 // keywords: venue, dish, famous line, character
 assert.equal(top('pizza',1)[0],'Mystic Pizza','title first for pizza');
 assert.ok(has('pizza','Toy Story'),'pizza finds Pizza Planet');

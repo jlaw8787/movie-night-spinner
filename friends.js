@@ -787,7 +787,17 @@ const GAMES={
  'kung-fu-panda-2008':['/games/chopstick-challenge.html','Chopstick challenge','Move peanuts with chopsticks against the clock'],
  'night-at-the-museum-2006':['/games/statues.html','Statues','Move when the guard looks away, freeze when they turn'],
  'mission-impossible-1996':['/games/the-vault.html','The vault','Creep up on the guard without a sound'],
- 'iron-man-2008':['/games/the-invention.html','The invention','Explain the invention, the table names it']}
+ 'iron-man-2008':['/games/the-invention.html','The invention','Explain the invention, the table names it'],
+ 'hook-1991':['/games/imaginary-feast.html','Imaginary feast','Eat a pretend food and describe it until someone guesses'],
+ 'the-princess-diaries-2001':['/games/princess-lessons.html','Princess lessons','Poise lessons from the queen. Strikes for anyone who slips'],
+ 'space-jam-1996':['/games/cartoon-physics.html','Cartoon physics','Act out a cartoon gag with no words'],
+ 'the-nutty-professor-1996':['/games/family-dinner.html','Family dinner','Play a secret dinner guest until someone guesses who'],
+ 'three-amigos-1986':['/games/silent-picture.html','Silent picture','Act a scene like an old silent film'],
+ 'short-circuit-1986':['/games/robot-moves.html','Robot moves','Move like a robot and freeze at power off'],
+ 'romancing-the-stone-1984':['/games/pulp-novel.html','Pulp novel','Carry on the story and stop on a cliffhanger'],
+ 'talladega-nights-the-ballad-of-ricky-bobby-2006':['/games/race-caller.html','Race caller','Commentate on something ordinary like the last lap'],
+ 'nacho-libre-2006':['/games/ring-name.html','Ring name','Give it a wrestling name and a big entrance'],
+ 'willow-1988':['/games/shape-shift.html','Shape shift','Turn slowly into a secret animal']}
 function play(k){if(friend)try{sessionStorage.setItem('espFriend',JSON.stringify({name:friend.name,at:Date.now()}))}catch{}location.assign(GAMES[k][0])}
 function games(){close();goView('games')}
 /* the Games room itself is games-room.js. It reads the list from here */

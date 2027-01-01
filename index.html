@@ -4415,8 +4415,25 @@ body.in-games,body.in-shop{overflow-x:clip}
   #viewShop.gx .gx-sign h3,#viewShop.gx .gx-sign h3.long{font-size:46px}
   #viewShop.gx .shelf{gap:20px;padding:22px max(40px,calc(50vw - 560px)) 0}.shelf-tag{padding:0 max(40px,calc(50vw - 560px));height:38px;font-size:17px}
   #viewShop.gx #shopAisles .tape{width:154px}#viewShop.gx #shopAisles .box{width:154px;height:240px}
-  .gx-desk{display:grid;grid-template-columns:440px minmax(0,1fr);gap:0 30px;align-items:center}.gx-desk>.cnt-h,.gx-desk>.req-line{grid-column:1/-1}
-  dialog.gx-counter-dlg{width:620px!important;height:auto!important;max-height:94vh!important;margin:auto!important;inset:0!important;border-radius:8px}.gx-c{min-height:0}.gx-tape{max-width:min(210px,30svh)}
+  /* at the counter: one row, card, your details, then the price board, on a counter with a teal top */
+  .gx-desk{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:0 34px;align-items:start;padding-top:34px;padding-bottom:44px}
+  .gx-desk>.gx-soon{grid-column:1/-1;margin-bottom:30px}#viewShop.gx .gx-soon .cal{padding-inline:0;justify-content:flex-start}
+  #viewShop.gx .gx-desk>.cnt-h{grid-column:1;grid-row:2;margin:0 0 22px}
+  #viewShop.gx .gx-desk>.req-line{grid-column:2;grid-row:2;justify-self:end;align-self:center;margin:0 0 18px}
+  #viewShop.gx .gx-desk>#memberCard{grid-column:1;grid-row:3;width:auto;max-width:none;margin:0;display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:repeat(5,auto) 1fr;gap:0 28px;align-items:start}
+  .gx-desk>#memberCard>*{grid-column:2;min-width:0}.gx-desk>#memberCard>.mc{grid-column:1;grid-row:1/-1;width:100%;margin:0}
+  #viewShop.gx .gx-desk>#svBoard{grid-column:2;grid-row:3;margin:0;width:auto;max-width:none}
+  dialog.gx-counter-dlg{width:min(960px,92vw)!important;height:fit-content!important;max-height:94vh!important;margin:auto!important;inset:0!important;border-radius:8px}
+  /* ask the counter: the question and the six nights down the left, the two tapes on the right */
+  .gx-c{min-height:min(620px,90vh);display:grid;grid-template-columns:310px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .gx-ctop{grid-row:1/-1;padding:30px 24px 24px}.gx-c h2{padding-right:0;font-size:36px}.gx-moods{grid-template-columns:1fr;gap:10px;margin-top:22px}.gx-moods button{min-height:54px;padding:0 16px;text-align:left;font-size:18px}
+  .gx-pair{max-width:600px;padding:44px 30px 30px}.gx-tape{max-width:min(230px,34svh)}.gx-cacts{padding:14px 24px}
+  .gx-counter-dlg .modal-x{position:absolute;top:12px;right:12px}
+  .gx-c h2,#viewShop.gx #svFri{text-wrap:balance}
+  #viewShop.gx .gx-sign button{align-items:center}
+}
+@media (min-width:900px) and (max-width:1180px){
+  #viewShop.gx .gx-desk>#memberCard{grid-template-columns:minmax(0,1fr)}.gx-desk>#memberCard>*,.gx-desk>#memberCard>.mc{grid-column:1;grid-row:auto}.gx-desk>#memberCard>.mc{max-width:400px;margin-bottom:10px}
 }
 @media (prefers-reduced-motion:reduce){.gx-front img,.gx-grid img,.gx-tape,#viewShop.gx .box{transition:none}}
 /* Reviewer fixes, 31 Dec 2026 */
@@ -4639,26 +4656,26 @@ dialog.reqm.gxreq .req-go,dialog.reqm.gxreq .req-go:hover{border-radius:6px;back
 <p class="credit"><a class="tmdb-logo" href="https://www.themoviedb.org/" rel="noopener" target="_blank" aria-label="TMDB, The Movie Database (opens in a new tab)"><img src="assets/tmdb/tmdb-logo.svg" alt="TMDB" width="120" height="16"></a> Film posters come from <a href="https://www.themoviedb.org/" rel="noopener" target="_blank">TMDB</a>. This product uses the TMDB API but is not endorsed or certified by TMDB. Where to watch data by <a href="https://www.justwatch.com/au" rel="noopener" target="_blank">JustWatch</a>. Cinema photo by SecretName101 via <a href="https://commons.wikimedia.org/wiki/File:Orpheum_Theatre_marquee_on_election_night_2024_IMG_2517.jpg" rel="noopener" target="_blank">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, signs changed. Shopfront photo by Mathias Reding on <a href="https://unsplash.com/photos/0rgZp-E8iIs" rel="noopener" target="_blank">Unsplash</a>, signs changed. <button class="howlink" id="howBtn" type="button">How it works</button></p>
 
 <!-- the snack recipes first, so the Candy bar works on a weak signal while the rest comes in. films.js holds the snacks too -->
-<script src="films.js?v=62232050" defer fetchpriority="high"></script>
+<script src="films.js?v=4849c4b5" defer fetchpriority="high"></script>
 <script src="snack-world.js?v=0b38e272" defer fetchpriority="high"></script>
 <script src="snack-lab.js?v=adfb14fb" defer fetchpriority="high"></script>
 <script src="tmdb-posters.js?v=6bb05955" defer></script>
 <script src="ratings.js?v=05d32e10" defer></script>
-<script src="aisles.js?v=9681ee44" defer></script>
+<script src="aisles.js?v=639ff99c" defer></script>
 <script src="providers.js?v=ecbdcca9" defer></script>
 <script src="assets/fonts/fonts.js?v=093a601f" defer></script>
 <script src="formats-core.js?v=996c93d5" defer></script>
-<script src="search.js?v=db80a47a" defer></script>
+<script src="search.js?v=7ae4c2dd" defer></script>
 <script src="account.js?v=a9edd7c8" defer></script>
-<script src="app.js?v=8f360df5" defer></script>
+<script src="app.js?v=cdd1c8f1" defer></script>
 <script src="match.js?v=6d4ac0d1" defer></script>
-<script src="friends.js?v=7082f927" defer></script>
-<script src="games-room.js?v=fa4c0575" defer></script>
+<script src="friends.js?v=aeff8039" defer></script>
+<script src="games-room.js?v=9be01c1d" defer></script>
 <script src="quiz.js?v=3a8d3bf2" defer></script>
 <script src="namefilm.js?v=c27d5b45" defer></script>
 <script src="mystery.js?v=d44c67d8" defer></script>
 <script src="cinema.js?v=00952de7" defer></script>
-<script src="galaxy-cine.js?v=b8a9bd08" defer></script>
+<script src="galaxy-cine.js?v=62be9dfa" defer></script>
 <script src="popcorn-bar.js?v=00ca5d2a" async fetchpriority="high"></script>
 <script src="candy-cine.js?v=9309c429" async fetchpriority="high"></script>
 <script src="stage-modes.js?v=ed64673d" defer></script>

@@ -18,7 +18,7 @@ h1{font:400 clamp(24px,8vw,32px)/1.08 'Bevan',serif;color:#deaa28}
 .sum{font-size:18px;line-height:1.35;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=122687c7"></script>
 <script>
 const WIN=3,ppl=T=>(T.st.p&&T.st.p.length?T.st.p:T.seats.map(x=>x.s)),nn=v=>isNaN(+v)?v:+v
 const pairs=T=>{const a=ppl(T),o=[];if(a.length>5)a.forEach((s,i)=>o.push([s,a[(i+1)%a.length]]));else for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)o.push([a[i],a[j]]);let x=((T.st.g||1)*2654435761)>>>0;for(let i=o.length-1;i>0;i--){x=RDTable.mix(x);const j=x%(i+1);[o[i],o[j]]=[o[j],o[i]]}return o}

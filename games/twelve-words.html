@@ -21,7 +21,7 @@ h1{font:400 clamp(30px,9.4vw,38px)/1.05 'DM Serif Display',serif;color:#222}
 .big{font:400 clamp(30px,9vw,40px)/1.1 'DM Serif Display',serif;color:#c8471f;padding:6px 0}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=122687c7"></script>
 <script>
 const BOARD=['Cubano','Medianoche','Yuca fries','Arroz con pollo','Grilled cheese','Aglio e olio','Beignets',"Po' boy",'Smoked brisket','Chocolate lava cake','Kettle corn']
 const ppl=T=>T.seats.map(x=>x.s),n=T=>ppl(T).length,R=T=>n(T)*2,critic=(T,r)=>ppl(T)[Math.floor((r-1)/2)%n(T)],guesser=(T,r)=>ppl(T)[(Math.floor((r-1)/2)+1)%n(T)]

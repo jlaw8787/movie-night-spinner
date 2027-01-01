@@ -104,9 +104,9 @@
     g.innerHTML=l.slice(0,l.length>=10?10:5).map(f=>`<button type="button" data-f="${esc(f.id)}" aria-label="${esc(f.title)}, ${f.year}"><img src="${poster(f.id,"w342")}" alt="" loading="lazy" decoding="async"></button>`).join("");
   }
   /* the hanging sign for the aisle you are in, with the ones either side */
-  const NEON={"Horror":"#ff3d8b","Sci-fi":"#2fd6c8","Family":"#7ee08a","Romance":"#ff8fc0","Comedy and teen":"#ffc42e","Action and cops":"#ff8a3c","Superheroes":"#ff6464","Westerns":"#f0a35a","Late Show":"#ff5a6a","Staff picks":"#fff06a","New release wall":"#ff3d8b"};
+  const NEON={"Horror":"#ff3d8b","Sci-fi":"#2fd6c8","Family":"#7ee08a","Romance":"#ff8fc0","Comedy and teen":"#ffc42e","Action and cops":"#ff8a3c","Superheroes":"#ff6464","Westerns":"#f0a35a","Late Show":"#ff5a6a","Staff picks":"#fff06a","New release wall":"#ff3d8b","Aussie and Kiwi":"#ffc42e","Christmas":"#7ee08a"};
   const CYCLE=["#ffc42e","#2fd6c8","#ff8fc0","#b79bff"];
-  const short=n=>n.replace(" and adventure","").replace(" and cops","").replace(" and teen","").replace(" and mob","").replace("New release wall","New releases").replace("Around the world","World");
+  const short=n=>n.replace(" and adventure","").replace(" and cops","").replace(" and teen","").replace(" and mob","").replace("New release wall","New releases").replace(" and Kiwi","");
   function hang(){
     const box=$("shopAisles"),bar=$("gxSign");if(!bar)return;
     const secs=[...box.querySelectorAll(".aisle[data-name]")],i=secs.findIndex(s=>s.classList.contains("here"));

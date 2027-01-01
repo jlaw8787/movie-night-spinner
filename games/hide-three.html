@@ -20,7 +20,7 @@ h1{font:400 clamp(30px,9.6vw,40px)/1 'Anton',sans-serif;text-transform:uppercase
 .sum{font-size:16px;line-height:1.45;padding-top:12px}
 </style></head>
 <body class="lobby"><main id="g"></main><div id="say" class="sr" role="status"></div>
-<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=557ab251"></script>
+<script src="/assets/lib/qrcode-2.0.4.js"></script><script src="/account.js?v=a9edd7c8"></script><script src="/games/table.js?v=122687c7"></script>
 <script>
 const D=["a train station men's room",'four deputies','a German shepherd','a hand dryer','a black tie','a little black book','a radio show','a cup of coffee','a rooftop','a warehouse','a pair of sunglasses','a dollar tip']
 const ppl=T=>T.seats.map(x=>x.s),n=T=>ppl(T).length,TURNS=T=>n(T)<3?4:n(T),R=T=>TURNS(T)*2,tl=(T,r)=>ppl(T)[Math.floor((r-1)/2)%n(T)],ls=(T,r)=>ppl(T)[(Math.floor((r-1)/2)+1)%n(T)]

@@ -101,7 +101,9 @@
     let best = null;
     for (const g of u.groups) {
       if (g.not && g.not.some(i => d.g.includes(i))) { if (tw) best = best || [3, 0, '']; continue }
+      if (g.no && g.no.includes(f.id)) { if (tw) best = best || [3, 0, '']; continue }
       let strong = 0;
+      if (g.f && g.f.includes(f.id)) strong++;
       if (g.g && g.g.some(i => d.g.includes(i))) strong++;
       if (g.th && ctx && g.th.includes(ctx.theme(f))) strong++;
       if (g.ai && ctx && g.ai.includes(ctx.aisle(f))) strong++;

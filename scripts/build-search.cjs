@@ -37,7 +37,8 @@ for (const gr of terms.groups) {
   if (gr.need) o.need = gr.need.map(x => genreList.indexOf(x)).filter(i => i >= 0);
   if (gr.not) o.not = gr.not.map(x => genreList.indexOf(x)).filter(i => i >= 0);
   if (gr.tone) o.tone = gr.tone.map(x => tones.indexOf(x)).filter(i => i >= 0);
-  for (const k of ['th', 'ai', 'yr', 'season']) if (gr[k]) o[k] = gr[k];
+  for (const k of ['th', 'ai', 'yr', 'season', 'f', 'no']) if (gr[k]) o[k] = gr[k];
+  for (const id of [...(gr.f || []), ...(gr.no || [])]) if (!out.films[id]) throw new Error(`${gr.id}: no film called ${id}`);
   if (gr.text) o.text = [...new Set(gr.text.map(S.key))];
   for (const k of ['g', 'with', 'need', 'not', 'tone']) if (gr[k] && o[k].length !== gr[k].length) throw new Error(`${gr.id}: unknown ${k} in ${gr[k]}`);
   out.groups.push(o);

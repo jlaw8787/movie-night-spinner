@@ -20,3 +20,9 @@ console.log(`PASS: video store shelves all ${ctx.F.length} films across ${ctx.A.
  assert.equal(bad.length,0,'non-Australian ratings in ratings.js: '+bad.slice(0,5).map(x=>x.join(' = ')).join('; '));
  const app=fs.readFileSync(path.join(root,'app.js'),'utf8');assert.ok(!/R18\\\+\|R\)/.test(app),'plain R still matches a Late Show test');
  console.log('PASS: every rating is Australian.')}
+// 1 Jan 2027: every film sits in an aisle the shop has, and a series stays in one aisle
+{const V=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(root,'aisles.js'),'utf8')+';this.A=FILM_AISLE',V);const names=new Set(ctx.A.map(a=>a[0]));
+ for(const f of ctx.F){const id=`${f.title} (${f.year})`;assert.ok(names.has(V.A[id]),`${id} sits in an aisle the shop does not have: ${V.A[id]}`)}
+ for(const [rx,a] of [[/^(Star Wars|The Empire Strikes|Return of the Jedi|Rogue One|Solo:)/,'Sci-fi'],[/^Back to the Future/,'Sci-fi'],[/^Jurassic/,'Sci-fi'],[/^Alien(s| |:|$)/,'Sci-fi'],[/^Ghostbusters/,'Comedy and teen'],[/^Paddington/,'Family'],[/^Mission: Impossible/,'Action and cops'],[/^Mad Max/,'Aussie and Kiwi']])
+  for(const f of ctx.F)if(rx.test(f.title))assert.equal(V.A[`${f.title} (${f.year})`],a,f.title);
+ console.log('PASS: every film sits in a real aisle and the big series stay together.')}
