@@ -15,8 +15,8 @@ STILLS={
 CREDIT="Predator (1987), 20th Century Fox. Still via TMDB.";SHORT='Predator (1987). Still via TMDB.'
 INK=(30,32,24);OLIVE=(86,96,52);DOLIVE=(52,60,30);KHAKI=(206,190,140);MANILA=(226,204,150);STEEL=(190,194,196);RED=(190,40,30);ORNG=(236,120,30);HOT=(240,60,40)
 S=lambda i:f'pr-{i}'
-CAST=[dict(n='Dutch',st='dutch',f=(.36,.42,.84),g=1.08,job='You lead the team and you never panic. If anything goes wrong at the table, say calmly that you have a plan, then take a long time to explain it.'),
- dict(n='The Predator',st='pred',f=(.5,.48,.96),g=1.3,job='You are a hunter and you play fair. Quietly collect one thing from everyone at the table tonight, a napkin, a fork, a crumb. Show them your trophies at dessert.'),
+CAST=[dict(n='Dutch',st='dutch',f=(.36,.42,.84),fi=(.38,.5,1.),g=1.08,job='You lead the team and you never panic. If anything goes wrong at the table, say calmly that you have a plan, then take a long time to explain it.'),
+ dict(n='The Predator',st='pred',f=(.5,.48,.96),fi=(.5,.5,1.),g=1.3,job='You are a hunter and you play fair. Quietly collect one thing from everyone at the table tonight, a napkin, a fork, a crumb. Show them your trophies at dessert.'),
  dict(n='The Handshake',st='shake',f=(.46,.44,.88),g=1.08,job='You are the strongest grip in the room. Greet every new arrival with a long, firm handshake, and never be the first to let go.'),
  dict(n='The Mud',st='mud',f=(.44,.36,.72),g=1.7,job='You hide people. If anyone needs to dodge a question tonight, step in and change the subject for them.'),
  dict(n='Heat Vision',st='heat',f=(.42,.6,.8),g=1.1,job='You see who is warm. Every time someone laughs, point at them and say you have them on screen.'),
@@ -83,7 +83,7 @@ def trap(q):
     L(lg+lg[:1],12);e=ring(1450,920,52,90);clear(q,e);poly(q,e,(196,150,96),1.,8,K);L(ring(1450,920,30,54),6);L(ring(1450,920,12,22),6);H(1095,954,'LOG. BIG ONE',104,q.on((250,236,206)),600,0,'m')
     # the vine and the man on the end of it
     L([(1290,560),(1480,640),(1620,900),(1690,1300),(1700,1560)],9,M,7)
-    L([(740,1040),(740,1110)],6);[L([(x,1060),(x,1180),(x-22,1146),(x,1180),(x+22,1146)],9,R,x) for x in(860,1095,1330)]
+    [L([(x,1060),(x,1180),(x-22,1146),(x,1180),(x+22,1146)],9,R,x) for x in(860,1095,1330)]
     # the bait
     bx,by=1095,1560;pl=ring(bx,by+100,290,44);clear(q,pl);poly(q,pl,(238,232,214),1.,8,K)
     b=curve([(bx-170,by+70),(bx-190,by-20),(bx-110,by-110),(bx+20,by-130),(bx+140,by-90),(bx+190,by+10),(bx+150,by+80),(bx,by+104)],8,True);clear(q,b);poly(q,b,(196,118,48),1.,9,K);puff(q,b,.5,.04,3)
@@ -91,18 +91,18 @@ def trap(q):
         d=curve([(bx+sx*90,by-10),(bx+sx*200,by-90),(bx+sx*262,by-150),(bx+sx*286,by-120),(bx+sx*240,by-50),(bx+sx*170,by+40)],8,True);clear(q,d);poly(q,d,(206,130,56),1.,8,K);puff(q,d,.4,.04,5);o=ring(bx+sx*286,by-152,24,20);clear(q,o);poly(q,o,(246,238,220),1.,7,K)
     for k in(-90,0,90):L(curve([(bx+k,by-170),(bx+k+22,by-214),(bx+k-16,by-254),(bx+k+10,by-296)],8),8,R,k)
     # notes
-    H(440,1400,'BAIT',96,R,300);L([(590,1420),(780,1510)],8,R);H(392,1484,'roast chicken',76,K,420,0,'l','GochiHand')
-    H(1900,1180,'me',110,K,260,0,'m');H(1950,1270,'pull NOW',84,R,360,0,'m','GochiHand');L([(1870,1300),(1740,1440)],8)
+    H(440,1290,'BAIT',100,R,300);H(400,1380,'roast chicken',80,K,380,0,'l','GochiHand')
+    H(2036,1180,'me',104,K,200,0,'m');H(2040,1264,'pull NOW',74,R,236,0,'m','GochiHand');L([(1930,1290),(1730,1400)],8)
     H(520,690,'vine',84,K,220,0,'l','GochiHand');L([(660,664),(880,640)],8)
-    L([(70,1600),(330,1590),(420,1600)],10,R);L([(380,1570),(430,1600),(380,1636)],10,R);H(70,1550,'guest walks in',76,K,420,0,'l','GochiHand')
-    L(curve([(120,1830),(700,1930),(1400,1930),(2010,1830)],10),10,R);L([(1966,1810),(2016,1828),(1990,1878)],10,R);H(1070,1900,'guest goes ROUND it. They always do',84,K,1300,0,'m','GochiHand')
+    H(396,1594,'guest walks in',76,K,400,0,'l','GochiHand');L([(400,1646),(600,1640),(740,1646)],10,R);L([(700,1616),(746,1646),(700,1680)],10,R)
+    L(curve([(120,1840),(700,1972),(1400,1972),(2010,1840)],10),10,R);L([(1956,1826),(2016,1836),(1996,1892)],10,R);H(1070,1890,'guest goes ROUND it. They always do',84,K,1300,0,'m','GochiHand')
 def door(low):
     p=Page(2480,3508,(250,250,250) if low else (12,16,20),1001,low,tex='Paper006',amt=.5);p.CREDIT=CREDIT
     p.bleed(S('dots'),(0.05,0,1,1),0,0,2480,1470,1.35)
     if not low:
         t=np.clip(np.linspace(-.1,1,330),0,1)[:,None]**1.4*np.ones((1,2480),np.float32);p.paint(t.astype(np.float32),(12,16,20),1.,0,1100,False);p.C[1430:]=np.array((20,16,12),np.float32)*(1+p.g[1430:]*.5)[...,None]
         yy,xx=np.mgrid[0:2078,0:2480].astype(np.float32);p.paint(np.clip(.5-.5*np.hypot((xx-1240)/1500,(yy-900)/1000),0,1),(30,70,44),.8,0,1430,False)
-    p.text(2466,1484,CREDIT,'CourierPrime-Regular',20,p.on((150,160,160)),'rs')
+    if not low:p.text(2466,1484,CREDIT,'CourierPrime-Regular',20,p.on((150,160,160)),'rs')
     stencil(p,1240,1880,'HOLD STILL',430,p.on((232,238,226)),'ms',2200)
     dots(p,1240,2120,2.3)
     p.text(1240,2440,'It can see you','BarlowCondensed-Bold',190,p.on((255,92,80)),'ms',2100);p.text(1240,2610,'It can also smell the roast','BarlowCondensed-Bold',170,p.on((232,238,226)),'ms',2100)
@@ -117,8 +117,8 @@ def show(low):
         for k in range(16):frond(p,(-60 if k%2 else 2540),r.uniform(0,3500),r.uniform(700,1100),(r.uniform(-50,50) if k%2 else 180+r.uniform(-50,50)),((38,84,40),(54,104,48),(30,70,44))[k%3],k+30)
     p.slip(1240,1180,2200,2060,-.8,(196,152,98),trap,1005)
     if not low:
-        for x,y,s,sd in((230,2130,520,1),(2200,300,420,2),(1500,2180,620,3)):
-            n=np.clip(noise(s,s,70,sd)*.7+1-2.6*np.hypot(*np.mgrid[-.5:.5:s*1j,-.5:.5:s*1j]),0,1).astype(np.float32);p.paint(n*np.clip(.8+.3*noise(s,s,6,sd+5),0,1),(74,50,30),.66,x-s/2,y-s/2,False)
+        for x,y,s,sd in((250,2160,460,1),(2270,640,380,2),(2080,2170,420,3)):
+            n=np.clip(noise(s,s,70,sd)*.7+1-3.7*np.hypot(*np.mgrid[-.5:.5:s*1j,-.5:.5:s*1j]),0,1).astype(np.float32);p.paint(n*np.clip(.8+.3*noise(s,s,6,sd+5),0,1),(74,50,30),.66,x-s/2,y-s/2,False)
     p.photo(S('mud'),face((.47,.42,.84),1.18),920,780,620,2790,-2.5,1.75,border=30,tapes=((-.9,-.96,34),(.9,-.96,-34)))
     def nt(q):
         K=(30,32,24);q.hand(560,150,'"If it bleeds,','PermanentMarker',136,K,0,3,1000,'m');q.hand(560,300,'we can kill it."','PermanentMarker',136,K,0,4,1000,'m');q.lines([(80,350,1040,350)],K,5)
@@ -177,7 +177,7 @@ def invite(k):
     p.bleed(S(st['st']),crop(st,1000/860,True),40,250,1000,860,st['g'],.95,False)
     G=((40,92,44),(58,116,52),(30,74,48),(72,128,58))
     # leaves in from every side. None of them reach the middle
-    for i,(x,y,L,a) in enumerate(((-30,130,430,24),(1110,150,430,156),(-50,1180,420,-28),(1130,1190,420,208),(-60,620,210,8),(1140,640,210,172),(300,1230,260,-62),(790,1230,260,-118),(-20,30,520,8),(1100,20,520,172),(540,-70,330,72),(330,-60,300,110))):frond(p,x,y,L*r.uniform(.94,1.04),a+r.uniform(-5,5),G[(i+k)%4],i+k*13,13)
+    for i,(x,y,L,a) in enumerate(((-30,130,350,24),(1110,150,350,156),(-50,1190,330,-24),(1130,1200,330,204),(-60,620,210,8),(1140,640,210,172),(250,1250,190,-50),(840,1250,190,-130),(-20,30,520,8),(1100,20,520,172),(540,-70,330,72),(330,-60,300,110))):frond(p,x,y,L*r.uniform(.94,1.04),a+r.uniform(-5,5),G[(i+k)%4],i+k*13,13)
     for o,c in((8,(6,14,8)),(0,(250,206,90))):stencil(p,540+o,210+o,'PREDATOR',190,c,'ms',940)
     p.block(60,1180,1020,1850,(206,178,128),12,1.)
     tone(p,(1+.05*noise(670,960,40,k)+.03*noise(670,960,5,k+1)).astype(np.float32),60,1180);p.box(60,1180,1020,1850,(60,44,26),8,12)

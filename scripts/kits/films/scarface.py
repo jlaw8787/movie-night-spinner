@@ -11,7 +11,7 @@ STILLS={
  'frank':(14,),
  'blimp':(31,),
  'pool':(10,),
- 'suit':(38,)
+ 'suit':(24,)
 }
 CREDIT="Scarface (1983), Universal Pictures. Still via TMDB.";SHORT='Scarface (1983). Still via TMDB.'
 INK=(20,18,20);GOLD=(212,170,80);DGOLD=(150,110,40);BLK=(18,16,18);PINK=(238,110,150);TEAL=(30,150,150);CREAM=(248,240,222);YEL=(246,214,60);RED=(190,40,36)
@@ -19,14 +19,14 @@ S=lambda i:f'sf-{i}'
 CAST=[dict(n='Tony Montana',st='tony',f=(.455,.34,.62),g=1.12,job='You want the biggest of everything. Ask for the largest plate, the tallest glass and the best chair, and be gracious when you do not get them.'),
  dict(n='Elvira Hancock',st='elvira',f=(.49,.46,.84),g=1.08,job='You are bored by everything, beautifully. Sigh at the first course, then quietly ask for seconds when nobody is looking.'),
  dict(n='Manny Ribera',st='manny',f=(.735,.34,.62),g=1.1,job='You are the charmer. Pay one compliment to every person at the table before the main course comes out.'),
- dict(n='Gina Montana',st='gina',f=(.235,.46,.84),fi=(.225,.5,.7),g=1.25,job='You have a big brother who worries too much. Every time someone fusses over you, roll your eyes and do it anyway.'),
- dict(n='Frank Lopez',st='frank',f=(.885,.38,.6),g=1.2,job='You are the old boss in the white suit. Give one piece of advice about patience, then refuse to wait for dessert.'),
+ dict(n='Gina Montana',st='gina',f=(.235,.46,.84),fi=(.2,.47,.66),g=1.25,job='You have a big brother who worries too much. Every time someone fusses over you, roll your eyes and do it anyway.'),
+ dict(n='Frank Lopez',st='frank',f=(.905,.34,.46),g=1.2,job='You are the old boss in the white suit. Give one piece of advice about patience, then refuse to wait for dessert.'),
  dict(n='The Blimp',st='blimp',f=(.47,.44,.88),g=1.05,job='You float over everything with a message. Once tonight, quietly write a kind note on a napkin and leave it at someone\'s place.')]
 stock=lambda k:CREAM
 NAME=dict(x=810,y=270,w=520,s=126,a='m')
 GSTOCK=[CREAM,(244,240,232)]
 DISH=dict(x=110,y=(1880,1970),w=790,s=40)
-FIELDS=dict(guest=dict(x=540,y=1430,w=760,s=116,f='felt',rot=-1,col=[255,214,236],a='m'),host=dict(x=330,y=1560,w=600,s=84,col=[250,240,220]),day=dict(x=330,y=1676,w=340,s=84,col=[250,240,220]),time=dict(x=720,y=1676,w=210,s=84,col=[250,240,220]))
+FIELDS=dict(guest=dict(x=540,y=1438,w=760,s=116,f='felt',rot=-1,col=[255,214,236],a='m'),host=dict(x=330,y=1560,w=600,s=84,col=[250,240,220]),day=dict(x=330,y=1676,w=340,s=84,col=[250,240,220]),time=dict(x=720,y=1676,w=210,s=84,col=[250,240,220]))
 def palm(p,x,y,s=1.,col=TEAL):
     """a palm tree, for scores"""
     p.draw(lambda d:d.line([(x,y+40*s),(x+6*s,y),(x+2*s,y-30*s)],fill=255,width=int(8*s)),p.on((120,80,40),TONER),1.)
@@ -39,12 +39,12 @@ def palmtree(p,x,y,h,lean=0,col=(20,8,16),seed=1,size=1.):
         for i in range(len(T)-1):z=w*(1.3-.6*i/len(T));d.line([T[i],T[i+1]],fill=255,width=max(4,int(z)));d.ellipse((T[i][0]-z/2,T[i][1]-z/2,T[i][0]+z/2,T[i][1]+z/2),fill=255)
         X,Y=T[-1]
         for a in(-172,-148,-120,-92,-62,-34,-8,16,196):
-            a=np.radians(a+r.uniform(-7,7));L=h*.3*size*r.uniform(.85,1.1);Q=[(X+L*t*np.cos(a),Y+L*t*np.sin(a)+L*.62*t*t) for t in np.linspace(0,1,15)]
-            for i in range(1,15):
-                u,v=Q[i];g=np.arctan2(Q[i][1]-Q[i-1][1],Q[i][0]-Q[i-1][0]);l=L*.27*(1-.55*abs(i/14-.4))
-                for s in(-1,1):e=g+s*.95;d.line([(u,v),(u+l*np.cos(e),v+l*np.sin(e)+l*.25)],fill=255,width=max(3,int(h*.0085)))
+            a=np.radians(a+r.uniform(-7,7));L=h*.3*size*r.uniform(.85,1.1);Q=[(X+L*t*np.cos(a),Y+L*t*np.sin(a)+L*.62*t*t) for t in np.linspace(0,1,30)]
+            for i in range(1,30):
+                u,v=Q[i];g=np.arctan2(Q[i][1]-Q[i-1][1],Q[i][0]-Q[i-1][0]);l=L*.27*(1-.55*abs(i/29-.4))
+                for s in(-1,1):e=g+s*.95;d.line([(u,v),(u+l*np.cos(e),v+l*np.sin(e)+l*.25)],fill=255,width=max(3,int(h*.0042)))
             d.line(Q,fill=255,width=max(4,int(h*.011)))
-    p.draw(go,p.on(col,TONER),1.,1.2)
+    p.draw(go,p.on(col,TONER),1. if not p.low else .28,1.2)
 def globe(p,cx,cy,R,lon0=-62,lat0=12):
     """the world, turned to Miami, with real coastlines"""
     L=json.load(open(os.path.join(os.path.dirname(os.path.realpath(__file__)),'extra','land.json')));a0,b0=np.radians(lon0),np.radians(lat0)
@@ -83,18 +83,18 @@ def door(low):
         d.rectangle((0,2150,2480,3508),fill=0);p.paint(blur(np.asarray(im,np.float32)/255,1.4),(255,226,120),1.);r=np.random.default_rng(5)
         for i in range(70):y=2170+1200*(i/70)**1.3;w=(620-i*5)*r.uniform(.3,1);x=cx+r.uniform(-120,120);p.draw(lambda d:d.line((x-w,y,x+w,y),fill=255,width=int(4+i*.14)),(255,176,80),.6*(1-i/80),2)
     else:p.draw(lambda d:d.ellipse((cx-R,cy-R,cx+R,cy+R),outline=255,width=7),TONER)
-    for a in((190,3000,2380,110,2,1.),(470,3080,1740,-130,5,.9),(2310,3020,2460,-150,7,1.),(2010,3090,1660,140,9,.9)):palmtree(p,*a[:4],(22,6,20),a[4],a[5])
+    for a in((70,3060,2060,90,2,.72),(330,3090,1380,-110,5,.8),(2420,3060,1940,-90,7,.76),(2170,3090,1260,110,9,.84)):palmtree(p,a[0],2950 if low else a[1],a[2],a[3],(22,6,20),a[4],a[5])
     wipe(p,470,1020,2010,1900);p.photo(S('pool'),(.0,.0,1.,1.),1420,800,1240,1460,0,1.08,border=40)
     neon(p,1240,600,'SAY HELLO','TiltNeon',430,(255,60,160),'ms',1900);neon(p,1240,850,'TO DINNER','TiltNeon',230,(60,226,230),'ms',1300)
     if not low:p.C[2980:]=p.C[2980:]*.25+np.array((26,6,20),np.float32)*.75
-    p.text(1240,2520,'It is bigger than you were told','BarlowCondensed-Bold',160,p.on((255,244,220)),'ms',1560);p.text(1240,2690,'Shoes, shirt and attitude','BarlowCondensed-Medium',130,p.on((255,244,220)),'ms',1500);p.text(1240,2840,'required','BarlowCondensed-Medium',130,p.on((255,244,220)),'ms',1500)
+    p.text(1240,2520,'It is bigger than you were told','BarlowCondensed-Bold',150,p.on((255,244,220)),'ms',1400);p.text(1240,2690,'Shoes, shirt and attitude','BarlowCondensed-Medium',130,p.on((255,244,220)),'ms',1500);p.text(1240,2840,'required','BarlowCondensed-Medium',130,p.on((255,244,220)),'ms',1500)
     p.text(1240,3220,'SCARFACE TONIGHT','Limelight',210,p.on((255,214,110)),'ms',2100);p.text(1240,3370,'WITH DINNER','Limelight',130,p.on((255,140,190)),'ms',1700)
     return p.out('door-black' if low else 'door')
 BOARD=[('MEDIANOCHE','2.25'),('CUBANO','2.50'),('CROQUETAS','.35'),('TOSTONES','.90'),('PASTELITO','.40'),('BATIDO','1.25'),('CAFE','.30'),('FLAN','.75')]
 def show(low):
     p=Page(2480,3508,(250,250,250) if low else (22,14,40),903,low,tex='Paper001',amt=.3);p.CREDIT=CREDIT
     grad(p,0,0,2480,3508,((0,(14,10,34)),(.5,(56,18,74)),(.78,(120,30,90)),(1,(30,10,40))))
-    for a in((120,2700,1900,60,3,1.),(2390,2700,2050,-80,8,1.)):palmtree(p,*a[:4],(14,6,22),a[4],a[5])
+    for a in() if low else((120,2700,1900,60,3,1.),(2390,2700,2050,-80,8,1.)):palmtree(p,*a[:4],(14,6,22),a[4],a[5])
     cx,cy,R=1240,1010,800
     # steps and the base, then the world on top
     for w,y0,y1 in((340,1760,2080),(760,2040,2200),(1240,2180,2330)):
@@ -117,7 +117,7 @@ def show(low):
     if not low:
         r=np.random.default_rng(3)
         for i in range(60):y=2340+i*3.2;w=r.uniform(60,330);x=r.uniform(100,2380);p.draw(lambda d:d.line((x-w,y,x+w,y),fill=255,width=4),(255,120,200) if i%3 else (120,220,240),.45,2.4)
-    p.photo(S('suit'),face((.5,.45,.88),1.2),860,716,590,2890,-2.4,1.06,border=30,tapes=((-.9,-.96,34),(.9,-.96,-34)))
+    p.photo(S('suit'),face((.5,.5,1.),1.2),860,716,590,2890,-2.4,1.06,border=30,tapes=((-.9,-.96,34),(.9,-.96,-34)))
     def dec(q):
         P=(196,30,110);q.text(70,118,'FOR THE DECORATOR. FROM TONY','BarlowCondensed-Bold',78,INK,'ls',1080);q.lines([(70,146,1150,146)],q.on(GOLD),8)
         for i,(a,b) in enumerate((('The globe','bigger'),('The neon','PINK. more pink'),('The bath','middle of the room'),('The tiger','yes, a real one'),('The bill','send it to Frank'))):y=250+i*112;q.text(70,y,a,'BarlowCondensed-Bold',80,INK,'ls',380);q.hand(470,y,b,'GochiHand',104,P if i==1 else BIRO,-.6,4+i,690)
@@ -173,10 +173,10 @@ def invite(k):
     poly(p,B,(16,14,30),1.,0);shade(p,70,60,970,440,.0);p.draw(lambda d:d.arc((cx-430,cy-176,cx+430,cy+176),200,330,fill=255,width=10),(90,90,170),.8,6);p.block(420,432,620,484,(22,20,40),20,1.)
     for y,t,s in((232,'DINNER',104),(346,'IS YOURS...',80)):
         q=shrink(t,'PressStart',s,720);im=Image.new('L',(IW,IH),0);ImageDraw.Draw(im).text((cx,y),t,font=ft('PressStart',q),fill=255,anchor='ms');m=np.asarray(im,np.float32)/255;p.paint(blur(m,12)*.8,(255,90,190),1.,0,0,False);p.paint(m,(255,206,236),1.,0,0,False)
-    p.draw(lambda d:d.rounded_rectangle((110,540,990,1244),16,fill=255),(20,0,40),.5,18);p.block(100,520,980,1226,(250,246,238),16,1.);p.bleed(S(st['st']),crop(st,836/662,True),122,542,836,662,st['g'])
-    palmtree(p,30,1800,1130,-10,(20,6,26),k+3,.8);palmtree(p,1052,1800,1050,14,(20,6,26),k+9,.8)
-    p.block(90,1264,990,1860,(24,8,34),24,1.);p.box(90,1264,990,1860,(255,206,110),6,24)
-    p.text(540,1336,'SCARFACE, WITH DINNER','Limelight',58,(255,214,110),'ms',820);p.lines([(160,1456,920,1456)],(255,120,190),4)
+    palmtree(p,30,1800,1230,-10,(20,6,26),k+3,.8);palmtree(p,1052,1800,1130,14,(20,6,26),k+9,.8)
+    p.draw(lambda d:d.rounded_rectangle((110,540,990,1208),16,fill=255),(20,0,40),.5,18);p.block(100,520,980,1190,(250,246,238),16,1.);p.bleed(S(st['st']),crop(st,836/626,True),122,542,836,626,st['g'])
+    p.block(90,1222,990,1860,(24,8,34),24,1.);p.box(90,1222,990,1860,(255,206,110),6,24)
+    p.text(540,1304,'SCARFACE, WITH DINNER','Limelight',58,(255,214,110),'ms',820);p.lines([(160,1466,920,1466)],(255,120,190),4)
     for y,s in((1560,'HOST'),(1676,'WHEN')):p.text(140,y,s,'BarlowCondensed-Bold',54,(120,230,234),'ls',180);p.lines([(320,y+18,940,y+18)],(255,120,190),4)
     p.text(540,1786,'The good chair is for '+the(st['n']),'BarlowCondensed-Bold',56,(255,240,230),'ms',820)
     return p

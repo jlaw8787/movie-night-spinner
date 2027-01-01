@@ -18,7 +18,7 @@ INK=(28,24,40);PINK=(236,60,150);ORNG=(246,130,30);YEL=(250,214,40);BLUE=(30,70,
 S=lambda i:f'ap-{i}'
 CAST=[dict(n='Austin Powers',st='austin',f=(.5,.44,.88),g=1.05,job='You have been frozen since 1967. Be amazed by one ordinary thing at the table tonight, a phone, a fork, the salad, and say so loudly.'),
  dict(n='Vanessa Kensington',st='vanessa',f=(.755,.29,.56),g=1.05,job='You are the professional in the room. Every time someone gets silly, sigh fondly and check your watch.'),
- dict(n='Dr. Evil',st='evil',f=(.5,.27,.5),g=1.25,job='You have a plan for everything. Before dessert, announce your demands to the table. Ask for something very small, like one more spoon.'),
+ dict(n='Dr. Evil',st='evil',f=(.49,.265,.4),g=1.25,job='You have a plan for everything. Before dessert, announce your demands to the table. Ask for something very small, like one more spoon.'),
  dict(n='Number Two',st='two',f=(.4,.19,.38),g=1.2,job='You run the business side. Quietly suggest a sensible way to share dessert, and be ignored.'),
  dict(n='Mr. Bigglesworth',st='cat',f=(.6,.6,.8),g=1.05,job='You are the boss\'s cat and you know it. Sit in the best chair if it is free, and look unimpressed by everything.'),
  dict(n='The Street Dance',st='dance',f=(.54,.44,.88),g=1.05,job='You start the party. At some point tonight, get at least two people to do a little dance with you. Ten seconds is enough.')]
@@ -61,7 +61,7 @@ def sharkchart(q):
     def tag(n,t,x,y,px,py,al='l'):
         q.lines([(x,y,px,py)],BL,5);q.cut_dot(x,y,44,OR,BL,5);q.text(x,y+20,str(n),'Oswald',58,q.on((255,255,255),TONER),'ms',wt=600)
         q.text(x+(64 if al=='l' else -64),y+20,t,'BarlowCondensed-Bold',62,BL,al+'s')
-    tag(1,'LASER BEAM. STRAPPED TO HEAD',250,540,sx+60,sy-104);tag(2,'STRAP. ONE SIZE FITS ALL',1180,540,sx+96,sy+20);tag(3,'TEETH. PLENTY',220,1470,f([(440,752)])[0][0],f([(440,752)])[0][1]);tag(4,'MOOD. BAD, WHICH IS GOOD',840,1610,f([(1000,700)])[0][0],f([(1000,700)])[0][1]);tag(5,'TAIL. FOR LEAVING',1880,1660,f([(2060,700)])[0][0],f([(2060,700)])[0][1],'r')
+    tag(1,'LASER BEAM. STRAPPED TO HEAD',250,540,sx+60,sy-104);tag(2,'STRAP. ONE SIZE FITS ALL',1180,540,sx+96,sy+20);tag(3,'TEETH. PLENTY',220,1470,f([(440,752)])[0][0],f([(440,752)])[0][1]);tag(4,'MOOD. BAD, WHICH IS GOOD',560,1650,f([(1000,700)])[0][0],f([(1000,700)])[0][1]);tag(5,'TAIL. FOR LEAVING',1880,1660,f([(2060,700)])[0][0],f([(2060,700)])[0][1],'r')
     q.block(150,1740,1970,1900,TE,10);q.text(1060,1848,'"sharks with frickin\' laser beams attached to their heads"','BarlowCondensed-Bold',84,q.on((250,246,230)),'ms',1740)
 def bass(q):
     q.text(110,130,'MEMO. TO DR. EVIL','CourierPrime-Bold',62,INK,'ls');q.text(110,196,'From Number Two. Re: sharks','CourierPrime-Regular',50,INK,'ls');q.lines([(60,226,1000,226)],INK,4)
@@ -95,7 +95,7 @@ def door(low):
     for i,(t,c) in enumerate(zip(('ICE BLOCK','WARM GOO','GROOVY','DINNER'),C)):
         a=X0+i*(X1-X0)//4;p.block(a+8,Y,a+(X1-X0)//4-8,Y+150,c,14,1.);p.text(a+(X1-X0)//8,Y+104,t,'Oswald',84,p.on((255,255,255)),'ms',(X1-X0)//4-50,wt=600)
     q=X0+int((X1-X0)*.62);poly(p,[(q-56,Y-96),(q+56,Y-96),(q,Y-6)],RED,1.,7)
-    p.text(1240,3024,'THAW IN PROGRESS','Michroma',150,p.on((20,22,28)),'ms',1950);p.text(2210,2604,CREDIT,'CourierPrime-Regular',20,p.on((40,46,54)),'rs')
+    p.text(1240,3024,'THAW IN PROGRESS','Michroma',150,p.on((20,22,28)),'ms',1950);p.text(2070,2507,CREDIT,'CourierPrime-Regular',20,p.on((190,200,210)),'rs')
     p.text(1240,3130,'Mind the puddle. He wakes up hungry and a bit loud.','BarlowCondensed-Medium',96,INK,'ms',2050)
     p.text(1240,3330,'Austin Powers tonight, with dinner','Shrikhand',130,p.on((196,24,110)),'ms',1950)
     return p.out('door-black' if low else 'door')

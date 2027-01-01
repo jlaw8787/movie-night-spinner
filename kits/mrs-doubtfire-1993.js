@@ -62,7 +62,7 @@ function place(ctx,k){
   if(ctx.names.length)try{document.fonts.load('32px "Covered By Your Grace"',ctx.names.join(""))}catch(e){}
   for(let i=0;i<Math.max(1,list.length);i+=6){let h=pic("place"+k,SPEC.alt.place,794,1123);
     for(let j=0;j<6;j++){const n=list[i+j],x=X0+j%2*CW,y=Y0+(j>>1)*CH;
-      if(n)h+=live("name",{t:n,seat:j},x+N.x-40,y+FH+N.y-N.s*1.25,N.w+90,N.s*2,n);
+      if(n)h+=live("name",{t:n,seat:j},x+N.x-(N.a==="m"?N.w/2+45:40),y+FH+N.y-N.s*1.25,N.w+90,N.s*2,n);
       /* a seat nobody is in stays white */
       if(n===undefined){const l=j%2?x+3:55,r=j%2?x+CW+7:2425,t=j>1&&list[i+j-2]!==undefined?y+4:y-4;h+=`<div style="position:absolute;background:#ffffff;left:${(l*M).toFixed(2)}px;top:${(t*M).toFixed(2)}px;width:${((r-l)*M).toFixed(2)}px;height:${((y+CH+6-t)*M).toFixed(2)}px"></div>`}}
     out.push(up(h))}

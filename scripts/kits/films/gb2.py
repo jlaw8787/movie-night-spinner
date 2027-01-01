@@ -95,11 +95,11 @@ def show(low):
     if not low:p.draw(lambda d:d.rounded_rectangle((X0+8,Y0+14,X1+8,Y1+14),14,fill=255),(0,0,0),.5,14)
     wipe(p,X0,Y0,X1,Y1);p.block(X0,Y0,X1,Y1,(214,172,84),14,1.,8);tube(p,X0,Y0,X1,Y1,.34,90) if not low else None;p.box(X0+18,Y0+18,X1-18,Y1-18,p.on((96,62,20)),5,8);K=(52,32,12);cx=(X0+X1)//2
     p.text(cx,Y0+110,'VIGO THE CARPATHIAN','PlayfairSC-Black',96,K,'ms',1110);p.text(cx,Y0+178,'BORN 1505. DIED 1610, EVENTUALLY','BarlowCondensed-Bold',62,K,'ms',1110);p.text(cx,Y0+252,'Poisoned, stabbed, shot, hung,','IMFell',66,K,'ms',1110);p.text(cx,Y0+322,'stretched and a few more','IMFell',66,K,'ms',1110)
-    p.slip(2060,2640,430,190,-5,(250,226,110),lambda q:q.hand(215,136,'"Ouch."','PermanentMarker',124,INK,0,3,390,'m'),1309)
+    p.slip(2290,2520,330,160,-5,(250,226,110),lambda q:q.hand(165,112,'"Ouch."','PermanentMarker',96,INK,0,3,300,'m'),1309)
     def rep(q):
-        q.text(70,130,'MANHATTAN MUSEUM OF ART','PlayfairSC-Black',70,INK,'ls',1160);q.text(70,220,'RESTORATION REPORT','Oswald',84,q.on((170,40,100)),'ls',1160,wt=600);q.lines([(70,250,1230,250)],INK,5)
+        q.text(130,124,'MANHATTAN MUSEUM OF ART','PlayfairSC-Black',70,INK,'ls',1020);q.text(130,216,'RESTORATION REPORT','Oswald',84,q.on((170,40,100)),'ls',1160,wt=600);q.lines([(70,250,1230,250)],INK,5)
         for i,(a,b) in enumerate((('Eyes','follow you about'),('Paint','still wet. Pink'),('Subject','was facing left on Monday'),('Advice','do not hang near the food'))):y=338+i*84;q.text(70,y,a,'CourierPrime-Bold',58,INK,'ls');q.hand(360,y,b,'GochiHand',80,BIRO,0,3+i,860)
-    p.slip(1560,3050,1300,660,1.6,(250,248,240),rep,1307);p.tape(940,2760,38,1,200);p.tape(2190,2770,-38,2,200)
+    p.slip(1560,3050,1300,660,1.6,(250,248,240),rep,1307);p.tape(926,2744,40,1,170);p.tape(2216,2740,-40,2,170)
     def jan(q):
         q.hand(360,120,'"Everything you are','GochiHand',88,INK,0,3,660,'m');q.hand(360,220,'doing is bad. I want','GochiHand',88,INK,0,4,660,'m');q.hand(360,320,'you to know this."','GochiHand',88,INK,0,5,660,'m');q.text(360,420,'Dr Janosz Poha, to staff','BarlowCondensed-Bold',56,q.on((170,40,100)),'ms',640)
     p.slip(480,3010,720,470,-3,(214,236,214),jan,1311)
@@ -154,7 +154,7 @@ def invite(k):
     p.paint(blur(np.asarray(im,np.float32)/255,1.2),(90,60,180),1.)
     for o,c in((9,(20,12,50)),(0,(255,226,60))):p.text(540+o,220+o,"WE'RE BACK",'Bangers',250,c,'ms',960)
     p.text(540,312,'TWO IN ONE SPECIAL. DINNER AND A FILM','BarlowCondensed-Bold',62,(255,255,255),'ms',960)
-    p.block(96,356,984,1076,(250,250,244),20,1.);p.bleed(S(st['st']),crop(st,848/680,True),116,376,848,680,st['g'])
+    p.block(96,356,984,1076,(250,250,244),20,1.);p.bleed(S(st['st']),crop(st,848/680,True),116,376,848,680,st['g'],.95,False);p.text(1000,1838,SHORT,'CourierPrime-Regular',16,(110,100,110),'rs')
     burst(p,880,1060,176,(240,40,110),16,.82);p.text(880,1040,'FREE','Bangers',96,(255,255,255),'ms',rot=8);p.text(886,1116,'BALLOON','Bangers',74,(255,226,60),'ms',240,rot=8)
     burst(p,190,1060,160,(60,200,90),16,.82,.1);p.text(190,1040,'FREE','Bangers',88,(255,255,255),'ms',rot=-8);p.text(196,1108,'MUG','Bangers',88,(20,12,50),'ms',rot=-8)
     p.block(70,1170,1010,1850,(252,250,240),26,1.,8);burst(p,880,1060,176,(240,40,110),16,.82);p.text(880,1040,'FREE','Bangers',96,(255,255,255),'ms',rot=8);p.text(886,1116,'BALLOON','Bangers',74,(255,226,60),'ms',240,rot=8);burst(p,190,1060,160,(60,200,90),16,.82,.1);p.text(190,1040,'FREE','Bangers',88,(255,255,255),'ms',rot=-8);p.text(196,1108,'MUG','Bangers',88,(20,12,50),'ms',rot=-8)

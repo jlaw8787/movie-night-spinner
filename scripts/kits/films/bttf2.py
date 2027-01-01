@@ -58,7 +58,7 @@ def burnt(p,cx,cy,w,h,rot,paper,fn,seed=5,bite=()):
     p.place(np.clip(I,0,255),A,cx,cy,rot,.6,18)
 def almanac(q):
     R=(176,30,34);N=(28,34,80)
-    q.text(150,330,'SPORTS ALMANAC','AlfaSlabOne',196,q.on(R),'ls',1620);q.text(154,440,'1950 TO 2000. AND TONIGHT','Oswald',88,N,'ls',1100,wt=600);q.text(154,560,'Every result, printed before it happens','BarlowCondensed-Medium',82,INK,'ls',1150)
+    q.text(150,330,'SPORTS ALMANAC','AlfaSlabOne',196,q.on(R),'ls',1620);q.text(154,440,'1950 TO 2000. AND TONIGHT','Oswald',88,N,'ls',1100,wt=600);q.text(154,560,'Every result, printed before it happens','BarlowCondensed-Medium',82,INK,'ls',1030)
     q.photo(S('book'),face((.36,.4,.78),1.02),720,706,1640,830,3,1.18,border=26,tapes=((-.9,-.96,34),(.9,-.96,-34)))
     q.hand(190,730,'Marty. Burn this. Doc','GochiHand',120,N,-2,3,1000);q.hand(190,890,'I did! Then I read it','GochiHand',112,(190,40,30),-1,5,1000);q.hand(190,1020,'we win the trivia','GochiHand',112,(190,40,30),-1,6,1000)
     y0=1270;q.block(150,y0-96,2010,y0+20,N,6,1.);[q.text(x,y0-10,t,'Oswald',66,q.on((250,244,226)),a,wt=600) for x,t,a in((180,'EVENT','ls'),(800,'RESULT','ls'),(1980,'WINNER','rs'))]
@@ -104,7 +104,7 @@ def show(low):
         tone(p,(1+.22*noise(3508,2480,120,11)+.12*noise(3508,2480,18,12)).astype(np.float32));r=np.random.default_rng(8)
         p.draw(lambda d:d.ellipse((200,2500,2300,3900),fill=255),(210,70,16),.32,150)
         for _ in range(260):x,y,s=r.uniform(0,2480),r.uniform(0,3508),r.uniform(2,8);p.draw(lambda d:d.ellipse((x-s,y-s,x+s,y+s),fill=255),(255,int(r.uniform(90,190)),40),r.uniform(.4,1),2)
-    burnt(p,1240,1500,2180,2860,-1.2,(238,226,196),almanac,705,bite=((2140,2800,260),(60,2860,190),(40,60,120)))
+    burnt(p,1240,1500,2180,2860,-1.2,(238,226,196),almanac,705,bite=((2140,2800,260),(0,2870,170),(40,60,120)))
     def rc(q):
         q.text(380,110,'BLAST FROM THE PAST','Oswald',74,INK,'ms',680,wt=600);q.text(380,166,'Antiques. Hill Valley, 2015','CourierPrime-Regular',40,INK,'ms',680);q.lines([(40,196,720,196)],INK,4)
         for i,(a,b) in enumerate((('1 sports almanac','sold'),('1 dust jacket','extra'),('Advice','free'))):q.text(50,266+i*62,a,'CourierPrime-Bold',46,INK,'ls');q.text(710,266+i*62,b,'CourierPrime-Bold',46,INK,'rs')

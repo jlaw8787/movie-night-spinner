@@ -94,7 +94,7 @@ def door(low):
 def show(low):
     p=Page(2480,3508,(250,250,250) if low else (236,214,170),803,low,tex='Paper006',amt=.7,folds=(1180,2340));p.CREDIT=CREDIT
     GR=(36,110,48);R=(190,36,32);B=(28,26,24);H=lambda x,y,t,s,c=B,w=None,r=0,a='l',f='PermanentMarker':p.hand(x,y,t,f,s,c,r,int(x+y)%97,w,a)
-    H(130,250,'WHERE THE GOPHER LIVES','',170,w=2200) if False else H(130,250,'WHERE THE GOPHER LIVES',176,B,2200)
+    H(130,250,'WHERE THE GOPHER LIVES',176,B,2200)
     H(140,370,'by Carl. Head of grounds, one day. Do not show the Judge',88,BIRO,2100,-.4,'l','GochiHand')
     # the ground
     top=[(x,640+26*np.sin(x/210)+14*np.sin(x/83)) for x in range(-40,2560,40)];E=top+[(2560,2560),(1900,2610),(1240,2570),(600,2620),(-40,2570)]
@@ -115,20 +115,19 @@ def show(low):
         else:p.draw(lambda d,c=c:d.ellipse(el(*c,0),fill=255),(246,232,200),1.)
     # the star of the show, on his own dance floor
     for i in range(7):x=1120+i*100;p.block(x,1712,x+92,1738,((240,84,150),(250,206,40),(60,170,210))[i%3],4,1.,3)
-    p.cut(S('gopher'),(.36,.22,.69,.76),500,430,1420,1510,lambda d,w,h:d.rounded_rectangle((0,0,w,h),90,fill=255),0,1.15);p.draw(lambda d:d.rounded_rectangle((1170,1295,1670,1725),45,outline=255,width=8),B)
-    for x,y,t,rr in((1050,1440,'♪',0),):pass
+    p.cut(S('gopher'),(.36,.22,.69,.76),480,392,1420,1532,lambda d,w,h:d.rounded_rectangle((0,0,w,h),90,fill=255),0,1.15);p.draw(lambda d:d.rounded_rectangle((1180,1336,1660,1728),45,outline=255,width=8),B)
     for x,y in((1060,1400),(1100,1560),(1750,1420),(1780,1580)):p.draw(lambda d,x=x,y=y:(d.ellipse((x-20,y+30,x+14,y+56),fill=255),d.line((x+12,y+42,x+12,y-30),fill=255,width=8),d.line((x+12,y-30,x+40,y-12),fill=255,width=9)),p.on((190,36,90)),1.)
-    H(1420,1250,'DANCE FLOOR',76,R,500,0,'m')
+    H(1420,1304,'DANCE FLOOR',80,R,520,0,'m')
     H(860,1020,'FRONT HALL',74,B,420,0,'m');H(860,1088,'wipes his feet. unbelievable',58,BIRO,470,0,'m','GochiHand')
     H(540,1450,'PANTRY',92,B,420,0,'m');H(540,1536,'my sandwiches',76,BIRO,520,0,'m','GochiHand');H(540,1614,'my OTHER sandwiches',76,BIRO,520,0,'m','GochiHand')
     H(540,2110,'BEDROOM',92,B,420,0,'m');H(540,2200,'nicer than mine',76,BIRO,520,0,'m','GochiHand')
-    H(1990,1830,'GOLF BALLS',84,B,480,0,'m');[ (ball(p,1990+a,1930+b,34,(240,240,236))) for a,b in((-150,0),(-76,30),(0,0),(76,30),(150,0),(-38,64),(38,64))]
+    H(1990,1830,'GOLF BALLS',84,B,480,0,'m');[ (p.cut_dot(1990+a,1930+b,33,(252,252,248),(120,120,116),5),p.draw(lambda d,a=a,b=b:[d.ellipse((1990+a+u-3,1930+b+v-3,1990+a+u+3,1930+b+v+3),fill=255) for u,v in((-10,-8),(6,-12),(-2,4),(12,6),(-14,10))],(170,170,164))) for a,b in((-150,0),(-76,30),(0,0),(76,30),(150,0),(-38,64),(38,64))]
     H(1290,2250,'spare gopher?',74,R,400,0,'m','GochiHand');H(1290,2330,'do not think about it',62,B,420,0,'m','GochiHand')
     for x,t,c in((330,'16',R),(1250,'17',(28,70,140)),(2110,'18',R)):
         y=640+26*np.sin(x/210)+14*np.sin(x/83);p.lines([(x+74,y-6,x+74,y-236)],p.on(B),9);P=[(x+78,y-236),(x+236,y-196),(x+78,y-150)];poly(p,P,c,1.,6);p.text(x+124,y-176,t,'Oswald',54,p.on((255,255,255)),'ms',wt=600)
     critter(p,2190,1330,1.05,'s');critter(p,190,1240,1.,'r')
     p.slip(2190,1560,470,160,-3,(252,250,240),lambda q:(q.hand(235,70,'squirrel. sort of','GochiHand',64,B,0,3,440,'m'),q.hand(235,132,'do NOT light','GochiHand',60,R,0,4,440,'m')),811)
-    p.slip(190,1400,330,110,4,(252,250,240),lambda q:q.hand(165,74,'also not a rabbit','GochiHand',50,B,0,3,310,'m'),813)
+    p.slip(146,1386,256,92,3,(252,250,240),lambda q:q.hand(128,64,'not a rabbit','GochiHand',50,B,0,3,244,'m'),813)
     # the foot of the map
     p.photo(S('carl'),face((.5,.46,.92),1.3),860,660,560,3040,-2.5,1.2,border=28,tapes=((-.9,-.96,34),(.9,-.96,-34)))
     H(1130,2800,'"my enemy is a varmint.',122,B,1240);H(1130,2940,'And a varmint will never quit,',122,B,1240);H(1130,3080,'ever."',122,B,400);H(1560,3084,'(me)',100,BIRO,300,0,'l','GochiHand')
@@ -184,7 +183,7 @@ IST=['ty','ty','carl','gopher','spray','green'];ICR=[(0,0.3,0.55,0.85),(0.2,0,0.
 def invite(k):
     p=Page(IW,IH,(240,200,60),840+k,tex='Paper006',amt=.5);p.CREDIT=SHORT;plaid(p,PL[k]);st=CAST[k]
     def card(q):
-        q.block(0,0,960,170,(30,96,56),0,1.);q.text(480,122,'Bushwood','PinyonScript',150,(250,240,214),'ms',800);q.text(480,232,'GUEST FOR THE DAY. CADDYSHACK, WITH DINNER','BarlowCondensed-Bold',50,(196,40,40),'ms',880)
+        q.block(0,0,960,170,(30,96,56),0,1.);q.text(480,126,'Bushwood','PinyonScript',128,(250,240,214),'ms',800);q.text(480,232,'GUEST FOR THE DAY. CADDYSHACK, WITH DINNER','BarlowCondensed-Bold',50,(196,40,40),'ms',880)
         q.bleed(S(st['st']),crop(st,880/680,True),40,262,880,680,st['g']);q.text(40,1060,'PLAYER','BarlowCondensed-Bold',50,INK,'ls')
         for y,t in((1180,'HOST'),(1296,'TEE OFF')):q.text(40,y,t,'BarlowCondensed-Bold',50,INK,'ls')
         for y in(1086,1200,1316):q.lines([(250,y,920,y)],INK,4)
