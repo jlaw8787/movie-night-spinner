@@ -568,7 +568,7 @@ const headWant=()=>sel.fin==='choctop'?.37:sel.fin==='whip'||sel.fin==='scoop'?.
 const RIM=[307,166,220,88],BOT0=[312,620,125,30];
 const lv=t=>RIM.map((r,i)=>BOT0[i]+(r-BOT0[i])*t);
 function geo(W,H,pk){const top=46+padT;if(!started){const cw=Math.min(W*.8,H*.5*620/737,460);return{top,cw,cs:cw/620,ch:737*cw/620,cupX:W/2-cw/2,cupY:Math.max(top+H*.24,H*.52-737*cw/620*.42),tw:cw*.3,room:0}}
-  const room=clamp01((H-top)*.2,40,hero?190:100),pp=hero?pk:pk*(pk>.3?1.06:pk>.15?.85:.3)/* a tall topping may only just touch the name */,av=H-top-room-(hero?84:20),cw=Math.min(W*(hero?.84:.76),av/(.9+pp)*620/737,hero?560:470),cs=cw/620,ch=737*cs,gap=Math.max(0,av-ch*(.9+pp));return{top,cw,cs,ch,cupX:W/2-cw/2,cupY:top+room+pp*ch+gap*.6,tw:cw*.3,room}}
+  const room=clamp01((H-top)*.2,40,hero?190:100),pp=hero?pk:pk*(pk>.3?1.06:pk>.15?.85:.3)/* a tall topping may only just touch the name */,av=H-top-room-(hero?84:20),cw=Math.max(40,Math.min(W*(hero?.84:.76),av/(.9+pp)*620/737,hero?560:470))/* never below nothing: a minus size stops the drawing for good */,cs=cw/620,ch=737*cs,gap=Math.max(0,av-ch*(.9+pp));return{top,cw,cs,ch,cupX:W/2-cw/2,cupY:top+room+pp*ch+gap*.6,tw:cw*.3,room}}
 const clamp01=(v,a,b)=>Math.max(a,Math.min(b,v)),layout=()=>{G=geo(W,H,head)};
 /* how much room the panel leaves. The canvas itself only changes size when the screen does */
 function size(){const ap=$('app').getBoundingClientRect(),pn=$('panel'),open=started&&!hero;if(!ap.width)return;padT=parseFloat(getComputedStyle($('bar')).paddingTop)||8;
@@ -792,7 +792,7 @@ function tick(dt){let live=false;{const w=headWant(),e=1-Math.exp(-dt*7.5);let m
   leanV+=((drag?drag.lean:0)-lean)*170*dt-leanV*9*dt;lean+=leanV*dt;sqV+=(-sq*420-sqV*13)*dt;sq+=sqV*dt;if(Math.abs(lean)+Math.abs(leanV)+Math.abs(sq)+Math.abs(sqV)>.002)live=true;
   if((stream>.05)!==lo){lo=stream>.05;$('na').classList.toggle('lo',lo)}
   return live}
-function loop(t){raf=-1;/* busy, so a wake() from inside the frame never starts a second loop */const dt=Math.max(0,Math.min(.034,(t-last)/1000||.016));last=t;lcDt=dt;let l=false;for(let i=0;i<rush;i++)l=tick(dt)||l;if(!busy&&!hero)rush=1;draw();if(moving){l=true;moving=false}calm=l?0:calm+1;raf=calm<4?requestAnimationFrame(loop):0}
+function loop(t){raf=-1;/* busy, so a wake() from inside the frame never starts a second loop */const dt=Math.max(0,Math.min(.034,(t-last)/1000||.016));last=t;lcDt=dt;let l=false;for(let i=0;i<rush;i++)l=tick(dt)||l;if(!busy&&!hero)rush=1;try{draw()}catch(e){l=true;console.error(e)}/* one bad frame must not stop the rest */if(moving){l=true;moving=false}calm=l?0:calm+1;raf=calm<4?requestAnimationFrame(loop):0}
 function wake(){calm=0;if(!raf&&W){last=performance.now();raf=requestAnimationFrame(loop)}}
 
 /* ---------- the jobs ---------- */
@@ -849,7 +849,7 @@ const tx=(a,b)=>`<span class="tx"><b>${a}</b><small>${b}</small></span>`;
 const finLabel=k=>{const v=FIN[k],kd=P().kind;if(k==='scoop')return kd==='soda'?['Scoop of ice cream','Makes it a spider']:kd==='coffee'?['Scoop of ice cream','Milk bar style']:kd==='shake'?['Extra scoop','One more on top']:[v.n,'Half slushie, half float'];return[v.n,v.f]};
 function ui(scroll){paint();const done=step==='done',r=$('row');$('panel').classList.toggle('wait',!!busy);$('panel').classList.toggle('done',done);$('app').classList.toggle('fin',done);$('app').classList.toggle('all',seeAll&&!WIDE.matches);$('mock').hidden=!started||!TEST;
   $('share').hidden=!done||!started;$('line').hidden=$('acts').hidden=!done;$('alt').hidden=done||step==='flav'&&!!sel.p&&optsFor(sel.p).some(x=>x!=='ice');barUI();
-  $('seeall').hidden=done||sub==='ice'&&step==='pour'||step==='flav'&&(sel.f.length>0||sel.lot);r.classList.toggle('grid',seeAll);$('seeall').textContent=seeAll?'See less':'See all';$('seeall').setAttribute('aria-pressed',seeAll);remember();
+  $('seeall').hidden=done;r.classList.toggle('grid',seeAll);$('seeall').textContent=seeAll?'See less':'See all';$('seeall').setAttribute('aria-pressed',seeAll);remember();
   r.hidden=done;if(!busy)$('ask').textContent=question();
   const os=step==='flav'&&sel.p&&!sel.film?optsFor(sel.p).filter(x=>x!=='ice'):[],op=$('opts');op.hidden=!os.length;
   $('icerow').hidden=!os.includes('ice');if(os.includes('ice'))$('icerow').innerHTML='<span class="lb">Ice</span>'+Object.entries(OPT.ice.c).map(([k,v])=>`<button data-ice="${k}" aria-pressed="${sel.ice===k}">${v}</button>`).join('');
@@ -918,8 +918,8 @@ let tapX=0;const r0=$('row');$('row').onclick=e=>{const b=e.target.closest('butt
   if(b.dataset.k){addFlavour(b.dataset.k);if(sel.spike&&!suits().includes(sel.spike.b)){sel.spike=null;say('The cabinet pour came out. It does not suit this one.')}return}
   if(b.dataset.mx){const k=b.dataset.mx;if(k==='none'){sel.mx=['none'];for(const x of Object.keys(mxIn))delete mxIn[x];tack();to('fin');return}
     sel.mx=[k];for(const x of Object.keys(mxIn))delete mxIn[x];names(true);if(badMix()){ui();wake();return}glug();next('fin',`In ${k==='sweet'?'goes':'go'} the ${lower(MX[k].n)}`,f=>need('',[k]).catch(()=>{}).then(()=>{dropChunks(k);if(k==='sweet')mxIn[k]=.01;wake();after(RM?0:1300,f)}));return}
-  if(b.dataset.fin){const fk=b.dataset.fin;sel.fin=fk;finIn=0;foamT=0;creamT=0;const me=++turn;names(true);ui();const slow=setTimeout(()=>{if(me===turn)$('ask').textContent='Weak signal. Still loading it.'},3000);need(fk).catch(()=>{if(me===turn)say("That picture didn't load, but the recipe is fine.")}).finally(()=>clearTimeout(slow)).then(()=>{if(me!==turn)return;finIn=RM?1:.01;makeBits(fk);if(fk==='pop')pops=2.6;tack();wake();after(RM?0:['cream','coco'].includes(fk)?1600:750,()=>{if(me===turn&&step==='fin')drinkStep()})})}};
-function drinkStep(){if(!built()||busy)return;push('done');step='done';if(!straw){straw=1;strawY=RM?0:G.ch*.9}cheers();names(true);ui(true);bow(1700);wake()}
+  if(b.dataset.fin){const fk=b.dataset.fin;seeAll=false;sel.fin=fk;finIn=0;foamT=0;creamT=0;const me=++turn;names(true);ui();const slow=setTimeout(()=>{if(me===turn)$('ask').textContent='Weak signal. Still loading it.'},3000);need(fk).catch(()=>{if(me===turn)say("That picture didn't load, but the recipe is fine.")}).finally(()=>clearTimeout(slow)).then(()=>{if(me!==turn)return;finIn=RM?1:.01;makeBits(fk);if(fk==='pop')pops=2.6;tack();wake();after(RM?0:['cream','coco'].includes(fk)?1600:750,()=>{if(me===turn&&step==='fin')drinkStep()})})}};
+function drinkStep(){if(!built()||busy)return;seeAll=false;/* See all hides the cup */push('done');step='done';if(!straw){straw=1;strawY=RM?0:G.ch*.9}cheers();names(true);ui(true);bow(1700);wake()}
 /* the moment it is done: the cup jumps, the drink splashes up, fizzy ones fizz over */
 function cheers(){if(RM)return;stage.classList.remove('pulse');void stage.offsetWidth;stage.classList.add('pulse');sqV=-3.2;const s=surface(fill);splash(s.x-s.rx*.5,s.y,14,topCol());splash(s.x,s.y,14,topCol());splash(s.x+s.rx*.5,s.y,14,topCol());if(liquidFizz())fizz=5;after(120,()=>{tack();buzz([12,30,12])})}
 function pourFilm(k,top){if(busy)return;const F=FILMS[k];clear();sel=fresh();sel.film=k;sel.p=F.p;sel.top=!!top;setLayers(false);makeBub();
