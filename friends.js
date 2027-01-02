@@ -590,7 +590,10 @@
     if (asked) {
       u.delete('card'); history.replaceState(history.state, '', location.pathname + (u.toString() ? '?' + u : '') + location.hash);
       if (inn()) setTimeout(open, 200);
-      else if (typeof openJoin === 'function') { try { sessionStorage.setItem(FLAG, Date.now()) } catch (e) { } addEventListener('rd-signed-in', late, { once: true }); setTimeout(openJoin, 200) }
+      else if (typeof openJoin === 'function') { try { sessionStorage.setItem(FLAG, Date.now()) } catch (e) { } addEventListener('rd-signed-in', late, { once: true });
+        /* say the drink or order they just tapped to keep is safe, before asking them to sign in */
+        const k = globalThis.RDDrinks && RDDrinks.list()[0], one = k && Date.now() - k.t < 600000;
+        setTimeout(() => openJoin(one ? `${k.k === 'o' ? 'Your order' : k.r[0][3]} is kept on this phone. Sign in and it goes on your card.` : ''), 200) }
     } else if (google) addEventListener('rd-signed-in', late, { once: true });
   } catch (e) { }
   startPing();

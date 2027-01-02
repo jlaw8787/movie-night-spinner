@@ -379,10 +379,10 @@ const KD={
 const PO={
  slush:{n:'Slushie',f:'Frozen, from the machine',g:'Frozen',ph:'p-slush',h:'#1f46e0',t:'#fff',kind:'slush',suit:['vodka','gin','rum','bourbon','midori']},
  cola:{n:'Cola',f:'The classic, for a dirty soda',g:'Fizzy',ph:'c-cola',h:'#cc1016',t:'#fff',kind:'soda',bands:[{c:'#2c0e05',w:1}],fizz:1,ice:'pebble',base:[[1.25,'l','cola']],suit:['rum','bourbon','vodka','kahlua'],prep:5},
- lemonade:{n:'Lemonade',f:'Clear, sweet, for spiders',g:'Fizzy',ph:'p-lemonade',h:'#ffd93a',t:'#1d0a0c',kind:'soda',bands:[{c:'#eef3dc',w:1,a:.5}],fizz:1,ice:'pebble',base:[[1.25,'l','lemonade']],suit:['vodka','gin','midori','rum'],prep:5},
+ lemonade:{n:'Lemonade',f:'Clear, sweet, for spiders',g:'Fizzy',ph:'p-lemonade',h:'#ffd93a',t:'#1d0a0c',kind:'soda',bands:[{c:'#eef3dc',w:1,a:.62}],fizz:1,ice:'pebble',base:[[1.25,'l','lemonade']],suit:['vodka','gin','midori','rum'],prep:5},
  csoda:{n:'Creaming soda',f:'Pink and vanilla',g:'Fizzy',ph:'c-cream',h:'#ff9fb8',t:'#3a0a16',kind:'soda',bands:[{c:'#ffb8c9',w:1,a:.85}],fizz:1,ice:'pebble',base:[[1.25,'l','pink creaming soda']],suit:['rum','vodka'],prep:5},
  ginger:{n:'Ginger beer',f:'Spicy and sharp',g:'Fizzy',ph:'p-ginger',h:'#7a4a12',t:'#fff',kind:'soda',bands:[{c:'#d9b770',w:1,a:.8}],fizz:1,ice:'cubes',base:[[1.25,'l','ginger beer']],suit:['rum','bourbon','vodka','gin'],prep:5},
- sparkling:{n:'Italian soda',f:'Sparkling water and syrup',g:'Fizzy',ph:'p-italian',h:'#d9a441',t:'#1d1404',kind:'soda',bands:[{c:'#dfeef3',w:1,a:.42}],fizz:1,ice:'cubes',base:[[1,'l','sparkling mineral water, well chilled']],suit:['gin','vodka','midori'],prep:5,it:1},
+ sparkling:{n:'Italian soda',f:'Sparkling water and syrup',g:'Fizzy',ph:'p-italian',h:'#d9a441',t:'#1d1404',kind:'soda',bands:[{c:'#dfeef3',w:1,a:.58}],fizz:1,ice:'cubes',base:[[1,'l','sparkling mineral water, well chilled']],suit:['gin','vodka','midori'],prep:5,it:1},
  latte:{n:'Iced latte',f:'Milk, cold brew, lots of ice',g:'Coffee',ph:'p-latte',h:'#c98a4a',t:'#1d0a0c',kind:'coffee',bands:[{c:'#fbf5ea',w:.42,a:.99},{c:'#3a1f10',w:.58}],ice:'cubes',base:[[400,'ml','cold brew coffee concentrate'],[600,'ml','cold full cream milk']],suit:['kahlua','rum','bourbon','vodka'],prep:5},
  coldbrew:{n:'Cold brew',f:'Black over ice, a splash of milk',g:'Coffee',ph:'p-coffee',h:'#d9a441',t:'#1d1404',kind:'coffee',bands:[{c:'#2a1408',w:.86},{c:'#d9c7ae',w:.14}],ice:'cubes',base:[[400,'ml','cold brew coffee concentrate'],[800,'ml','cold water'],[100,'ml','cold milk']],suit:['bourbon','rum','kahlua'],prep:5},
  tea:{n:'Iced tea',f:'Black tea, fruit, lots of ice',g:'Tea',ph:'p-tea',h:'#ffc94a',t:'#3a1208',kind:'tea',bands:[{c:'#a4561a',w:1,a:.9}],ice:'cubes',base:[[4,'','black tea bags'],[1,'l','boiling water'],[60,'ml','sugar syrup']],suit:['bourbon','vodka','gin','rum'],prep:10},
@@ -661,6 +661,16 @@ let snapping=false,moving=false;
 function fizzRim(g,s){g.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<46;i++){const a=i*2.399,r=(1.2+(i*7%5)*.55)*G.cs*2;g.beginPath();g.arc(s.x+Math.cos(a)*s.rx*.955,s.y+Math.sin(a)*s.ry*.93,r,0,7);g.fill()}}
 const hex=(c,a=1)=>{const n=parseInt(c.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
 let bub=[],ices=[],swirl=[];
+/* lemonade, ginger beer and Italian soda are see-through, so they stop short of the rim to show a waterline, and get depth and bigger bubbles. Without that the cup looks empty */
+const clearP=()=>!sel.film&&['lemonade','sparkling','ginger'].includes(sel.p),CLR=.86;
+function short(fn){if(!clearP())return fn();const k=fill;fill*=CLR;try{return fn()}finally{fill=k}}
+function seeThru(g,c,s,top,bot){const h=bot-top,dk=mixc([c,'#1c2a2e','#1c2a2e']),D=a=>hex(dk,a);
+  let q=g.createLinearGradient(0,s.y,0,bot);q.addColorStop(0,'rgba(255,255,255,.16)');q.addColorStop(.45,D(.05));q.addColorStop(1,D(.28));g.fillStyle=q;g.fillRect(G.cupX,top,G.cw,h);
+  /* the sides bend the light, so they go darker, and the cup shows its shape */
+  q=g.createLinearGradient(s.x-s.rx,0,s.x+s.rx,0);q.addColorStop(0,D(.42));q.addColorStop(.13,D(.1));q.addColorStop(.24,'rgba(255,255,255,.26)');q.addColorStop(.4,'rgba(255,255,255,0)');q.addColorStop(.8,D(.04));q.addColorStop(1,D(.38));g.fillStyle=q;g.fillRect(G.cupX,top,G.cw,h)}
+function waterline(g,s){g.save();const q=g.createLinearGradient(0,s.y-s.ry,0,s.y+s.ry);q.addColorStop(0,'rgba(255,255,255,.28)');q.addColorStop(1,`rgba(255,255,255,${layers.length||sel.p==='ginger'?.4:.62})`);g.fillStyle=q;g.beginPath();g.ellipse(s.x,s.y,s.rx,s.ry,0,0,7);g.fill();
+  g.lineWidth=Math.max(1,7*G.cs);g.strokeStyle='rgba(30,55,65,.34)';g.beginPath();g.ellipse(s.x,s.y+5*G.cs,s.rx*.99,s.ry,0,.03*Math.PI,.97*Math.PI);g.stroke();
+  g.lineWidth=Math.max(1,5*G.cs);g.strokeStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(s.x,s.y,s.rx*.985,s.ry*.98,0,0,7);g.stroke();g.restore()}
 function bands(){const out=[];if(sel.film){const F=FILMS[sel.film];out.push({c:sel.top?F.top.c:F.c,w:1,a:.92});return out}
   const n=layers.length;const dk=['cola','latte','coldbrew'].includes(sel.p)&&P().bands[0].c;for(const l of layers){const clr=['lemon','lime','coconut'].map(k=>FL[k].c).includes(l.c);if(l.c===FL.mint.c)continue;const bc=sel.p==='tea'&&sel.o.tea==='green'?'#c9b84a':P().bands[0].c;out.push({c:clr?mixc([l.c,l.c,bc,bc,bc]):dk?mixc([l.c,l.c,l.c,sel.p==='latte'?'#b98d68':'#5a2c16']):l.c,w:(clr?.09:.16)*ease(l.p),a:.97})}/* a clear pour takes on the colour of what is in it */
   const tintd=n&&['lemonade','sparkling'].includes(sel.p);for(const b0 of P().bands){const b=sel.p==='tea'&&sel.o.tea==='green'?{...b0,c:'#c9b84a'}:b0;out.push({c:tintd?mixc([b.c,...(q=>q.length?[q[0],q[0],q[0],...q.slice(1)]:[b.c])(layers.filter(l=>l.c!==FL.mint.c).map(l=>l.c))]):b.c,w:b.w*(1-.16*n),a:tintd?.88:b.a==null?.97:b.a})}return out}
@@ -668,17 +678,18 @@ function drawLiquid(g,f){if(f<=.002)return;g.save();bodyPath(g,f,0);g.clip();con
   const bs=bands(),tot=bs.reduce((x,y)=>x+y.w,0)||1,y0=b.y+b.ry*.6,y1=s.y,gr=g.createLinearGradient(0,y0,0,y1);let acc=0;
   bs.forEach((x,i)=>{x.c=live(i-bs.length,x.c);const a=acc/tot,z=(acc+x.w)/tot,bl=Math.min(.085,(z-a)/2.4);gr.addColorStop(clamp(a+(i?bl:0)),hex(x.c,x.a));gr.addColorStop(clamp(z-(i<bs.length-1?bl:0)),hex(x.c,x.a));acc+=x.w});
   g.fillStyle=gr;g.fillRect(G.cupX,top,G.cw,bot-top);
+  const clr=clearP();if(clr)seeThru(g,bs[bs.length-1].c,s,top,bot);
   /* light through the drink: deep at the edges, a glow low down on the far side */
   const gl=g.createRadialGradient(s.x+s.rx*.28,b.y-G.ch*.2,0,s.x+s.rx*.28,b.y-G.ch*.2,G.cw*.5);gl.addColorStop(0,'rgba(255,214,150,.34)');gl.addColorStop(.5,'rgba(255,200,140,.1)');gl.addColorStop(1,'rgba(255,200,140,0)');g.globalCompositeOperation='screen';g.fillStyle=gl;g.fillRect(G.cupX,top,G.cw,bot-top);g.globalCompositeOperation='source-over';
   /* cream swirling down */
   if(sel.p==='latte'&&!sel.film&&f>.5){const m=.16*.92*layers.length+.34;threads(g,'#4a2814',m*f+.09,.3,1,11,.1,.62,3);}
   if((sel.fin==='cream'||sel.fin==='coco')&&finIn>0){const c=sel.fin==='coco'?'#fffaf0':'#f7ead6',d=clamp(creamT/2.2),q=g.createLinearGradient(0,s.y-s.ry,0,s.y+s.ry+G.ch*.17*d);q.addColorStop(0,hex(c,.97*clamp(finIn)));q.addColorStop(.5,hex(c,.9*clamp(finIn)));q.addColorStop(1,hex(c,0));g.fillStyle=q;g.fillRect(G.cupX,s.y-s.ry-2,G.cw,s.ry*2+G.ch*.2);threads(g,c,f-.03,sel.fin==='coco'?.38:.56,d,sel.fin==='coco'?6:8,sel.fin==='coco'?.24:.2)}
   /* bubbles */
-  if(liquidFizz())for(const p of bub){const t=p.t*f,l=surface(t),x=l.x+p.u*l.rx*.9,y=l.y+l.ry*p.v*.8,r=p.r*G.cs;g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=Math.max(.6,r*.35);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke()}
+  if(liquidFizz())for(const p of bub){const t=p.t*f,l=surface(t),x=l.x+p.u*l.rx*.9,y=l.y+l.ry*p.v*.8,r=p.r*G.cs*(clr?1.9:1);g.strokeStyle=clr?'rgba(255,255,255,.85)':'rgba(255,255,255,.55)';g.lineWidth=Math.max(.6,r*.35);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.stroke()}
   if(sel.f.includes('mint')&&!sel.film&&IM['f-mint']){const im=IM['f-mint'],k=layers.find(l=>l.c===FL.mint.c),a=k?ease(k.p):1;for(let i=0;i<4;i++){const q=surface(.05+i*.045),z=G.cw*.24;g.save();g.globalAlpha=.9*a;g.translate(q.x+[-.5,.45,-.08,.2][i]*q.rx,q.y-(1-a)*G.ch*.3);g.rotate([.9,-1.1,2.4,.2][i]);g.drawImage(im,-z/2,-z/2,z,z*im.height/im.width);g.restore()}}
   drawMix(g,f);
   /* ice floats at the top */
-  shade(g,top,bot);surf(g,s,0,.2);if(liquidFizz())fizzRim(g,s);g.restore()}
+  shade(g,top,bot);clr?waterline(g,s):surf(g,s,0,.2);if(liquidFizz())fizzRim(g,s);g.restore()}
 const liquidFizz=()=>sel.film?FILMS[sel.film].p==='sparkling':!!P().fizz;
 /* ice. Cubes are cut-outs of real cubes. Pebble ice is chunks of a real crushed ice photo. They drop in, then float as the drink comes up */
 const flLoad=()=>{for(const k of sel.f)FLNEED[k]&&load(FLNEED[k]).then(wake).catch(()=>{});if(sel.film&&FILMS[sel.film].gar)load('f-'+FILMS[sel.film].gar).then(wake).catch(()=>{})};
@@ -792,7 +803,8 @@ let SHELL=null;function shell(){if(SHELL||!IM.cup)return SHELL;const w=IM.cup.wi
   const c=document.createElement('canvas');c.width=w;c.height=h;g=c.getContext('2d');g.drawImage(IM.cup,0,0);g.globalCompositeOperation='destination-out';g.drawImage(m,0,0);return SHELL=c}
 function drawCup(g,f){if(!IM.cup)return;if(liquid()){g.drawImage(IM.cup,G.cupX,G.cupY,G.cw,G.ch);return}const k=clamp(f*1.6),o=g.globalAlpha;if(k<1){g.globalAlpha=o*(1-k);g.drawImage(IM.cup,G.cupX,G.cupY,G.cw,G.ch)}g.globalAlpha=o*k;g.drawImage(shell(),G.cupX,G.cupY,G.cw,G.ch);g.globalAlpha=o}
 let lean=0,leanV=0,lean0=0,sq=0,sqV=0;
-function draw(){cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,CW,CH);if(!ready||!G.cs)return;if(spl)drawPuddle(cx);else drawShadow(cx);drawTap(cx);
+function draw(){short(draw0)}
+function draw0(){cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,CW,CH);if(!ready||!G.cs)return;if(spl)drawPuddle(cx);else drawShadow(cx);drawTap(cx);
   const px0=W/2,py0=G.cupY+G.ch;cx.translate(px0,py0);cx.rotate(lean*.3);cx.scale(1+sq*.4,1-sq);cx.translate(-px0,-py0);if(spl)tipOver(cx);
   drawFinish(cx,true);liquid()?drawLiquid(cx,fill):drawSlush(cx,fill,fill>=.98?dome:0);drawIce(cx);drawStraw(cx);if(iceOn()&&fill>.05&&sel.mx.length){cx.save();bodyPath(cx,Math.min(fill,.34),0);cx.clip();cx.globalAlpha=.9;drawMix(cx,fill);cx.restore()}drawFoam(cx,fill);
   drawCup(cx,fill);
@@ -807,11 +819,11 @@ function tick(dt){let live=false;{const w=headWant(),e=1-Math.exp(-dt*7.5);let m
   for(const w of swirl)if(w.d<w.dd){w.d=Math.min(w.dd,w.d+dt*.18);w.u+=Math.sin(w.d*9)*dt*.12;live=true}
   if(bits.length&&pops>0){pops-=dt;live=true;for(const b of bits){if(b.rim)continue;if(b.h<=0&&Math.random()<dt*6){b.hv=rnd(60,200)*G.cs;if(Math.random()<.2)crack()}b.hv-=900*G.cs*dt;b.h=Math.max(0,b.h+b.hv*dt)}}
   if(fizz>0&&liquidFizz()&&fill>.05){fizz-=dt;live=true;for(const p of bub){p.t+=p.sp*dt;if(p.t>.98){p.t=rnd(0,.2);p.u=rnd(-1,1)}}}
-  for(const c of ices){if(c.land){if(c.b>0){c.bv-=3000*dt;c.b=Math.max(0,c.b+c.bv*dt);live=true}continue}if(c.wait>0){c.wait-=dt;live=true;continue}live=true;c.vy+=3200*dt;c.y+=c.vy*dt;c.rot+=c.vr*dt;const p=icePos(c);if(c.y>=p.y){c.land=true;c.b=c.peb?0:rnd(6,14)*G.cs;c.bv=c.peb?0:rnd(120,220)*G.cs;if(!c.peb){clink();sq=.02;sqV=1.2}if(fill>.08)splash(p.x,surface(fill).y,c.peb?2:6,topCol())}}
+  for(const c of ices){if(c.land){if(c.b>0){c.bv-=3000*dt;c.b=Math.max(0,c.b+c.bv*dt);live=true}continue}if(c.wait>0){c.wait-=dt;live=true;continue}live=true;c.vy+=3200*dt;c.y+=c.vy*dt;c.rot+=c.vr*dt;const p=short(()=>icePos(c));if(c.y>=p.y){c.land=true;c.b=c.peb?0:rnd(6,14)*G.cs;c.bv=c.peb?0:rnd(120,220)*G.cs;if(!c.peb){clink();sq=.02;sqV=1.2}if(fill>.08)splash(p.x,short(()=>surface(fill)).y,c.peb?2:6,topCol())}}
   if(straw&&strawY>0){const was=strawY;strawY=Math.max(0,strawY-dt*(strawY*8+150*G.cs));live=true;if(was>G.ch*.06&&strawY<=G.ch*.06)tack()}
   if(tip){tip.t+=dt;live=true;if(tip.t>=tip.len)tip=null}
   if(spl&&spl.d<5){spl.d+=dt;live=true}
-  if(stream>0){live=true;if(fill>.04&&Math.random()<dt*14){const s=surface(fill);splash(G.cupX+G.cw*.53,s.y,1,streamCol)}}
+  if(stream>0){live=true;if(fill>.04&&Math.random()<dt*14){const s=short(()=>surface(fill));splash(G.cupX+G.cw*.53,s.y,1,streamCol)}}
   if(isFoam()&&finIn>0&&foamT<2.6){foamT+=dt;live=true}
   if((sel.fin==='cream'||sel.fin==='coco')&&finIn>0&&creamT<2.2){creamT+=dt;live=true}
   if(bursts.length){live=true;bursts=bursts.filter(d=>{d.vy+=2400*dt;d.x+=d.vx*dt;d.y+=d.vy*dt;d.life-=dt;return d.life>0&&d.y<CH+20})}
@@ -844,7 +856,7 @@ const canShake=()=>started&&step==='done'&&!busy&&!hero&&!spl&&sips<4&&!document
 const pickLine=l=>lastLine=any(l.filter(x=>x!==lastLine));
 function shakeUI(){const b=$('shk');b.hidden=!canShake()}
 function shake1(w=1,dir=Math.random()<.5?-1:1){if(!canShake())return;const now=performance.now();if(now-slopT>7000)slop=0;slopT=now;const was=slop;slop+=w;const lim=liquidFizz()?2:3;
-  if(!RM){leanV+=dir*5.5;sqV-=1.6;const s=surface(fill);splash(s.x+dir*s.rx*.7,s.y,9,topCol());if(liquidFizz())fizz=3}
+  if(!RM){leanV+=dir*5.5;sqV-=1.6;const s=short(()=>surface(fill));splash(s.x+dir*s.rx*.7,s.y,9,topCol());if(liquidFizz())fizz=3}
   if(iceOn())clink();glug();buzz([20,30,20]);
   if(slop>=lim-.01){spill(dir);return}
   if(Math.floor(slop+.01)>Math.floor(was+.01))say(pickLine(slop>=lim-1.01?(liquidFizz()?["It's fizzy. You know how this ends.",'Fizzy and shaken. Bold.']:['One more and you are mopping.','The carpet is nervous.','That is a very full cup.']):['Easy, it is full to the top.','Shaken, not stirred. Not sensible either.','The ice felt that.']));wake()}
@@ -1011,7 +1023,7 @@ let tapX=0;const r0=$('row');$('row').onclick=e=>{const b=e.target.closest('butt
   if(b.dataset.fin){const fk=b.dataset.fin;seeAll=false;sel.fin=fk;finIn=0;foamT=0;creamT=0;const me=++turn;names(true);ui();const slow=setTimeout(()=>{if(me===turn)$('ask').textContent='Weak signal. Still loading it.'},3000);need(fk).catch(()=>{if(me===turn)say("That picture didn't load, but the recipe is fine.")}).finally(()=>clearTimeout(slow)).then(()=>{if(me!==turn)return;finIn=RM?1:.01;makeBits(fk);if(fk==='pop')pops=2.6;tack();wake();after(RM?0:['cream','coco'].includes(fk)?1600:750,()=>{if(me===turn&&step==='fin')drinkStep()})})}};
 function drinkStep(){if(!built()||busy)return;seeAll=false;/* See all hides the cup */push('done');step='done';if(!straw){straw=1;strawY=RM?0:G.ch*.9}cheers();names(true);ui(true);bow(1700);wake()}
 /* the moment it is done: the cup jumps, the drink splashes up, fizzy ones fizz over */
-function cheers(){if(RM)return;stage.classList.remove('pulse');void stage.offsetWidth;stage.classList.add('pulse');sqV=-3.2;const s=surface(fill);splash(s.x-s.rx*.5,s.y,14,topCol());splash(s.x,s.y,14,topCol());splash(s.x+s.rx*.5,s.y,14,topCol());if(liquidFizz())fizz=5;after(120,()=>{tack();buzz([12,30,12])})}
+function cheers(){if(RM)return;stage.classList.remove('pulse');void stage.offsetWidth;stage.classList.add('pulse');sqV=-3.2;const s=short(()=>surface(fill));splash(s.x-s.rx*.5,s.y,14,topCol());splash(s.x,s.y,14,topCol());splash(s.x+s.rx*.5,s.y,14,topCol());if(liquidFizz())fizz=5;after(120,()=>{tack();buzz([12,30,12])})}
 function pourFilm(k,top){if(busy)return;const F=FILMS[k];clear();sel=fresh();sel.film=k;sel.p=F.p;sel.top=!!top;setLayers(false);makeBub();
   next('done',`Pouring ${top?F.top.n:F.d.n}`,f=>iceDrop(()=>pour(top?F.top.c:F.c,()=>{sel.pour=true;straw=1;strawY=RM?0:G.ch*.9;cheers();f()})))}
 $('tapb').onclick=()=>{if(busy)return;if(step==='tap'){to(sel.pour?'flav':'pour')}else to('tap')};
@@ -1165,14 +1177,17 @@ const blend=()=>{const spk=spkB(),fl=sel.f,lots=serves>4?[`For ${serves} cups, b
 function method(){const F=sel.film&&FILMS[sel.film],fin=finO(),part=share2(),pre=sel.mx.filter(k=>MX[k]&&MX[k].pre).map(preOf);if(F)return(sel.top?F.top:F.d).steps;return isSl()?[...pre,...(sel.lot?KD.slush.fl:sel.f).flatMap(k=>fsteps(k,part)),...(sel.fin==='sherbet'?fin.s('slush'):[]),...blend(),...(fin&&sel.fin!=='sherbet'?fin.s('slush'):[])]:[...pre,...pourSteps(part)]}
 /* ---------- tonight's shopping list. Saved as a snack, so the film's prep sheet and list pick it up (snack-world.js reads rd-lab-mixes) ---------- */
 const kept=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},SHELF=n=>/biscuit/.test(n)?'Lollies and snacks':/ice cream|ice cubes|crushed ice|extra ice|^ice$|choc tops/.test(n)?'Frozen':/cocoa|topping|syrup|jelly crystals|tin of|condensed|essence|extract|sugar|salt|peanut butter|tea bags/.test(n)?'Pantry':/milk|cream(?!ing)|cold brew/.test(n)?'Dairy':/biscuit|popping candy|sherbet|pearls/.test(n)?'Lollies and snacks':/\blimes?\b(?! cordial)|lemons?\b|orange\b|mint\b|strawberr|raspberries|banana|watermelon/.test(n)&&!/cordial|soft drink/.test(n)?'Produce':'Drinks';
-function night(){const w=kept('mns-week',null);if(w&&w.id)return{id:w.id,t:w.id.replace(/ \(\d{4}\)$/,''),set:true};if(sel.film)return{id:FILMS[sel.film].id,t:FILMS[sel.film].t};const m=mix();return m.film?{id:m.film,t:m.t}:null}
+/* with no film locked in, the first drink picks the list and the rest of the night's drinks follow it. Lock a film in and they all move to that one */
+const LAST='rd-drinks-list',isDrink=x=>/^lab:drinks:/.test(x);
+function lastList(){const o=kept(LAST,null);return o&&typeof o.id==='string'&&Date.now()-o.t<864e5&&picks(o).some(isDrink)?o.id:''}
+function night(){const w=kept('mns-week',null);if(w&&w.id)return{id:w.id,t:w.id.replace(/ \(\d{4}\)$/,''),set:true};const o=lastList();if(o)return{id:o,t:o.replace(/ \(\d{4}\)$/,''),same:true};if(sel.film)return{id:FILMS[sel.film].id,t:FILMS[sel.film].t};const m=mix();return m.film?{id:m.film,t:m.t}:null}
 const labId=()=>'lab:drinks:'+code(),picks=f=>kept('mns-snacks-'+f.id,[]);
 function record(){const was=serves;serves=4;const sl=!sel.film&&isSl(),tea=sel.p==='tea'&&!sel.film,jel=sel.mx.includes('jelly'),ing=Object.values(lists(1).flatMap(([,l])=>l).filter(x=>!/boiling water|hot water|^(cold )?water$/.test(x[2])).reduce((o,[q,u,n])=>{const nm=n.replace(/^limes\b/,'lime').replace(/^lemons\b/,'lemon'),k=nm+u,was=o[k]?o[k][0]:0;o[k]=[Math.round((was+(q||1))*1000)/1000,u,nm];return o},{})).map(([q,u,n])=>/^(lime|lemon)\b/.test(n)&&!u?[Math.max(1,Math.ceil(q)),u,n]:[q,u,n]),st=method();serves=was;
   return{id:labId(),n:mixName(),cat:'Lab',kind:'lab',price:5,note:sel.film?FILMS[sel.film].d.line:mix().line,prep_min:sl?15:sel.film?10:P().prep,cook_min:0,wait_min:sl?480:jel?240:tea?120:0,wait:sl?'overnight freezing':jel?'4 hr setting':tea?'2 hr chilling':'',make_ahead:sl?'Freeze the cubes the night before, blend right before the film':'Make it right before the film',veg:!sel.mx.includes('jelly'),af:!sel.spike&&!sel.top,ingredients:ing.map(([q,u,item])=>({q:q||1,u,item,aisle:SHELF(item)})),steps:st.map(text=>({text,min:/overnight|minutes/.test(text)?10:2}))}}
-function toList(){const f=night();if(!f)return;const id=labId();let l=picks(f);const on=l.includes(id),m=kept('rd-lab-mixes',{});if(on)l=l.filter(x=>x!==id);else{l.push(id);m[id]=record()}
-  try{localStorage.setItem('rd-lab-mixes',JSON.stringify(m));if(l.length)localStorage.setItem('mns-snacks-'+f.id,JSON.stringify(l));else localStorage.removeItem('mns-snacks-'+f.id)}catch(e){return"Couldn't save that on this phone."}return''}
+function toList(){const f=night();if(!f)return;const id=labId();let l=picks(f);const on=l.includes(id),m=kept('rd-lab-mixes',{});if(on)l=l.filter(x=>x!==id);else{l.push(id);m[id]=record()}const from=!on&&f.set?lastList():'',mv=from&&from!==f.id?picks({id:from}):[];l=l.concat(mv.filter(x=>isDrink(x)&&!l.includes(x)));
+  try{localStorage.setItem('rd-lab-mixes',JSON.stringify(m));if(l.length)localStorage.setItem('mns-snacks-'+f.id,JSON.stringify(l));else localStorage.removeItem('mns-snacks-'+f.id);if(mv.length){const k=mv.filter(x=>!isDrink(x));k.length?localStorage.setItem('mns-snacks-'+from,JSON.stringify(k)):localStorage.removeItem('mns-snacks-'+from)}if(on);else if(f.set)localStorage.removeItem(LAST);else localStorage.setItem(LAST,JSON.stringify({id:f.id,t:Date.now()}))}catch(e){return"Couldn't save that on this phone."}return''}
 function listUI(){const f=night(),b=$('tolist'),n=$('listmsg');if(!b)return;if(!f){b.hidden=true;return}const on=picks(f).includes(labId());b.textContent=on?'Take it off the shopping list':'Add to the shopping list';
-  n.innerHTML=on?`On the list for ${f.t}. <a href="/?film=${encodeURIComponent(f.id)}&list=1">See the list</a>`:f.set?`Goes on tonight's list for ${f.t}, with amounts for the number of people you set there.`:`No film locked in yet, so it goes with ${f.t}, the film this drink is made for.`}
+  n.innerHTML=on?`On the list for ${f.t}. <a href="/?film=${encodeURIComponent(f.id)}&list=1">See the list</a>`:f.set?`Goes on tonight's list for ${f.t}, with amounts for the number of people you set there.`:f.same?`Goes on the same list as your other drinks, under ${f.t}.`:`No film locked in yet, so it goes with ${f.t}, the film this drink is made for.`}
 function recipe(){if(!built()||bad()||badMix())return;const dl=$('dlg'),m=mixName(),F=sel.film&&FILMS[sel.film],d=F?(sel.top?F.top:F.d):null,tn=tone(),slush=!F&&isSl();let shot='';try{shot=snap(sel.fin==='choctop'?.34:.1).toDataURL('image/png')}catch(e){}
   const part=share2(),spk=sel.spike&&BOT[sel.spike.b],fin=sel.fin&&sel.fin!=='plain'&&FIN[sel.fin],fl=sel.lot?KD.slush.fl:sel.f;
   const st=(key,img,label,name,body,note,nl,col,cr)=>`<section class="st" style="--f:${col.h};--ft:${col.t}"><figure${img?'':' class="none"'}>${img?`<img src="${A(img+'.webp')}" alt="${esc(name)}" width="400" height="300" loading="lazy">`:''}<h3><small>${label}</small>${name}</h3>${img&&CR[cr||key]?`<figcaption>${crl(cr||key)}</figcaption>`:''}</figure><div class="bd"><ul data-l="${key}"></ul>${body}${note?`<p class="nt"><b>${nl}</b>${note}</p>`:''}</div></section>`;
@@ -1230,8 +1245,8 @@ function fixIt(){let t='';if(bad()){const [a,b]=sel.f,g=K().good[a]||[],ok=g.fil
 $('rec').onclick=()=>{if(busy)return;if(bad()||badMix())fixIt();else recipe()};$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 /* the cup on its own, for the recipe */
 function snap(up=sel.fin==='choctop'?.42:sel.fin==='whip'||sel.fin==='scoop'?.26:.2){snapping=true;try{return snap0(up)}finally{snapping=false}}
-function snap0(up){const c=document.createElement('canvas'),z=Math.max(2,620/G.cw),w=G.cw*1.16,h=G.ch*(1+up+.03);c.width=w*z;c.height=h*z;const g=c.getContext('2d');g.scale(z,z);const keep={...G},k0=[fill,dome,strawY,finIn,foamT],ct0=creamT,mi={...mxIn},ic=ices;G.cupX=(w-G.cw)/2;G.cupY=h-G.ch*1.02;fill=1;dome=liquid()?0:G.cs*26;strawY=0;finIn=sel.fin?1:0;foamT=9;creamT=9;for(const k in mxIn)mxIn[k]=1;
-  try{makeIce(true);drawFinish(g,true);liquid()?drawLiquid(g,1):drawSlush(g,1,dome);drawIce(g);drawStraw(g);if(iceOn()&&sel.mx.length){g.save();bodyPath(g,.34,0);g.clip();g.globalAlpha=.9;drawMix(g,1);g.restore()}drawFoam(g,1);drawCup(g,1);drawFoam(g,1,1);drawMound(g);drawFinish(g,false)}finally{Object.assign(G,keep);[fill,dome,strawY,finIn,foamT]=k0;creamT=ct0;Object.assign(mxIn,mi);ices=ic}return c}
+function snap0(up){const c=document.createElement('canvas'),z=Math.max(2,620/G.cw),w=G.cw*1.16,h=G.ch*(1+up+.03);c.width=w*z;c.height=h*z;const g=c.getContext('2d');g.scale(z,z);const keep={...G},k0=[fill,dome,strawY,finIn,foamT],ct0=creamT,mi={...mxIn},ic=ices;G.cupX=(w-G.cw)/2;G.cupY=h-G.ch*1.02;const L1=clearP()?CLR:1;fill=L1;dome=liquid()?0:G.cs*26;strawY=0;finIn=sel.fin?1:0;foamT=9;creamT=9;for(const k in mxIn)mxIn[k]=1;
+  try{makeIce(true);drawFinish(g,true);liquid()?drawLiquid(g,L1):drawSlush(g,1,dome);drawIce(g);drawStraw(g);if(iceOn()&&sel.mx.length){g.save();bodyPath(g,.34,0);g.clip();g.globalAlpha=.9;drawMix(g,1);g.restore()}drawFoam(g,L1);drawCup(g,1);drawFoam(g,L1,1);drawMound(g);drawFinish(g,false)}finally{Object.assign(G,keep);[fill,dome,strawY,finIn,foamT]=k0;creamT=ct0;Object.assign(mxIn,mi);ices=ic}return c}
 if(TEST)window.RS={FL,sharePic,time(n){const t=performance.now();for(let i=0;i<n;i++)draw();cx.getImageData(0,0,1,1);return(performance.now()-t)/n},snap,build,BANG,bcode,mix,NAMES,sel:()=>sel,nkey,code,parse,recipe,load,set(o){clear();sel=Object.assign(fresh(),o);setLayers(false);makeBub();for(const k of sel.mx)mxIn[k]=1;if(sel.fin)makeBits(sel.fin);straw=o.straw===0?0:1},tone,pourSteps,lists:()=>lists(),method:()=>method(),record:()=>record(),KD,PO,MXK,FIN,bad,badMix};
 
 /* ---------- tonight's order: a drink for every guest, one shopping list. Kept on this phone as rd-order ----------
@@ -1326,10 +1341,10 @@ function itemOf(k,rows,u){const f={};const r=rows.map(x=>{const c=codeOf(x,x.s);
 function orderItem(){const wk=kept('mns-week',null);return itemOf('o',order,wk&&typeof wk.id==='string'?wk.id:'')}
 function drinkItem(){const F=sel.film&&FILMS[sel.film],s=JSON.parse(JSON.stringify(sel));return itemOf('d',[{n:mixName(),c:tone().h,s,...filmBit(F,s)}],F?F.id:'')}
 const SAVED='Saved to My card. <a href="/?card=drinks">See it</a>';
-function keepIt(i,done){const ok=SD.add(i);buzz(12);if(!ok){done("Couldn't save that on this phone.");return}if(!SD.member()){location.href='/?card=drinks';return}done('');SD.sync().then(up=>{if(!up)done("Kept on this phone. It goes on your card next time you open Reel Dinner with signal.")})}
+function keepIt(i,done){const ok=SD.add(i);buzz(12);if(!ok){done("Couldn't save that on this phone.");return}if(!SD.member()){done('');location.href='/?card=drinks';return}done('');SD.sync().then(up=>{if(!up)done("Kept on this phone. It goes on your card next time you open Reel Dinner with signal.")})}
 const onCard=()=>!!(SD&&SD.member()&&order.length&&SD.has(orderItem()));
-function keepOrder(){if(!SD)return'';if(!SD.member())return KIDS?'':`<div class="kp"><b>Keep this order?</b><p>Get your free card and order it again next movie night, on any phone you sign in on.</p><button id="okcard">Get your free card</button></div>`;return onCard()?`<p class="kpd">${SAVED}</p>`:'<button class="ghost" id="okcard">Save to My card</button>'}
-function keepUI(t){const b=$('keepd'),m=$('keepm');if(!b||!SD)return;const me=SD.member(),on=me&&SD.has(drinkItem());b.hidden=on||!me&&KIDS;b.textContent=me?'Save this drink to My card':'Keep this drink? Get your free card';m.innerHTML=on?t||SAVED:t||'';b.onclick=()=>keepIt(drinkItem(),keepUI)}
+function keepOrder(){if(!SD)return'';if(!SD.member())return KIDS?'':order.length&&SD.has(orderItem())?`<div class="kp"><b>Order kept on this phone</b><p>Get your free card and it goes on that too, so you can order it again on any phone you sign in on.</p><button id="okcard">Get your free card</button></div>`:`<div class="kp"><b>Keep this order?</b><p>Get your free card and order it again next movie night, on any phone you sign in on.</p><button id="okcard">Get your free card</button></div>`;return onCard()?`<p class="kpd">${SAVED}</p>`:'<button class="ghost" id="okcard">Save to My card</button>'}
+function keepUI(t){const b=$('keepd'),m=$('keepm');if(!b||!SD)return;const me=SD.member(),has=SD.has(drinkItem()),on=me&&has,g=!me&&has&&!KIDS;b.hidden=on||!me&&KIDS;b.textContent=me?'Save this drink to My card':g?'Get your free card':'Keep this drink? Get your free card';m.innerHTML=on?t||SAVED:t||(g?'Kept on this phone. Get your free card and it goes on that too.':'');b.onclick=()=>keepIt(drinkItem(),keepUI)}
 /* Order it again on My card comes here as #saved=. With nothing in tonight's order it goes straight in */
 async function again2(id){let i=SD&&SD.get(id);if(!i&&SD&&SD.member()){await SD.sync();i=SD.get(id)}const o=i?rowsOf(i.r,i.f):[];if(!o.length){say("That one isn't on your card any more.");return}
   if(order.length){sent=o;sentBy='card'}else{order=o;saveOrder();orderPill()}orderUI(true)}
